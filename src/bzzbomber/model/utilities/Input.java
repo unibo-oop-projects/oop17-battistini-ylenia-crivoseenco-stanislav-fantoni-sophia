@@ -1,0 +1,15 @@
+package bzzbomber.model.utilities;
+
+/**
+ * This enumeration is an utilities for the translation on movement e key's read.
+ * 
+ * @author enricognagnarella
+ */
+
+public enum Input {
+/**
+* Input.
+*/
+W, A, S, D, SPACE;
+
+}
