@@ -1,4 +1,4 @@
-package model;
+package bzzbomber.view;
 
 public class Model {
 

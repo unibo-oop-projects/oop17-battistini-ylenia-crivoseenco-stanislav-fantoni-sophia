@@ -1,4 +1,4 @@
-package controller;
+package bzzbomber.controller;
 
 public class Controller {
 
