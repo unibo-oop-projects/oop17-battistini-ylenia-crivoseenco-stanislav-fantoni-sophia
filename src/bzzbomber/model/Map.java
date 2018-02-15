@@ -1,0 +1,45 @@
+
+package bzzbomber.model;
+
+/**
+ *
+ */
+public interface Map {
+
+    /**
+     * @param p position of a new tile
+     * @param t new tile
+     */
+    void addTile(Position p, Tile t);
+
+    /**
+     * @param p position of a tile to remove
+     */
+    void removeTile(Position p);
+
+    /**
+     * 
+     */
+    void cleanMap();
+
+    /**
+     * @param p position
+     * @return tile
+     */
+    Tile getTile(Position p);
+
+    /**
+     * @return whole map
+     */
+    Tile[][] getMap();
+
+    /**
+     * @return height
+     */
+    int getHeightOfMap();
+
+    /**
+     * @return width
+     */
+    int getWidthOfMap();
+}
