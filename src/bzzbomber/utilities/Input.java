@@ -1,4 +1,4 @@
-package bzzbomber.model.utilities;
+package bzzbomber.utilities;
 
 /**
  * This enumeration is an utilities for the translation on movement e key's read.

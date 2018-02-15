@@ -4,8 +4,8 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
+import bzzbomber.utilities.Input;
 import javafx.scene.input.KeyCode;
-import bzzbomber.model.utilities.Input;
 
 /**
  * This class is responsible for manage the inputs of the user.
