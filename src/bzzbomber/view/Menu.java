@@ -9,20 +9,21 @@ public final class Menu {
 	public Menu()  {
 		
 		
-		final int HEIGHT = 5;
-		final int TITLEDIMENSION = 200;
-		final int TITLEALTEZZA = 100;
-		final int BUTTONDIMENSION = 250;
+		final int HEIGHT = 200;
+		final int WIDTH = 5;
 		
 		
 		final JFrame frame= new JFrame("BzzzBomber");
-		
 		ImageIcon icona= new ImageIcon("C:/Users/utente/Documents/oop17-bomberman/bomba.png");
 		frame.setIconImage(icona.getImage());
-		frame.setLayout(new FlowLayout(FlowLayout.CENTER, HEIGHT, HEIGHT));
-		frame.setSize(TITLEDIMENSION, TITLEALTEZZA);
+		frame.setLayout(new FlowLayout(FlowLayout.CENTER, WIDTH, HEIGHT));
+		frame.setResizable(false);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
 	    final JPanel pannello= new JPanel();
+	    pannello.setBackground(Color.cyan);
+	    
+	    
 	    final JButton start = new JButton("Start game");
 	    final JButton besttenranking = new JButton("Best Scores");
 	    final JButton preferences = new JButton("Preferences");
