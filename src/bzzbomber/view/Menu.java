@@ -23,7 +23,6 @@ public final class Menu {
 	    final JPanel pannello= new JPanel();
 	    pannello.setBackground(Color.cyan);
 	    
-	    
 	    final JButton start = new JButton("Start game");
 	    final JButton besttenranking = new JButton("Best Scores");
 	    final JButton preferences = new JButton("Preferences");
