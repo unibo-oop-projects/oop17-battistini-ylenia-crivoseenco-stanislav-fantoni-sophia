@@ -21,6 +21,7 @@ public class BackgroundFrame extends JPanel  implements Background{
 		this.urlimage=url;
 	}
 
+	
 	  public void backgroundSwing(final String urlimage) {
 		  
 	    immagine = Toolkit.getDefaultToolkit().createImage(urlimage);

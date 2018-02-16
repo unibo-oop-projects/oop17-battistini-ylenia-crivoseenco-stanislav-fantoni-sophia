@@ -10,4 +10,5 @@ public interface Background {
 	 void loading(final Image img);
 	 
 	 void paintComponent(final Graphics graph);
+	 
 }

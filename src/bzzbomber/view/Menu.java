@@ -60,6 +60,7 @@ public final class Menu extends GenericWindows {
 	    frame.pack();
 		frame.setVisible(true);
 		
+		
   } 
 
 

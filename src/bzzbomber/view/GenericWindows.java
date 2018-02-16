@@ -14,6 +14,7 @@ public class GenericWindows extends JFrame{
 	 * 
 	 */
 	
+	
 	private static final long serialVersionUID = 1001324;
 
 	JFrame generic(final int widthet, final int heightet, final String string , final String title)
