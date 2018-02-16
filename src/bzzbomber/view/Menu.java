@@ -1,54 +1,69 @@
 package bzzbomber.view;
 import java.awt.*;
 import javax.swing.*;
-import bzzbomber.view.*;
 
- 
-public final class Menu {
+public final class Menu extends GenericWindows {
 
-	public Menu()  {
+	/**
+	 * this class implements a welcome menu
+	 * this class extends a generic windows to create a frame
+	 * 
+	 * @author battistini ylenia
+	 */
+	
+	private static final long serialVersionUID = 10002122;
+
+	public Menu() {
 		
+		final int HEIGHT = 2000;
+		final int WIDTH = 1000;
+		final int TOP=5;
+		final int LEFT=30;
+		final int BOTTOM=5;
+		final int RIGHT=200;
 		
-		final int HEIGHT = 200;
-		final int WIDTH = 5;
+		JFrame frame= new JFrame("BzzBomber");
 		
-		
-		final JFrame frame= new JFrame("BzzzBomber");
-		ImageIcon icona= new ImageIcon("C:/Users/utente/Documents/oop17-bomberman/bomba.png");
-		frame.setIconImage(icona.getImage());
-		frame.setLayout(new FlowLayout(FlowLayout.CENTER, WIDTH, HEIGHT));
-		frame.setResizable(false);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		
-	    final JPanel pannello= new JPanel();
-	    pannello.setBackground(Color.cyan);
-	    
+		frame= generic(WIDTH, HEIGHT, "C:/Users/utente/Documents/oop17-bomberman/res/Images/bomba.png", "BzzBomber");
+		frame.setLayout(new BorderLayout());
 	    final JButton start = new JButton("Start game");
 	    final JButton besttenranking = new JButton("Best Scores");
-	    final JButton preferences = new JButton("Preferences");
+	    final JButton preferences = new JButton("Preferences"); 
 	    final JButton selectavatar = new JButton("Select your Avatar");
 	    final JButton information = new JButton("Information");
 	    final JButton exit = new JButton("Exit");
-		   
-	 
 	    
-	    pannello.add(start);
-	    pannello.add(besttenranking); 
-	    pannello.add(preferences); 
-	    pannello.add(selectavatar);
-	    pannello.add(information);
-	    pannello.add(exit);
+	    final JPanel pannello= new JPanel(new GridBagLayout());
+	    final  GridBagConstraints constant = new GridBagConstraints();
+	    constant.gridy=0;
+	    constant.insets= new Insets(TOP,LEFT,BOTTOM,RIGHT);
+	    constant.fill= GridBagConstraints.HORIZONTAL;
 	    
+	    pannello.add(start, constant);
+	    constant.gridy++;
+	    pannello.add(besttenranking, constant); 
+	    constant.gridy++;
+	    pannello.add(preferences, constant); 
+	    constant.gridy++;
+	    pannello.add(selectavatar, constant);
+	    constant.gridy++;
+	    pannello.add(information, constant);
+	    constant.gridy++;
+	    pannello.add(exit, constant);
+	    
+	    final JPanel pane=new JPanel(new FlowLayout());
+	    pane.add(pannello);
 	   
-	    frame.getContentPane().add(pannello);
+	    final BackgroundFrame back = new BackgroundFrame("C:/Users/utente/Documents/oop17-bomberman/res/Images/Bombermanbackground.png");
+	    frame.getContentPane().add(back);
+	    frame.getContentPane().add(pane, BorderLayout.CENTER);
 	    frame.pack();
-	    frame.setVisible(true);
-    
+		frame.setVisible(true);
+		
   } 
 
 
-
-	public static void main(String[] args) throws Exception {
+	public static void main(final String[] args) {
 	    new Menu(); //da togliere mi serve solo per provare se funziona
 	}
 }
