@@ -2,7 +2,7 @@ package bzzbomber.view;
 import java.awt.*;
 import javax.swing.*;
 
-public final class Menu extends GenericWindows {
+public final class Menu extends BackgroundFrame {
 
 	/**
 	 * this class implements a welcome menu
@@ -22,9 +22,16 @@ public final class Menu extends GenericWindows {
 		final int BOTTOM=5;
 		final int RIGHT=200;
 		
-		JFrame frame= new JFrame("BzzBomber");
+		//JFrame frame= new JFrame();
 		
-		frame= generic(WIDTH, HEIGHT, "C:/Users/utente/Documents/oop17-bomberman/res/Images/bomba.png", "BzzBomber");
+		//frame= generic(WIDTH, HEIGHT, "C:/Users/utente/Documents/oop17-bomberman/res/Images/bomba.png", "BzzBomber");
+		final JFrame frame= new JFrame("BzzBomber");
+		frame.setLayout(new FlowLayout(FlowLayout.CENTER));
+		frame.setSize(WIDTH, HEIGHT);
+		frame.setResizable(false);
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		final ImageIcon icona= new ImageIcon("C:/Users/utente/Documents/oop17-bomberman/res/Images/bomba.png");
+		frame.setIconImage(icona.getImage());
 		frame.setLayout(new BorderLayout());
 	    final JButton start = new JButton("Start game");
 	    final JButton besttenranking = new JButton("Best Scores");
@@ -54,8 +61,8 @@ public final class Menu extends GenericWindows {
 	    final JPanel pane=new JPanel(new FlowLayout());
 	    pane.add(pannello);
 	   
-	    final BackgroundFrame back = new BackgroundFrame("C:/Users/utente/Documents/oop17-bomberman/res/Images/Bombermanbackground.png");
-	    frame.getContentPane().add(back);
+	    final BackgroundFrame background= new BackgroundFrame("file:///C:/Users/utente/Documents/oop17-bomberman/res/Images/Bombermanbackground.png");
+	    frame.getContentPane().add(background);
 	    frame.getContentPane().add(pane, BorderLayout.CENTER);
 	    frame.pack();
 		frame.setVisible(true);

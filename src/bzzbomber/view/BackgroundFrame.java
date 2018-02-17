@@ -1,44 +1,39 @@
 package bzzbomber.view;
-import java.awt.Graphics;
-import java.awt.Image;
-import java.awt.MediaTracker;
-import java.awt.Toolkit;
-
+import java.awt.*;
 import javax.swing.*;
 
 /**
-* this class set the background of frame
+* this class set the frame background
 * @author battistini ylenia 
 */
 
-public class BackgroundFrame extends JPanel  implements Background{
+public class BackgroundFrame extends JPanel implements Background{
 
 	private static final long serialVersionUID = 100779;
-	final String urlimage;
 	private Image immagine;
+	private Graphics graph;
 	
-	BackgroundFrame(final String url){
-		this.urlimage=url;
+	 protected BackgroundFrame() {  
+	        this.immagine = null;  
+	    }
+	 
+	protected BackgroundFrame(final String url) {
+		this.immagine = Toolkit.getDefaultToolkit().createImage(url);
+		 loading(immagine);
+
 	}
 
-	
-	  public void backgroundSwing(final String urlimage) {
-		  
-	    immagine = Toolkit.getDefaultToolkit().createImage(urlimage);
-	    loading(immagine);
-	  }
-
-	  public void loading(final Image img) {
+	final public void loading(final Image img) {
 	    try {
 		      final MediaTracker media = new MediaTracker(this);
-		      media.addImage(img, 0);
-		      media.waitForID(0);
+		      media.addImage(immagine, 0);
+		      media.waitForID(0);   
 	    } catch (InterruptedException e) {
 	      e.printStackTrace();
 	    }
 	  }
 
-	  public void paintComponent(final Graphics graph) {
+	  final public void paintComponent(final Graphics graph) {
 	    setOpaque(false);
 	    graph.drawImage(immagine, 0, 0, null);
 	    super.paintComponent(graph);

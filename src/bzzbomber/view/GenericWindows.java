@@ -1,11 +1,9 @@
 package bzzbomber.view;
 
 import java.awt.FlowLayout;
+import javax.swing.*;
 
-import javax.swing.ImageIcon;
-import javax.swing.JFrame;
-
-public class GenericWindows extends JFrame{
+abstract class GenericWindows extends JFrame{
     
 	
 	/**
@@ -14,10 +12,9 @@ public class GenericWindows extends JFrame{
 	 * 
 	 */
 	
-	
 	private static final long serialVersionUID = 1001324;
 
-	JFrame generic(final int widthet, final int heightet, final String string , final String title)
+	protected JFrame generic(final int widthet, final int heightet, final String string , final String title)
 	{
 		final JFrame frame= new JFrame(title);
 		frame.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -29,4 +26,5 @@ public class GenericWindows extends JFrame{
 		return frame;
 
 	}
+	
 }
