@@ -1,18 +1,15 @@
 
 package bzzbomber.game;
 
-import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
-import java.util.concurrent.TimeUnit;
 
 import bzzbomber.controller.Controller;
-import bzzbomber.model.Entity;
-import bzzbomber.model.Map;
+import bzzbomber.model.GameState;
+import bzzbomber.model.MenuState;
 import bzzbomber.model.Model;
-import bzzbomber.model.StateManagerImpl;
-import bzzbomber.view.Tile;
-import bzzbomber.view.TileImpl;
+import bzzbomber.model.State;
+import bzzbomber.model.StateManager;
 import bzzbomber.view.View;
 
 /**
@@ -28,12 +25,13 @@ public class Game implements Runnable {
     private static final double TIME_PER_UPDATE = 1000000000 / FPS; // 10^9 nanosecs in 1 sec
 
     // MVC components
-    private Model model;
-    private View view;
-    private Controller controller;
+    private static Model model;
+    private static View view;
+    private static Controller controller;
 
     // Game states
-    private StateManagerImpl gameStateManager;
+    private State gameState;
+    private State menuState;
     private boolean running = false;
 
     // Thread
@@ -48,6 +46,9 @@ public class Game implements Runnable {
      */
     private void update() {
         // All the model updating logic
+        if (StateManager.getState() != null) {
+            StateManager.getState().update();
+        }
     }
 
     /**
@@ -56,9 +57,9 @@ public class Game implements Runnable {
     private void render() {
         // All the view drawing logic
         // Buffer strategy to prevent flickering on the screen
-        bs = this.view.getGameField().getBufferStrategy();
+        bs = Game.view.getGameField().getBufferStrategy();
         if (bs == null) {
-            this.view.getGameField().createBufferStrategy(BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY);
+            Game.view.getGameField().createBufferStrategy(BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY);
             return;
         }
 
@@ -68,17 +69,10 @@ public class Game implements Runnable {
         // Clear up our screen before drawing something new
         g.clearRect(0, 0, view.getGameField().getWidth(), view.getGameField().getHeight());
 
-        // Prepare images to draw
-        final Map gameMap = model.getGameMap();
-
         // Actual drawing procedure
-        g.setColor(Color.BLACK);
-        for (int y = 0; y < gameMap.getRows(); y++) {
-            for (int x = 0; x < gameMap.getColumns(); x++) {
-                Entity en = gameMap.getMap()[y][x];
-                Tile tile = en.getTile();
-                g.drawImage(tile.getImage(), x * TileImpl.WIDTH, y * TileImpl.HEIGHT, TileImpl.WIDTH, TileImpl.HEIGHT, null);
-            }
+
+        if (StateManager.getState() != null) {
+            StateManager.getState().draw(g);
         }
 
         // Very important to show and clean resources
@@ -114,9 +108,13 @@ public class Game implements Runnable {
      * 
      */
     private void initGame() {
-        this.model = new Model();
-        this.view = new View(GAME_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT);
-        this.controller = new Controller(this.model, this.view);
+        Game.model = new Model();
+        Game.view = new View(GAME_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT);
+        Game.controller = new Controller(this.model, this.view);
+
+        this.gameState = new GameState();
+        this.menuState = new MenuState();
+        StateManager.setState(this.gameState);
     }
 
     /**
@@ -146,21 +144,21 @@ public class Game implements Runnable {
     /**
      * @return model
      */
-    public Model getModel() {
+    public static Model getModel() {
         return model;
     }
 
     /**
      * @return view
      */
-    public View getView() {
+    public static View getView() {
         return view;
     }
 
     /**
      * @return controller
      */
-    public Controller getController() {
+    public static Controller getController() {
         return controller;
     }
 

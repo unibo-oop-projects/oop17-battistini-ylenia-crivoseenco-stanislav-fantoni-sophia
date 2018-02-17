@@ -4,16 +4,28 @@ package bzzbomber.model;
 /**
  *
  */
-public interface StateManager {
+public class StateManager {
 
+    private static State currentState;
+
+    /**
+     * 
+     */
+    protected StateManager() {
+        currentState = null;
+    }
     /**
      * @return current state
      */
-    State getState();
+    public static State getState() {
+        return currentState;
+    }
 
     /**
-     * @param state 
+     * @param state new state
      */
-    void setState(State state);
+    public static void setState(final State state) {
+        currentState = state;
+    }
 
 }

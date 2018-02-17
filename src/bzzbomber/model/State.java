@@ -1,29 +1,35 @@
 
 package bzzbomber.model;
 
-import java.awt.Graphics2D;
+import java.awt.Graphics;
 
 /**
  *
  */
-public interface State {
-    /**
-     * 
-     */
-    void init();
+public abstract class State {
 
     /**
      * 
      */
-    void update();
+    protected StateManager stateMng = new StateManager();
+
+    /**
+     * 
+     */
+    public abstract void init();
+
+    /**
+     * 
+     */
+    public abstract void update();
 
     /**
      * @param g 
      */
-    void draw(Graphics2D g);
+    public abstract void draw(Graphics g);
 
     /**
      * 
      */
-    void handleInput();
+    public abstract void handleInput();
 }
