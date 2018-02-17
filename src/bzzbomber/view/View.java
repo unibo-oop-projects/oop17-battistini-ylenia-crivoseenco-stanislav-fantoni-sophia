@@ -4,7 +4,9 @@ package bzzbomber.view;
 import java.awt.BorderLayout;
 import java.awt.Canvas;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.LayoutManager;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,10 +17,16 @@ import javax.swing.JFrame;
  */
 public class View {
 
+    private static final int HUD_HEIGHT = 100;
+
+    private final LayoutManager layout = new BorderLayout();
+
     private JFrame frame;
+    private Canvas gameFieldCanvas;
+    private Canvas gameHUDCanvas;
     private String title;
     private int width;
-    private int heigth;
+    private int height;
 
     /**
      * @param title 
@@ -28,42 +36,60 @@ public class View {
     public View(final String title, final int w, final int h) {
         this.title = title;
         this.width = w;
-        this.heigth = h;
+        this.height = h;
 
         this.initView();
-
-        Canvas canvas = new Canvas();
-        canvas.setSize(100, 100);
-
-        frame.add(canvas, BorderLayout.CENTER);
-
-        Tile wall = new TileImpl(TileImg.WALL.getVal().getSecond(), TileType.NONPASSABLE);
-        Tile ground = new TileImpl(TileImg.GROUND.getVal().getSecond(), TileType.NONPASSABLE);
-        Tile stone = new TileImpl(TileImg.STONE.getVal().getSecond(), TileType.NONPASSABLE);
-        Tile door = new TileImpl(TileImg.DOOR.getVal().getSecond(), TileType.NONPASSABLE);
-
-        List<Tile> tileList = new ArrayList<>();
-        tileList.add(wall);
-        tileList.add(ground);
-        tileList.add(stone);
-        tileList.add(door);
-
-        Graphics g = canvas.getGraphics();
-        g.setColor(new Color(255,0,0));
-        tileList.stream().forEach(tile -> {
-            int index = tileList.indexOf(tile);
-            g.drawImage(tile.getImage(), index * TileImpl.WIDTH, 0, TileImpl.WIDTH, TileImpl.HEIGHT, null);
-        });
     }
 
     private void initView() {
-        frame = new JFrame(this.title);
-        frame.setSize(this.width, this.heigth); 
-        frame.setResizable(false);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLocationRelativeTo(null);
-        frame.setLayout(new BorderLayout());
-        frame.setVisible(true);
+        // Main window of the game
+        this.frame = new JFrame(this.title);
+        this.frame.setSize(this.width, this.height); 
+        this.frame.setResizable(false);
+        this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame.setLocationRelativeTo(null);
+        this.frame.setLayout(this.layout);
+        this.frame.setVisible(true);
+
+        // HUD
+        this.gameHUDCanvas = new Canvas();
+        this.gameHUDCanvas.setPreferredSize(new Dimension(this.width, View.HUD_HEIGHT));
+        this.gameHUDCanvas.setMinimumSize(new Dimension(this.width, View.HUD_HEIGHT));
+        this.gameHUDCanvas.setMaximumSize(new Dimension(this.width, View.HUD_HEIGHT));
+        this.gameHUDCanvas.setBackground(Color.WHITE);
+        this.frame.add(this.gameHUDCanvas, BorderLayout.NORTH);
+
+        // Game Field
+        this.gameFieldCanvas = new Canvas();
+        this.gameFieldCanvas.setPreferredSize(new Dimension(this.width, this.height - View.HUD_HEIGHT));
+        this.gameFieldCanvas.setMinimumSize(new Dimension(this.width, this.height - View.HUD_HEIGHT));
+        this.gameFieldCanvas.setMaximumSize(new Dimension(this.width, this.height - View.HUD_HEIGHT));
+        this.frame.add(this.gameFieldCanvas, BorderLayout.CENTER);
+
+        this.frame.pack();
     }
+
+    /**
+     * @return frame
+     */
+    public JFrame getFrame() {
+        return frame;
+    }
+
+    /**
+     * @return gameField
+     */
+    public Canvas getGameField() {
+        return gameFieldCanvas;
+    }
+
+    /**
+     * @return getGameHUD
+     */
+    public Canvas getGameHUD() {
+        return gameHUDCanvas;
+    }
+
+    
 
 }
