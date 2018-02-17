@@ -1,38 +1,40 @@
 
-package bzzbomber.model;
+package bzzbomber.view;
+
+import bzzbomber.model.utilities.Position;
 
 /**
  *
  */
-public class MapImpl implements Map {
+public class GameFieldImpl implements GameField {
 
-    private int width;
-    private int height;
-    private int columns;
-    private int rows;
-    private final Tile[][] gameMap;
+    private final int width;
+    private final int height;
+    private final int columns;
+    private final int rows;
+    private final Tile[][] gameField;
 
     /**
      * @param c columns
      * @param r rows
      */
-    public MapImpl(final int r, final int c) {
+    public GameFieldImpl(final int r, final int c) {
         this.rows = r;
         this.columns = c;
         this.width = c * TileImpl.WIDTH;
         this.height = r * TileImpl.HEIGHT;
-        this.gameMap = new Tile[this.rows][this.columns];
+        this.gameField = new Tile[this.rows][this.columns];
     }
 
 
     @Override
     public void addTile(final Position p, final Tile t) {
-        this.gameMap[p.getY()][p.getX()] = t;
+        this.gameField[p.getY()][p.getX()] = t;
     }
 
     @Override
     public void removeTile(final Position p) {
-        this.gameMap[p.getY()][p.getX()] = null;
+        this.gameField[p.getY()][p.getX()] = null;
     }
 
 
@@ -40,20 +42,20 @@ public class MapImpl implements Map {
     public void cleanMap() {
             for (int i = 0; i < this.rows; i++) {
                 for (int j = 0; j < this.columns; j++) {
-                this.gameMap[i][j] = null;
+                this.gameField[i][j] = null;
             }
         }
     }
 
     @Override
     public Tile getTile(final Position p) {
-        return this.gameMap[p.getY()][p.getX()];
+        return this.gameField[p.getY()][p.getX()];
     }
 
 
     @Override
     public Tile[][] getMap() {
-        return this.gameMap;
+        return this.gameField;
     }
 
 

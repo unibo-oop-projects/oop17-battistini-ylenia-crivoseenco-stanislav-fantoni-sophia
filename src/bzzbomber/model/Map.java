@@ -1,6 +1,8 @@
 
 package bzzbomber.model;
 
+import bzzbomber.model.utilities.Position;
+
 /**
  *
  */
@@ -8,14 +10,14 @@ public interface Map {
 
     /**
      * @param p position of a new tile
-     * @param t new tile
+     * @param e new entity
      */
-    void addTile(Position p, Tile t);
+    void addEntity(Position p, Entity e);
 
     /**
-     * @param p position of a tile to remove
+     * @param p position of an entity to remove
      */
-    void removeTile(Position p);
+    void removeEntity(Position p);
 
     /**
      * 
@@ -24,14 +26,14 @@ public interface Map {
 
     /**
      * @param p position
-     * @return tile
+     * @return entity
      */
-    Tile getTile(Position p);
+    Entity getEntity(Position p);
 
     /**
      * @return whole map
      */
-    Tile[][] getMap();
+    Entity[][] getMap();
 
     /**
      * @return height

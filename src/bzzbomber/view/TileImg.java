@@ -1,5 +1,5 @@
 
-package bzzbomber.model;
+package bzzbomber.view;
 
 import bzzbomber.model.utilities.Pair;
 

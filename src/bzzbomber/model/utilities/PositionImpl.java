@@ -1,5 +1,5 @@
 
-package bzzbomber.model;
+package bzzbomber.model.utilities;
 
 /**
  *

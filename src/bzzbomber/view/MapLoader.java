@@ -1,5 +1,5 @@
 
-package bzzbomber.model;
+package bzzbomber.view;
 
 /**
  *
@@ -14,5 +14,5 @@ public interface MapLoader {
     /**
      * @return map structure containing all tiles initialized from file
      */
-    Map getMap();
+    GameField getMap();
 }

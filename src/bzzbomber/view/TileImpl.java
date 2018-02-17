@@ -1,5 +1,5 @@
 
-package bzzbomber.model;
+package bzzbomber.view;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;

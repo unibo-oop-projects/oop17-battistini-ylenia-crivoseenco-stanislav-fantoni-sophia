@@ -1,15 +1,18 @@
 
-package bzzbomber.model;
+package bzzbomber.view;
 
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
+import bzzbomber.model.utilities.Position;
+import bzzbomber.model.utilities.PositionImpl;
+
 /**
  *
  */
 public class MapLoaderImpl implements MapLoader {
-    private Map gameMap;
+    private GameField gameMap;
 
     @Override
     public void loadMap(final String path) {
@@ -19,7 +22,7 @@ public class MapLoaderImpl implements MapLoader {
 
             int numCols = Integer.parseInt(br.readLine());
             int numRows = Integer.parseInt(br.readLine());
-            this.gameMap = new MapImpl(numCols, numRows);
+            this.gameMap = new GameFieldImpl(numCols, numRows);
 
             String delims = "\\s+";
             for (int row = 0; row < numRows; row++) {
@@ -45,7 +48,7 @@ public class MapLoaderImpl implements MapLoader {
     }
 
     @Override
-    public Map getMap() {
+    public GameField getMap() {
         return this.gameMap;
     }
 
