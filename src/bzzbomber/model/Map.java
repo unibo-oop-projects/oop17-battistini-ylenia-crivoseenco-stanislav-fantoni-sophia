@@ -36,12 +36,13 @@ public interface Map {
     Entity[][] getMap();
 
     /**
-     * @return height
+     * @return rows
      */
-    int getHeightOfMap();
+    int getRows();
 
     /**
-     * @return width
+     * @return columns
      */
-    int getWidthOfMap();
+    int getColumns();
+
 }

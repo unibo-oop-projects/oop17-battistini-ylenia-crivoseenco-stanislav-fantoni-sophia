@@ -5,10 +5,7 @@ import java.awt.BorderLayout;
 import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Graphics;
 import java.awt.LayoutManager;
-import java.util.ArrayList;
-import java.util.List;
 
 import javax.swing.JFrame;
 
@@ -89,7 +86,5 @@ public class View {
     public Canvas getGameHUD() {
         return gameHUDCanvas;
     }
-
-    
 
 }

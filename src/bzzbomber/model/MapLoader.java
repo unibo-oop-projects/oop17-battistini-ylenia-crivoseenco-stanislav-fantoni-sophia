@@ -1,5 +1,5 @@
 
-package bzzbomber.view;
+package bzzbomber.model;
 
 import java.io.BufferedReader;
 import java.io.InputStream;
@@ -11,45 +11,42 @@ import bzzbomber.model.utilities.PositionImpl;
 /**
  *
  */
-public class MapLoaderImpl implements MapLoader {
-    private GameField gameMap;
+public final class MapLoader {
 
-    @Override
-    public void loadMap(final String path) {
+    private MapLoader() {
+
+    }
+
+    /**
+     * @param path to the map file
+     * @return loaded map
+     */
+    public static Map loadMap(final String path) {
+        Map gameMap = null;
         try {
-            final InputStream in = getClass().getResourceAsStream(path);
+            final InputStream in = MapLoader.class.getResourceAsStream(path);
             final BufferedReader br = new BufferedReader(new InputStreamReader(in));
 
-            int numCols = Integer.parseInt(br.readLine());
-            int numRows = Integer.parseInt(br.readLine());
-            this.gameMap = new GameFieldImpl(numCols, numRows);
+            final int numRows = Integer.parseInt(br.readLine());
+            final int numCols = Integer.parseInt(br.readLine());
+            gameMap = new MapImpl(numRows, numCols);
 
-            String delims = "\\s+";
+            final String delims = "\\s+";
             for (int row = 0; row < numRows; row++) {
-                String line = br.readLine();
-                String[] tokens = line.split(delims);
-                for (int col = 0; col < numCols; col++) {
-                    int tileToDecode = Integer.parseInt(tokens[col]);
-                    String pathToTile = null;
-                    for (TileImg tile : TileImg.values()) {
-                        if (tile.getVal().getFirst() == tileToDecode) {
-                            pathToTile = tile.getVal().getSecond();
-                            break;
-                        }
+                final String line = br.readLine();
+                final String[] tokens = line.split(delims);
+                if (tokens != null) {
+                    for (int col = 0; col < numCols; col++) {
+                        final int entityToDecode = Integer.parseInt(tokens[col]);
+                        final Position p = new PositionImpl(col, row);
+                        gameMap.addEntity(p, new Ground(new PositionImpl(col, row)));
                     }
-                    final Tile tileToInsert = new TileImpl(pathToTile, TileType.NONPASSABLE);
-                    final Position tilePosition = new PositionImpl(row, col);
-                    this.gameMap.addTile(tilePosition, tileToInsert);
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    @Override
-    public GameField getMap() {
-        return this.gameMap;
+        return gameMap;
     }
 
 }

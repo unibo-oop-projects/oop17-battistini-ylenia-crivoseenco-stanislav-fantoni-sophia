@@ -40,8 +40,8 @@ public class GameFieldImpl implements GameField {
 
     @Override
     public void cleanMap() {
-            for (int i = 0; i < this.rows; i++) {
-                for (int j = 0; j < this.columns; j++) {
+        for (int i = 0; i < this.rows; i++) {
+            for (int j = 0; j < this.columns; j++) {
                 this.gameField[i][j] = null;
             }
         }

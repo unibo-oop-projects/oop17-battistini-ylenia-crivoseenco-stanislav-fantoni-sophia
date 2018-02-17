@@ -12,8 +12,8 @@ import javax.imageio.ImageIO;
  */
 public class TileImpl implements Tile {
 
-    public static final int WIDTH = 36;
-    public static final int HEIGHT = 36;
+    public static final int WIDTH = 32;
+    public static final int HEIGHT = 32;
 
     private BufferedImage image;
     private TileType type;
