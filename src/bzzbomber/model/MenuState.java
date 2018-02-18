@@ -16,7 +16,7 @@ public class MenuState extends State {
     }
 
     @Override
-    public void init() {
+    public void initState() {
         // TODO Auto-generated method stub
         
     }

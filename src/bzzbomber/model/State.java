@@ -11,12 +11,12 @@ public abstract class State {
     /**
      * 
      */
-    protected StateManager stateMng = new StateManager();
+    protected StateManager stateMng;
 
     /**
      * 
      */
-    public abstract void init();
+    public abstract void initState();
 
     /**
      * 

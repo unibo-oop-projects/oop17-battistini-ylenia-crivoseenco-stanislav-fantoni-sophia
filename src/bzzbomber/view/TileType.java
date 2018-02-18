@@ -6,8 +6,8 @@ package bzzbomber.view;
  */
 public enum TileType {
 
-    PASSABLE(0),
-    NONPASSABLE(1);
+    WALKABLE(0),
+    NONWALKABLE(1);
 
     private int numVal;
 

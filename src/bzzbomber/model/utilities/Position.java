@@ -3,25 +3,26 @@ package bzzbomber.model.utilities;
 
 /**
  *
+ * @param <T>
  */
-public interface Position {
+public interface Position<T extends Number> {
     /**
      * @param x coordinate
      */
-    void setX(int x);
+    void setX(T x);
 
     /**
      * @param y coordinate
      */
-    void setY(int y);
+    void setY(T y);
 
     /**
      * @return x coordinate
      */
-    int getX();
+    T getX();
 
     /**
      * @return y coordinate
      */
-    int getY();
+    T getY();
 }

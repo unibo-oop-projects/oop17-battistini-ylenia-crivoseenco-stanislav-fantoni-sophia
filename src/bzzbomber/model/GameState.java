@@ -1,53 +1,53 @@
 
 package bzzbomber.model;
 
-import java.awt.Color;
 import java.awt.Graphics;
 
-import bzzbomber.game.Game;
+import bzzbomber.model.utilities.PositionFloatImpl;
+import bzzbomber.model.utilities.PositionIntImpl;
 import bzzbomber.view.Tile;
-import bzzbomber.view.TileImpl;
 
 /**
  *
  */
 public class GameState extends State {
 
+    private BomberMan bomber;
     /**
      * 
      */
     public GameState() {
         super();
+        this.bomber = new BomberMan(StateManager.getCurrentGame(), new PositionFloatImpl(3.0f, 4.0f));
     }
 
     @Override
-    public void init() {
-        
+    public void initState() {
     }
 
     @Override
     public void update() {
-        
+        this.bomber.update();
     }
 
     @Override
     public void draw(final Graphics g) {
         // Prepare images to draw
-        final Map gameMap = Game.getModel().getGameMap();
+        final Map gameMap = StateManager.getCurrentGame().getModel().getGameMap();
 
-        g.setColor(Color.BLACK);
         for (int y = 0; y < gameMap.getRows(); y++) {
             for (int x = 0; x < gameMap.getColumns(); x++) {
-                Entity en = gameMap.getMap()[y][x];
-                Tile tile = en.getTile();
-                g.drawImage(tile.getImage(), x * TileImpl.WIDTH, y * TileImpl.HEIGHT, TileImpl.WIDTH, TileImpl.HEIGHT, null);
+                Tile tile = gameMap.getMap()[y][x];
+                tile.draw(g, new PositionIntImpl(x, y));
             }
         }
+
+        this.bomber.draw(g);
     }
 
     @Override
     public void handleInput() {
-        
+
     }
 
 }

@@ -1,11 +1,14 @@
 
 package bzzbomber.view;
 
+import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
 
 import javax.imageio.ImageIO;
+
+import bzzbomber.model.utilities.Position;
 
 /**
  *
@@ -16,7 +19,7 @@ public class TileImpl implements Tile {
     public static final int HEIGHT = 32;
 
     private BufferedImage image;
-    private TileType type;
+    private final TileType type;
 
     /**
      * @param path to image
@@ -44,13 +47,25 @@ public class TileImpl implements Tile {
     }
 
     @Override
-    public void setTileType(final TileType t) {
-        this.type = t;
+    public TileType getTileType() {
+        return this.type;
     }
 
     @Override
-    public TileType getTileType() {
-        return this.type;
+    public void update() {
+
+    }
+
+    @Override
+    public void draw(final Graphics g, final Position p) {
+        g.drawImage(
+                this.image,
+                p.getX().intValue() * TileImpl.WIDTH,
+                p.getY().intValue() * TileImpl.HEIGHT,
+                TileImpl.WIDTH,
+                TileImpl.HEIGHT,
+                null
+        );
     }
 
 }

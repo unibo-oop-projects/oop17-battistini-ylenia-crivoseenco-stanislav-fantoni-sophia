@@ -26,6 +26,20 @@ public class Model {
     }
 
     /**
+     * 
+     */
+    public void update() {
+        
+    }
+
+    /**
+     * 
+     */
+    public void draw() {
+        
+    }
+
+    /**
      * @return entities
      */
     public Map getGameMap() {

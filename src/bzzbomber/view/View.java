@@ -54,6 +54,8 @@ public class View {
         this.gameHUDCanvas.setMinimumSize(new Dimension(this.width, View.HUD_HEIGHT));
         this.gameHUDCanvas.setMaximumSize(new Dimension(this.width, View.HUD_HEIGHT));
         this.gameHUDCanvas.setBackground(Color.WHITE);
+        // Remove focus from canvas in order to handle key input from JFrame
+        this.gameHUDCanvas.setFocusable(false);
         this.frame.add(this.gameHUDCanvas, BorderLayout.NORTH);
 
         // Game Field
@@ -61,6 +63,8 @@ public class View {
         this.gameFieldCanvas.setPreferredSize(new Dimension(this.width, this.height - View.HUD_HEIGHT));
         this.gameFieldCanvas.setMinimumSize(new Dimension(this.width, this.height - View.HUD_HEIGHT));
         this.gameFieldCanvas.setMaximumSize(new Dimension(this.width, this.height - View.HUD_HEIGHT));
+        // Remove focus from canvas in order to handle key input from JFrame
+        this.gameFieldCanvas.setFocusable(false);
         this.frame.add(this.gameFieldCanvas, BorderLayout.CENTER);
 
         this.frame.pack();

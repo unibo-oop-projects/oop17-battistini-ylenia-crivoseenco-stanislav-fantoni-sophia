@@ -29,12 +29,12 @@ public class GameFieldImpl implements GameField {
 
     @Override
     public void addTile(final Position p, final Tile t) {
-        this.gameField[p.getY()][p.getX()] = t;
+        this.gameField[p.getY().intValue()][p.getX().intValue()] = t;
     }
 
     @Override
     public void removeTile(final Position p) {
-        this.gameField[p.getY()][p.getX()] = null;
+        this.gameField[p.getY().intValue()][p.getX().intValue()] = null;
     }
 
 
@@ -49,7 +49,7 @@ public class GameFieldImpl implements GameField {
 
     @Override
     public Tile getTile(final Position p) {
-        return this.gameField[p.getY()][p.getX()];
+        return this.gameField[p.getY().intValue()][p.getX().intValue()];
     }
 
 

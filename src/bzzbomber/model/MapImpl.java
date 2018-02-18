@@ -2,6 +2,7 @@
 package bzzbomber.model;
 
 import bzzbomber.model.utilities.Position;
+import bzzbomber.view.Tile;
 
 /**
  *
@@ -10,7 +11,7 @@ public class MapImpl implements Map {
 
     private final int rows;
     private final int columns;
-    private final Entity[][] gameMap;
+    private final Tile[][] gameMap;
 
 
     /**
@@ -20,20 +21,20 @@ public class MapImpl implements Map {
     public MapImpl(final int r, final int c) {
         this.rows = r;
         this.columns = c;
-        this.gameMap = new Entity[this.rows][this.columns];
+        this.gameMap = new Tile[this.rows][this.columns];
     }
 
     @Override
-    public void addEntity(final Position p, final Entity e) {
+    public void addTile(final Position p, final Tile t) {
         if (p != null) {
-            this.gameMap[p.getY()][p.getX()] = e;
+            this.gameMap[p.getY().intValue()][p.getX().intValue()] = t;
         }
     }
 
     @Override
-    public void removeEntity(final Position p) {
+    public void removeTile(final Position p) {
         if (p != null) {
-            this.gameMap[p.getY()][p.getX()] = null;
+            this.gameMap[p.getY().intValue()][p.getX().intValue()] = null;
         }
     }
 
@@ -47,15 +48,15 @@ public class MapImpl implements Map {
     }
 
     @Override
-    public Entity getEntity(final Position p) {
+    public Tile getTile(final Position p) {
         if (p != null) {
-            return this.gameMap[p.getY()][p.getX()];
+            return this.gameMap[p.getY().intValue()][p.getX().intValue()];
         }
         return null;
     }
 
     @Override
-    public Entity[][] getMap() {
+    public Tile[][] getMap() {
         return this.gameMap;
     }
 

@@ -7,21 +7,21 @@ import bzzbomber.model.utilities.Pair;
  *
  */
 public enum TileImg {
-    WALL(new Pair<>(0, "Tiles/_rocky/rocky01.png")),
-    STONE(new Pair<>(1, "Tiles/_rocky/rocky02.png")),
-    GROUND(new Pair<>(2, "Tiles/_ground/ground06.png")),
-    DOOR(new Pair<>(3, "Tiles/treasure_chest/chest1_128.png"));
+    WALL(new Pair<>(0, new Pair<>("Tiles/_rocky/rocky01.png", TileType.NONWALKABLE))),
+    STONE(new Pair<>(1, new Pair<>("Tiles/_rocky/rocky02.png", TileType.NONWALKABLE))),
+    GROUND(new Pair<>(2, new Pair<>("Tiles/_ground/ground06.png", TileType.WALKABLE))),
+    DOOR(new Pair<>(3, new Pair<>("Tiles/treasure_chest/chest1_128.png", TileType.WALKABLE)));
 
-    private Pair<Integer, String> val;
+    private Pair<Integer, Pair<String, TileType>> val;
 
-    TileImg(final Pair<Integer, String> val) {
+    TileImg(final Pair<Integer, Pair<String, TileType>> val) {
         this.val = val;
     }
 
     /**
      * @return value of a tile type
      */
-    public Pair<Integer, String> getVal() {
+    public Pair<Integer, Pair<String, TileType>> getVal() {
         return val;
     }
 }

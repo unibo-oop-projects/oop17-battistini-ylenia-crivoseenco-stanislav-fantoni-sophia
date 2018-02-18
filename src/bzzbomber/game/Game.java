@@ -5,6 +5,7 @@ import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.controller.KeyManager;
 import bzzbomber.model.GameState;
 import bzzbomber.model.MenuState;
 import bzzbomber.model.Model;
@@ -25,52 +26,68 @@ public class Game implements Runnable {
     private static final double TIME_PER_UPDATE = 1000000000 / FPS; // 10^9 nanosecs in 1 sec
 
     // MVC components
-    private static Model model;
-    private static View view;
-    private static Controller controller;
+    private final Model model;
+    private final View view;
+    private final Controller controller;
+
+    // Input Managing
+    private final KeyManager keyManager;
 
     // Game states
-    private State gameState;
-    private State menuState;
+    private final State gameState;
+    private final State menuState;
     private boolean running = false;
 
     // Thread
     private Thread thread;
 
-    // For render purposes
-    private BufferStrategy bs;
-    private Graphics g;
-
     /**
      * 
      */
+    public Game() {
+        this.model = new Model();
+        this.view = new View(GAME_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT);
+        this.controller = new Controller(this.model, this.view);
+
+        this.keyManager = new KeyManager();
+
+        // Giving reference of this game to the StateManager 
+        StateManager.setGame(this);
+
+        this.gameState = new GameState();
+        this.menuState = new MenuState();
+    }
+
+    /**
+     * All the model updating logic.
+     */
     private void update() {
-        // All the model updating logic
+        this.keyManager.update();
+
         if (StateManager.getState() != null) {
             StateManager.getState().update();
         }
     }
 
     /**
-     * 
+     * All the view drawing logic.
      */
-    private void render() {
-        // All the view drawing logic
+    private void draw() {
         // Buffer strategy to prevent flickering on the screen
-        bs = Game.view.getGameField().getBufferStrategy();
+        final BufferStrategy bs = this.view.getGameField().getBufferStrategy();
+
         if (bs == null) {
-            Game.view.getGameField().createBufferStrategy(BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY);
+            this.view.getGameField().createBufferStrategy(BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY);
             return;
         }
 
         // Grab the context to draw onto with our "brush"
-        g = bs.getDrawGraphics();
+        final Graphics g = bs.getDrawGraphics();
 
         // Clear up our screen before drawing something new
         g.clearRect(0, 0, view.getGameField().getWidth(), view.getGameField().getHeight());
 
         // Actual drawing procedure
-
         if (StateManager.getState() != null) {
             StateManager.getState().draw(g);
         }
@@ -96,7 +113,7 @@ public class Game implements Runnable {
 
              if (delta >= 1) {
                  update();
-                 render();
+                 draw();
                  delta--;
              }
          }
@@ -108,12 +125,10 @@ public class Game implements Runnable {
      * 
      */
     private void initGame() {
-        Game.model = new Model();
-        Game.view = new View(GAME_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT);
-        Game.controller = new Controller(this.model, this.view);
+        // Adding input handling on the view
+        this.view.getFrame().addKeyListener(this.keyManager);
 
-        this.gameState = new GameState();
-        this.menuState = new MenuState();
+        // The first state by default
         StateManager.setState(this.gameState);
     }
 
@@ -144,22 +159,29 @@ public class Game implements Runnable {
     /**
      * @return model
      */
-    public static Model getModel() {
-        return model;
+    public Model getModel() {
+        return this.model;
     }
 
     /**
      * @return view
      */
-    public static View getView() {
-        return view;
+    public View getView() {
+        return this.view;
     }
 
     /**
      * @return controller
      */
-    public static Controller getController() {
-        return controller;
+    public Controller getController() {
+        return this.controller;
+    }
+
+    /**
+     * @return keyManager
+     */
+    public KeyManager getKeyManager() {
+        return keyManager;
     }
 
 }
