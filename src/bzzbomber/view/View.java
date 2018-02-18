@@ -91,4 +91,18 @@ public class View {
         return gameHUDCanvas;
     }
 
+    /**
+     * @return window width
+     */
+    public int getWidth() {
+        return width;
+    }
+
+    /**
+     * @return window height
+     */
+    public int getHeight() {
+        return height;
+    }
+
 }

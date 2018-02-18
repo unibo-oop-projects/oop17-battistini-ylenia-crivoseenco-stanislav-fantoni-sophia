@@ -3,6 +3,7 @@ package bzzbomber.model;
 
 import bzzbomber.model.utilities.Position;
 import bzzbomber.view.Tile;
+import bzzbomber.view.TileImpl;
 
 /**
  *
@@ -11,6 +12,8 @@ public class MapImpl implements Map {
 
     private final int rows;
     private final int columns;
+    private final int width;
+    private final int height;
     private final Tile[][] gameMap;
 
 
@@ -21,6 +24,8 @@ public class MapImpl implements Map {
     public MapImpl(final int r, final int c) {
         this.rows = r;
         this.columns = c;
+        this.width = c * TileImpl.WIDTH;
+        this.height = r * TileImpl.HEIGHT;
         this.gameMap = new Tile[this.rows][this.columns];
     }
 
@@ -68,6 +73,16 @@ public class MapImpl implements Map {
     @Override
     public int getColumns() {
         return this.columns;
+    }
+
+    @Override
+    public int getWidth() {
+        return this.width;
+    }
+
+    @Override
+    public int getHeigth() {
+        return this.height;
     }
 
 }

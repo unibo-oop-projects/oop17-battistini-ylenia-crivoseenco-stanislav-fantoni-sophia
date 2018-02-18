@@ -46,4 +46,14 @@ public interface Map {
      */
     int getColumns();
 
+    /**
+     * @return width of the map in pixels
+     */
+    int getWidth();
+
+    /**
+     * @return height of the map in pixels
+     */
+    int getHeigth();
+
 }

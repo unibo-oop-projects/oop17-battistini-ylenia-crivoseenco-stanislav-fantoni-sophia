@@ -6,11 +6,11 @@ import java.awt.image.BufferStrategy;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.controller.KeyManager;
-import bzzbomber.model.GameState;
-import bzzbomber.model.MenuState;
+import bzzbomber.game.states.GameState;
+import bzzbomber.game.states.MenuState;
+import bzzbomber.game.states.State;
+import bzzbomber.game.states.GlobalManager;
 import bzzbomber.model.Model;
-import bzzbomber.model.State;
-import bzzbomber.model.StateManager;
 import bzzbomber.view.View;
 
 /**
@@ -51,8 +51,8 @@ public class Game implements Runnable {
 
         this.keyManager = new KeyManager();
 
-        // Giving reference of this game to the StateManager 
-        StateManager.setGame(this);
+        // Giving reference of this game to the GlobalManager 
+        GlobalManager.setGame(this);
 
         this.gameState = new GameState();
         this.menuState = new MenuState();
@@ -64,8 +64,8 @@ public class Game implements Runnable {
     private void update() {
         this.keyManager.update();
 
-        if (StateManager.getState() != null) {
-            StateManager.getState().update();
+        if (GlobalManager.getState() != null) {
+            GlobalManager.getState().update();
         }
     }
 
@@ -88,8 +88,8 @@ public class Game implements Runnable {
         g.clearRect(0, 0, view.getGameField().getWidth(), view.getGameField().getHeight());
 
         // Actual drawing procedure
-        if (StateManager.getState() != null) {
-            StateManager.getState().draw(g);
+        if (GlobalManager.getState() != null) {
+            GlobalManager.getState().draw(g);
         }
 
         // Very important to show and clean resources
@@ -129,7 +129,7 @@ public class Game implements Runnable {
         this.view.getFrame().addKeyListener(this.keyManager);
 
         // The first state by default
-        StateManager.setState(this.gameState);
+        GlobalManager.setState(this.gameState);
     }
 
     /**

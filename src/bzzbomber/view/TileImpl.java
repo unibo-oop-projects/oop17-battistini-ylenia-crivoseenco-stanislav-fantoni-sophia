@@ -60,8 +60,8 @@ public class TileImpl implements Tile {
     public void draw(final Graphics g, final Position p) {
         g.drawImage(
                 this.image,
-                p.getX().intValue() * TileImpl.WIDTH,
-                p.getY().intValue() * TileImpl.HEIGHT,
+                p.getX().intValue(),
+                p.getY().intValue(),
                 TileImpl.WIDTH,
                 TileImpl.HEIGHT,
                 null
