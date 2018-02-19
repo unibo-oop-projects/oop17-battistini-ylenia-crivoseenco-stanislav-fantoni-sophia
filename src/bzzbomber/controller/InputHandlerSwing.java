@@ -5,16 +5,16 @@ import java.util.LinkedList;
 import java.util.List;
 
 import bzzbomber.utilities.Input;
-import javafx.scene.input.KeyCode;
+import java.awt.event.KeyEvent;
 
 /**
  * This class is responsible for manage the inputs of the user.
  * 
  * @author enricognagnarella
  */
-public final class InputHandler_swing {
+public final class InputHandlerSwing {
 
-    private static final InputHandler_swing INPUTHANDLER = new InputHandler_swing();
+    private static final InputHandlerSwing INPUTHANDLER = new InputHandlerSwing();
 
     private boolean w = false;
     private boolean s = false;
@@ -22,7 +22,7 @@ public final class InputHandler_swing {
     private boolean d = false;
     private boolean space = false;
 
-    private InputHandler_swing() {
+    private InputHandlerSwing() {
     };
 
     /**
@@ -30,14 +30,14 @@ public final class InputHandler_swing {
      * 
      * @return The singleton instance of this class.
      */
-    public static InputHandler_swing getInputHandler() {
-        return InputHandler_swing.INPUTHANDLER;
+    public static InputHandlerSwing getInputHandler() {
+        return InputHandlerSwing.INPUTHANDLER;
     }
 
     /**
      * Getter of the current inputs. This method must be called every frame.
      * 
-     * @return A list of the current inputs (a defensive copy).
+     * @return A list of the current inputs (an immutable copy of internal list of input).
      * 
      *TODO: CONTROLLARE CHE LA COPIA IMMUTABILE NON RALLENTI TROPPO L'ESECUZIONE
      */
@@ -79,9 +79,9 @@ public final class InputHandler_swing {
      * This method is called when a key is pressed.
      * 
      * @param code
-     *            The KeyCode of the pressed key
+     *            The KeyEvent of the pressed key
      */
-    void press(final KeyCode code) {
+    void press(final KeyEvent code) {
         this.process(code, true);
     }
 
@@ -89,9 +89,9 @@ public final class InputHandler_swing {
      * This method is called when a key is released.
      * 
      * @param code
-     *            The KeyCode of the released key.
+     *            The KeyEvent of the released key.
      */
-    void release(final KeyCode code) {
+    void release(final KeyEvent code) {
         this.process(code, false);
     }
 
@@ -99,20 +99,20 @@ public final class InputHandler_swing {
      * Private method. It can change the status of a key.
      * 
      * @param code
-     *            The KeyCode of the key pressed by the user.
+     *            The KeyEvent of the key pressed by the user.
      * @param action
      *            The current status of the key
      */
-    private void process(final KeyCode code, final boolean action) {
-        if (code == KeyCode.W || code == KeyCode.UP) {
+    private void process(final KeyEvent code, final boolean action) {
+        if (code.getKeyCode() == KeyEvent.VK_W || code.getKeyCode() == KeyEvent.VK_UP) {
             this.w = action;
-        } else if (code == KeyCode.A || code == KeyCode.LEFT) {
+        } else if (code.getKeyCode() == KeyEvent.VK_A || code.getKeyCode() == KeyEvent.VK_LEFT) {
             this.a = action;
-        } else if (code == KeyCode.S || code == KeyCode.DOWN) {
+        } else if (code.getKeyCode() == KeyEvent.VK_S || code.getKeyCode() == KeyEvent.VK_DOWN) {
             this.s = action;
-        } else if (code == KeyCode.D || code == KeyCode.RIGHT) {
+        } else if (code.getKeyCode() == KeyEvent.VK_D || code.getKeyCode() == KeyEvent.VK_RIGHT) {
             this.d = action;
-        } else if (code == KeyCode.SPACE) {
+        } else if (code.getKeyCode() == KeyEvent.VK_SPACE) {
             this.space = action;
         }
 
