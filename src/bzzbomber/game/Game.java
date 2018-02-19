@@ -34,8 +34,10 @@ public class Game implements Runnable {
     private final KeyManager keyManager;
 
     // Game states
-    private final State gameState;
-    private final State menuState;
+    // The states have to be organised in a proper class
+    // to avoid this public fields
+    public final State gameState;
+    public final State menuState;
     private boolean running = false;
 
     // Thread
@@ -107,9 +109,14 @@ public class Game implements Runnable {
          long now;
          long lastTime = System.nanoTime();
 
+         // This is our APPLICATION LOOP(or Game in our case)
+         // In other words, every state will have to have update() and draw() method
+         // so the loop doesn't care in which state our game is
+         // running field has to be handled by someone in order to pause the Thread
          while (this.running) {
              now = System.nanoTime();
              delta += (now - lastTime) / TIME_PER_UPDATE;
+             lastTime = now;
 
              if (delta >= 1) {
                  update();
@@ -128,8 +135,8 @@ public class Game implements Runnable {
         // Adding input handling on the view
         this.view.getFrame().addKeyListener(this.keyManager);
 
-        // The first state by default
-        GlobalManager.setState(this.gameState);
+        // The first state by default (I put the dummy menu)
+        GlobalManager.setState(this.menuState);
     }
 
     /**

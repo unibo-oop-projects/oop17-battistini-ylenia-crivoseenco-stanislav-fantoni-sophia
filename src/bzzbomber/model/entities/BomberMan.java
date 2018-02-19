@@ -4,12 +4,10 @@ package bzzbomber.model.entities;
 import java.awt.Color;
 import java.awt.Graphics;
 
-import bzzbomber.game.Game;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.view.Tile;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.TileImpl;
-import bzzbomber.view.TileType;
 
 /**
  *
@@ -17,12 +15,11 @@ import bzzbomber.view.TileType;
 public class BomberMan extends LivingCreature {
 
     private Tile tile;
-    private int keyInput;
 
     /**
      * @param p position
      */
-    public BomberMan(final Position p) {
+    public BomberMan(final Position<Number> p) {
         super(p, LivingCreature.DEFAULT_CREATURE_WIDTH, LivingCreature.DEFAULT_CREATURE_HEIGHT);
         this.tile = new TileImpl(
                 TileImg.BOMBER.getVal().getSecond().getFirst(),

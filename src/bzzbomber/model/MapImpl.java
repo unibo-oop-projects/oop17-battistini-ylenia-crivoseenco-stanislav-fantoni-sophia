@@ -24,20 +24,20 @@ public class MapImpl implements Map {
     public MapImpl(final int r, final int c) {
         this.rows = r;
         this.columns = c;
-        this.width = c * TileImpl.WIDTH;
-        this.height = r * TileImpl.HEIGHT;
+        this.width = c * Tile.WIDTH;
+        this.height = r * Tile.HEIGHT;
         this.gameMap = new Tile[this.rows][this.columns];
     }
 
     @Override
-    public void addTile(final Position p, final Tile t) {
+    public void addTile(final Position<Number> p, final Tile t) {
         if (p != null) {
             this.gameMap[p.getY().intValue()][p.getX().intValue()] = t;
         }
     }
 
     @Override
-    public void removeTile(final Position p) {
+    public void removeTile(final Position<Number> p) {
         if (p != null) {
             this.gameMap[p.getY().intValue()][p.getX().intValue()] = null;
         }
@@ -53,7 +53,7 @@ public class MapImpl implements Map {
     }
 
     @Override
-    public Tile getTile(final Position p) {
+    public Tile getTile(final Position<Number> p) {
         if (p != null) {
             return this.gameMap[p.getY().intValue()][p.getX().intValue()];
         }

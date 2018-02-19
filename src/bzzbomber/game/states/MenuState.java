@@ -10,26 +10,26 @@ public class MenuState extends State {
 
     @Override
     public void initState() {
-        // TODO Auto-generated method stub
-        
+
     }
 
     @Override
     public void update() {
-        // TODO Auto-generated method stub
-        
+        if (GlobalManager.getCurrentGame().getKeyManager().isStartButtonPressed()) {
+            GlobalManager.setState(GlobalManager.getCurrentGame().gameState);
+        }
+        System.out.println("Hello, I'm updating menu state");
     }
 
     @Override
     public void draw(final Graphics g) {
-        // TODO Auto-generated method stub
-        
+        g.drawString("Press the P button to start game", 400, 200);
+        System.out.println("Hello, I'm drawing menu state");
     }
 
     @Override
     public void handleInput() {
-        // TODO Auto-generated method stub
-        
+
     }
 
 }

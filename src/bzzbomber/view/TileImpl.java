@@ -15,9 +15,6 @@ import bzzbomber.model.utilities.Position;
  */
 public class TileImpl implements Tile {
 
-    public static final int WIDTH = 32;
-    public static final int HEIGHT = 32;
-
     private BufferedImage image;
     private final TileType type;
 
@@ -33,7 +30,7 @@ public class TileImpl implements Tile {
     @Override
     public void loadImage(final String path) {
         try {
-            URL fileURL = getClass().getClassLoader().getResource(path);
+            final URL fileURL = getClass().getClassLoader().getResource(path);
             final BufferedImage img = ImageIO.read(fileURL);
             this.image = img;
         } catch (IOException e) {
@@ -57,13 +54,13 @@ public class TileImpl implements Tile {
     }
 
     @Override
-    public void draw(final Graphics g, final Position p) {
+    public void draw(final Graphics g, final Position<Number> p) {
         g.drawImage(
                 this.image,
                 p.getX().intValue(),
                 p.getY().intValue(),
-                TileImpl.WIDTH,
-                TileImpl.HEIGHT,
+                Tile.WIDTH,
+                Tile.HEIGHT,
                 null
         );
     }

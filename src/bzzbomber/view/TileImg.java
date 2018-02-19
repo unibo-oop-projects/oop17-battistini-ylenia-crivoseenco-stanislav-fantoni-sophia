@@ -7,10 +7,12 @@ import bzzbomber.model.utilities.Pair;
  *
  */
 public enum TileImg {
+    // There is a small issue with walkable/nonwalkable for the living creatures
+    // We need to think on it
     WALL(new Pair<>(0, new Pair<>("Tiles/Blocks/SolidBlock.png", TileType.NONWALKABLE))),
     STONE(new Pair<>(1, new Pair<>("Tiles/Blocks/ExplodableBlock.png", TileType.NONWALKABLE))),
     GROUND(new Pair<>(2, new Pair<>("Tiles/Blocks/BackgroundTile.png", TileType.WALKABLE))),
-    DOOR(new Pair<>(3, new Pair<>("Tiles/Blocks/Portal.png", TileType.WALKABLE))),
+    PORTAL(new Pair<>(3, new Pair<>("Tiles/Blocks/Portal.png", TileType.WALKABLE))),
     BOMB(new Pair<>(4, new Pair<>("Tiles/Bomb/Bomb_f01.png", TileType.NONWALKABLE))),
 
     BOMBER(new Pair<>(5, new Pair<>("Tiles/Bomberman/Front/Bman_F_f00.png", TileType.WALKABLE)));

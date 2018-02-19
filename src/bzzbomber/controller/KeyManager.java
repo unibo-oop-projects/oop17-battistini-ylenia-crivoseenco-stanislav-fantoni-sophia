@@ -9,8 +9,13 @@ import java.awt.event.KeyListener;
  */
 public class KeyManager implements KeyListener {
 
+    // This is an alpha version of the keyManager
     private boolean[] keys;
-    public boolean up, down, left, right;
+    public boolean up;
+    public boolean down;
+    public boolean left;
+    public boolean right;
+    public boolean start;
 
     /**
      * 
@@ -27,6 +32,14 @@ public class KeyManager implements KeyListener {
         down = keys[KeyEvent.VK_S];
         left = keys[KeyEvent.VK_A];
         right = keys[KeyEvent.VK_D];
+        start = keys[KeyEvent.VK_P];
+    }
+
+    /**
+     * @return tab tab is pressed
+     */
+    public boolean isStartButtonPressed() {
+        return this.start;
     }
 
     @Override

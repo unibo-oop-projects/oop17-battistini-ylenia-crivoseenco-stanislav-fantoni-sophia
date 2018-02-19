@@ -12,12 +12,12 @@ public interface GameField {
      * @param p position of a new tile
      * @param t new tile
      */
-    void addTile(Position p, Tile t);
+    void addTile(Position<Number> p, Tile t);
 
     /**
      * @param p position of a tile to remove
      */
-    void removeTile(Position p);
+    void removeTile(Position<Number> p);
 
     /**
      * 
@@ -28,7 +28,7 @@ public interface GameField {
      * @param p position
      * @return tile
      */
-    Tile getTile(Position p);
+    Tile getTile(Position<Number> p);
 
     /**
      * @return whole map
