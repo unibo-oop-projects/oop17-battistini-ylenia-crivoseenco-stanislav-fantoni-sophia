@@ -1,0 +1,187 @@
+
+package bzzbomber.game;
+
+import java.awt.Graphics;
+import java.awt.image.BufferStrategy;
+
+import bzzbomber.controller.Controller;
+import bzzbomber.controller.KeyManager;
+import bzzbomber.game.states.GameState;
+import bzzbomber.game.states.MenuState;
+import bzzbomber.game.states.State;
+import bzzbomber.game.states.GlobalManager;
+import bzzbomber.model.Model;
+import bzzbomber.view.View;
+
+/**
+ *
+ */
+public class Game implements Runnable {
+
+    private static final String GAME_TITLE = "BzzBomberman";
+    private static final int WINDOW_WIDTH = 1024;
+    private static final int WINDOW_HEIGHT = 640;
+    private static final int BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY = 2;
+    private static final int FPS = 60;
+    private static final double TIME_PER_UPDATE = 1000000000 / FPS; // 10^9 nanosecs in 1 sec
+
+    // MVC components
+    private final Model model;
+    private final View view;
+    private final Controller controller;
+
+    // Input Managing
+    private final KeyManager keyManager;
+
+    // Game states
+    private final State gameState;
+    private final State menuState;
+    private boolean running = false;
+
+    // Thread
+    private Thread thread;
+
+    /**
+     * 
+     */
+    public Game() {
+        this.model = new Model();
+        this.view = new View(GAME_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT);
+        this.controller = new Controller(this.model, this.view);
+
+        this.keyManager = new KeyManager();
+
+        // Giving reference of this game to the GlobalManager 
+        GlobalManager.setGame(this);
+
+        this.gameState = new GameState();
+        this.menuState = new MenuState();
+    }
+
+    /**
+     * All the model updating logic.
+     */
+    private void update() {
+        this.keyManager.update();
+
+        if (GlobalManager.getState() != null) {
+            GlobalManager.getState().update();
+        }
+    }
+
+    /**
+     * All the view drawing logic.
+     */
+    private void draw() {
+        // Buffer strategy to prevent flickering on the screen
+        final BufferStrategy bs = this.view.getGameField().getBufferStrategy();
+
+        if (bs == null) {
+            this.view.getGameField().createBufferStrategy(BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY);
+            return;
+        }
+
+        // Grab the context to draw onto with our "brush"
+        final Graphics g = bs.getDrawGraphics();
+
+        // Clear up our screen before drawing something new
+        g.clearRect(0, 0, view.getGameField().getWidth(), view.getGameField().getHeight());
+
+        // Actual drawing procedure
+        if (GlobalManager.getState() != null) {
+            GlobalManager.getState().draw(g);
+        }
+
+        // Very important to show and clean resources
+        bs.show();
+        g.dispose();
+
+    }
+
+    @Override
+    public void run() {
+
+         this.initGame();
+
+         double delta = 0;
+         long now;
+         long lastTime = System.nanoTime();
+
+         while (this.running) {
+             now = System.nanoTime();
+             delta += (now - lastTime) / TIME_PER_UPDATE;
+
+             if (delta >= 1) {
+                 update();
+                 draw();
+                 delta--;
+             }
+         }
+
+         stop();
+    }
+
+    /**
+     * 
+     */
+    private void initGame() {
+        // Adding input handling on the view
+        this.view.getFrame().addKeyListener(this.keyManager);
+
+        // The first state by default
+        GlobalManager.setState(this.gameState);
+    }
+
+    /**
+     * 
+     */
+    public synchronized void start() {
+        if (!this.running) {
+            this.running = true;
+            this.thread = new Thread(this);
+            this.thread.start();
+        }
+    }
+
+    /**
+     * 
+     */
+    public synchronized void stop() {
+        if (this.running) {
+            try {
+                this.thread.join();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    /**
+     * @return model
+     */
+    public Model getModel() {
+        return this.model;
+    }
+
+    /**
+     * @return view
+     */
+    public View getView() {
+        return this.view;
+    }
+
+    /**
+     * @return controller
+     */
+    public Controller getController() {
+        return this.controller;
+    }
+
+    /**
+     * @return keyManager
+     */
+    public KeyManager getKeyManager() {
+        return keyManager;
+    }
+
+}
