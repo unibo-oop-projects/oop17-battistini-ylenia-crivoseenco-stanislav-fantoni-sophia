@@ -1,6 +1,9 @@
+
 package bzzbomber.view;
 
-
-public class SelectAvatarPopup extends Scene{
+/**
+ *
+ */
+public class SelectAvatarPopup{
 
 }
