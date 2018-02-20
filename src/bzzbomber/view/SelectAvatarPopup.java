@@ -33,7 +33,7 @@ public class SelectAvatarPopup extends JFrame {
         
         this.panelLeftRow = new JPanel();
         this.jbLeft = new JButton("Freccia Sinistra");
-        this.jbLeft.setIcon(icon.getImage());
+        this.jbLeft.setIcon(icon);
         this.panelLeftRow.setLayout(new BorderLayout());
         this.panelLeftRow.add(jbLeft, BorderLayout.CENTER);
         
@@ -59,16 +59,4 @@ public class SelectAvatarPopup extends JFrame {
         this.setVisible(true);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
-<<<<<<< HEAD
-=======
-=======
-package bzzbomber.view;
-
-/**
- *
- */
-public class SelectAvatarPopup{
->>>>>>> master
->>>>>>> parent of 0cad4e0... resolution confilct with merge
-
 }
