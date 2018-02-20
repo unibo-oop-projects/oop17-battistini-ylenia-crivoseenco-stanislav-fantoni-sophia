@@ -1,5 +1,5 @@
-package bzzbomber.view;
 
+<<<<<<< HEAD
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
@@ -33,7 +33,7 @@ public class SelectAvatarPopup extends JFrame {
         
         this.panelLeftRow = new JPanel();
         this.jbLeft = new JButton("Freccia Sinistra");
-        this.jbLeft.setIcon(icon.getImage());
+        this.jbLeft.setIcon(icon);
         this.panelLeftRow.setLayout(new BorderLayout());
         this.panelLeftRow.add(jbLeft, BorderLayout.CENTER);
         
@@ -59,5 +59,13 @@ public class SelectAvatarPopup extends JFrame {
         this.setVisible(true);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
+=======
+package bzzbomber.view;
+
+/**
+ *
+ */
+public class SelectAvatarPopup{
+>>>>>>> master
 
 }
