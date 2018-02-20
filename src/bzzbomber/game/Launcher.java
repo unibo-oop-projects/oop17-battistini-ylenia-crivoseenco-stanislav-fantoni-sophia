@@ -1,12 +1,15 @@
+
 package bzzbomber.game;
 
 /**
  *
  */
-public class Launcher {
+public final class Launcher {
 
-<<<<<<< HEAD
-=======
+    private Launcher() {
+
+    }
+
     /**
      * @param args The main of the game
      */
@@ -15,5 +18,4 @@ public class Launcher {
         final Game game = new Game();
         game.start();
     }
->>>>>>> master
 }
