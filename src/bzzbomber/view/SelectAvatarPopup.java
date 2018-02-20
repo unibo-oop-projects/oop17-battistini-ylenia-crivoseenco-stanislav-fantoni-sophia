@@ -1,5 +1,5 @@
+package bzzbomber.view;
 
-<<<<<<< HEAD
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
@@ -59,13 +59,4 @@ public class SelectAvatarPopup extends JFrame {
         this.setVisible(true);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
-=======
-package bzzbomber.view;
-
-/**
- *
- */
-public class SelectAvatarPopup{
->>>>>>> master
-
 }
