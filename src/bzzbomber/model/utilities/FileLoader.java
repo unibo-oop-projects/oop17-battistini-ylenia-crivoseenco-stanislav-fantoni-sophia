@@ -83,13 +83,7 @@ public final class FileLoader {
                             }
 
                             final Position<Number> p = new PositionIntImpl(col, row);
-                            gameMap.addTile(
-                                    p,
-                                    new TileImpl(
-                                            tile.getVal().getSecond().getFirst(),
-                                            tile.getVal().getSecond().getSecond()
-                                            )
-                                    );
+                            gameMap.addTile(p, new TileImpl(tile));
                         }
                     }
                 }

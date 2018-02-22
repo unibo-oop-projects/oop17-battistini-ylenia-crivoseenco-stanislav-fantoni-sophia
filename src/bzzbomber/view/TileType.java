@@ -7,7 +7,11 @@ package bzzbomber.view;
 public enum TileType {
 
     WALKABLE(0),
-    NONWALKABLE(1);
+    NONWALKABLE(1),
+    BOMBER(2),
+    MONSTER(3),
+    ITEM(4),
+    PORTAL(5);
 
     private int numVal;
 

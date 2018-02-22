@@ -19,12 +19,11 @@ public class TileImpl implements Tile {
     private final TileType type;
 
     /**
-     * @param path to image
-     * @param type of image
+     * @param t tile
      */
-    public TileImpl(final String path, final TileType type) {
-        loadImage(path);
-        this.type = type;
+    public TileImpl(final TileImg t) {
+        loadImage(t.getVal().getSecond().getFirst());
+        this.type = t.getVal().getSecond().getSecond();
     }
 
     @Override
