@@ -16,15 +16,25 @@ import java.util.stream.Collectors;
  */
 public class SaveOnFileImpl implements SaveOnFile{
 
-	private File file;
-	
-	private void writeToFile(){
-        try ( BufferedWriter w = new BufferedWriter(new FileWriter(this.file))){
-    /*        for (int i: this.commands){
-                w.write(String.valueOf(i)); 
-                w.newLine();
-            }*/
-        } catch (IOException e){} 
-    }
+	private File file;	
+
+	@Override
+	public void saveScoreOnFile(Score score) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public List<Pair<String, Integer>> getTenBestScores() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void createFile(String nameFile) {
+		// TODO Auto-generated method stub
+		
+	}
 	
 }
+
