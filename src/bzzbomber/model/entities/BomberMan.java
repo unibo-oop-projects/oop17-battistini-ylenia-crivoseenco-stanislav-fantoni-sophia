@@ -15,7 +15,7 @@ import bzzbomber.view.TileImpl;
  */
 public class BomberMan extends LivingCreature {
 
-    private Tile tile;
+    private final Tile tile;
 
     /**
      * @param gw game world
@@ -28,6 +28,7 @@ public class BomberMan extends LivingCreature {
         hitBox.y = 16;
         hitBox.width = 16;
         hitBox.height = 16;
+
     }
 
     @Override
@@ -40,16 +41,16 @@ public class BomberMan extends LivingCreature {
         this.xMove = 0;
         this.yMove = 0;
 
-        if (this.gameWorld.getKeyObserver().isUp()) {
+        if (this.gameWorld.isUp()) {
             this.yMove = -this.speed;
         }
-        if (this.gameWorld.getKeyObserver().isDown()) {
+        if (this.gameWorld.isDown()) {
             this.yMove = this.speed;
         }
-        if (this.gameWorld.getKeyObserver().isLeft()) {
+        if (this.gameWorld.isLeft()) {
             this.xMove = -this.speed;
         }
-        if (this.gameWorld.getKeyObserver().isRight()) {
+        if (this.gameWorld.isRight()) {
             this.xMove = this.speed;
         }
     }
@@ -80,4 +81,5 @@ public class BomberMan extends LivingCreature {
     public Tile getTile() {
         return tile;
     }
+
 }

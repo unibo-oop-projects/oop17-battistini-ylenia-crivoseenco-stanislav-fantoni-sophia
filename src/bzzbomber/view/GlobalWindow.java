@@ -56,7 +56,7 @@ public class GlobalWindow extends JFrame implements KeyListener {
         this.mainCanvas.setMinimumSize(new Dimension(this.width, this.height));
         this.mainCanvas.setMaximumSize(new Dimension(this.width, this.height));
         // Remove focus from canvas in order to handle key input from JFrame
-        this.mainCanvas.setFocusable(true);
+        this.mainCanvas.setFocusable(false);
         this.frame.add(this.mainCanvas, BorderLayout.CENTER);
 
         this.frame.pack();

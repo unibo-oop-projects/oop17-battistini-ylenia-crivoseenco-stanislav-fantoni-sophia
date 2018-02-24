@@ -3,7 +3,6 @@ package bzzbomber.game.states;
 
 import java.awt.Graphics;
 
-import bzzbomber.controller.KeyObserver;
 import bzzbomber.game.StateSwitcher;
 
 /**
@@ -12,16 +11,17 @@ import bzzbomber.game.StateSwitcher;
 public abstract class State {
 
     protected final StateSwitcher stateSwitcher;
-    protected final KeyObserver keyObserver;
+    protected final StateType stateType;
 
     /**
+     * @param t state type
      * @param ss state switcher
-     * @param ko key listener
      */
-    public State(final StateSwitcher ss, final KeyObserver ko) {
+    public State(final StateType t, final StateSwitcher ss) {
+        this.stateType = t;
         this.stateSwitcher = ss;
-        this.keyObserver = ko;
     }
+
     /**
      * 
      */
@@ -45,12 +45,8 @@ public abstract class State {
     /**
      * @return state
      */
-    public abstract StateType getStateType();
-
-    /**
-     * @return key observer of this state
-     */
-    public KeyObserver getKeyObserver() {
-        return keyObserver;
+    public StateType getStateType() {
+        return this.stateType;
     }
+
 }

@@ -2,36 +2,36 @@
 package bzzbomber.game.states;
 
 import java.awt.Graphics;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
-import bzzbomber.controller.KeyObserver;
 import bzzbomber.game.StateSwitcher;
 
 /**
  *
  */
-public class MenuState extends State {
+public class MenuState extends State implements KeyListener {
 
-    private final StateType type;
+    private boolean showStartGame;
 
     /**
      * @param ss state switcher
-     * @param ko key observer
      */
-    public MenuState(final StateSwitcher ss, final KeyObserver ko) {
-        super(ss, ko);
-        this.type = StateType.MENU;
+    public MenuState(final StateSwitcher ss) {
+        super(StateType.MENU, ss);
+        this.showStartGame = false;
     }
 
-    @Override
+    /**
+     * 
+     */
     public void initState() {
-
+        this.stateSwitcher.getMainFrame().addKeyListener(this);
     }
 
     @Override
     public void update() {
-        if (this.keyObserver.isStartButtonPressed()) {
-            this.stateSwitcher.switchStateTo(StateType.GAME);
-        }
+        handleInput();
     }
 
     @Override
@@ -41,12 +41,29 @@ public class MenuState extends State {
 
     @Override
     public void handleInput() {
-
+        if (this.showStartGame) {
+            this.showStartGame = false;
+            this.stateSwitcher.switchStateTo(StateType.GAME);
+        }
     }
 
     @Override
-    public StateType getStateType() {
-        return this.type;
+    public void keyTyped(final KeyEvent e) { }
+
+    @Override
+    public void keyPressed(final KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_P) {
+            this.showStartGame = true;
+        }
+        handleInput();
+    }
+
+    @Override
+    public void keyReleased(final KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_P) {
+            this.showStartGame = false;
+        }
+        handleInput();
     }
 
 }

@@ -5,8 +5,8 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
-import bzzbomber.model.Map;
-import bzzbomber.model.MapImpl;
+import bzzbomber.model.GameField;
+import bzzbomber.model.GameFieldImpl;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.TileImpl;
 
@@ -51,8 +51,8 @@ public final class FileLoader {
      * @param path to the map file
      * @return loaded map
      */
-    public static Map loadMap(final String path) {
-        Map gameMap = null;
+    public static GameField loadMap(final String path) {
+        GameField gameMap = null;
         try {
             final InputStream in = FileLoader.class.getResourceAsStream(path);
             final BufferedReader br = new BufferedReader(new InputStreamReader(in));
@@ -64,7 +64,7 @@ public final class FileLoader {
             br.readLine();
             br.readLine();
 
-            gameMap = new MapImpl(numRows, numCols);
+            gameMap = new GameFieldImpl(numRows, numCols);
 
             final String delims = "\\s+";
             for (int row = 0; row < numRows; row++) {

@@ -7,7 +7,7 @@ import bzzbomber.view.Tile;
 /**
  *
  */
-public interface Map {
+public interface GameField {
 
     /**
      * @param p position of a new tile

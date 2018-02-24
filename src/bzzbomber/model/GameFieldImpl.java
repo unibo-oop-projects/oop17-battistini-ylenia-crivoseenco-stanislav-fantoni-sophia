@@ -7,7 +7,7 @@ import bzzbomber.view.Tile;
 /**
  *
  */
-public class MapImpl implements Map {
+public class GameFieldImpl implements GameField {
 
     private final int rows;
     private final int columns;
@@ -20,7 +20,7 @@ public class MapImpl implements Map {
      * @param r rows
      * @param c columns
      */
-    public MapImpl(final int r, final int c) {
+    public GameFieldImpl(final int r, final int c) {
         this.rows = r;
         this.columns = c;
         this.width = c * Tile.WIDTH;
