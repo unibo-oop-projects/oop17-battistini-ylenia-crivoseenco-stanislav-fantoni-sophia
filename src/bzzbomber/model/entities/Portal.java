@@ -4,6 +4,7 @@ package bzzbomber.model.entities;
 import java.awt.Color;
 import java.awt.Graphics;
 
+import bzzbomber.model.GameWorld;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.view.Tile;
 import bzzbomber.view.TileImg;
@@ -17,14 +18,12 @@ public class Portal extends NonLivingEntity {
     private Tile tile;
 
     /**
+     * @param gw game world
      * @param p position
      */
-    public Portal(final Position<Number> p) {
-        super(p, Tile.WIDTH, Tile.HEIGHT);
-        this.tile = new TileImpl(
-                TileImg.PORTAL.getVal().getSecond().getFirst(),
-                TileImg.PORTAL.getVal().getSecond().getSecond()
-            );
+    public Portal(final GameWorld gw, final Position<Number> p) {
+        super(gw, p, Tile.WIDTH, Tile.HEIGHT);
+        this.tile = new TileImpl(TileImg.PORTAL);
 
         hitBox.x = 8;
         hitBox.y = 8;

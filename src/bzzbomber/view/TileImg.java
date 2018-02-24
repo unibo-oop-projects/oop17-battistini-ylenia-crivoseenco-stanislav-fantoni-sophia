@@ -15,7 +15,7 @@ public enum TileImg {
     PORTAL(new Pair<>(3, new Pair<>("Tiles/Blocks/Portal.png", TileType.WALKABLE))),
     BOMB(new Pair<>(4, new Pair<>("Tiles/Bomb/Bomb_f01.png", TileType.NONWALKABLE))),
 
-    BOMBER(new Pair<>(5, new Pair<>("Tiles/Bomberman/Front/Bman_F_f00.png", TileType.WALKABLE)));
+    BOMBER(new Pair<>(5, new Pair<>("Tiles/Bomberman/Front/Bman_F_f00.png", TileType.BOMBER)));
 
     private Pair<Integer, Pair<String, TileType>> val;
 

@@ -4,8 +4,7 @@ package bzzbomber.model.entities;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 
-import bzzbomber.game.Game;
-import bzzbomber.game.states.GlobalManager;
+import bzzbomber.model.GameWorld;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionFloatImpl;
 
@@ -18,18 +17,19 @@ public abstract class Entity {
     protected int width;
     protected int height;
     protected Rectangle hitBox;
-    protected Game game;
+    protected GameWorld gameWorld;
 
     /**
+     * @param gw game world
      * @param p position
      * @param w width
      * @param h height
      */
-    public Entity(final Position<Number> p, final int w, final int h) {
+    public Entity(final GameWorld gw, final Position<Number> p, final int w, final int h) {
+        this.gameWorld = gw;
         this.position = p;
         this.width = w;
         this.height = h;
-        this.game = GlobalManager.getCurrentGame();
 
         this.hitBox = new Rectangle(0, 0, this.width, this.height);
     }
@@ -57,7 +57,7 @@ public abstract class Entity {
      */
     public boolean isCollidedWithEntity(final Position<Number> pOffset) {
         // This collision logic part has to be done in a functional way which isn't working below this code
-        for (final Entity e : GlobalManager.getCurrentWorld().getEntityManager().getWorldEntities()) {
+        for (final Entity e : this.gameWorld.getEntityManager().getWorldEntities()) {
             if (e.equals(this)) {
                 continue;
             }
@@ -66,8 +66,7 @@ public abstract class Entity {
             }
         }
         return false;
-//        return GlobalManager
-//                    .getCurrentWorld()
+//        return this.gameWorld.
 //                    .getEntityManager()
 //                    .getWorldEntities()
 //                    .stream()

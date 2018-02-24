@@ -1,7 +1,7 @@
 
 package bzzbomber.model.entities;
 
-import bzzbomber.game.states.GlobalManager;
+import bzzbomber.model.GameWorld;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionFloatImpl;
 import bzzbomber.view.Tile;
@@ -23,12 +23,13 @@ public abstract class LivingCreature extends Entity {
     protected float yMove;
 
     /**
+     * @param gw game world
      * @param p position
      * @param w width
      * @param h height
      */
-    public LivingCreature(final Position<Number> p, final int w, final int h) {
-        super(p, w, h);
+    public LivingCreature(final GameWorld gw, final Position<Number> p, final int w, final int h) {
+        super(gw, p, w, h);
         this.health = DEFAULT_HP;
         this.speed = DEFAULT_SPEED;
         this.xMove = 0;
@@ -137,8 +138,7 @@ public abstract class LivingCreature extends Entity {
      * @return bool
      */
     protected boolean isColliedWithTile(final Position<Number> p) {
-        return GlobalManager.getCurrentWorld()
-                            .getGameMap()
+        return this.gameWorld.getGameMap()
                             .getTile(p)
                             .getTileType()
                             .equals(TileType.NONWALKABLE);
