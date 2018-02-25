@@ -22,11 +22,6 @@ public interface Tile {
     int HEIGHT = 32;
 
     /**
-     * @param path to image
-     */
-    void loadImage(String path);
-
-    /**
      * @return image of the tile
      */
     BufferedImage getImage();

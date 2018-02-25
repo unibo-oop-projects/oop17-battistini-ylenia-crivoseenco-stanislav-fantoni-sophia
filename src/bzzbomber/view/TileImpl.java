@@ -26,8 +26,7 @@ public class TileImpl implements Tile {
         this.type = t.getVal().getSecond().getSecond();
     }
 
-    @Override
-    public void loadImage(final String path) {
+    private void loadImage(final String path) {
         try {
             final URL fileURL = getClass().getClassLoader().getResource(path);
             final BufferedImage img = ImageIO.read(fileURL);

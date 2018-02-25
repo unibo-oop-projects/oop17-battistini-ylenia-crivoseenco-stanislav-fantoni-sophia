@@ -15,7 +15,7 @@ import bzzbomber.view.TileImpl;
  */
 public class Portal extends NonLivingEntity {
 
-    private Tile tile;
+    private final Tile tile;
 
     /**
      * @param gw game world

@@ -21,9 +21,9 @@ public class View {
     private JFrame frame;
     private Canvas gameFieldCanvas;
     private Canvas gameHUDCanvas;
-    private String title;
-    private int width;
-    private int height;
+    private final String title;
+    private final int width;
+    private final int height;
 
     /**
      * @param title 

@@ -58,13 +58,13 @@ public abstract class LivingCreature extends Entity {
             // Checking collision before moving
 
             // Upper right corner of the hitBox
-            float tmpX = (int) (this.getPosition().getX().floatValue() + this.xMove + hitBox.x + hitBox.width) / Tile.WIDTH;
-            float tmpYURC = (int) (this.getPosition().getY().floatValue() + hitBox.y) / Tile.HEIGHT;
-            Position<Number> tmpPURC = new PositionFloatImpl(tmpX, tmpYURC);
+            final float tmpX = (int) (this.getPosition().getX().floatValue() + this.xMove + hitBox.x + hitBox.width) / Tile.WIDTH;
+            final float tmpYURC = (int) (this.getPosition().getY().floatValue() + hitBox.y) / Tile.HEIGHT;
+            final Position<Number> tmpPURC = new PositionFloatImpl(tmpX, tmpYURC);
 
             // Lower right corner of the hitBox
-            float tmpYLRC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height) / Tile.HEIGHT;
-            Position<Number> tmpPLRC = new PositionFloatImpl(tmpX, tmpYLRC);
+            final float tmpYLRC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height) / Tile.HEIGHT;
+            final Position<Number> tmpPLRC = new PositionFloatImpl(tmpX, tmpYLRC);
 
             if (!isColliedWithTile(tmpPURC) && !isColliedWithTile(tmpPLRC)) {
                 this.getPosition().setX(this.getPosition().getX().floatValue() + this.xMove);
@@ -75,13 +75,13 @@ public abstract class LivingCreature extends Entity {
         // Moving Left
         } else if (this.xMove < 0) {
             // Upper left corner of the hitBox
-            float tmpX = (int) (this.getPosition().getX().floatValue() + this.xMove + hitBox.x) / Tile.WIDTH;
-            float tmpYULC = (int) (this.getPosition().getY().floatValue() + hitBox.y) / Tile.HEIGHT;
-            Position<Number> tmpPULC = new PositionFloatImpl(tmpX, tmpYULC);
+            final float tmpX = (int) (this.getPosition().getX().floatValue() + this.xMove + hitBox.x) / Tile.WIDTH;
+            final float tmpYULC = (int) (this.getPosition().getY().floatValue() + hitBox.y) / Tile.HEIGHT;
+            final Position<Number> tmpPULC = new PositionFloatImpl(tmpX, tmpYULC);
 
             // Lower left corner of the hitBox
-            float tmpYLLC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height) / Tile.HEIGHT;
-            Position<Number> tmpPLLC = new PositionFloatImpl(tmpX, tmpYLLC);
+            final float tmpYLLC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height) / Tile.HEIGHT;
+            final Position<Number> tmpPLLC = new PositionFloatImpl(tmpX, tmpYLLC);
 
             if (!isColliedWithTile(tmpPULC) && !isColliedWithTile(tmpPLLC)) {
                 this.getPosition().setX(this.getPosition().getX().floatValue() + this.xMove);
@@ -100,13 +100,13 @@ public abstract class LivingCreature extends Entity {
             // Checking collision before moving
 
             // Upper right corner of the hitBox
-            float tmpY = (int) (this.getPosition().getY().floatValue() + this.yMove + hitBox.y) / Tile.HEIGHT;
-            float tmpXURC = (int) (this.getPosition().getX().floatValue() + hitBox.x + hitBox.width) / Tile.WIDTH;
-            Position<Number> tmpPURC = new PositionFloatImpl(tmpXURC, tmpY);
+            final float tmpY = (int) (this.getPosition().getY().floatValue() + this.yMove + hitBox.y) / Tile.HEIGHT;
+            final float tmpXURC = (int) (this.getPosition().getX().floatValue() + hitBox.x + hitBox.width) / Tile.WIDTH;
+            final Position<Number> tmpPURC = new PositionFloatImpl(tmpXURC, tmpY);
 
             // Upper left corner of the hitBox
-            float tmpXULC = (int) (this.getPosition().getX().floatValue() + hitBox.x) / Tile.WIDTH;
-            Position<Number> tmpPLRC = new PositionFloatImpl(tmpXULC, tmpY);
+            final float tmpXULC = (int) (this.getPosition().getX().floatValue() + hitBox.x) / Tile.WIDTH;
+            final Position<Number> tmpPLRC = new PositionFloatImpl(tmpXULC, tmpY);
 
             if (!isColliedWithTile(tmpPURC) && !isColliedWithTile(tmpPLRC)) {
                 this.getPosition().setY(this.getPosition().getY().floatValue() + this.yMove);
@@ -117,13 +117,13 @@ public abstract class LivingCreature extends Entity {
         // Moving Down
         } else if (this.yMove > 0) {
             // Lower right corner of the hitBox
-            float tmpY = (int) (this.getPosition().getY().floatValue() + this.yMove + hitBox.y + hitBox.height) / Tile.HEIGHT;
-            float tmpXLRC = (int) (this.getPosition().getX().floatValue() + hitBox.x + hitBox.width) / Tile.WIDTH;
-            Position<Number> tmpPLRC = new PositionFloatImpl(tmpXLRC, tmpY);
+            final float tmpY = (int) (this.getPosition().getY().floatValue() + this.yMove + hitBox.y + hitBox.height) / Tile.HEIGHT;
+            final float tmpXLRC = (int) (this.getPosition().getX().floatValue() + hitBox.x + hitBox.width) / Tile.WIDTH;
+            final Position<Number> tmpPLRC = new PositionFloatImpl(tmpXLRC, tmpY);
 
             // Lower left corner of the hitBox
-            float tmpXLLC = (int) (this.getPosition().getX().floatValue() + hitBox.x) / Tile.WIDTH;
-            Position<Number> tmpPLLC = new PositionFloatImpl(tmpXLLC, tmpY);
+            final float tmpXLLC = (int) (this.getPosition().getX().floatValue() + hitBox.x) / Tile.WIDTH;
+            final Position<Number> tmpPLLC = new PositionFloatImpl(tmpXLLC, tmpY);
             if (!isColliedWithTile(tmpPLRC) && !isColliedWithTile(tmpPLLC)) {
                 this.getPosition().setY(this.getPosition().getY().floatValue() + this.yMove);
             } else {

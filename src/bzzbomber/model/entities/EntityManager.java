@@ -14,7 +14,7 @@ public class EntityManager {
     private BomberMan bomber;
     private List<Entity> worldEntities;
     // This Comparator shoud be created and used as an inner class i think
-    private Comparator<Entity> entitySorter = new Comparator<Entity>() {
+    private final Comparator<Entity> entitySorter = new Comparator<Entity>() {
         @Override
         public int compare(final Entity o1, final Entity o2) {
             if (o1.getPosition().getY().floatValue() + o1.getHeight()  < o2.getPosition().getY().floatValue() + o2.getHeight()) {
