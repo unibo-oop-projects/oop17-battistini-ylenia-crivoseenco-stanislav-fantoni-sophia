@@ -28,6 +28,8 @@ public class Pair<X,Y>{
 	public Y getY() {
 		return y;
 	}
+	
+	
 
 	@Override
 	public int hashCode() {
