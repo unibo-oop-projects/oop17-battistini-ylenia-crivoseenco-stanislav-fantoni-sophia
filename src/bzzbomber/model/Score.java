@@ -6,6 +6,7 @@ public class Score implements Serializable {
 
 	/**
 	 * this is a Serializable class, it doesn't need other method because it must write on a file
+	 * i don't use Pair because it is not serializable
 	 */
 	private static final long serialVersionUID = -6829807389711146996L;
 	

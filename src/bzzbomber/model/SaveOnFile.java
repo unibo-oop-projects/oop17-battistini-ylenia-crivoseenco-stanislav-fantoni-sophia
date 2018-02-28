@@ -14,7 +14,7 @@ public interface SaveOnFile {
 	 * to save only the best 10 Scores
 	 * @return
 	 */
-	List<Pair<String, Integer>> getTenBestScores();
+	List<Score> getTenBestScores();
 	
 	
 	/**

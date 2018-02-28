@@ -1,5 +1,6 @@
 package bzzbomber.model;
 
+import java.io.IOException;
 import java.util.List;
 
 public interface TopTenScoreInterface {
@@ -8,7 +9,7 @@ public interface TopTenScoreInterface {
 	
 	List<Score> getScores();
 	
-	void saveOnFile(String fileName);
+	void saveOnFile(String fileName) throws IllegalStateException, IOException;
 
 	void resetClassific();
 }

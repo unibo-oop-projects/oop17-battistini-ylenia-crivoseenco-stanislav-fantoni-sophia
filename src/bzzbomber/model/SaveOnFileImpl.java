@@ -25,7 +25,7 @@ public class SaveOnFileImpl implements SaveOnFile{
 	}
 
 	@Override
-	public List<Pair<String, Integer>> getTenBestScores() {
+	public List<Score> getTenBestScores() {
 		// TODO Auto-generated method stub
 		return null;
 	}

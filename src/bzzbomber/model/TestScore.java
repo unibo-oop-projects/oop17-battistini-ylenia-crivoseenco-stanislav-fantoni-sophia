@@ -1,29 +1,29 @@
 package bzzbomber.model;
 
+import static org.junit.Assert.*;
 import java.util.LinkedList;
 import java.util.List;
 
-import org.junit.Assert;
 import org.junit.Test;
 
 public class TestScore {
 
 	private Score s;
-	private TopTenScore list;
-	final String fileName = "testReadWrite.txt";
+	private TopTenScore list = new TopTenScore();
 
 	@Test
 	public void testException(){
+		//Score sc;
 		System.out.println("Try to create Score with wrong argument");
 		try {
 			s = new Score("", 100);
-			Assert.assertTrue("The name is empty!", false);
+			assertTrue("The name is empty!", false);
 		} catch (final Exception e) {
 			System.out.println("First failed, OK!");
 		}
 		try {
-			s = new Score("Luca", -5);
-			Assert.assertTrue("The score is negative!", false);
+			s = new Score("Win", -5);
+			assertTrue("The score is negative!", false);
 		} catch (final Exception e) {
 			System.out.println("Second failed, OK!");
 		}
@@ -31,25 +31,40 @@ public class TestScore {
 	
 	@Test
 	public void testAdd() {
-	s=new Score("Marco", 200);
-	list.addScore(new Score("Luca", 100));
-	list.addScore(new Score("Giovanni", 50));
-	list.addScore(s);
-	final List<Pair<String, Integer>> list2 = new LinkedList<>();
-	list2.add(new Pair<>("Giovanni", 50));
-	list2.add(new Pair<>("Luca", 100));
-	list2.add(new Pair<>("Marco", 200));
-	System.out.println(list);
-	System.out.println(list2);
-	Assert.assertTrue("The list of Scor must be equal to list created by me!", list.equals(list2));
+		list.addScore(new Score("Giovanni", 50));
+		s=new Score("Marco", 200);
+		list.addScore(s);
+		list.addScore(new Score("Luca", 100));
+		final List<Score> list2 = new LinkedList<>();
+		list2.add(new Score("Marco", 200));
+		list2.add(new Score("Luca", 100));
+		list2.add(new Score("Giovanni", 50));
+		System.out.println(list);
+		System.out.println(list2);
+		assertEquals(list2, list.getScores());
+	}
+	
+	@Test
+	public void testLimit() {
+		list.addScore(new Score("Giova", 50));
+		list.addScore(new Score("Marc", 200));
+		list.addScore(new Score("Lucas", 100));
+		list.addScore(new Score("Marco", 1));
+		list.addScore(new Score("Francesco", 7));
+		list.addScore(new Score("Claudio", 9));
+		list.addScore(new Score("Nicola", 4));
+		list.addScore(new Score("Alessio", 500));
+		list.addScore(new Score("Michele", 100));
+		list.addScore(new Score("Mirco", 20));
+		list.addScore(new Score("Andrea", 80));
+		System.out.println(list.getScores());
+		assertTrue(list.getScores().size() == list.getMax());
 	}
 	
 	@Test
 	public void testRemove() {
 		this.list.resetClassific();
-		Assert.assertEquals(null, list);
+		assertTrue(list.isClassificEmpty());
 	}
-	
-	
-	
+		
 }
