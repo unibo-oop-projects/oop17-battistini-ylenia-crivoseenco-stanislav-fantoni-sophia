@@ -1,7 +1,11 @@
 package bzzbomber.model;
 
+import java.io.BufferedWriter;
+import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
@@ -27,20 +31,6 @@ public class TopTenScore implements TopTenScoreInterface {
 		return list;
 	}
 
-	@Override
-	public void saveOnFile(String fileName) throws IllegalStateException, IOException {
-		setBestScore();
-		try (DataOutputStream out = new DataOutputStream(new FileOutputStream(fileName))) {
-			for (Score s : list) {
-				out.writeUTF(s.getName());
-				out.writeUTF(":  ");
-				out.writeUTF(Integer.toString(s.getPoint()));
-			}
-		} catch (final Exception e) {
-			
-		}
-	}
-	
 	private void setBestScore() {
 		while(this.list.size() > TopTenScore.MAXNUM) {
 			list.remove(list.size()-1);
@@ -66,4 +56,36 @@ public class TopTenScore implements TopTenScoreInterface {
 		return TopTenScore.MAXNUM;
 	}
 	
+	
+	/**
+	 * it's OK!
+	 */
+	@Override
+	public void saveOnFile(final String fileName) throws IllegalStateException, IOException {
+		setBestScore();		
+		try ( BufferedWriter w = new BufferedWriter(new FileWriter(fileName))){
+			for (Score s : this.list) {
+				w.write(s.getName());
+				w.write("  ");
+				w.write(String.valueOf(s.getPoint()));
+				w.newLine();
+			}
+		}
+	}
+	
+	@Override
+	public void readFromFile(final String fileName) {
+		int c;
+		try (DataInputStream in = new DataInputStream(new FileInputStream(fileName))) {
+			while((c = in.read()) != -1) {
+				final String name = in.readUTF();
+				final int score = in.readInt();
+				System.out.println(name + score);
+				list.add(new Score(name, score));
+			}
+		} catch (final Exception e) {
+			
+		}
+		setBestScore();
+	}
 }

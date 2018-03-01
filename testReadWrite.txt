@@ -1,54 +1,10 @@
-package bzzbomber.model;
-
-import java.io.DataInputStream;
-import java.io.FileInputStream;
-import java.util.LinkedList;
-import java.util.List;
-
-
-public class TopTenScore {
-	
-	
-	
-	
-	public TopTenScore() {
-		// TODO Auto-generated constructor stub
-	}
-	
-	/*public void add2(Score score) {
-		int i=0;
-		boolean ok=true;
-		
-		while(ok) {
-			for(Score s : list) {
-				if( s.getPoint() < score.getPoint()) {
-					list.add(i--, score);
-					ok=false;
-				} else {
-					i++;
-				}	
-			}
-		}
-	}*/
-	
-	public void add(Score score) {
-		this.list.add(score);
-		this.list.sort((a,b) -> a.getPoint()-b.getPoint());
-	}
-		
-
-	public void read(String filename) {
-	    	TopTenScore classific = new TopTenScore();    	
-	    	try (DataInputStream input = new DataInputStream(new FileInputStream(filename))){
-	    		while(true) {
-	    			final String name = input.readUTF();
-					final Integer score = Integer.valueOf(input.readInt());
-					classific.add2(new Score(name, score));
-				}
-			} catch (final Exception ex) {
-	 
-			}
-	    	System.out.println(classific);
-	    }
-	
-}
+Alessio  500
+Marc  200
+Lucas  100
+Michele  100
+Andrea  80
+Giova  50
+Mirco  20
+Claudio  9
+Francesco  7
+Nicola  4

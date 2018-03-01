@@ -1,6 +1,8 @@
 package bzzbomber.model;
 
 import static org.junit.Assert.*;
+
+import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -30,22 +32,22 @@ public class TestScore {
 	}
 	
 	@Test
-	public void testAdd() {
-		list.addScore(new Score("Giovanni", 50));
-		s=new Score("Marco", 200);
+	public void testAdd() throws IllegalStateException, IOException {
+		list.addScore(new Score("Giovanni", 5));
+		s=new Score("Marco", 2);
 		list.addScore(s);
-		list.addScore(new Score("Luca", 100));
+		list.addScore(new Score("Luca", 1));
 		final List<Score> list2 = new LinkedList<>();
-		list2.add(new Score("Marco", 200));
-		list2.add(new Score("Luca", 100));
-		list2.add(new Score("Giovanni", 50));
+		list2.add(new Score("Giovanni", 5));
+		list2.add(new Score("Marco", 2));
+		list2.add(new Score("Luca", 1));
 		System.out.println(list);
 		System.out.println(list2);
 		assertEquals(list2, list.getScores());
 	}
 	
 	@Test
-	public void testLimit() {
+	public void testLimit() throws IllegalStateException, IOException {
 		list.addScore(new Score("Giova", 50));
 		list.addScore(new Score("Marc", 200));
 		list.addScore(new Score("Lucas", 100));
@@ -57,14 +59,28 @@ public class TestScore {
 		list.addScore(new Score("Michele", 100));
 		list.addScore(new Score("Mirco", 20));
 		list.addScore(new Score("Andrea", 80));
+		list.saveOnFile("testReadWrite.txt");
 		System.out.println(list.getScores());
 		assertTrue(list.getScores().size() == list.getMax());
+	}
+	
+
+	@Test
+	public void testReadWriteFile() {
+		list.readFromFile("testReadWrite.txt");
+		System.out.println("Read" + list);
+		
 	}
 	
 	@Test
 	public void testRemove() {
 		this.list.resetClassific();
 		assertTrue(list.isClassificEmpty());
+	}
+	
+	@Test
+	public void testReadFromFIle() {
+		
 	}
 		
 }

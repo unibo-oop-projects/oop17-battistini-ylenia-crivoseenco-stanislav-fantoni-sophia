@@ -22,10 +22,6 @@ public class Score implements Serializable {
 		this.point = score;
 	}
 	
-	public String toString() {
-		return this.nickName + ":   " + this.point;
-	}
-	
 	public int getPoint() {
 		return this.point;
 	}
@@ -34,4 +30,7 @@ public class Score implements Serializable {
 		return this.nickName;
 	}
 
+	public String toString() {
+		return this.nickName + ":   " + this.point;
+	}
 }

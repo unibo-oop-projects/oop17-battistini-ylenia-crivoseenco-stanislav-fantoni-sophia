@@ -12,4 +12,6 @@ public interface TopTenScoreInterface {
 	void saveOnFile(String fileName) throws IllegalStateException, IOException;
 
 	void resetClassific();
+	
+	void readFromFile(String fileName);
 }
