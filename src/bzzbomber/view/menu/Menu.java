@@ -1,8 +1,9 @@
-package bzzbomber.view;
+package bzzbomber.view.menu;
+
 import java.awt.*;
 import javax.swing.*;
 
-public final class Menu extends BackgroundFrame {
+public final class Menu extends AbstractMenu {
 
 	/**
 	 * this class implements a welcome menu
@@ -13,39 +14,40 @@ public final class Menu extends BackgroundFrame {
 	
 	private static final long serialVersionUID = 10002122;
 
-	public Menu() {
+	protected Menu() {
 		
-		final int HEIGHT = 2000;
-		final int WIDTH = 1000;
+		
 		final int TOP=5;
 		final int LEFT=30;
 		final int BOTTOM=5;
 		final int RIGHT=200;
 		
-		//JFrame frame= new JFrame();
-		
-		//frame= generic(WIDTH, HEIGHT, "C:/Users/utente/Documents/oop17-bomberman/res/Images/bomba.png", "BzzBomber");
-		final JFrame frame= new JFrame("BzzBomber");
-		frame.setLayout(new FlowLayout(FlowLayout.CENTER));
-		frame.setSize(WIDTH, HEIGHT);
-		frame.setResizable(false);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		final ImageIcon icona= new ImageIcon("C:/Users/utente/Documents/oop17-bomberman/res/Images/bomba.png");
-		frame.setIconImage(icona.getImage());
+		JFrame frame= new JFrame();
+		frame= create();
 		frame.setLayout(new BorderLayout());
-	    final JButton start = new JButton("Start game");
-	    final JButton besttenranking = new JButton("Best Scores");
-	    final JButton preferences = new JButton("Preferences"); 
-	    final JButton selectavatar = new JButton("Select your Avatar");
-	    final JButton information = new JButton("Information");
-	    final JButton exit = new JButton("Exit");
+		JButton titlebutton = new JButton();
+	    titlebutton=setTitleButton("res/Images/super_bomberman.png");
+	    JButton start = new JButton();
+	    start=setImageButton("res/Images/startfinal.png", "START GAME");
+	    JButton besttenranking = new JButton();
+	    besttenranking=setImageButton("res/Images/stella.png", "BEST SCORES");
+	    JButton preferences = new JButton(); 
+	    preferences=setImageButton("res/Images/preferencesfinal.png", "PREFERENCES");
+	    JButton selectavatar = new JButton();
+	    selectavatar=setImageButton("res/Images/avatar.png", "SELECT AVATAR");
+	    JButton information = new JButton();
+	    information=setImageButton("res/Images/infofinal.png", "INFORMATIONS");
+	  
 	    
 	    final JPanel pannello= new JPanel(new GridBagLayout());
+	    pannello.setBackground(Color.lightGray);
+	  
 	    final  GridBagConstraints constant = new GridBagConstraints();
 	    constant.gridy=0;
 	    constant.insets= new Insets(TOP,LEFT,BOTTOM,RIGHT);
 	    constant.fill= GridBagConstraints.HORIZONTAL;
-	    
+	    pannello.add(titlebutton);
+	    constant.gridy+=8;
 	    pannello.add(start, constant);
 	    constant.gridy++;
 	    pannello.add(besttenranking, constant); 
@@ -55,16 +57,19 @@ public final class Menu extends BackgroundFrame {
 	    pannello.add(selectavatar, constant);
 	    constant.gridy++;
 	    pannello.add(information, constant);
-	    constant.gridy++;
-	    pannello.add(exit, constant);
 	    
+	    final ImgPanel imagepane = new ImgPanel("res/Images/bombermanbackground.png");
+	    imagepane.setBackground(Color.lightGray);
+	  
 	    final JPanel pane=new JPanel(new FlowLayout());
-	    pane.add(pannello);
-	   
-	    final BackgroundFrame background= new BackgroundFrame("file:///C:/Users/utente/Documents/oop17-bomberman/res/Images/Bombermanbackground.png");
-	    frame.getContentPane().add(background);
-	    frame.getContentPane().add(pane, BorderLayout.CENTER);
+	    pane.add(pannello, FlowLayout.LEFT);
+	    pane.setBackground(Color.lightGray);
+	
+	    frame.getContentPane().add(pane, BorderLayout.WEST);
+	    frame.getContentPane().add(imagepane, BorderLayout.CENTER);
+	    frame.setResizable(true);
 	    frame.pack();
+	    
 		frame.setVisible(true);
 		
 		
