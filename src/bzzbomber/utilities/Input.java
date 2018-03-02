@@ -10,6 +10,6 @@ public enum Input {
 /**
 * Input.
 */
-W, A, S, D, SPACE;
+UP, DOWN, LEFT, RIGHT, SPACE;
 
 }
