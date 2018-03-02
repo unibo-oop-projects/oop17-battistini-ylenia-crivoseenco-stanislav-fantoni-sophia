@@ -4,31 +4,32 @@ package bzzbomber.model.entities;
 import java.awt.Color;
 import java.awt.Graphics;
 
-import bzzbomber.model.GameWorld;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.view.Tile;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.TileImpl;
+import bzzbomber.utilities.Input;
 
 /**
  *
  */
 public class BomberMan extends LivingCreature {
 
-    private final Tile tile;
+    private Tile tile;
 
     /**
-     * @param gw game world
      * @param p position
      */
-    public BomberMan(final GameWorld gw, final Position<Number> p) {
-        super(gw, p, LivingCreature.DEFAULT_CREATURE_WIDTH, LivingCreature.DEFAULT_CREATURE_HEIGHT);
-        this.tile = new TileImpl(TileImg.BOMBER);
+    public BomberMan(final Position<Number> p) {
+        super(p, LivingCreature.DEFAULT_CREATURE_WIDTH, LivingCreature.DEFAULT_CREATURE_HEIGHT);
+        this.tile = new TileImpl(
+                TileImg.BOMBER.getVal().getSecond().getFirst(),
+                TileImg.BOMBER.getVal().getSecond().getSecond()
+            );
         hitBox.x = 8;
         hitBox.y = 16;
         hitBox.width = 16;
         hitBox.height = 16;
-
     }
 
     @Override
@@ -41,16 +42,16 @@ public class BomberMan extends LivingCreature {
         this.xMove = 0;
         this.yMove = 0;
 
-        if (this.gameWorld.isUp()) {
+        if (this.game.getInput().contains(Input.UP)) {
             this.yMove = -this.speed;
         }
-        if (this.gameWorld.isDown()) {
+        if (this.game.getInput().contains(Input.DOWN)) {
             this.yMove = this.speed;
         }
-        if (this.gameWorld.isLeft()) {
+        if (this.game.getInput().contains(Input.LEFT)) {
             this.xMove = -this.speed;
         }
-        if (this.gameWorld.isRight()) {
+        if (this.game.getInput().contains(Input.RIGHT)) {
             this.xMove = this.speed;
         }
     }
@@ -81,5 +82,4 @@ public class BomberMan extends LivingCreature {
     public Tile getTile() {
         return tile;
     }
-
 }
