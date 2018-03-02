@@ -61,7 +61,7 @@ public class TestScore {
 		list.addScore(new Score("Andrea", 80));
 		list.saveOnFile("testReadWrite.txt");
 		System.out.println(list.getScores());
-		assertTrue(list.getScores().size() == list.getMax());
+		assertSame(list.getScores().size(), list.getMax());
 	}
 	
 

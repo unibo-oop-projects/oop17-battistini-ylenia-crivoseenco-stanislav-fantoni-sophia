@@ -1,14 +1,16 @@
 package bzzbomber.model;
 
-import java.io.BufferedWriter;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InvalidClassException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.StreamCorruptedException;
 import java.util.LinkedList;
 import java.util.List;
+
+import com.sun.corba.se.impl.io.OptionalDataException;
 
 public class TopTenScore implements TopTenScoreInterface {
 
@@ -49,13 +51,12 @@ public class TopTenScore implements TopTenScoreInterface {
 	}
 	
 	public String toString() {
-		return this.list.toString();
+		return "\n" + this.list.toString();
 	}
 	
 	protected int getMax() {
 		return TopTenScore.MAXNUM;
 	}
-	
 	
 	/**
 	 * it's OK!
@@ -63,29 +64,41 @@ public class TopTenScore implements TopTenScoreInterface {
 	@Override
 	public void saveOnFile(final String fileName) throws IllegalStateException, IOException {
 		setBestScore();		
-		try ( BufferedWriter w = new BufferedWriter(new FileWriter(fileName))){
-			for (Score s : this.list) {
-				w.write(s.getName());
-				w.write("  ");
-				w.write(String.valueOf(s.getPoint()));
-				w.newLine();
-			}
+		try (ObjectOutputStream os = new ObjectOutputStream(new FileOutputStream(fileName))) {
+	       	for(final Score s : list) {
+	       		os.writeObject(s);
+	       	}
+	    } catch(InvalidClassException e1) {
+			System.out.println("InvalidClassException");
+		} catch(StreamCorruptedException e2) {
+			System.out.println("StreamCorruptException");
+		} catch(OptionalDataException e3) {
+			System.out.println("OptionalDataExcception");
+		} catch (IOException e4) {
+			System.out.println("IOException");
 		}
+	    
 	}
 	
 	@Override
-	public void readFromFile(final String fileName) {
-		int c;
-		try (DataInputStream in = new DataInputStream(new FileInputStream(fileName))) {
-			while((c = in.read()) != -1) {
-				final String name = in.readUTF();
-				final int score = in.readInt();
-				System.out.println(name + score);
-				list.add(new Score(name, score));
+	public void readFromFile(final String fileName) {	
+		try(ObjectInputStream is = new ObjectInputStream(new FileInputStream(fileName))){
+			Score s;
+			while((s = new Score((Score) is.readObject())) != null) {
+				list.add(s);
 			}
-		} catch (final Exception e) {
-			
+		} catch (ClassNotFoundException e) {
+			System.out.println("ClassNotFound");
+		} catch(InvalidClassException e1) {
+			System.out.println("InvalidClassException");
+		} catch(StreamCorruptedException e2) {
+			System.out.println("StreamCorruptException");
+		} catch(OptionalDataException e3) {
+			System.out.println("OptionalDataExcception");
+		} catch (IOException e4) {
+			System.out.println("IOException");
 		}
-		setBestScore();
+		setBestScore();		
 	}
+	
 }
