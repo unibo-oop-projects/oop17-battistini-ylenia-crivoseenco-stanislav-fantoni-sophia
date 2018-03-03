@@ -5,20 +5,18 @@ import bzzbomber.model.GameWorld;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionFloatImpl;
 import bzzbomber.view.Tile;
-import bzzbomber.view.TileType;
 
 /**
  *
  */
 public abstract class LivingCreature extends Entity {
 
-    public static final int DEFAULT_HP = 100;
-    public static final float DEFAULT_SPEED = 3.0f;
     public static final int DEFAULT_CREATURE_WIDTH = Tile.WIDTH;
     public static final int DEFAULT_CREATURE_HEIGHT = Tile.HEIGHT;
 
     protected int health;
     protected float speed;
+    protected boolean alive;
     protected float xMove;
     protected float yMove;
 
@@ -27,11 +25,23 @@ public abstract class LivingCreature extends Entity {
      * @param p position
      * @param w width
      * @param h height
+     * @param t tile
+     * @param hp healt point
+     * @param speed speed
      */
-    public LivingCreature(final GameWorld gw, final Position<Number> p, final int w, final int h) {
-        super(gw, p, w, h);
-        this.health = DEFAULT_HP;
-        this.speed = DEFAULT_SPEED;
+    public LivingCreature(
+                            final GameWorld gw, 
+                            final Position<Number> p, 
+                            final int w, 
+                            final int h, 
+                            final Tile t,
+                            final int hp,
+                            final float speed
+            ) {
+        super(gw, p, w, h, t);
+        this.health = hp;
+        this.speed = speed;
+        this.alive = true;
         this.xMove = 0;
         this.yMove = 0;
     }
@@ -138,10 +148,11 @@ public abstract class LivingCreature extends Entity {
      * @return bool
      */
     protected boolean isColliedWithTile(final Position<Number> p) {
-        return this.gameWorld.getGameMap()
-                            .getTile(p)
-                            .getTileType()
-                            .equals(TileType.NONWALKABLE);
+        return false;
+//        return this.gameWorld.getGameMap()
+//                            .getTile(p)
+//                            .getTileType()
+//                            .equals(TileType.NONWALKABLE);
     }
 
     /**
@@ -170,6 +181,20 @@ public abstract class LivingCreature extends Entity {
      */
     public void setSpeed(final float speed) {
         this.speed = speed;
+    }
+
+    /**
+     * @return alive
+     */
+    public boolean isAlive() {
+        return alive;
+    }
+
+    /**
+     * @param alive 
+     */
+    public void setAlive(final boolean alive) {
+        this.alive = alive;
     }
 
     /**

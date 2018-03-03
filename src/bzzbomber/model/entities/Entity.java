@@ -7,6 +7,7 @@ import java.awt.Rectangle;
 import bzzbomber.model.GameWorld;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionFloatImpl;
+import bzzbomber.view.Tile;
 
 /**
  *
@@ -17,6 +18,7 @@ public abstract class Entity {
     protected int width;
     protected int height;
     protected Rectangle hitBox;
+    protected Tile tile;
     protected GameWorld gameWorld;
 
     /**
@@ -24,12 +26,14 @@ public abstract class Entity {
      * @param p position
      * @param w width
      * @param h height
+     * @param t tile
      */
-    public Entity(final GameWorld gw, final Position<Number> p, final int w, final int h) {
+    public Entity(final GameWorld gw, final Position<Number> p, final int w, final int h, final Tile t) {
         this.gameWorld = gw;
         this.position = p;
         this.width = w;
         this.height = h;
+        this.tile = t;
 
         this.hitBox = new Rectangle(0, 0, this.width, this.height);
     }

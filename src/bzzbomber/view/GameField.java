@@ -1,8 +1,7 @@
 
-package bzzbomber.model;
+package bzzbomber.view;
 
 import bzzbomber.model.utilities.Position;
-import bzzbomber.view.Tile;
 
 /**
  *

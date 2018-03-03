@@ -13,17 +13,17 @@ import bzzbomber.view.TileImpl;
 /**
  *
  */
-public class Portal extends NonLivingEntity {
+public class Door extends NonLivingEntity {
 
-    private final Tile tile;
+    private boolean closed;
 
     /**
      * @param gw game world
      * @param p position
      */
-    public Portal(final GameWorld gw, final Position<Number> p) {
-        super(gw, p, Tile.WIDTH, Tile.HEIGHT);
-        this.tile = new TileImpl(TileImg.PORTAL);
+    public Door(final GameWorld gw, final Position<Number> p) {
+        super(gw, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.DOOR));
+        this.closed = true;
 
         hitBox.x = 8;
         hitBox.y = 8;
@@ -55,6 +55,20 @@ public class Portal extends NonLivingEntity {
                 hitBox.width,
                 hitBox.height
         );
+    }
+
+    /**
+     * @return is closed
+     */
+    public boolean isClosed() {
+        return closed;
+    }
+
+    /**
+     * @param closed closed
+     */
+    public void setClosed(final boolean closed) {
+        this.closed = closed;
     }
 
 }
