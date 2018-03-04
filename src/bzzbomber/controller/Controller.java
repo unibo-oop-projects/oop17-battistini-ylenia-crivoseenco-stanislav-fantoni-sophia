@@ -20,10 +20,6 @@ public class Controller implements KeyListener {
     private final Looper looper;
 
     private boolean[] keys;
-    private boolean up;
-    private boolean down;
-    private boolean left;
-    private boolean right;
 
     /**
      * @param v view
@@ -32,7 +28,6 @@ public class Controller implements KeyListener {
     public Controller(final View v, final Model m) {
         this.view = v;
         this.model = m;
-        this.model.addObserver(view);
         this.looper = new Looper(this);
 
         this.keys = new boolean[RANGE_KEYS];
@@ -50,23 +45,25 @@ public class Controller implements KeyListener {
      * 
      */
     public void updateFrame() {
-        this.up = keys[KeyEvent.VK_W];
-        this.down = keys[KeyEvent.VK_S];
-        this.left = keys[KeyEvent.VK_A];
-        this.right = keys[KeyEvent.VK_D];
+        if (this.model.isTimeExpired() || !this.model.getBomber().isAlive()) {
+            this.model.setGameLost(true);
+            this.view.drawYouLoose();
+        } else {
+            if (keys[KeyEvent.VK_W]) {
+                this.model.moveUp();
+            }
+            if (keys[KeyEvent.VK_S]) {
+                this.model.moveDown();
+            }
+            if (keys[KeyEvent.VK_A]) {
+                this.model.moveLeft();
+            }
+            if (keys[KeyEvent.VK_D]) {
+                this.model.moveRight();
+            }
+            this.view.drawEverything();
+        }
 
-        if (this.up) {
-            this.model.moveUp();
-        }
-        if (this.down) {
-            this.model.moveDown();
-        }
-        if (this.left) {
-            this.model.moveLeft();
-        }
-        if (this.right) {
-            this.model.moveRight();
-        }
     }
 
     /**
@@ -74,6 +71,9 @@ public class Controller implements KeyListener {
      */
     public void secPassed() {
         this.model.secPassed();
+        if (this.model.getMinutes() == 0 && this.model.getSeconds() == 0) {
+            this.model.setTimeExpired(true);
+        }
     }
 
     @Override

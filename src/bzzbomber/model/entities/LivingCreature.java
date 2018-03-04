@@ -1,7 +1,7 @@
 
 package bzzbomber.model.entities;
 
-import bzzbomber.model.GameWorld;
+import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionFloatImpl;
 import bzzbomber.view.Tile;
@@ -21,7 +21,7 @@ public abstract class LivingCreature extends Entity {
     protected float yMove;
 
     /**
-     * @param gw game world
+     * @param m game world
      * @param p position
      * @param w width
      * @param h height
@@ -30,7 +30,7 @@ public abstract class LivingCreature extends Entity {
      * @param speed speed
      */
     public LivingCreature(
-                            final GameWorld gw, 
+                            final Model m, 
                             final Position<Number> p, 
                             final int w, 
                             final int h, 
@@ -38,7 +38,7 @@ public abstract class LivingCreature extends Entity {
                             final int hp,
                             final float speed
             ) {
-        super(gw, p, w, h, t);
+        super(m, p, w, h, t);
         this.health = hp;
         this.speed = speed;
         this.alive = true;

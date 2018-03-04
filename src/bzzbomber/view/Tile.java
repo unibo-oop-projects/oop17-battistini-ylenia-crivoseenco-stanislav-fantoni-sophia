@@ -1,10 +1,7 @@
 
 package bzzbomber.view;
 
-import java.awt.Graphics;
 import java.awt.image.BufferedImage;
-
-import bzzbomber.model.utilities.Position;
 
 /**
  *
@@ -35,11 +32,5 @@ public interface Tile {
      * 
      */
     void update();
-
-    /**
-     * @param g g
-     * @param p p
-     */
-    void draw(Graphics g, Position<Number> p);
 
 }

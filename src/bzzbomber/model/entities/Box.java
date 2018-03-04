@@ -1,10 +1,7 @@
 
 package bzzbomber.model.entities;
 
-import java.awt.Color;
-import java.awt.Graphics;
-
-import bzzbomber.model.GameWorld;
+import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.view.Tile;
 import bzzbomber.view.TileImg;
@@ -18,37 +15,21 @@ public class Box extends NonLivingEntity {
     private boolean destroyed;
 
     /**
-     * @param gw game world
+     * @param m game world
      * @param p position
      */
-    public Box(final GameWorld gw, final Position<Number> p) {
-        super(gw, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.STONE));
+    public Box(final Model m, final Position<Number> p) {
+        super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.STONE));
         this.destroyed = false;
+
+        hitBox.x = 8;
+        hitBox.y = 8;
+        hitBox.width = 0;
+        hitBox.height = 0;
     }
 
     @Override
     public void update() {
-    }
-
-    @Override
-    public void draw(final Graphics g) {
-        g.drawImage(
-                this.tile.getImage(),
-                (int) this.getPosition().getX().floatValue(),
-                (int) this.getPosition().getY().floatValue(),
-                this.width,
-                this.height,
-                null
-        );
-
-        // Temporary for collision purposes
-        g.setColor(Color.RED);
-        g.fillRect(
-                (int) this.getPosition().getX().floatValue() + hitBox.x,
-                (int) this.getPosition().getY().floatValue() + hitBox.y,
-                hitBox.width,
-                hitBox.height
-        );
     }
 
     /**

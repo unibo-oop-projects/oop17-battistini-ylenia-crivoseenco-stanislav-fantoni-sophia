@@ -8,15 +8,12 @@ public class Timer {
 
     private int seconds;
     private int minutes;
-    private final Model model;
 
     /**
-     * @param model model
      * @param s secs
      * @param m mins
      */
-    public Timer(final Model model, final int s, final int m) {
-        this.model = model;
+    public Timer(final int s, final int m) {
         this.seconds = s;
         this.minutes = m;
     }
@@ -31,8 +28,6 @@ public class Timer {
             if (this.minutes > 0) {
                 this.minutes--;
                 this.seconds = 59;
-            } else {
-                this.model.setTimeExpired(true);
             }
         }
     }

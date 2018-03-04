@@ -1,9 +1,7 @@
 
 package bzzbomber.model.entities;
 
-import java.awt.Graphics;
-
-import bzzbomber.model.GameWorld;
+import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.TileImpl;
@@ -16,12 +14,12 @@ public class HealthPoint extends Item {
     private int points;
 
     /**
-     * @param gw game world
+     * @param m game world
      * @param p position
      */
-    public HealthPoint(final GameWorld gw, final Position<Number> p) {
+    public HealthPoint(final Model m, final Position<Number> p) {
         super(
-                gw, 
+                m, 
                 p, 
                 LivingCreature.DEFAULT_CREATURE_WIDTH, 
                 LivingCreature.DEFAULT_CREATURE_HEIGHT, 
@@ -39,18 +37,6 @@ public class HealthPoint extends Item {
 
     @Override
     public void update() {
-    }
-
-    @Override
-    public void draw(final Graphics g) {
-        g.drawImage(
-                this.tile.getImage(), 
-                (int) this.getPosition().getX().floatValue(),
-                (int) this.getPosition().getY().floatValue(),
-                this.width,
-                this.height,
-                null
-        );
     }
 
     /**

@@ -1,14 +1,11 @@
 
 package bzzbomber.view;
 
-import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
 
 import javax.imageio.ImageIO;
-
-import bzzbomber.model.utilities.Position;
 
 /**
  *
@@ -49,18 +46,6 @@ public class TileImpl implements Tile {
     @Override
     public void update() {
 
-    }
-
-    @Override
-    public void draw(final Graphics g, final Position<Number> p) {
-        g.drawImage(
-                this.image,
-                p.getX().intValue(),
-                p.getY().intValue(),
-                Tile.WIDTH,
-                Tile.HEIGHT,
-                null
-        );
     }
 
 }

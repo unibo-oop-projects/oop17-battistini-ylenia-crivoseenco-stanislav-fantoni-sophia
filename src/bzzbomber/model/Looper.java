@@ -13,7 +13,7 @@ public class Looper implements Runnable {
     private static final long NANOSECS_IN_ONE_SEC = 1000000000;
 
     private Thread thread;
-    private boolean running;
+    private volatile boolean running;
 
     private final Controller controller;
 
@@ -82,9 +82,9 @@ public class Looper implements Runnable {
      */
     public synchronized void stop() {
         if (this.isRunning()) {
+            this.setRunning(false);
             try {
                 this.thread.join();
-                this.setRunning(false);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
