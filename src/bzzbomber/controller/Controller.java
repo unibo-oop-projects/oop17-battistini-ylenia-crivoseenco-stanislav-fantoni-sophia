@@ -49,21 +49,25 @@ public class Controller implements KeyListener {
             this.model.setGameLost(true);
             this.view.drawYouLoose();
         } else {
-            if (keys[KeyEvent.VK_W]) {
-                this.model.moveUp();
-            }
-            if (keys[KeyEvent.VK_S]) {
-                this.model.moveDown();
-            }
-            if (keys[KeyEvent.VK_A]) {
-                this.model.moveLeft();
-            }
-            if (keys[KeyEvent.VK_D]) {
-                this.model.moveRight();
-            }
+            this.handleInput();
             this.view.drawEverything();
         }
 
+    }
+
+    private void handleInput() {
+        if (keys[KeyEvent.VK_W]) {
+            this.model.moveUp();
+        }
+        if (keys[KeyEvent.VK_S]) {
+            this.model.moveDown();
+        }
+        if (keys[KeyEvent.VK_A]) {
+            this.model.moveLeft();
+        }
+        if (keys[KeyEvent.VK_D]) {
+            this.model.moveRight();
+        }
     }
 
     /**
