@@ -1,0 +1,86 @@
+package bzzbomber.model;
+
+import static org.junit.Assert.*;
+
+import java.io.IOException;
+import java.util.LinkedList;
+import java.util.List;
+
+import org.junit.Test;
+
+public class TestScore {
+
+	private Score s;
+	private TopTenScore list = new TopTenScore();
+
+	@Test
+	public void testException(){
+		//Score sc;
+		System.out.println("Try to create Score with wrong argument");
+		try {
+			s = new Score("", 100);
+			assertTrue("The name is empty!", false);
+		} catch (final Exception e) {
+			System.out.println("First failed, OK!");
+		}
+		try {
+			s = new Score("Win", -5);
+			assertTrue("The score is negative!", false);
+		} catch (final Exception e) {
+			System.out.println("Second failed, OK!");
+		}
+	}
+	
+	@Test
+	public void testAdd() throws IllegalStateException, IOException {
+		list.addScore(new Score("Giovanni", 5));
+		s=new Score("Marco", 2);
+		list.addScore(s);
+		list.addScore(new Score("Luca", 1));
+		final List<Score> list2 = new LinkedList<>();
+		list2.add(new Score("Giovanni", 5));
+		list2.add(new Score("Marco", 2));
+		list2.add(new Score("Luca", 1));
+		System.out.println(list);
+		System.out.println(list2);
+		assertEquals(list2, list.getScores());
+	}
+	
+	@Test
+	public void testLimit() throws IllegalStateException, IOException {
+		list.addScore(new Score("Giova", 50));
+		list.addScore(new Score("Marc", 200));
+		list.addScore(new Score("Lucas", 100));
+		list.addScore(new Score("Marco", 1));
+		list.addScore(new Score("Francesco", 7));
+		list.addScore(new Score("Claudio", 9));
+		list.addScore(new Score("Nicola", 4));
+		list.addScore(new Score("Alessio", 500));
+		list.addScore(new Score("Michele", 100));
+		list.addScore(new Score("Mirco", 20));
+		list.addScore(new Score("Andrea", 80));
+		list.saveOnFile("testReadWrite.txt");
+		System.out.println(list.getScores());
+		assertSame(list.getScores().size(), list.getMax());
+	}
+	
+
+	@Test
+	public void testReadWriteFile() {
+		list.readFromFile("testReadWrite.txt");
+		System.out.println("Read" + list);
+		
+	}
+	
+	@Test
+	public void testRemove() {
+		this.list.resetClassific();
+		assertTrue(list.isClassificEmpty());
+	}
+	
+	@Test
+	public void testReadFromFIle() {
+		
+	}
+		
+}
