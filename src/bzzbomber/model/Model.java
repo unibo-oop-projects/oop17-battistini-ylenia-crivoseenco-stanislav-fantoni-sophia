@@ -32,7 +32,7 @@ public class Model {
      * 
      */
     public Model() {
-        this.timer = new Timer(10, 0);
+        this.timer = new Timer(3, 0);
         this.timeExpired = false;
         this.gameWon = false;
         this.gameLost = false;
@@ -174,7 +174,7 @@ public class Model {
      */
     public void moveUp() {
         this.bomber.setyMove(-this.bomber.getSpeed());
-        this.bomber.moveY();
+        this.bomber.move();
     }
 
     /**
@@ -182,7 +182,7 @@ public class Model {
      */
     public void moveDown() {
         this.bomber.setyMove(this.bomber.getSpeed());
-        this.bomber.moveY();
+        this.bomber.move();
     }
 
     /**
@@ -190,7 +190,7 @@ public class Model {
      */
     public void moveLeft() {
         this.bomber.setxMove(-this.bomber.getSpeed());
-        this.bomber.moveX();
+        this.bomber.move();
     }
 
     /**
@@ -198,7 +198,7 @@ public class Model {
      */
     public void moveRight() {
         this.bomber.setxMove(this.bomber.getSpeed());
-        this.bomber.moveX();
+        this.bomber.move();
     }
 
 }

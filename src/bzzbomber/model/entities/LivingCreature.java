@@ -4,7 +4,9 @@ package bzzbomber.model.entities;
 import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionFloatImpl;
+import bzzbomber.model.utilities.PositionIntImpl;
 import bzzbomber.view.Tile;
+import bzzbomber.view.TileType;
 
 /**
  *
@@ -56,7 +58,6 @@ public abstract class LivingCreature extends Entity {
         if (!isCollidedWithEntity(new PositionFloatImpl(0f, this.yMove))) {
             this.moveY();
         }
-
     }
 
     /**
@@ -70,11 +71,11 @@ public abstract class LivingCreature extends Entity {
             // Upper right corner of the hitBox
             final float tmpX = (int) (this.getPosition().getX().floatValue() + this.xMove + hitBox.x + hitBox.width) / Tile.WIDTH;
             final float tmpYURC = (int) (this.getPosition().getY().floatValue() + hitBox.y) / Tile.HEIGHT;
-            final Position<Number> tmpPURC = new PositionFloatImpl(tmpX, tmpYURC);
+            final Position<Number> tmpPURC = new PositionIntImpl((int) tmpX, (int) tmpYURC);
 
             // Lower right corner of the hitBox
             final float tmpYLRC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height) / Tile.HEIGHT;
-            final Position<Number> tmpPLRC = new PositionFloatImpl(tmpX, tmpYLRC);
+            final Position<Number> tmpPLRC = new PositionIntImpl((int) tmpX, (int) tmpYLRC);
 
             if (!isColliedWithTile(tmpPURC) && !isColliedWithTile(tmpPLRC)) {
                 this.getPosition().setX(this.getPosition().getX().floatValue() + this.xMove);
@@ -87,11 +88,11 @@ public abstract class LivingCreature extends Entity {
             // Upper left corner of the hitBox
             final float tmpX = (int) (this.getPosition().getX().floatValue() + this.xMove + hitBox.x) / Tile.WIDTH;
             final float tmpYULC = (int) (this.getPosition().getY().floatValue() + hitBox.y) / Tile.HEIGHT;
-            final Position<Number> tmpPULC = new PositionFloatImpl(tmpX, tmpYULC);
+            final Position<Number> tmpPULC = new PositionIntImpl((int) tmpX, (int) tmpYULC);
 
             // Lower left corner of the hitBox
             final float tmpYLLC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height) / Tile.HEIGHT;
-            final Position<Number> tmpPLLC = new PositionFloatImpl(tmpX, tmpYLLC);
+            final Position<Number> tmpPLLC = new PositionIntImpl((int) tmpX, (int) tmpYLLC);
 
             if (!isColliedWithTile(tmpPULC) && !isColliedWithTile(tmpPLLC)) {
                 this.getPosition().setX(this.getPosition().getX().floatValue() + this.xMove);
@@ -99,6 +100,7 @@ public abstract class LivingCreature extends Entity {
                 this.getPosition().setX(tmpX * Tile.WIDTH + Tile.WIDTH - hitBox.x);
             }
         }
+        this.xMove = 0;
     }
 
     /**
@@ -112,11 +114,11 @@ public abstract class LivingCreature extends Entity {
             // Upper right corner of the hitBox
             final float tmpY = (int) (this.getPosition().getY().floatValue() + this.yMove + hitBox.y) / Tile.HEIGHT;
             final float tmpXURC = (int) (this.getPosition().getX().floatValue() + hitBox.x + hitBox.width) / Tile.WIDTH;
-            final Position<Number> tmpPURC = new PositionFloatImpl(tmpXURC, tmpY);
+            final Position<Number> tmpPURC = new PositionIntImpl((int) tmpXURC, (int) tmpY);
 
             // Upper left corner of the hitBox
             final float tmpXULC = (int) (this.getPosition().getX().floatValue() + hitBox.x) / Tile.WIDTH;
-            final Position<Number> tmpPLRC = new PositionFloatImpl(tmpXULC, tmpY);
+            final Position<Number> tmpPLRC = new PositionIntImpl((int) tmpXULC, (int) tmpY);
 
             if (!isColliedWithTile(tmpPURC) && !isColliedWithTile(tmpPLRC)) {
                 this.getPosition().setY(this.getPosition().getY().floatValue() + this.yMove);
@@ -129,17 +131,19 @@ public abstract class LivingCreature extends Entity {
             // Lower right corner of the hitBox
             final float tmpY = (int) (this.getPosition().getY().floatValue() + this.yMove + hitBox.y + hitBox.height) / Tile.HEIGHT;
             final float tmpXLRC = (int) (this.getPosition().getX().floatValue() + hitBox.x + hitBox.width) / Tile.WIDTH;
-            final Position<Number> tmpPLRC = new PositionFloatImpl(tmpXLRC, tmpY);
+            final Position<Number> tmpPLRC = new PositionIntImpl((int) tmpXLRC, (int) tmpY);
 
             // Lower left corner of the hitBox
             final float tmpXLLC = (int) (this.getPosition().getX().floatValue() + hitBox.x) / Tile.WIDTH;
-            final Position<Number> tmpPLLC = new PositionFloatImpl(tmpXLLC, tmpY);
+            final Position<Number> tmpPLLC = new PositionIntImpl((int) tmpXLLC, (int) tmpY);
             if (!isColliedWithTile(tmpPLRC) && !isColliedWithTile(tmpPLLC)) {
                 this.getPosition().setY(this.getPosition().getY().floatValue() + this.yMove);
             } else {
                 this.getPosition().setY(tmpY * Tile.HEIGHT - hitBox.y - hitBox.height - 1);
             }
         }
+
+        this.yMove = 0;
 
     }
 
@@ -148,11 +152,10 @@ public abstract class LivingCreature extends Entity {
      * @return bool
      */
     protected boolean isColliedWithTile(final Position<Number> p) {
-        return false;
-//        return this.gameWorld.getGameMap()
-//                            .getTile(p)
-//                            .getTileType()
-//                            .equals(TileType.NONWALKABLE);
+        final int cell = this.gameWorld.getGameMap()
+                             .getCurrentLevel()
+                             .getGameMap()[p.getY().intValue()][p.getX().intValue()];
+        return cell == TileType.NONWALKABLE.getNumVal();
     }
 
     /**

@@ -6,16 +6,16 @@ package bzzbomber.model;
  */
 public class Timer {
 
-    private int seconds;
     private int minutes;
+    private int seconds;
 
     /**
-     * @param s secs
      * @param m mins
+     * @param s secs
      */
-    public Timer(final int s, final int m) {
-        this.seconds = s;
+    public Timer(final int m, final int s) {
         this.minutes = m;
+        this.seconds = s;
     }
 
     /**
