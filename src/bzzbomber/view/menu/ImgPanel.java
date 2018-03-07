@@ -11,9 +11,9 @@ import javax.swing.*;
 public class ImgPanel extends JPanel {
 
 	private static final long serialVersionUID = 10020831;
+	private final int drawImageX= -3;
+	private final int drawImageY= 45; 
 	final private Image img1;
-	final private int drawImageX= -44;
-	final private int drawImageY= 50;
 	
 	public ImgPanel(final String urlimage){
 		final Toolkit tk = Toolkit.getDefaultToolkit();
