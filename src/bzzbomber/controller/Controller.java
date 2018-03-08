@@ -1,22 +1,96 @@
 
 package bzzbomber.controller;
 
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+
+import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.view.View;
 
 /**
  *
  */
-public class Controller {
-    private final Model model;
+public class Controller implements KeyListener {
+
+    private static final int RANGE_KEYS = 256;
+
     private final View view;
+    private final Model model;
+    private final Looper looper;
+
+    private boolean[] keys;
 
     /**
-     * @param m model
      * @param v view
+     * @param m model
      */
-    public Controller(final Model m, final View v) {
-        this.model = m;
+    public Controller(final View v, final Model m) {
         this.view = v;
+        this.model = m;
+        this.looper = new Looper(this);
+
+        this.keys = new boolean[RANGE_KEYS];
+    }
+
+    /**
+     * 
+     */
+    public void start() {
+        this.looper.start();
+        this.view.addKeyListener(this);
+    }
+
+    /**
+     * 
+     */
+    public void updateFrame() {
+        if (this.model.isTimeExpired() || !this.model.getBomber().isAlive()) {
+            this.model.setGameLost(true);
+            this.view.drawYouLoose();
+        } else {
+            this.handleInput();
+            this.view.drawEverything();
+        }
+
+    }
+
+    private void handleInput() {
+        if (keys[KeyEvent.VK_W]) {
+            this.model.moveUp();
+        }
+        if (keys[KeyEvent.VK_S]) {
+            this.model.moveDown();
+        }
+        if (keys[KeyEvent.VK_A]) {
+            this.model.moveLeft();
+        }
+        if (keys[KeyEvent.VK_D]) {
+            this.model.moveRight();
+        }
+    }
+
+    /**
+     * 
+     */
+    public void secPassed() {
+        this.model.secPassed();
+        if (this.model.getMinutes() == 0 && this.model.getSeconds() == 0) {
+            this.model.setTimeExpired(true);
+        }
+    }
+
+    @Override
+    public void keyTyped(final KeyEvent e) { }
+
+    @Override
+    public void keyPressed(final KeyEvent e) {
+        keys[e.getKeyCode()] = true;
+        System.out.println("Key " + KeyEvent.getKeyText(e.getKeyCode()) + " has been pressed");
+    }
+
+    @Override
+    public void keyReleased(final KeyEvent e) {
+        keys[e.getKeyCode()] = false;
     }
 }

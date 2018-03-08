@@ -1,13 +1,12 @@
 
 package bzzbomber.model.entities;
 
-import java.awt.Graphics;
 import java.awt.Rectangle;
 
-import bzzbomber.game.Game;
-import bzzbomber.game.states.GlobalManager;
+import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionFloatImpl;
+import bzzbomber.view.Tile;
 
 /**
  *
@@ -18,18 +17,22 @@ public abstract class Entity {
     protected int width;
     protected int height;
     protected Rectangle hitBox;
-    protected Game game;
+    protected Tile tile;
+    protected Model gameWorld;
 
     /**
+     * @param m game world
      * @param p position
      * @param w width
      * @param h height
+     * @param t tile
      */
-    public Entity(final Position<Number> p, final int w, final int h) {
+    public Entity(final Model m, final Position<Number> p, final int w, final int h, final Tile t) {
+        this.gameWorld = m;
         this.position = p;
         this.width = w;
         this.height = h;
-        this.game = GlobalManager.getCurrentGame();
+        this.tile = t;
 
         this.hitBox = new Rectangle(0, 0, this.width, this.height);
     }
@@ -38,11 +41,6 @@ public abstract class Entity {
      * 
      */
     public abstract void update();
-
-    /**
-     * @param g the "brush"
-     */
-    public abstract void draw(Graphics g);
 
     /**
      * @return position
@@ -57,7 +55,7 @@ public abstract class Entity {
      */
     public boolean isCollidedWithEntity(final Position<Number> pOffset) {
         // This collision logic part has to be done in a functional way which isn't working below this code
-        for (final Entity e : GlobalManager.getCurrentWorld().getEntityManager().getWorldEntities()) {
+        for (final Entity e : this.gameWorld.getEntities()) {
             if (e.equals(this)) {
                 continue;
             }
@@ -66,8 +64,7 @@ public abstract class Entity {
             }
         }
         return false;
-//        return GlobalManager
-//                    .getCurrentWorld()
+//        return this.gameWorld.
 //                    .getEntityManager()
 //                    .getWorldEntities()
 //                    .stream()
@@ -104,6 +101,20 @@ public abstract class Entity {
      */
     public void setPosition(final Position<Number> position) {
         this.position = position;
+    }
+
+    /**
+     * @return hitbox
+     */
+    public Rectangle getHitBox() {
+        return hitBox;
+    }
+
+    /**
+     * @return tile
+     */
+    public Tile getTile() {
+        return tile;
     }
 
     /**

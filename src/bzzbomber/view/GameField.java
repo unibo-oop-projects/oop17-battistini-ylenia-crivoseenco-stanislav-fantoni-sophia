@@ -15,7 +15,7 @@ public interface GameField {
     void addTile(Position<Number> p, Tile t);
 
     /**
-     * @param p position of a tile to remove
+     * @param p position of an tile to remove
      */
     void removeTile(Position<Number> p);
 
@@ -36,12 +36,23 @@ public interface GameField {
     Tile[][] getMap();
 
     /**
-     * @return height
+     * @return rows
      */
-    int getHeightOfMap();
+    int getRows();
 
     /**
-     * @return width
+     * @return columns
      */
-    int getWidthOfMap();
+    int getColumns();
+
+    /**
+     * @return width of the map in pixels
+     */
+    int getWidth();
+
+    /**
+     * @return height of the map in pixels
+     */
+    int getHeigth();
+
 }
