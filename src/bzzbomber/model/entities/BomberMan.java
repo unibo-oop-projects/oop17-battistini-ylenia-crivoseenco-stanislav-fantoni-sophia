@@ -4,11 +4,11 @@ package bzzbomber.model.entities;
 import java.awt.Color;
 import java.awt.Graphics;
 
+import bzzbomber.model.utilities.Input;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.view.Tile;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.TileImpl;
-import bzzbomber.utilities.Input;
 
 /**
  *

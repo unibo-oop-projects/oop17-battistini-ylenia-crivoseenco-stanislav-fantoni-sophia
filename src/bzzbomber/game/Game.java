@@ -12,7 +12,7 @@ import bzzbomber.game.states.MenuState;
 import bzzbomber.game.states.State;
 import bzzbomber.game.states.GlobalManager;
 import bzzbomber.model.Model;
-import bzzbomber.utilities.Input;
+import bzzbomber.model.utilities.Input;
 import bzzbomber.view.View;
 
 /**
