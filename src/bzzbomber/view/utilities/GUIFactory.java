@@ -1,16 +1,53 @@
 package bzzbomber.view.utilities;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 
+/**
+ * Interface of Abstract Factory for the useful element in view part of game.
+ * 
+ * @author ylenia battistini enrico gnagnarella
+ *
+ */
 public interface GUIFactory {
 
+    /**
+     * Create a basic frame with our setting.
+     * 
+     * @return The frame.
+     */
     JFrame createBasicFrame();
 
-    JButton createNameImageButton(final String image, final String namebutton);
+    /**
+     * Create a @JButton with an @Icon and text.
+     * 
+     * @param image
+     *            The path of the resources to load.
+     * @param namebutton
+     *            The @String of text.
+     * @return The button.
+     */
 
-    JButton createImageButton(final String image, final int width, final int height);
+    JButton createNameImageButton(String image, String namebutton);
 
+    /**
+     * Create a @JButton with an @Icon .
+     * 
+     * @param image
+     *            The path of the resources to load.
+     * @param width
+     *            The width of the button.
+     * @param height
+     *            The height of the button.
+     * @return The button.
+     */
+    JButton createImageButton(String image, int width, int height);
+
+    /**
+     * Create a @JButton with "back to menu" text.
+     * 
+     * @return The button.
+     */
     JButton createBackButton();
 
-    
 }

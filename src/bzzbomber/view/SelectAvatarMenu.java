@@ -8,20 +8,19 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import MenuCard;
-import MenuFactory;
+import bzzbomber.model.CollectionAvatar;
+import bzzbomber.view.utilities.MenuFactory;
 
-    /**
-     * This class create a @JFrame within the component to select an @AvatarCard.
-     * The instance of this class can be use to replace the generic frame of menu.
-     * 
-     * @author enricognagnarella
-     * 
-     */
-    
+/**
+ * This class create a @JFrame with the component to select an @AvatarCard. The
+ * instance of this class can be use to replace the generic frame of menu.
+ * 
+ * @author enrico gnagnarella
+ * 
+ */
+
 public class SelectAvatarMenu extends JFrame {
 
-    
     private static final long serialVersionUID = 1054676335389034713L;
 
     private static final int HEIGHTIMAGEBOTTOM = 80;
@@ -30,16 +29,23 @@ public class SelectAvatarMenu extends JFrame {
     private static final Font MEDIUM_FONT = new Font(FONT_FAMILY, Font.PLAIN, 24);
     private static final Color VIOLET_BOMBERMAN_COLOR = new Color(105, 93, 179);
 
-    private MenuCard menu = new MenuCard();
+    private CollectionAvatar menu = new CollectionAvatar();
     private JButton buttonAvatar;
     private JLabel labelAvatar;
     private JButton jbLeft;
     private JButton jbRight;
     private MenuFactory factory = new MenuFactory();
 
-    public SelectAvatarMenu(final int widthet, final int heightet, final String title) {
-        this.setTitle(title);
-        
+    /**
+     * This is the constructor of SelectAvatarMenu.
+     * 
+     * @param widthet
+     *                  The width of the game's frame.
+     * @param heightet
+     *                  The height of the game'frame.
+     */
+  /// TODO: capire se come vanno gestite le dimensioni
+    public SelectAvatarMenu(final int widthet, final int heightet) {
         this.setSize(widthet, heightet);
         this.setResizable(false);
 
@@ -61,8 +67,8 @@ public class SelectAvatarMenu extends JFrame {
         panelAvatar.setLayout(new BorderLayout());
         this.buttonAvatar = new JButton();
         panelAvatar.add(this.buttonAvatar, BorderLayout.CENTER);
-        
-        JPanel panelLabel = new JPanel();
+
+        final JPanel panelLabel = new JPanel();
         panelLabel.setLayout(new BorderLayout());
         this.labelAvatar = new JLabel();
         panelLabel.add(labelAvatar);
@@ -72,7 +78,7 @@ public class SelectAvatarMenu extends JFrame {
         this.add(panelAvatar, BorderLayout.CENTER);
         this.add(panelLabel, BorderLayout.SOUTH);
         this.add(panelRightRow, BorderLayout.EAST);
-        
+
         this.updateGraphic();
 
         this.setVisible(true);
@@ -90,9 +96,9 @@ public class SelectAvatarMenu extends JFrame {
             System.out.println(this.menu.getIndex());
             this.updateGraphic();
         });
-        
-        this.buttonAvatar.addActionListener(e->{
-            ///TODO: creare l'inizio gioco
+
+        this.buttonAvatar.addActionListener(e -> {
+            /// TODO: creare l'inizio gioco
         });
 
     }
@@ -106,7 +112,7 @@ public class SelectAvatarMenu extends JFrame {
         this.labelAvatar.setFont(MEDIUM_FONT);
         this.labelAvatar.setForeground(VIOLET_BOMBERMAN_COLOR);
         this.labelAvatar.setHorizontalAlignment(JLabel.CENTER);
-        
+
     }
 
 }

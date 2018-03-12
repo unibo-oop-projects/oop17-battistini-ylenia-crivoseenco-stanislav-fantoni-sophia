@@ -20,11 +20,8 @@ public class MenuFactory implements GUIFactory {
 
     private static final String NAMEFRAME = "Bomberman";
     private static final String NAMEIMAGE = "res/Images/bomba.png";
-    private static final long serialVersionUID = 1001324;
-    private static final int WIDHTIMAGEBOTTON = 80;
-    private static final int HEIGHTIMAGEBOTTON = 70;
-    private static final int WIDTHTITLEIMAGE = 560;
-    private static final int HEIGHTITLEIMAGE = 140;
+    private static final int WIDTHIMAGEMAINMENU = 560;
+    private static final int HEIGHTIMAGEMAINMENU = 140;
 
     // TODO: METTERE IL FRAME APOSTO AL CENTRO DELLO SCHERMO
     @Override
@@ -38,8 +35,9 @@ public class MenuFactory implements GUIFactory {
     }
 
     @Override
+    /// YLE te li ho lasciati colori e dimensioni, ma converebbe metterli fuori
     public JButton createNameImageButton(final String image, final String namebutton) {
-        final JButton genericbutton = createImageButton(image, WIDTHTITLEIMAGE, HEIGHTITLEIMAGE);
+        final JButton genericbutton = createImageButton(image, WIDTHIMAGEMAINMENU, HEIGHTIMAGEMAINMENU);
         genericbutton.setText(namebutton);
         genericbutton.setForeground(Color.BLUE);
         genericbutton.setBackground(Color.WHITE);
@@ -62,7 +60,7 @@ public class MenuFactory implements GUIFactory {
     }
 
     @Override
-    public  JButton createBackButton() {
+    public JButton createBackButton() {
         return new JButton("Back to menu");
     }
 
