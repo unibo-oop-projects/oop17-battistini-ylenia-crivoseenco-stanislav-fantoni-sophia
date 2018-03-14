@@ -1,20 +1,21 @@
 
 package bzzbomber.model.entities;
 
-import java.awt.Graphics;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+
+import bzzbomber.model.Model;
 
 /**
  *
  */
 public class EntityManager {
 
-    private BomberMan bomber;
     private List<Entity> worldEntities;
+    private final Model model;
     // This Comparator shoud be created and used as an inner class i think
-    private Comparator<Entity> entitySorter = new Comparator<Entity>() {
+    private final Comparator<Entity> entitySorter = new Comparator<Entity>() {
         @Override
         public int compare(final Entity o1, final Entity o2) {
             if (o1.getPosition().getY().floatValue() + o1.getHeight()  < o2.getPosition().getY().floatValue() + o2.getHeight()) {
@@ -26,12 +27,11 @@ public class EntityManager {
     };
 
     /**
-     * @param bomber bomber
+     * @param m model
      */
-    public EntityManager(final BomberMan bomber) {
-        this.bomber = bomber;
+    public EntityManager(final Model m) {
+        this.model = m;
         this.worldEntities = new ArrayList<>();
-        this.worldEntities.add(this.bomber);
     }
 
     /**
@@ -46,34 +46,10 @@ public class EntityManager {
     }
 
     /**
-     * @param g "brush"
-     */
-    public void draw(final Graphics g) {
-        this.worldEntities.stream()
-                .forEach(e -> {
-                    e.draw(g);
-                });
-    }
-
-    /**
      * @param e entity
      */
     public void addEntity(final Entity e) {
         this.worldEntities.add(e);
-    }
-
-    /**
-     * @return bomber
-     */
-    public BomberMan getBomber() {
-        return bomber;
-    }
-
-    /**
-     * @param bomber bomber
-     */
-    public void setBomber(final BomberMan bomber) {
-        this.bomber = bomber;
     }
 
     /**
@@ -88,5 +64,12 @@ public class EntityManager {
      */
     public void setWorldEntities(final List<Entity> worldEntities) {
         this.worldEntities = worldEntities;
+    }
+
+    /**
+     * 
+     */
+    public void removeWorldEntities() {
+        this.worldEntities.clear();
     }
 }
