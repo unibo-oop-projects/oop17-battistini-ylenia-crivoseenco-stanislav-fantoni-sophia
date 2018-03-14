@@ -9,7 +9,7 @@ public final class Menu extends MenuFactory {
 
 	/**
 	 * this class implements a welcome menu
-	 * this class extends a generic windows to create a frame
+	 * this class extends MenuFactory.
 	 * 
 	 * @author battistini ylenia
 	 */
@@ -25,14 +25,20 @@ public final class Menu extends MenuFactory {
 	private static  final int RIGHTPANE=230;
 	private final Color color=Color.lightGray;
 
-	protected Menu() {
+	public Menu() {
 		
 		final Font buttonfont=new Font("Candy Round BTN Lt", Font.BOLD,30) ;
+		
+		/*
+		 * Using a MenuFactory method create a new basic frame.
+		 */
 		JFrame frame= new JFrame();
 		frame= createBasicFrame();
 		frame.setLayout(new BorderLayout());
 		 
-		
+		/*
+		 * Create a button with MenuFactory method and set our property.
+		 */
 	    JButton start = new JButton();
 	    start=createImageButton("res/Images/startfinal.png", WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON );
 	    start.setText("START GAME");
@@ -64,7 +70,10 @@ public final class Menu extends MenuFactory {
 	    information.setBackground(Color.WHITE);
 	    information.setFont(buttonfont);
 	  
-	    
+	    /*
+	     *   Create a new JPanel and set panel's background.
+	     *   Add to Panel all create button.
+	    */
 	    final JPanel pannello= new JPanel(new GridBagLayout());
 	    pannello.setBackground(Color.lightGray);
 	    final  GridBagConstraints constant = new GridBagConstraints();
@@ -81,18 +90,26 @@ public final class Menu extends MenuFactory {
 	    constant.gridy++;
 	    pannello.add(information, constant);
 	    
+	    /*
+	     * Create a new Jpanel and add it the Panel create before.
+	     */
 	    final JPanel pane=new JPanel(new FlowLayout());
 	    pane.add(pannello, FlowLayout.LEFT);
 	    pane.setBackground(Color.lightGray);
 	    
-	    
+	    /*
+	     * Create another panel for the title.
+	     */
 	    JPanel panel = new JPanel(new GridBagLayout());
 	    panel=createTitleButton("res/Images/BzzBomberman.png", TOP, POSITION, DISTANCE, RIGHT, color);
 	   
 	    final ImgPanel imagepane = new ImgPanel("res/Images/Bomberman.png"); 
 	    imagepane.setBackground(Color.lightGray);
 	  
-	
+	    /*
+	     * Add to frame all components created.
+	     * Also set frame's property.
+	     */
 	    frame.getContentPane().add(panel, BorderLayout.NORTH);
 	    frame.getContentPane().add(pane, BorderLayout.WEST);
 	    frame.getContentPane().add(imagepane, BorderLayout.CENTER);

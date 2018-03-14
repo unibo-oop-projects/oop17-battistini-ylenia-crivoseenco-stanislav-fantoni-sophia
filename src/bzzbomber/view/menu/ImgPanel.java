@@ -15,7 +15,14 @@ public class ImgPanel extends JPanel {
 	private final int drawImageY= 45; 
 	final private Image img1;
 	
-	public ImgPanel(final String urlimage){
+	/*
+	 * The constructor set an image on JPanel
+	 * @param urlimage
+	 * 				This param is the image url to upload.
+	 * 
+	 */
+	
+	public  ImgPanel(final String urlimage){
 		final Toolkit tk = Toolkit.getDefaultToolkit();
 		img1 = tk.getImage(urlimage);
 		final MediaTracker mt = new MediaTracker(this);
@@ -25,7 +32,13 @@ public class ImgPanel extends JPanel {
 		}catch (InterruptedException e){}
 	}
 	
-	@Override
+	/*
+	 * This method paint the component actually and set the image dimension.
+	 * @param g
+	 * 			Represent the component to paint.
+	 * 
+	 */
+	
 	protected void paintComponent(final Graphics g){
 		super.paintComponent(g);
 		g.drawImage(img1, drawImageX, drawImageY, null);
