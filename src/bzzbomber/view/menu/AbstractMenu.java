@@ -63,11 +63,11 @@ abstract class AbstractMenu extends JFrame{
 	}
 	
 	
-	protected JPanel setTitleButton(final String image) 
+	protected JPanel setTitleButton(final String image, final int top, final int position, final int distance, final int right ) 
 	{
 		 final JPanel panel = new JPanel(new GridBagLayout());
 		 final GridBagConstraints constant = new GridBagConstraints();
-		 constant.insets= new Insets(TOP,POSITION,DISTANCE,RIGHT);
+		 constant.insets= new Insets(top,position,distance,right);
 		 final JLabel lblTitle = new JLabel();
 		        lblTitle.setHorizontalAlignment(SwingConstants.CENTER);
 		        lblTitle.setIcon(new ImageIcon(image));

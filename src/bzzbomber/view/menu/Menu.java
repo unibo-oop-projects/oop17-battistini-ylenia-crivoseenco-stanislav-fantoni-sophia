@@ -3,7 +3,9 @@ package bzzbomber.view.menu;
 import java.awt.*;
 import javax.swing.*;
 
-public final class Menu extends AbstractMenu {
+import bzzbomber.view.utilities.MenuFactory;
+
+public final class Menu extends MenuFactory {
 
 	/**
 	 * this class implements a welcome menu
@@ -12,40 +14,62 @@ public final class Menu extends AbstractMenu {
 	 * @author battistini ylenia
 	 */
 	
-	private static final long serialVersionUID = 10002122;
 	private static final int WIDHTIMAGEBOTTON = 90;
 	private static final int HEIGHTIMAGEBOTTON = 70;
+	private static final int TOP=5;
+	private static final int POSITION=290;
+	private static final int DISTANCE=25;
+	private static final int RIGHT=250;
+	private static final int LEFT=30;
+	private static final int BOTTOM=5;
+	private static  final int RIGHTPANE=230;
+	private final Color color=Color.lightGray;
 
 	protected Menu() {
 		
-		
-		final int TOP=5;
-		final int LEFT=30;
-		final int BOTTOM=5;
-		final int RIGHT=230;
-		
+		final Font buttonfont=new Font("Candy Round BTN Lt", Font.BOLD,30) ;
 		JFrame frame= new JFrame();
-		frame= create();
+		frame= createBasicFrame();
 		frame.setLayout(new BorderLayout());
 		 
 		
 	    JButton start = new JButton();
-	    start=setImageButton("res/Images/startfinal.png", "START GAME",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON );
+	    start=createImageButton("res/Images/startfinal.png", WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON );
+	    start.setText("START GAME");
+	    start.setForeground(Color.BLUE);
+	    start.setBackground(Color.WHITE);
+	    start.setFont(buttonfont);
 	    JButton besttenranking = new JButton();
-	    besttenranking=setImageButton("res/Images/stella.png", "BEST SCORES",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON );
+	    besttenranking=createImageButton("res/Images/stella.png",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON );
+	    besttenranking.setText("BEST SCORES");
+	    besttenranking.setForeground(Color.BLUE);
+	    besttenranking.setBackground(Color.WHITE);
+	    besttenranking.setFont(buttonfont);
 	    JButton preferences = new JButton(); 
-	    preferences=setImageButton("res/Images/preferencesfinal.png", "PREFERENCES",  WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON );
+	    preferences=createImageButton("res/Images/preferencesfinal.png",  WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON );
+	    preferences.setText("PREFERENCES");
+	    preferences.setForeground(Color.BLUE);
+	    preferences.setBackground(Color.WHITE);
+	    preferences.setFont(buttonfont);
 	    JButton selectavatar = new JButton();
-	    selectavatar=setImageButton("res/Images/avatar.png", "SELECT AVATAR",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON);
+	    selectavatar=createImageButton("res/Images/avatar.png",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON);
+	    selectavatar.setText("SELECT AVATAR");
+	    selectavatar.setForeground(Color.BLUE);
+	    selectavatar.setBackground(Color.WHITE);
+	    selectavatar.setFont(buttonfont);
 	    JButton information = new JButton();
-	    information=setImageButton("res/Images/infofinal.png", "INFORMATIONS",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON);
+	    information=createImageButton("res/Images/infofinal.png",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON);
+	    information.setText("INFORMATIONS");
+	    information.setForeground(Color.BLUE);
+	    information.setBackground(Color.WHITE);
+	    information.setFont(buttonfont);
 	  
 	    
 	    final JPanel pannello= new JPanel(new GridBagLayout());
 	    pannello.setBackground(Color.lightGray);
 	    final  GridBagConstraints constant = new GridBagConstraints();
 	    constant.gridy=0;
-	    constant.insets= new Insets(TOP,LEFT,BOTTOM,RIGHT);
+	    constant.insets= new Insets(TOP,LEFT,BOTTOM,RIGHTPANE);
 	    constant.fill= GridBagConstraints.HORIZONTAL;
 	    pannello.add(start, constant);
 	    constant.gridy++;
@@ -63,7 +87,7 @@ public final class Menu extends AbstractMenu {
 	    
 	    
 	    JPanel panel = new JPanel(new GridBagLayout());
-	    panel=setTitleButton("res/Images/BzzBomberman.png");
+	    panel=createTitleButton("res/Images/BzzBomberman.png", TOP, POSITION, DISTANCE, RIGHT, color);
 	   
 	    final ImgPanel imagepane = new ImgPanel("res/Images/Bomberman.png"); 
 	    imagepane.setBackground(Color.lightGray);
