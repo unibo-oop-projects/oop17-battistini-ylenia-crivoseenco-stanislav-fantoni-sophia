@@ -35,6 +35,6 @@ public class Score implements Serializable {
 	}
 
 	public String toString() {
-		return this.nickName + ":   " + this.point + "\n";
+		return this.nickName + " " + this.point + "\n";
 	}
 }

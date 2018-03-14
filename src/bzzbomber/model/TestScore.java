@@ -42,7 +42,7 @@ public class TestScore {
 		list2.add(new Score("Luca", 1));
 		System.out.println(list);
 		System.out.println(list2);
-		assertEquals(list2, list.getScores());
+		assertEquals(list2, list.getScore());
 	}
 	
 	@Test
@@ -59,15 +59,15 @@ public class TestScore {
 		list.addScore(new Score("Mirco", 20));
 		list.addScore(new Score("Andrea", 80));
 		list.saveOnFile("testReadWrite.txt");
-		System.out.println(list.getScores());
-		assertSame(list.getScores().size(), list.getMax());
+		System.out.println(list.getScore());
+		assertSame(list.getScore().size(), list.getMax());
 	}
 	
 
 	@Test
 	public void testReadWriteFile() {
 		list.readFromFile("testReadWrite.txt");
-		System.out.println("Read" + list);
+		System.out.println("Read" + list +"\n\n");
 		
 	}
 	
