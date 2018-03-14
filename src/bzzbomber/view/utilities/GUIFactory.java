@@ -1,10 +1,12 @@
 package bzzbomber.view.utilities;
 
+import java.awt.Color;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 
 /**
- * Interface of Abstract Factory for the useful element in view part of game.
+ * Interface of Factory for the useful element in view part of game.
  * 
  * @author ylenia battistini enrico gnagnarella
  *
@@ -28,7 +30,7 @@ public interface GUIFactory {
      * @return The button.
      */
 
-    JButton createNameImageButton(String image, String namebutton);
+    JButton createColoredNameImageButton(String image, String namebutton, Color foreground, Color background);
 
     /**
      * Create a @JButton with an @Icon .

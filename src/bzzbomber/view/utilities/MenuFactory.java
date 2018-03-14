@@ -1,14 +1,16 @@
 package bzzbomber.view.utilities;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Image;
+import java.awt.Toolkit;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 
 /**
- * This class uses an Abstract Factory pattern to define some common aspects of
+ * This class uses Factory pattern to define some common aspects of
  * the GUI and to facilitate their change.
  * 
  * 
@@ -26,21 +28,21 @@ public class MenuFactory implements GUIFactory {
     // TODO: METTERE IL FRAME APOSTO AL CENTRO DELLO SCHERMO
     @Override
     public JFrame createBasicFrame() {
-        final JFrame frame = new JFrame(NAMEFRAME);
-        frame.setResizable(true);
+        final JFrame frame= new JFrame(NAMEFRAME);
+        final Dimension screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
+        frame.setLocation ( ( screenSize.width /4) - ( frame.getWidth ( )/2  ), (screenSize.height /4) - ( frame.getHeight ( ) /2) );
+        frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        final ImageIcon icona = new ImageIcon(NAMEIMAGE);
+        final ImageIcon icona= new ImageIcon(NAMEIMAGE);
         frame.setIconImage(icona.getImage());
         return frame;
     }
 
     @Override
     /// YLE te li ho lasciati colori e dimensioni, ma converebbe metterli fuori
-    public JButton createNameImageButton(final String image, final String namebutton) {
+    public JButton createColoredNameImageButton(final String image, final String namebutton, final Color foreground, final Color background) {
         final JButton genericbutton = createImageButton(image, WIDTHIMAGEMAINMENU, HEIGHTIMAGEMAINMENU);
         genericbutton.setText(namebutton);
-        genericbutton.setForeground(Color.BLUE);
-        genericbutton.setBackground(Color.WHITE);
 
         return genericbutton;
     }
