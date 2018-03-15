@@ -1,5 +1,7 @@
 package bzzbomber.model;
-
+/**
+ * @author Sophia Fantoni
+ */
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;

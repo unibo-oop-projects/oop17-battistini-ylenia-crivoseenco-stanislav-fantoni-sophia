@@ -1,5 +1,7 @@
 package bzzbomber.model;
-
+/**
+ * @author Sophia Fantoni
+ */
 import static org.junit.Assert.*;
 
 import java.io.IOException;

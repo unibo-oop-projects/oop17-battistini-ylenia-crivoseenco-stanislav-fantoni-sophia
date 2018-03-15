@@ -1,5 +1,7 @@
 package bzzbomber.model;
-
+/**
+ * @author Sophia Fantoni
+ */
 import java.io.Serializable;
 
 public class Score implements Serializable {
