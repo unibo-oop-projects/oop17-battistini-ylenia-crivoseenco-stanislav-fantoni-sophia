@@ -10,15 +10,12 @@ import java.awt.Rectangle;
  */
 public class EntityImpl implements Entity {
 
-    /**
-     * The variable of current position.
-     */
-    protected Point currentPosition;
+    private Point currentPosition;
 
     /**
      * The rectangle used for collisions between entity.
      */
-    protected Rectangle collisionBox;
+    protected final Rectangle collisionBox;
 
     /**
      * It creates a EntityImpl, a game element.
@@ -34,27 +31,27 @@ public class EntityImpl implements Entity {
     }
 
     @Override
-    public void setPosition(final Point position) {
+    public final void setPosition(final Point position) {
         this.currentPosition = position;
     }
 
     @Override
-    public Point getPosition() {
+    public final Point getPosition() {
         return new Point(this.currentPosition);
     }
 
     @Override
-    public Rectangle getHitbox() {
+    public final Rectangle getHitbox() {
         return (Rectangle) this.collisionBox.clone();
     }
 
     @Override
-    public int getX() {
+    public final int getX() {
         return this.currentPosition.x;
     }
 
     @Override
-    public int getY() {
+    public final int getY() {
         return this.currentPosition.y;
     }
 
