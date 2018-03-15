@@ -29,14 +29,14 @@ public final class Menu extends MenuFactory {
 		
 		final Font buttonfont=new Font("Candy Round BTN Lt", Font.BOLD,30) ;
 		
-		/*
+		/**
 		 * Using a MenuFactory method create a new basic frame.
 		 */
 		JFrame frame= new JFrame();
 		frame= createBasicFrame();
 		frame.setLayout(new BorderLayout());
 		 
-		/*
+		/**
 		 * Create a button with MenuFactory method and set our property.
 		 */
 	    JButton start = new JButton();
@@ -70,7 +70,7 @@ public final class Menu extends MenuFactory {
 	    information.setBackground(Color.WHITE);
 	    information.setFont(buttonfont);
 	  
-	    /*
+	    /**
 	     *   Create a new JPanel and set panel's background.
 	     *   Add to Panel all create button.
 	    */
@@ -90,14 +90,14 @@ public final class Menu extends MenuFactory {
 	    constant.gridy++;
 	    pannello.add(information, constant);
 	    
-	    /*
+	    /**
 	     * Create a new Jpanel and add it the Panel create before.
 	     */
 	    final JPanel pane=new JPanel(new FlowLayout());
 	    pane.add(pannello, FlowLayout.LEFT);
 	    pane.setBackground(Color.lightGray);
 	    
-	    /*
+	    /**
 	     * Create another panel for the title.
 	     */
 	    JPanel panel = new JPanel(new GridBagLayout());
@@ -106,7 +106,7 @@ public final class Menu extends MenuFactory {
 	    final ImgPanel imagepane = new ImgPanel("res/Images/Bomberman.png"); 
 	    imagepane.setBackground(Color.lightGray);
 	  
-	    /*
+	    /**
 	     * Add to frame all components created.
 	     * Also set frame's property.
 	     */
