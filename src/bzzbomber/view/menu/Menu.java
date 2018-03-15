@@ -5,7 +5,7 @@ import javax.swing.*;
 
 import bzzbomber.view.utilities.MenuFactory;
 
-public final class Menu extends MenuFactory {
+public final class Menu extends JFrame {
 
 	/**
 	 * this class implements a welcome menu
@@ -14,6 +14,7 @@ public final class Menu extends MenuFactory {
 	 * @author battistini ylenia
 	 */
 	
+	private static final long serialVersionUID = 127333912;
 	private static final int WIDHTIMAGEBOTTON = 90;
 	private static final int HEIGHTIMAGEBOTTON = 70;
 	private static final int TOP=5;
@@ -28,43 +29,43 @@ public final class Menu extends MenuFactory {
 	public Menu() {
 		
 		final Font buttonfont=new Font("Candy Round BTN Lt", Font.BOLD,30) ;
-		
+		final MenuFactory menufactory= new MenuFactory();
 		/**
 		 * Using a MenuFactory method create a new basic frame.
 		 */
 		JFrame frame= new JFrame();
-		frame= createBasicFrame();
+		frame= menufactory.createBasicFrame();
 		frame.setLayout(new BorderLayout());
 		 
 		/**
 		 * Create a button with MenuFactory method and set our property.
 		 */
 	    JButton start = new JButton();
-	    start=createImageButton("res/Images/startfinal.png", WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON );
+	    start=menufactory.createImageButton("res/Images/startfinal.png", WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON );
 	    start.setText("START GAME");
 	    start.setForeground(Color.BLUE);
 	    start.setBackground(Color.WHITE);
 	    start.setFont(buttonfont);
 	    JButton besttenranking = new JButton();
-	    besttenranking=createImageButton("res/Images/stella.png",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON );
+	    besttenranking=menufactory.createImageButton("res/Images/stella.png",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON );
 	    besttenranking.setText("BEST SCORES");
 	    besttenranking.setForeground(Color.BLUE);
 	    besttenranking.setBackground(Color.WHITE);
 	    besttenranking.setFont(buttonfont);
 	    JButton preferences = new JButton(); 
-	    preferences=createImageButton("res/Images/preferencesfinal.png",  WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON );
+	    preferences=menufactory.createImageButton("res/Images/preferencesfinal.png",  WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON );
 	    preferences.setText("PREFERENCES");
 	    preferences.setForeground(Color.BLUE);
 	    preferences.setBackground(Color.WHITE);
 	    preferences.setFont(buttonfont);
 	    JButton selectavatar = new JButton();
-	    selectavatar=createImageButton("res/Images/avatar.png",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON);
+	    selectavatar=menufactory.createImageButton("res/Images/avatar.png",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON);
 	    selectavatar.setText("SELECT AVATAR");
 	    selectavatar.setForeground(Color.BLUE);
 	    selectavatar.setBackground(Color.WHITE);
 	    selectavatar.setFont(buttonfont);
 	    JButton information = new JButton();
-	    information=createImageButton("res/Images/infofinal.png",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON);
+	    information=menufactory.createImageButton("res/Images/infofinal.png",  WIDHTIMAGEBOTTON , HEIGHTIMAGEBOTTON);
 	    information.setText("INFORMATIONS");
 	    information.setForeground(Color.BLUE);
 	    information.setBackground(Color.WHITE);
@@ -101,7 +102,7 @@ public final class Menu extends MenuFactory {
 	     * Create another panel for the title.
 	     */
 	    JPanel panel = new JPanel(new GridBagLayout());
-	    panel=createTitleButton("res/Images/BzzBomberman.png", TOP, POSITION, DISTANCE, RIGHT, color);
+	    panel=menufactory.createTitleButton("res/Images/BzzBomberman.png", TOP, POSITION, DISTANCE, RIGHT, color);
 	   
 	    final ImgPanel imagepane = new ImgPanel("res/Images/Bomberman.png"); 
 	    imagepane.setBackground(Color.lightGray);
