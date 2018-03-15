@@ -7,7 +7,6 @@ import java.awt.event.KeyListener;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.view.View;
-
 /**
  *
  */
