@@ -6,28 +6,20 @@ package bzzbomber.view.hud;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Graphics;
 import java.awt.Image;
-import java.awt.Point;
 import java.awt.Toolkit;
-import java.io.File;
-import java.io.IOException;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Random;
 
-import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import com.sun.xml.internal.fastinfoset.algorithm.HexadecimalEncodingAlgorithm;
-
-import bzzbomber.model.Timer;
+import bzzbomber.model.utilities.GUI;
 
 
 /**
@@ -53,7 +45,7 @@ public class CreateHud extends JPanel {
     JButton pause = new JButton();
     List<JLabel> heartSquare =  new ArrayList<>();
     JLabel timeSquare = new JLabel();
-    Timer time = new Timer(1, 01);
+    GUI clock = new GUI(timeSquare);
     
 	public CreateHud() {
 	
@@ -66,8 +58,9 @@ public class CreateHud extends JPanel {
 		
 		pauseIcon.setImage(scaledIcon);
 		pause.setIcon(pauseIcon);
-		
-		timeSquare.setText(Integer.valueOf(time.getMinutes()) + ": " + Integer.valueOf(time.getSeconds()));
+		pause.addActionListener(e -> {
+			/*ferma il timer*/
+		});
 		
 		for(int i= 0; i < 3 ; i++) {
 			heartSquare.add(new JLabel());
