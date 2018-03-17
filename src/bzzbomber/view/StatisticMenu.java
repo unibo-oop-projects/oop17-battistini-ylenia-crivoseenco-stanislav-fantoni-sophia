@@ -71,6 +71,7 @@ public class StatisticMenu extends JFrame {
     	/*creo il pannello per mettere i bottoni*/
     	final JPanel panelButtons = new JPanel();
     	/*creo i bottoni*/
+    	/*inutile ?*/
         final JButton readFF = new JButton("READ FROM FILE");
     	final JButton returnMenu = new JButton("Return MENU'");
     	final JButton exit = new JButton("Exit");

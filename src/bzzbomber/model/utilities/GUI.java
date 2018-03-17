@@ -3,10 +3,11 @@
  */
 package bzzbomber.model.utilities;
 
-import java.lang.reflect.InvocationTargetException;
 
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
+
+import bzzbomber.view.utilities.Clock;
 
 /**
  * @author Sophia Fantoni
@@ -16,60 +17,47 @@ import javax.swing.SwingUtilities;
 
 public class GUI {
     
-    Clock clocks;
-    
-    public GUI(JLabel timerSquare) {
-        clocks = new Clock(timerSquare);        
-        
+    private Clock clocks;
+    /***
+     * 
+     * @param timerSquare
+     * @param numSeconds
+     */
+    public GUI(final JLabel timerSquare, final int numSeconds) {
+        clocks = new Clock(timerSquare, numSeconds);        
         clocks.start();
         new AgentLimit().start();
      }
-
-    public class Clock extends Thread{
-    	private int seconds;
-    	private boolean stop;	
-    	private JLabel timerSquare;
-	
-    	public Clock(JLabel timerSquare) {
-			this.seconds = 100;
-			this.stop = false;
-			this.timerSquare = timerSquare;
-			timerSquare.setText("s left");
-    	}
+    
+    /***
+     * 
+     */
+    public void stop() {
+  	
+    	clocks.stopped();
+    	System.out.println("Game in pause...");
     	
-		@Override
-		public void run() {
-			while(!stop) {
-				try {
-					SwingUtilities.invokeAndWait(new Runnable() {
-						public void run() {
-							timerSquare.setText(" " + Integer.toString(Clock.this.seconds) + "s  left   ");
-						}
-					});	
-				} catch(InvocationTargetException e) {
-					e.printStackTrace();
-				} catch (InterruptedException e1) {
-					e1.printStackTrace();
-				}
-			
-				seconds -= 1;
-			
-				if(seconds== -1 ) {
-					stop=true;
-				/*manderà un segnale all'osservatore per dire LOOSER*/
-				}
-			
-				try {
-					Thread.sleep(1000);
-				} catch(InterruptedException e) {
-					e.printStackTrace();
-				}
+    	SwingUtilities.invokeLater(new Runnable() {
+		
+			@Override
+			public void run() {
+				/*chiamo la classe menu' looser*/
 			}
-		}
+		});
+    	
     }
     
-        
-    public class AgentLimit extends Thread{
+    /***
+     * 
+     * @param ts
+     */
+    public void returnPlay(JLabel ts) { 
+    	clocks = new Clock(ts, clocks.getSeconds()); /*perdo il collegamento al vecchio OK*/
+    	clocks.start();
+    }
+    
+  
+	public class AgentLimit extends Thread{
         
         public void run() {
             try {
@@ -78,7 +66,7 @@ public class GUI {
                 e.printStackTrace();
             }  
 
-            //GUI.this.stop();
+            GUI.this.stop();
         }
     }
     
