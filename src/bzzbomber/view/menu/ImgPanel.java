@@ -5,7 +5,7 @@ import javax.swing.*;
 
 /**
 * this class set the frame background
-* @author battistini ylenia 
+* @author Ylenia Battistini
 */
 
 public class ImgPanel extends JPanel {

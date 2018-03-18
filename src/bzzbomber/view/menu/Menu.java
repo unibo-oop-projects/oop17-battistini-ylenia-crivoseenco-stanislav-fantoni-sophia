@@ -11,7 +11,7 @@ public final class Menu extends JFrame {
 	 * this class implements a welcome menu
 	 * this class extends MenuFactory.
 	 * 
-	 * @author battistini ylenia
+	 * @author Ylenia Battistini
 	 */
 	
 	private static final long serialVersionUID = 127333912;

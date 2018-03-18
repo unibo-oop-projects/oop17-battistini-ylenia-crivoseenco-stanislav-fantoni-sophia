@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 /**
  * Interface of Abstract Factory for the useful element in view part of game.
  * 
- * @author ylenia battistini enrico gnagnarella
+ * @author Ylenia Battistini, Enrico Gnagnarella
  *
  */
 public interface GUIFactory {
