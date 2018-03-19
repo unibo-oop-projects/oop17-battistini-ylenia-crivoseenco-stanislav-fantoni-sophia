@@ -43,10 +43,6 @@ public class Controller implements KeyListener {
     
     public void startGame() {
         new MainMenu();
-        while(!this.view.getStart) {
-            
-        }
-        this.start();
     }
     /**
      * 

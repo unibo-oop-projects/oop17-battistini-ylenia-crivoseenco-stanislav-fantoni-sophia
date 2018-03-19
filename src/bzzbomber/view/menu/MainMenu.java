@@ -83,7 +83,7 @@ public final class MainMenu extends JFrame {
         imagepane.setBackground(Color.lightGray);
 
         start.addActionListener(e-> {
-           this.controller.start();
+           //this.controller.start();
         });
         
         /**
