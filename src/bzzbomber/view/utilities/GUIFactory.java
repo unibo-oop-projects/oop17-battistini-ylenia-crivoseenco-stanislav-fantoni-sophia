@@ -63,4 +63,14 @@ public interface GUIFactory {
      */
     JButton createBackButton();
 
+    /**
+     * 
+     * @param name
+     * @param pathImage
+     * @param width
+     * @param height
+     * @return
+     */
+    JButton createButton( String name,  String pathImage,  int width,  int height);
+
 }

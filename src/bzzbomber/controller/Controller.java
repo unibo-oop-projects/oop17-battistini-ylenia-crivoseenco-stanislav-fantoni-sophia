@@ -7,6 +7,7 @@ import java.awt.event.KeyListener;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.view.View;
+import bzzbomber.view.menu.MainMenu;
 /**
  *
  */
@@ -35,11 +36,18 @@ public class Controller implements KeyListener {
     /**
      * 
      */
-    public void start() {
+    public void start() {       //per noi sarebbe meglio chiamarlo startGame in modo da farlo partire solo alla pressione del bottone start
         this.looper.start();
         this.view.addKeyListener(this);
     }
-
+    
+    public void startGame() {
+        new MainMenu();
+        while(!this.view.getStart) {
+            
+        }
+        this.start();
+    }
     /**
      * 
      */

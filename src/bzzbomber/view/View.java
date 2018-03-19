@@ -31,79 +31,71 @@ public class View extends JFrame {
     private static final long serialVersionUID = 1L;
     private static final int BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY = 2;
 
-    private final LayoutManager layout = new BorderLayout();
-    private final Model model;
-    private final GameField gameField;
-    private final MainMenu menu;
+    private LayoutManager layout = new BorderLayout();
+    private Model model;
+    private GameField gameField;
 
     private Canvas gameFieldCanvas;
     private Canvas gameHUDCanvas;
     private BufferStrategy gameFieldBS;
     private BufferStrategy gameHUDBS;
 
-   /**
-    * Create a View.
-    * 
-    * @param model
-    * @param title
-    * @param width
-    * @param height
-    */
+    /**
+     * Create a View.
+     * 
+     * @param model
+     * @param title
+     * @param width
+     * @param height
+     */
+    public View() {
+
+    }
+
     public View(final Model model, final String title, final int width, final int height) {
-        this.model = model;
-        this.menu = new MainMenu();
+        // this.model = model;
         // this.gameField = new GameFieldImpl(this.model.getCurrentLevel().getRows(),
         // this.model.getCurrentLevel().getCols());
-
-        
-        
-        this.initView(title, width, height);
-        this.initGameField();
+        // this.initView(title, width, height);
+        // this.initGameField();
     }
 
-    private void initView(final String title, final int width, final int height) {
-        // Main window of the game
-        this.setTitle(title);
-        this.setSize(width, height);
-        this.setResizable(false);
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setLocationRelativeTo(null);
-        this.setLayout(this.layout);
-        this.setVisible(true);
-
-        // HUD
-        this.gameHUDCanvas = new Canvas();
-        this.gameHUDCanvas.setPreferredSize(new Dimension(this.getWidth(), View.HUD_HEIGHT));
-        this.gameHUDCanvas.setMinimumSize(new Dimension(this.getWidth(), View.HUD_HEIGHT));
-        this.gameHUDCanvas.setMaximumSize(new Dimension(this.getWidth(), View.HUD_HEIGHT));
-        this.gameHUDCanvas.setBackground(Color.WHITE);
-        // Remove focus from canvas in order to handle key input from JFrame
-        this.gameHUDCanvas.setFocusable(false);
-        this.add(this.gameHUDCanvas, BorderLayout.NORTH);
-        // Buffer strategy to prevent flickering on the screen
-        this.gameHUDBS = this.gameHUDCanvas.getBufferStrategy();
-        if (this.gameHUDBS == null) {
-            this.gameHUDCanvas.createBufferStrategy(BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY);
-            this.gameHUDBS = this.gameHUDCanvas.getBufferStrategy();
-        }
-
-        // Game Field
-        this.gameFieldCanvas = new Canvas();
-        this.gameFieldCanvas.setPreferredSize(new Dimension(this.getWidth(), this.getHeight() - View.HUD_HEIGHT));
-        this.gameFieldCanvas.setMinimumSize(new Dimension(this.getWidth(), this.getHeight() - View.HUD_HEIGHT));
-        this.gameFieldCanvas.setMaximumSize(new Dimension(this.getWidth(), this.getHeight() - View.HUD_HEIGHT));
-        // Remove focus from canvas in order to handle key input from JFrame
-        this.gameFieldCanvas.setFocusable(false);
-        this.add(this.gameFieldCanvas, BorderLayout.CENTER);
-        // Buffer strategy to prevent flickering on the screen
-        this.gameFieldBS = this.gameFieldCanvas.getBufferStrategy();
-        if (this.gameFieldBS == null) {
-            this.gameFieldCanvas.createBufferStrategy(BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY);
-            this.gameFieldBS = this.gameFieldCanvas.getBufferStrategy();
-        }
-
-        this.pack();
-    }
+    /*
+     * private void initView(final String title, final int width, final int height)
+     * { // Main window of the game this.setTitle(title); this.setSize(width,
+     * height); this.setResizable(true);
+     * this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+     * this.setLocationRelativeTo(null); this.setLayout(this.layout);
+     * this.setVisible(true); /* // HUD this.gameHUDCanvas = new Canvas();
+     * this.gameHUDCanvas.setPreferredSize(new Dimension(this.getWidth(),
+     * View.HUD_HEIGHT)); this.gameHUDCanvas.setMinimumSize(new
+     * Dimension(this.getWidth(), View.HUD_HEIGHT));
+     * this.gameHUDCanvas.setMaximumSize(new Dimension(this.getWidth(),
+     * View.HUD_HEIGHT)); this.gameHUDCanvas.setBackground(Color.WHITE); // Remove
+     * focus from canvas in order to handle key input from JFrame
+     * this.gameHUDCanvas.setFocusable(false); this.add(this.gameHUDCanvas,
+     * BorderLayout.NORTH); // Buffer strategy to prevent flickering on the screen
+     * this.gameHUDBS = this.gameHUDCanvas.getBufferStrategy(); if (this.gameHUDBS
+     * == null) {
+     * this.gameHUDCanvas.createBufferStrategy(BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY
+     * ); this.gameHUDBS = this.gameHUDCanvas.getBufferStrategy(); }
+     * 
+     * // Game Field this.gameFieldCanvas = new Canvas();
+     * this.gameFieldCanvas.setPreferredSize(new Dimension(this.getWidth(),
+     * this.getHeight() - View.HUD_HEIGHT)); this.gameFieldCanvas.setMinimumSize(new
+     * Dimension(this.getWidth(), this.getHeight() - View.HUD_HEIGHT));
+     * this.gameFieldCanvas.setMaximumSize(new Dimension(this.getWidth(),
+     * this.getHeight() - View.HUD_HEIGHT)); // Remove focus from canvas in order to
+     * handle key input from JFrame this.gameFieldCanvas.setFocusable(false);
+     * this.add(this.gameFieldCanvas, BorderLayout.CENTER); // Buffer strategy to
+     * prevent flickering on the screen this.gameFieldBS =
+     * this.gameFieldCanvas.getBufferStrategy(); if (this.gameFieldBS == null) {
+     * this.gameFieldCanvas.createBufferStrategy(
+     * BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY); this.gameFieldBS =
+     * this.gameFieldCanvas.getBufferStrategy(); }
+     * 
+     * this.pack(); }
+     */
 
     private void initGameField() {
         final Level level = this.model.getCurrentLevel();
@@ -180,10 +172,10 @@ public class View extends JFrame {
         g.clearRect(0, 0, this.gameHUDCanvas.getWidth(), this.gameHUDCanvas.getHeight());
 
         // Actual drawing procedure
-        g.drawString("Minutes: " + this.model.getTimer().getMinutes() + ", Seconds: "
+        /*g.drawString("Minutes: " + this.model.getTimer().getMinutes() + ", Seconds: "
                 + this.model.getTimer().getSeconds() + ", Health: " + this.model.getBomber().getHealth() + ", Points: "
                 + this.model.getBomber().getPoints() + ", Enemy killed: " + this.model.getBomber().getKilledEnemies(),
-                10, 20);
+                10, 20);*/
 
         // Very important to show and clean resources
         gameHUDBS.show();
