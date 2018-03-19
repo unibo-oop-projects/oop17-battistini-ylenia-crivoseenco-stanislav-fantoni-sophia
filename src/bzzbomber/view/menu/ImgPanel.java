@@ -5,7 +5,7 @@ import javax.swing.*;
 
 /**
 * this class set the frame background
-* @author battistini ylenia 
+* @author Ylenia Battistini
 */
 
 public class ImgPanel extends JPanel {
@@ -15,7 +15,7 @@ public class ImgPanel extends JPanel {
 	private final int drawImageY= 45; 
 	final private Image img1;
 	
-	/*
+	/**
 	 * The constructor set an image on JPanel
 	 * @param urlimage
 	 * 				This param is the image url to upload.
@@ -32,7 +32,7 @@ public class ImgPanel extends JPanel {
 		}catch (InterruptedException e){}
 	}
 	
-	/*
+	/**
 	 * This method paint the component actually and set the image dimension.
 	 * @param g
 	 * 			Represent the component to paint.
