@@ -8,6 +8,7 @@ import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.utilities.FileLoader;
 import bzzbomber.model.utilities.Position;
+import bzzbomber.model.utilities.Timer;
 
 /**
  *
@@ -23,7 +24,7 @@ public class Model {
     private int currentLevel;
     private final BomberMan bomber;
 
-    private final Timer timer;
+    // private final Timer timer;
     private boolean timeExpired;
     private boolean gameWon;
     private boolean gameLost;
@@ -32,7 +33,7 @@ public class Model {
      * 
      */
     public Model() {
-        this.timer = new Timer(3, 0);
+        // this.timer = new Timer(null, currentLevel);
         this.timeExpired = false;
         this.gameWon = false;
         this.gameLost = false;
@@ -52,40 +53,40 @@ public class Model {
 
     }
 
-    /**
-     * 
-     */
-    public void update() {
-        this.levels.get(this.currentLevel).update();
-    }
-
-    /**
-     * 
-     */
-    public void secPassed() {
-        this.timer.subtractSec();
-    }
-
-    /**
-     * @return secs
-     */
-    public int getSeconds() {
-        return this.timer.getSeconds();
-    }
-
-    /**
-     * @return mins
-     */
-    public int getMinutes() {
-        return this.timer.getMinutes();
-    }
-
-    /**
-     * @param value 
-     */
-    public void setTimeExpired(final boolean value) {
-        this.timeExpired = value;
-    }
+    // /**
+    // *
+    // */
+    // public void update() {
+    // this.levels.get(this.currentLevel).update();
+    // }
+    //
+    // /**
+    // *
+    // */
+    // public void secPassed() {
+    // this.timer.subtractSec();
+    // }
+    //
+    // /**
+    // * @return secs
+    // */
+    // public int getSeconds() {
+    // return this.timer.getSeconds();
+    // }
+    //
+    // /**
+    // * @return mins
+    // */
+    // public int getMinutes() {
+    // return this.timer.getMinutes();
+    // }
+    //
+    // /**
+    // * @param value
+    // */
+    // public void setTimeExpired(final boolean value) {
+    // this.timeExpired = value;
+    // }
 
     /**
      * 
@@ -149,7 +150,7 @@ public class Model {
     }
 
     /**
-     * @param gameWon 
+     * @param gameWon
      */
     public void setGameWon(final boolean gameWon) {
         this.gameWon = gameWon;
@@ -163,7 +164,7 @@ public class Model {
     }
 
     /**
-     * @param gameLost 
+     * @param gameLost
      */
     public void setGameLost(final boolean gameLost) {
         this.gameLost = gameLost;
