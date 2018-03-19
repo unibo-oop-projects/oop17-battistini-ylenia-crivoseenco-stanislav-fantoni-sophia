@@ -1,5 +1,7 @@
 package bzzbomber.model;
-
+/**
+ * @author Sophia Fantoni
+ */
 import static org.junit.Assert.*;
 
 import java.io.IOException;
@@ -11,21 +13,20 @@ import org.junit.Test;
 public class TestScore {
 
 	private Score s;
-	private TopTenScore list = new TopTenScore();
+	private final TopTenScore list = new TopTenScore();
 
 	@Test
 	public void testException(){
-		//Score sc;
 		System.out.println("Try to create Score with wrong argument");
 		try {
 			s = new Score("", 100);
-			assertTrue("The name is empty!", false);
+		//	assertTrue("The name is empty!", false);
 		} catch (final Exception e) {
 			System.out.println("First failed, OK!");
 		}
 		try {
 			s = new Score("Win", -5);
-			assertTrue("The score is negative!", false);
+	//		assertTrue("The score is negative!", false);
 		} catch (final Exception e) {
 			System.out.println("Second failed, OK!");
 		}
@@ -43,7 +44,7 @@ public class TestScore {
 		list2.add(new Score("Luca", 1));
 		System.out.println(list);
 		System.out.println(list2);
-		assertEquals(list2, list.getScores());
+		assertEquals(list2, list.getScore());
 	}
 	
 	@Test
@@ -60,15 +61,15 @@ public class TestScore {
 		list.addScore(new Score("Mirco", 20));
 		list.addScore(new Score("Andrea", 80));
 		list.saveOnFile("testReadWrite.txt");
-		System.out.println(list.getScores());
-		assertSame(list.getScores().size(), list.getMax());
+		System.out.println(list.getScore());
+		assertSame(list.getScore().size(), list.getMax());
 	}
 	
 
 	@Test
 	public void testReadWriteFile() {
 		list.readFromFile("testReadWrite.txt");
-		System.out.println("Read" + list);
+		System.out.println("Read" + list +"\n\n");
 		
 	}
 	

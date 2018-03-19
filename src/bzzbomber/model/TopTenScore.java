@@ -1,5 +1,7 @@
 package bzzbomber.model;
-
+/**
+ * @author Sophia Fantoni
+ */
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -28,7 +30,7 @@ public class TopTenScore implements TopTenScoreInterface {
 	}
 
 	@Override
-	public List<Score> getScores() {
+	public List<Score> getScore() {
 		setBestScore();
 		return list;
 	}
@@ -50,8 +52,9 @@ public class TopTenScore implements TopTenScoreInterface {
 		return list.isEmpty();
 	}
 	
+	
 	public String toString() {
-		return "\n" + this.list.toString();
+		return "\n" + list.get(0).getName() + list.get(0).getPoint();
 	}
 	
 	protected int getMax() {
