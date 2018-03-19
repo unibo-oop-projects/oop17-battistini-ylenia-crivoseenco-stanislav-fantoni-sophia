@@ -1,6 +1,8 @@
 
 package bzzbomber.game;
 
+import java.awt.Toolkit;
+
 import bzzbomber.controller.Controller;
 import bzzbomber.model.Model;
 import bzzbomber.view.View;
@@ -10,9 +12,9 @@ import bzzbomber.view.View;
  */
 public class Game {
 
-    private static final String GAME_TITLE = "BzzBomberman";
-    private static final int WINDOW_WIDTH = 1024;
-    private static final int WINDOW_HEIGHT = 640;
+    private static final String GAME_TITLE = "BzzBomber";
+    public static final int WINDOW_WIDTH = (int) (Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.7);
+    public static final int WINDOW_HEIGHT = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.7);
 
     private final Controller controller;
 

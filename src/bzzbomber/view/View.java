@@ -18,6 +18,7 @@ import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionIntImpl;
+import bzzbomber.view.menu.MainMenu;
 
 /**
  *
@@ -28,34 +29,35 @@ public class View extends JFrame {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final int HUD_HEIGHT = 100;
     private static final int BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY = 2;
 
     private final LayoutManager layout = new BorderLayout();
+    private final Model model;
+    private final GameField gameField;
+    private final MainMenu menu;
 
     private Canvas gameFieldCanvas;
     private Canvas gameHUDCanvas;
     private BufferStrategy gameFieldBS;
     private BufferStrategy gameHUDBS;
 
-    private final Model model;
-    private final GameField gameField;
+   /**
+    * Create a View.
+    * 
+    * @param model
+    * @param title
+    * @param width
+    * @param height
+    */
+    public View(final Model model, final String title, final int width, final int height) {
+        this.model = model;
+        this.menu = new MainMenu();
+        // this.gameField = new GameFieldImpl(this.model.getCurrentLevel().getRows(),
+        // this.model.getCurrentLevel().getCols());
 
-    /**
-     * @param m  model
-     * @param title 
-     * @param w 
-     * @param h 
-     */
-    public View(final Model m, final String title, final int w, final int h) {
-        this.model = m;
-
-        this.gameField = new GameFieldImpl(
-            this.model.getCurrentLevel().getRows(),
-            this.model.getCurrentLevel().getCols()
-        );
-
-        this.initView(title, w, h);
+        
+        
+        this.initView(title, width, height);
         this.initGameField();
     }
 
@@ -109,11 +111,11 @@ public class View extends JFrame {
         for (int y = 0; y < level.getRows(); y++) {
             for (int x = 0; x < level.getCols(); x++) {
 
-                final int tileToDecode = map[y][x]; 
+                final int tileToDecode = map[y][x];
                 TileImg tileToInsert = null;
                 for (final TileImg tmpTile : TileImg.values()) {
                     if (tmpTile.getVal().getFirst() == tileToDecode) {
-                        tileToInsert = tmpTile; 
+                        tileToInsert = tmpTile;
                     }
                 }
 
@@ -163,11 +165,7 @@ public class View extends JFrame {
         g.clearRect(0, 0, this.gameFieldCanvas.getWidth(), this.gameFieldCanvas.getHeight());
 
         // Actual drawing procedure
-        g.drawString(
-                        "YOU LOOSE!",
-                        400,
-                        300
-                    );
+        g.drawString("YOU LOOSE!", 400, 300);
 
         // Very important to show and clean resources
         gameFieldBS.show();
@@ -182,20 +180,10 @@ public class View extends JFrame {
         g.clearRect(0, 0, this.gameHUDCanvas.getWidth(), this.gameHUDCanvas.getHeight());
 
         // Actual drawing procedure
-        g.drawString(
-                        "Minutes: "
-                        + this.model.getTimer().getMinutes()
-                        + ", Seconds: "
-                        + this.model.getTimer().getSeconds()
-                        + ", Health: "
-                        + this.model.getBomber().getHealth()
-                        + ", Points: "
-                        + this.model.getBomber().getPoints()
-                        + ", Enemy killed: "
-                        + this.model.getBomber().getKilledEnemies(),
-                        10,
-                        20
-                    );
+        g.drawString("Minutes: " + this.model.getTimer().getMinutes() + ", Seconds: "
+                + this.model.getTimer().getSeconds() + ", Health: " + this.model.getBomber().getHealth() + ", Points: "
+                + this.model.getBomber().getPoints() + ", Enemy killed: " + this.model.getBomber().getKilledEnemies(),
+                10, 20);
 
         // Very important to show and clean resources
         gameHUDBS.show();
@@ -224,14 +212,8 @@ public class View extends JFrame {
             for (int x = 0; x < this.gameField.getColumns(); x++) {
                 final Tile tile = this.gameField.getMap()[y][x];
                 final Position<Number> position = new PositionIntImpl(x * Tile.WIDTH, y * Tile.HEIGHT);
-                g.drawImage(
-                        tile.getImage(),
-                        position.getX().intValue(),
-                        position.getY().intValue(),
-                        Tile.WIDTH,
-                        Tile.HEIGHT,
-                        null
-                );
+                g.drawImage(tile.getImage(), position.getX().intValue(), position.getY().intValue(), Tile.WIDTH,
+                        Tile.HEIGHT, null);
             }
         }
     }
@@ -239,43 +221,25 @@ public class View extends JFrame {
     private void drawEntities(final Graphics g) {
         final List<Entity> entities = this.model.getEntities();
         entities.stream().forEach((e) -> {
-            g.drawImage(
-                    e.getTile().getImage(),
-                    (int) e.getPosition().getX().floatValue(),
-                    (int) e.getPosition().getY().floatValue(),
-                    e.getWidth(),
-                    e.getHeight(),
-                    null
-                    );
+            g.drawImage(e.getTile().getImage(), (int) e.getPosition().getX().floatValue(),
+                    (int) e.getPosition().getY().floatValue(), e.getWidth(), e.getHeight(), null);
 
             // Temporary for collision purposes
             g.setColor(Color.RED);
-            g.fillRect(
-                    (int) e.getPosition().getX().floatValue() + e.getHitBox().x,
-                    (int) e.getPosition().getY().floatValue() + e.getHitBox().y,
-                    e.getHitBox().width,
-                    e.getHitBox().height
-                    );
+            g.fillRect((int) e.getPosition().getX().floatValue() + e.getHitBox().x,
+                    (int) e.getPosition().getY().floatValue() + e.getHitBox().y, e.getHitBox().width,
+                    e.getHitBox().height);
         });
     }
 
     private void drawHero(final Graphics g) {
         final BomberMan bomber = this.model.getBomber();
-        g.drawImage(
-                bomber.getTile().getImage(), 
-                (int) bomber.getPosition().getX().floatValue(),
-                (int) bomber.getPosition().getY().floatValue(),
-                bomber.getWidth(),
-                bomber.getHeight(),
-                null
-        );
+        g.drawImage(bomber.getTile().getImage(), (int) bomber.getPosition().getX().floatValue(),
+                (int) bomber.getPosition().getY().floatValue(), bomber.getWidth(), bomber.getHeight(), null);
         // Temporary for collision purposes
         g.setColor(Color.RED);
-        g.fillRect(
-                (int) bomber.getPosition().getX().floatValue() + bomber.getHitBox().x,
-                (int) bomber.getPosition().getY().floatValue() + bomber.getHitBox().y,
-                bomber.getHitBox().width,
-                bomber.getHitBox().height
-        );
+        g.fillRect((int) bomber.getPosition().getX().floatValue() + bomber.getHitBox().x,
+                (int) bomber.getPosition().getY().floatValue() + bomber.getHitBox().y, bomber.getHitBox().width,
+                bomber.getHitBox().height);
     }
 }
