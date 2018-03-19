@@ -19,7 +19,7 @@ import javax.swing.SwingConstants;
  * the GUI and to facilitate their change.
  * 
  * 
- * @author battistini ylenia
+ * @author Battistini Ylenia
  * 
  */
 
