@@ -26,25 +26,26 @@ public final class MainMenu extends JFrame {
     private static final int RIGHTPANE = 230;
    
     private final Color color = Color.lightGray;
+    private JFrame frame = new JFrame();
 
     public MainMenu() {
 
+    	super ();
         final MenuFactory menufactory = new MenuFactory();
         /**
          * Using a MenuFactory method create a new basic frame.
          */
-        JFrame frame = new JFrame();
-        frame = menufactory.createBasicFrame();
+        this.frame = menufactory.createBasicFrame();
         this.setLayout(new BorderLayout());
 
         /**
          * Create a button with MenuFactory method and set our property.
          */
-        JButton start = menufactory.createButton("START GAME", "res/Images/startfinal.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);       
-        JButton besttenranking = menufactory.createButton("BEST SCORES", "res/Images/stella.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
-        JButton preferences = menufactory.createButton("PREFERENCES", "res/Images/preferencesfinal.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
-        JButton selectavatar = menufactory.createButton("SELECT AVATAR", "res/Images/avatar.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);    
-        JButton information = menufactory.createButton("INFORMATIONS","res/Images/infofinal.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
+       final JButton start = menufactory.createButton("START GAME", "res/Images/Start.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);       
+       final JButton besttenranking = menufactory.createButton("BEST SCORES", "res/Images/Stella.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
+       final JButton preferences = menufactory.createButton("PREFERENCES", "res/Images/Preferences.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
+       final JButton selectavatar = menufactory.createButton("SELECT AVATAR", "res/Images/Avatar.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);    
+       final JButton information = menufactory.createButton("INFORMATIONS","res/Images/Info.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
 
         /**
          * Create a new JPanel and set panel's background. Add to Panel all create
@@ -86,15 +87,34 @@ public final class MainMenu extends JFrame {
            //this.controller.start();
         });
         
+        
+        besttenranking.addActionListener(e-> {
+            //this.controller.statistic();
+         });
+        
+        preferences.addActionListener(e-> {
+            //this.controller.start();
+         });
+        
+        selectavatar.addActionListener(e-> {
+            //this.controller.selectavatar();
+         });
+        
+        
+        information.addActionListener(e-> {
+            //this.controller.information();
+         });
+        
+        
         /**
          * Add to frame all components created. Also set frame's property.
          */
-        frame.getContentPane().add(panel, BorderLayout.NORTH);
-        frame.getContentPane().add(pane, BorderLayout.WEST);
-        frame.getContentPane().add(imagepane, BorderLayout.CENTER);
-        frame.pack();
+        this.frame.getContentPane().add(panel, BorderLayout.NORTH);
+        this.frame.getContentPane().add(pane, BorderLayout.WEST);
+        this.frame.getContentPane().add(imagepane, BorderLayout.CENTER);
+        this.frame.pack();
 
-        frame.setVisible(true);
+        this.frame.setVisible(true);
 
     }
 

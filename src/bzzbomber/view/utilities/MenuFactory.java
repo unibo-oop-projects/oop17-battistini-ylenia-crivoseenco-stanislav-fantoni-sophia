@@ -29,7 +29,6 @@ import bzzbomber.game.Game;
 public class MenuFactory implements GUIFactory {
 
     private static final String NAMEIMAGE = "res/Images/bomba.png";
-    private static final Color COLOR_BACKGROUND = Color.lightGray;
     private static final Color COLOR_FOREGROUND = Color.BLUE;
     private static final Color COLOR_BUTTON = Color.WHITE;
 
@@ -39,10 +38,12 @@ public class MenuFactory implements GUIFactory {
     public final JFrame createBasicFrame() {
         final JFrame frame = new JFrame(Game.GAME_TITLE);
         frame.setSize(new Dimension(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT));
+        frame.setLocationRelativeTo(null);
         // Gestione posizione iniziale gioco
-        frame.setLocation((Toolkit.getDefaultToolkit().getScreenSize().width / 4) - (Game.WINDOW_WIDTH / 2),
-                (Toolkit.getDefaultToolkit().getScreenSize().height / 4) - (Game.WINDOW_HEIGHT / 2));
-        frame.setResizable(true);
+        /*Dimension screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
+        frame.setLocation ( ( screenSize.width / (int)1.5) - (Game.WINDOW_WIDTH / (int)1.5 ), (
+        screenSize.height /2 ) - (Game.WINDOW_HEIGHT / 2 ) );*/
+        frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final ImageIcon icona = new ImageIcon(NAMEIMAGE);
         frame.setIconImage(icona.getImage());
