@@ -109,11 +109,11 @@ public class Model {
 
     /**
      * @return timer
-     */
+     *//*
     public Timer getTimer() {
         return timer;
     }
-
+*/
     /**
      * @return game map
      */
