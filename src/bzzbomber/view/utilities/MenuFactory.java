@@ -8,6 +8,9 @@ import java.awt.GridBagLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -16,6 +19,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 import bzzbomber.game.Game;
+
 
 /**
  * This class uses an Abstract Factory pattern to define some common aspects of
@@ -31,6 +35,7 @@ public class MenuFactory implements GUIFactory {
     private static final String NAMEIMAGE = "res/Images/bomba.png";
     private static final Color COLOR_FOREGROUND = Color.BLUE;
     private static final Color COLOR_BUTTON = Color.WHITE;
+  
 
     private static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, 30);
 
@@ -95,4 +100,5 @@ public class MenuFactory implements GUIFactory {
     public final JButton createBackButton() {
         return new JButton("Back to menu");
     }
+     
 }

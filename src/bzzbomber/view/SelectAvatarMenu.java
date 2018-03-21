@@ -8,6 +8,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import bzzbomber.game.Game;
 import bzzbomber.model.CollectionAvatar;
 import bzzbomber.view.utilities.MenuFactory;
 
@@ -45,8 +46,9 @@ public class SelectAvatarMenu extends JFrame {
      *                  The height of the game'frame.
      */
   /// TODO: capire se come vanno gestite le dimensioni
-    public SelectAvatarMenu(final int widthet, final int heightet) {
-        this.setSize(widthet, heightet);
+    public SelectAvatarMenu() {
+    	this.setSize(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT);
+        //this.setSize(widthet, heightet);
         this.setResizable(false);
 
         JPanel panelLeftRow = new JPanel(new BorderLayout());
@@ -103,7 +105,8 @@ public class SelectAvatarMenu extends JFrame {
 
     }
 
-    private void updateGraphic() {
+
+	private void updateGraphic() {
         this.buttonAvatar.setIcon(this.menu.getActualIcon());
         this.buttonAvatar.setBorderPainted(false);
         this.buttonAvatar.setOpaque(true);

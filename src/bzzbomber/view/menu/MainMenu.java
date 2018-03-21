@@ -2,9 +2,14 @@ package bzzbomber.view.menu;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.view.utilities.MenuFactory;
+import bzzbomber.view.utilities.MenuObserver;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.*;
+import javax.xml.stream.events.StartDocument;
 
 
 public final class MainMenu extends JFrame {
@@ -25,6 +30,8 @@ public final class MainMenu extends JFrame {
   private static final int LEFT = 30;
   private static final int BOTTOM = 5;
   private static final int RIGHTPANE = 230;
+  
+  private MenuObserver observer;
    
   private final Color color = Color.lightGray;
   private JFrame frame = new JFrame();
@@ -48,15 +55,65 @@ public final class MainMenu extends JFrame {
     * Create a button with MenuFactory method and set our property.
     */
     final JButton start = menufactory.createButton("START GAME", "res/Images/Start.png",
-        WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);       
+        WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
+    start.addActionListener(new ActionListener () {
+
+		@Override
+		public void actionPerformed(ActionEvent arg0) {
+			observer.start();
+			
+		}
+    	
+    });
+    
     final JButton besttenranking = menufactory.createButton("BEST SCORES", "res/Images/Stella.png",
         WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
+    
+    start.addActionListener(new ActionListener () {
+
+		@Override
+		public void actionPerformed(ActionEvent arg0) {
+			observer.bestScores();
+			
+		}
+    	
+    });
     final JButton preferences = menufactory.createButton("PREFERENCES",
         "res/Images/Preferences.png",WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
+    
+    start.addActionListener(new ActionListener () {
+
+		@Override
+		public void actionPerformed(ActionEvent arg0) {
+			observer.preferences();
+			
+		}
+    	
+    });
     final JButton selectavatar = menufactory.createButton("SELECT AVATAR", "res/Images/Avatar.png",
-        WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);    
+        WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);  
+    
+    start.addActionListener(new ActionListener () {
+
+		@Override
+		public void actionPerformed(ActionEvent arg0) {
+			observer.selectAvatar();
+			
+		}
+    	
+    });
     final JButton information = menufactory.createButton("INFORMATIONS","res/Images/Info.png",
         WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
+    
+    start.addActionListener(new ActionListener () {
+
+		@Override
+		public void actionPerformed(ActionEvent arg0) {
+			observer.informations();
+			
+		}
+    	
+    });
 
     /**
     * Create a new JPanel and set panel's background. 
@@ -96,29 +153,6 @@ public final class MainMenu extends JFrame {
 
     final ImgPanel imagepane = new ImgPanel("res/Images/Bomberman.png");
     imagepane.setBackground(Color.lightGray);
-
-    start.addActionListener(e -> {
-     //this.controller.start();
-    });
-        
-        
-    besttenranking.addActionListener(e -> {
-            //this.controller.statistic();
-    });
-        
-    preferences.addActionListener(e -> {
-            //this.controller.start();
-    });
-        
-    selectavatar.addActionListener(e -> {
-            //this.controller.selectavatar();
-    });
-        
-        
-    information.addActionListener(e -> {
-            //this.controller.information();
-    });
-        
         
     /**
     * Add to frame all components created. Also set frame's property.
