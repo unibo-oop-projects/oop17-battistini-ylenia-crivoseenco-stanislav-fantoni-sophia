@@ -42,6 +42,7 @@ public class Controller implements KeyListener {
     }
     
     public void startGame() {
+       //qui è dove si istanzia la classe menu, ma poi non sappiamo dove cambiarlo
         new MainMenu();
     }
     /**
