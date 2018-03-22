@@ -1,7 +1,7 @@
 /**
- * @author Sophia Fantoni
+ *@author Sophia Fantoni
  */
-package bzzbomber.view;
+package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -22,32 +22,31 @@ import javax.swing.border.TitledBorder;
 import bzzbomber.model.Score;
 import bzzbomber.model.TopTenScore;
 import bzzbomber.model.TopTenScoreInterface;
+import bzzbomber.view.StatisticsLine;
+import bzzbomber.view.TableStatistics;
+import bzzbomber.view.utilities.MenuFactory;
 
-public class StatisticMenu extends JFrame {
+public class StatisticMenu implements Menu {
 
     /**
      * 
      */
     private static final long serialVersionUID = -7121137179315469193L;
-    private static final double WIDTH = 0.4;
-    private static final double HEIGHT = 0.35;
-    private static final int NUM_COLUMN = 3;
 
-    private final Dimension sizeScreen = Toolkit.getDefaultToolkit().getScreenSize();
-    private final Optional<JFrame> frame; /* FORSE NON OPTIONAL */
+    private static final int NUM_COLUMN = 3; /* NON SERVE ??? */
+
+    private final MenuFactory menu;
+    private final JFrame frame; /* ABBIAMO ESCLUSO OPTIONAL */
     private final TopTenScoreInterface topScore = new TopTenScore();
 
     public StatisticMenu() {
 
+        menu = new MenuFactory();
+        frame = menu.createBasicFrame();
         List<Score> bestScores = new ArrayList<>();
         topScore.readFromFile("testReadWrite.txt"); /* DOVRA' ESSERE saveScore.txt */
         System.out.println(topScore.getScore());
         bestScores = topScore.getScore();
-
-        frame = Optional.of(new JFrame("The best top ten score"));
-        this.frame.get().setSize((int) (this.sizeScreen.getWidth() * WIDTH),
-                (int) (this.sizeScreen.getHeight() * HEIGHT));
-        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         /* creo il pannello per mettere la tabella */
         final JPanel panelTTS = new JPanel(new GridLayout(1, StatisticMenu.NUM_COLUMN));
@@ -88,25 +87,24 @@ public class StatisticMenu extends JFrame {
             System.exit(0);
         });
 
-        this.frame.get().add(panelTTS);
-        this.frame.get().add(panelButtons, BorderLayout.SOUTH);
-        this.frame.get().getContentPane().add(panelTTS, BorderLayout.CENTER);
-        this.frame.get().setResizable(true);
-        this.frame.get().setLocationRelativeTo(null);
-        this.frame.get()
-                .setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE); /* così chiude solo finestra, non il gioco */
-        this.frame.get().setVisible(true);
+        this.frame.add(panelTTS);
+        this.frame.add(panelButtons, BorderLayout.SOUTH);
+        this.frame.getContentPane().add(panelTTS, BorderLayout.CENTER);
+        this.frame.setResizable(true);
+        this.frame.setLocationRelativeTo(null);
+        // this.frame.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE); /* così
+        // chiude solo finestra, non il gioco */ this.frame.get().setVisible(true);
+        /* valuto! */
     }
 
     /**
      * è meglio perchè così non sei obbligato a rendere visibile.
      */
-    /*
-     * public void showStatisticMenu() { if (this.frame.isPresent()) {
-     * this.frame.get().setVisible(true); } }
-     */
 
-    public static void main(String[] args) {
-        new StatisticMenu();
+    public void show() {
+
+        this.frame.setVisible(true);
+
     }
+
 }

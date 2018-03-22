@@ -6,7 +6,7 @@ import javax.swing.*;
 import bzzbomber.controller.Controller;
 import bzzbomber.view.utilities.MenuFactory;
 
-public final class MainMenu extends JFrame {
+public final class MainMenu implements Menu{
 
     /**
      * this class implements a welcome menu this class extends MenuFactory.
@@ -26,16 +26,19 @@ public final class MainMenu extends JFrame {
     private static final int RIGHTPANE = 230;
    
     private final Color color = Color.lightGray;
+    private MenuManager manager;
+    private final JFrame frame;
 
-    public MainMenu() {
+    public MainMenu(final MenuManager m) {
 
+        this.manager = m;
         final MenuFactory menufactory = new MenuFactory();
+        
         /**
          * Using a MenuFactory method create a new basic frame.
          */
-        JFrame frame = new JFrame();
-        frame = menufactory.createBasicFrame();
-        this.setLayout(new BorderLayout());
+        this.frame = menufactory.createBasicFrame();
+        frame.setLayout(new BorderLayout());
 
         /**
          * Create a button with MenuFactory method and set our property.
@@ -43,7 +46,6 @@ public final class MainMenu extends JFrame {
         JButton start = menufactory.createButton("START GAME", "res/Images/startfinal.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);       
         JButton besttenranking = menufactory.createButton("BEST SCORES", "res/Images/stella.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
         JButton preferences = menufactory.createButton("PREFERENCES", "res/Images/preferencesfinal.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
-        JButton selectavatar = menufactory.createButton("SELECT AVATAR", "res/Images/avatar.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);    
         JButton information = menufactory.createButton("INFORMATIONS","res/Images/infofinal.png", WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
 
         /**
@@ -61,8 +63,6 @@ public final class MainMenu extends JFrame {
         pannello.add(besttenranking, constant);
         constant.gridy++;
         pannello.add(preferences, constant);
-        constant.gridy++;
-        pannello.add(selectavatar, constant);
         constant.gridy++;
         pannello.add(information, constant);
 
@@ -83,11 +83,16 @@ public final class MainMenu extends JFrame {
         imagepane.setBackground(Color.lightGray);
 
         start.addActionListener(e-> {
-           //this.controller.start();
-            System.out.println("Hello");
-            
+            this.manager.showAvatarMenu();
         });
         
+        besttenranking.addActionListener( e -> {
+            this.manager.showStatisticMenu();
+        });
+        
+        information.addActionListener(e -> {
+            this.manager.showInformationMenu();
+        });
         /**
          * Add to frame all components created. Also set frame's property.
          */
@@ -96,8 +101,11 @@ public final class MainMenu extends JFrame {
         frame.getContentPane().add(imagepane, BorderLayout.CENTER);
         frame.pack();
 
-        frame.setVisible(true);
-
     }
 
+    @Override
+    public void show() {
+        frame.setVisible(true);
+        System.out.println("Show MainMenu..."); 
+    }
 }
