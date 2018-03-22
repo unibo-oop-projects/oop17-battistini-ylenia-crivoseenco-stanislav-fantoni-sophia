@@ -84,6 +84,8 @@ public final class MainMenu extends JFrame {
 
         start.addActionListener(e-> {
            //this.controller.start();
+            System.out.println("Hello");
+            
         });
         
         /**
