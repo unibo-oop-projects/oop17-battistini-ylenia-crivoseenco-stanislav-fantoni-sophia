@@ -29,11 +29,11 @@ import bzzbomber.game.Game;
 public class MenuFactory implements GUIFactory {
 
     private static final String NAMEIMAGE = "res/Images/bomba.png";
-    private static final Color COLOR_BACKGROUND = Color.lightGray;
-    private static final Color COLOR_FOREGROUND = Color.BLUE;
-    private static final Color COLOR_BUTTON = Color.WHITE;
+    public static final Color COLOR_BACKGROUND = Color.lightGray;
+    public static final Color COLOR_FOREGROUND = Color.BLUE;
+    public static final Color COLOR_BUTTON = Color.WHITE;
 
-    private static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, 30);
+    public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, 30);
 
     @Override
     public final JFrame createBasicFrame() {
@@ -43,14 +43,15 @@ public class MenuFactory implements GUIFactory {
         frame.setLocation((Toolkit.getDefaultToolkit().getScreenSize().width / 4) - (Game.WINDOW_WIDTH / 2),
                 (Toolkit.getDefaultToolkit().getScreenSize().height / 4) - (Game.WINDOW_HEIGHT / 2));
         frame.setResizable(true);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         final ImageIcon icona = new ImageIcon(NAMEIMAGE);
         frame.setIconImage(icona.getImage());
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         return frame;
     }
 
     @Override
-    public JButton createButton(final String name, final String pathImage, final int width, final int height) {
+    public final JButton createButton(final String name, final String pathImage, final int width, final int height) {
         JButton generic = new JButton();
         generic = this.createImageButton(pathImage, width, height);
         generic.setText(name);
