@@ -23,8 +23,7 @@ import javax.swing.SwingUtilities;
 import com.sun.org.apache.xerces.internal.util.SynchronizedSymbolTable;
 import com.sun.xml.internal.fastinfoset.algorithm.HexadecimalEncodingAlgorithm;
 
-import bzzbomber.model.utilities.Timer;
-import bzzbomber.model.utilities.Timer.Clock;
+import bzzbomber.model.Timer;
 import bzzbomber.view.Menu;
 import bzzbomber.view.PauseMenu;
 
@@ -54,7 +53,7 @@ public class CreateHud extends JPanel {
     private final JButton pause = new JButton();
 
     private final JLabel timeSquare = new JLabel();
-    private final Timer clock = new Timer(timeSquare, CreateHud.NUM_SEC_INIT);
+    private final Timer clock = new Timer(CreateHud.NUM_SEC_INIT);
 
     private final ImageIcon monsterIcon = new ImageIcon("res/hud/insect-icon.png");
     private final JLabel monsterSquare = new JLabel(
@@ -74,10 +73,10 @@ public class CreateHud extends JPanel {
 
         pause.setIcon(pauseIcon);
         pause.addActionListener(e -> {
-            clock.stop();
+           // clock.stop();
             play.setEnabled(true);
             pause.setEnabled(false);
-            // new PauseMenu(f);
+             new PauseMenu(f);
             new Menu(f, "Pause Menu");
             // JOptionPane.showMessageDialog(f, "Your game is in pause, click the button to
             // return play");
@@ -86,7 +85,7 @@ public class CreateHud extends JPanel {
         play.setIcon(playIcon);
         play.setEnabled(false);
         play.addActionListener(e -> {
-            clock.returnPlay(timeSquare);
+            //clock.returnPlay(timeSquare);
             pause.setEnabled(true);
             play.setEnabled(false);
         });
@@ -136,6 +135,7 @@ public class CreateHud extends JPanel {
     public class HudManage extends Thread {
 
         private boolean stop;
+        private int seconds;
 
         public HudManage() {
             this.stop = false;
@@ -147,7 +147,7 @@ public class CreateHud extends JPanel {
                 try {
                     SwingUtilities.invokeAndWait(new Runnable() {
                         public void run() {
-                            CreateHud.this.timeSquare.setText(" " + Integer.toString(Clock.this.seconds) + "s  left   ");
+                            CreateHud.this.timeSquare.setText(" " + Integer.toString(seconds) + "s  left   ");
                         }
                     });
                 } catch (InvocationTargetException e) {
@@ -180,7 +180,7 @@ public class CreateHud extends JPanel {
          * 
          */
         public void rePlay() {
-            setSeconds(getSeconds());
+            //setSeconds(seconds);
             this.stop = false;
         }
     }
