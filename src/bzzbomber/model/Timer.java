@@ -1,8 +1,12 @@
 package bzzbomber.model;
 
-//SOPHIA DA RIGUARDAREEE!
 
 
+/**
+ * 
+ * @author Sophia Fantoni
+ *
+ */
 public class Timer {
 
     private int seconds;

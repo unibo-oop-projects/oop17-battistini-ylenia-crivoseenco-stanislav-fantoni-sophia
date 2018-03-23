@@ -28,39 +28,31 @@ import bzzbomber.view.utilities.MenuFactory;
 
 public class StatisticMenu implements Menu {
 
-    /**
-     * 
-     */
-    private static final long serialVersionUID = -7121137179315469193L;
-
-    private static final int NUM_COLUMN = 3; /* NON SERVE ??? */
-
-    private final MenuFactory menu;
+    private final MenuFactory menuFactory;
     private final JFrame frame; /* ABBIAMO ESCLUSO OPTIONAL */
     private final TopTenScoreInterface topScore = new TopTenScore();
 
     public StatisticMenu() {
 
-        menu = new MenuFactory();
-        frame = menu.createBasicFrame();
+        menuFactory = new MenuFactory();
+        frame = menuFactory.createBasicFrame();
         List<Score> bestScores = new ArrayList<>();
         topScore.readFromFile("testReadWrite.txt"); /* DOVRA' ESSERE saveScore.txt */
-        System.out.println(topScore.getScore());
+        System.out.println(topScore.getScore()); /*da togliere*/
         bestScores = topScore.getScore();
 
         /* creo il pannello per mettere la tabella */
-        final JPanel panelTTS = new JPanel(new GridLayout(1, StatisticMenu.NUM_COLUMN));
+        final JPanel panelTTS = new JPanel(new GridLayout(1, TableStatistics.NUM_COLUMN)); /*MEGLIO METTERLO COME CAMPO ??*/
         panelTTS.setBorder(new TitledBorder("Top Ten Player"));
 
         /* tabella con 3 colonne A B C */
-
         final List<StatisticsLine> list = new ArrayList<>();
         int i = 1;
         for (final Score s : bestScores) {
             list.add(new StatisticsLine(i, new Score(s)));
             i++;
         }
-        System.out.println(list);
+        System.out.println(list); //Evito
         final JTable table = new JTable(new TableStatistics(list));
         final JScrollPane scroll = new JScrollPane(table);
         panelTTS.add(scroll);
@@ -69,32 +61,27 @@ public class StatisticMenu implements Menu {
         final JPanel panelButtons = new JPanel();
         /* creo i bottoni */
         /* inutile ? */
-        final JButton readFF = new JButton("READ FROM FILE");
-        final JButton returnMenu = new JButton("Return MENU'");
-        final JButton exit = new JButton("Exit");
-        panelButtons.add(readFF, BorderLayout.CENTER);
+       // final JButton readFF = this.menuFactory.createButton("Read ", "res/Menu", 100, 80);
+        final JButton returnMenu = this.menuFactory.createBackButton();
+        final JButton exit = this.menuFactory.createButton("Exit", "res/exit.png", 80, 60);
+       // panelButtons.add(readFF, BorderLayout.CENTER);
         panelButtons.add(returnMenu, BorderLayout.CENTER);
         panelButtons.add(exit, BorderLayout.CENTER);
 
-        readFF.addActionListener(e -> {
+     /*   readFF.addActionListener(e -> {
             topScore.readFromFile("testReadWrite.txt");
-        });
+        });*/
         returnMenu.addActionListener(e -> {
-            // VEDIAMO... this.frame.get();
+        	//// SE POSSIBILE DA METTERE IN GUI FACTORY TANTO è = PER TUTTI!!
+        	this.frame.setVisible(false);
         });
         exit.addActionListener(e -> {
             System.out.println("Bye bye!");
             System.exit(0);
         });
 
-        this.frame.add(panelTTS);
         this.frame.add(panelButtons, BorderLayout.SOUTH);
-        this.frame.getContentPane().add(panelTTS, BorderLayout.CENTER);
-        this.frame.setResizable(true);
-        this.frame.setLocationRelativeTo(null);
-        // this.frame.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE); /* così
-        // chiude solo finestra, non il gioco */ this.frame.get().setVisible(true);
-        /* valuto! */
+        this.frame.add(panelTTS, BorderLayout.CENTER);
     }
 
     /**
@@ -102,7 +89,6 @@ public class StatisticMenu implements Menu {
      */
 
     public void show() {
-
         this.frame.setVisible(true);
 
     }

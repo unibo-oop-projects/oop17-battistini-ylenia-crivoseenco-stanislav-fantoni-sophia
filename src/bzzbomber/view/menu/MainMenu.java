@@ -115,7 +115,9 @@ public final class MainMenu implements Menu {
         this.frame.getContentPane().add(panel, BorderLayout.NORTH);
         this.frame.getContentPane().add(pane, BorderLayout.WEST);
         this.frame.getContentPane().add(imagepane, BorderLayout.CENTER);
-        this.frame.pack();
+            
+        //pack lo toglierei
+       // this.frame.pack();
 
     }
 
