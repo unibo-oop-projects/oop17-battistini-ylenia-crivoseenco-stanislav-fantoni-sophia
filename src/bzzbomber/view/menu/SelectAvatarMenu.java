@@ -96,7 +96,6 @@ public class SelectAvatarMenu implements Menu {
         });
 
         this.buttonAvatar.addActionListener(e -> {
-        	this.frame.setVisible(false);
             this.controller.start();
         });
 

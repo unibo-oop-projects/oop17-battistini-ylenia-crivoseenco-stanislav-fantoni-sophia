@@ -43,7 +43,7 @@ public class MenuFactoryImpl implements MenuFactory {
         final JFrame frame = new JFrame(Game.GAME_TITLE);
         frame.setSize(new Dimension(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT));
         frame.setResizable(true);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         final ImageIcon icona = new ImageIcon(NAMEIMAGE);
         frame.setIconImage(icona.getImage());
         frame.setLocationRelativeTo(null);

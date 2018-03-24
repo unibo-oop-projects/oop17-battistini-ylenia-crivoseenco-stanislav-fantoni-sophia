@@ -1,23 +1,19 @@
 package bzzbomber.view.menu;
 
 import bzzbomber.controller.Controller;
-import bzzbomber.view.GameView;
-import bzzbomber.view.hud.CreateHud;
 
 /**
  * Implementations of the Menu Manager. This class has the reference of all the
  * menus except for the stats menu that is created every time new to prevent
  * bugs.
  */
-public final class ViewManagerImpl implements ViewManager {
+public final class MenuManagerImpl implements MenuManager {
 
-    private Controller controller;
+    private final Controller controller;
     private final InformationMenu informationMenu;
     private MainMenu mainMenu;
     private SelectAvatarMenu avatarMenu;
     private final StatisticMenu statisticMenu;
-    private final GameView gameView;
-    
 
     /**
      * Constructor to get the controller reference and initialize variables.
@@ -25,11 +21,12 @@ public final class ViewManagerImpl implements ViewManager {
      * @param c
      *            The controller to which communicate the settings of the game.
      */
-    public ViewManagerImpl() {
+    public MenuManagerImpl(final Controller c) {
+        this.controller = c;
         this.mainMenu = new MainMenu(this);
+        this.avatarMenu = new SelectAvatarMenu(this.controller);
         this.statisticMenu = new StatisticMenu();
         this.informationMenu = new InformationMenu();
-        this.gameView = new GameView();
     }
 
     @Override
@@ -41,8 +38,6 @@ public final class ViewManagerImpl implements ViewManager {
     public void showGame() {
         //STANISLAV MAPPA + HUD SOPHIA DA FARE!!!!
         // TODO Auto-generated method stub
-    	this.gameView.show();
-    	
     }
 
     @Override
@@ -59,11 +54,4 @@ public final class ViewManagerImpl implements ViewManager {
     public void showInformationMenu() {
         this.informationMenu.show();
     }
-
-	@Override
-	public void setController(Controller c) {
-		this.controller = c;
-		this.avatarMenu = new SelectAvatarMenu(this.controller);
-	}
-
 }

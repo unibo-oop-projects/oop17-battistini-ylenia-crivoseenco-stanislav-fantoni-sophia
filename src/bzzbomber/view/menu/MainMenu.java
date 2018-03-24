@@ -34,7 +34,7 @@ public final class MainMenu implements Menu {
     private static final int BOTTOM = 5;
     private static final int RIGHTPANE = 230;
     private final Color color = Color.lightGray;
-    private final ViewManager manager;
+    private final MenuManager manager;
     private final JFrame frame;
 
     /**
@@ -43,7 +43,7 @@ public final class MainMenu implements Menu {
      * @param manager
      *            The menu manager.
      */
-    public MainMenu(final ViewManager manager) {
+    public MainMenu(final MenuManager manager) {
 
         this.manager = manager;
         final MenuFactory menufactory = new MenuFactoryImpl();
@@ -100,7 +100,6 @@ public final class MainMenu implements Menu {
         imagepane.setBackground(Color.lightGray);
 
         start.addActionListener(e -> {
-        	this.frame.setVisible(false);
             this.manager.showAvatarMenu();
         });
 

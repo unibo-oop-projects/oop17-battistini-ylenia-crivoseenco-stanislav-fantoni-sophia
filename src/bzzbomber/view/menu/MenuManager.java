@@ -1,12 +1,10 @@
 package bzzbomber.view.menu;
 
-import bzzbomber.controller.Controller;
-
 /**
  * This is the interface
  *
  */
-public interface ViewManager {
+public interface MenuManager {
 
     /**
      *
@@ -33,7 +31,5 @@ public interface ViewManager {
      * 
      */
     void showInformationMenu();
-    
-    void setController(Controller c);
 
 }

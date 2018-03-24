@@ -45,6 +45,9 @@ public class CreateHud extends JPanel {
     private final Hud hud = new Hud(CreateHud.NUM_SEC_INIT);
 
 
+    private final JFrame f = new JFrame("Prova"); /* dopo non servirà */
+    private final JPanel p = new JPanel(); /* dopo non servirà */
+
     private final ImageIcon heart1 = new ImageIcon("res/hud/heart.png");
     private final List<JLabel> heartSquare = new ArrayList<>();
 
@@ -67,14 +70,18 @@ public class CreateHud extends JPanel {
 
         this.setOpaque(true);
         this.setBackground(new Color(0, 250, 0));
-        
+
+       // this.setSize((int) (this.sizeScreen.getWidth() * 0.1), (int) (this.sizeScreen.getHeight() * 0.2));
+        f.setSize(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT);
+        this.setSize(Game.WINDOW_WIDTH, (int)(Game.WINDOW_HEIGHT*0.2));
+
         pause.setIcon(pauseIcon);
         pause.addActionListener(e -> {
            // clock.stop();
             play.setEnabled(true);
             pause.setEnabled(false);
-            //new PauseMenu(f);
-//            new Menu(f, "Pause Menu");
+             new PauseMenu(f);
+            new Menu(f, "Pause Menu");
             // JOptionPane.showMessageDialog(f, "Your game is in pause, click the button to
             // return play");
         });
@@ -97,12 +104,15 @@ public class CreateHud extends JPanel {
         for (final JLabel l : heartSquare) {
             this.add(l, BorderLayout.WEST);
         }
+        f.add(this, BorderLayout.NORTH);
+        f.add(p, BorderLayout.SOUTH);/* non serve */
         this.add(new JLabel(" "));
         this.add(timeSquare, BorderLayout.WEST);
         this.add(monsterSquare);
         this.add(pause, BorderLayout.EAST);
         this.add(play);
-        
+        f.setLocationRelativeTo(null);
+        f.setVisible(true);
     }
 
     /* dopo dovrò fare metodo che aggiorna la grafica */
@@ -175,11 +185,10 @@ public class CreateHud extends JPanel {
             //setSeconds(seconds);
             this.stop = false;
         }
-        
-        
-    }
-    public JPanel getPanel() {
-    	return this;
     }
 
+
+    public static void main(final String[] args) {
+        new CreateHud();
+    }
 }
