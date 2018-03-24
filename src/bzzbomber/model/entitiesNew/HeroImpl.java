@@ -15,9 +15,12 @@ import model.utilities.MapPoint;
  */
 public class HeroImpl extends LivingCreatureImpl implements Hero {
 
+    private static final int INITIAL_LIFE = 3;
+    private static final int INITIAL_MONSTER = 0;
     private final HeroCollision heroCollision;
-    private boolean key;
-
+    private int numberLife;
+    private int enemyKilled; 
+    
     /**
      * This allow to create a Hero.
      * 
@@ -29,7 +32,8 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     public HeroImpl(final Point pos, final Dimension dim) {
         super(pos, dim);
         this.heroCollision = new HeroCollisionImpl(this);
-        this.key = false;
+        this.numberLife = INITIAL_LIFE;
+        this.enemyKilled = INITIAL_MONSTER;
     }
 
     @Override
@@ -93,20 +97,6 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
         super.inMovement = bool;
     }
 
-    @Override
-    public void setConfusion(final boolean bool) {
-        this.inConfusion = bool;
-    }
-
-    @Override
-    public void setKey() {
-        this.key = true;
-    }
-
-    @Override
-    public boolean hasKey() {
-        return this.key;
-    }
 
     @Override
     public String toString() {

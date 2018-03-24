@@ -100,6 +100,7 @@ public final class MainMenu implements Menu {
 
         start.addActionListener(e -> {
             this.manager.showAvatarMenu();
+            this.frame.setVisible(false);
         });
 
         besttenranking.addActionListener(e -> {

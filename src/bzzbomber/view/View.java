@@ -12,6 +12,7 @@ import java.util.List;
 
 import javax.swing.JFrame;
 
+import bzzbomber.game.Game;
 import bzzbomber.model.Level;
 import bzzbomber.model.Model;
 import bzzbomber.model.entities.BomberMan;
@@ -28,7 +29,7 @@ public class View extends JFrame {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final int HUD_HEIGHT = 100;
+    private static final int HUD_HEIGHT = (int)(Game.WINDOW_HEIGHT * 0.10);
     private static final int BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY = 2;
 
     private final LayoutManager layout = new BorderLayout();
