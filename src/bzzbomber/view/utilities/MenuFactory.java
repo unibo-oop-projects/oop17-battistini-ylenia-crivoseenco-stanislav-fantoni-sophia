@@ -28,10 +28,13 @@ import bzzbomber.game.Game;
 
 public class MenuFactory implements GUIFactory {
 
-    private static final String NAMEIMAGE = "res/Images/bomba.png";
+    private static final String NAMEIMAGE = "res/main/bomba.png";
+    /*per me meglio private SOPHI*/
     public static final Color COLOR_BACKGROUND = Color.lightGray;
     public static final Color COLOR_FOREGROUND = Color.BLUE;
     public static final Color COLOR_BUTTON = Color.WHITE;
+    
+   // private static final Dimension dimensionButton = new Dimension(100, 80);  //PER ME E' MEGLIO COSI TUTTI I BOTTONI SONO UGUALI
 
     public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, 30);
 
@@ -39,19 +42,16 @@ public class MenuFactory implements GUIFactory {
     public final JFrame createBasicFrame() {
         final JFrame frame = new JFrame(Game.GAME_TITLE);
         frame.setSize(new Dimension(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT));
-        // Gestione posizione iniziale gioco
-        frame.setLocation((Toolkit.getDefaultToolkit().getScreenSize().width / 4) - (Game.WINDOW_WIDTH / 2),
-                (Toolkit.getDefaultToolkit().getScreenSize().height / 4) - (Game.WINDOW_HEIGHT / 2));
         frame.setResizable(true);
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         final ImageIcon icona = new ImageIcon(NAMEIMAGE);
         frame.setIconImage(icona.getImage());
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
         return frame;
     }
 
     @Override
-    public final JButton createButton(final String name, final String pathImage, final int width, final int height) {
+    public final JButton createButton(final String name, final String pathImage, final int width, final int height) { ////farei i bottoni tutti della stessa altezza e larghezza per bellezza
         JButton generic = new JButton();
         generic = this.createImageButton(pathImage, width, height);
         generic.setText(name);
@@ -93,6 +93,7 @@ public class MenuFactory implements GUIFactory {
 
     @Override
     public final JButton createBackButton() {
-        return new JButton("Back to menu");
+    	return createButton("Return", "res/return.png", 80, 60);
     }
+
 }

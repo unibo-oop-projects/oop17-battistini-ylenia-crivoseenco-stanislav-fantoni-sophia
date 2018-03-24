@@ -1,6 +1,7 @@
 
-package bzzbomber.view.hud;
+package bzzbomber.view.hud;	//per me questa classe va in model forse
 
+import bzzbomber.model.Timer;
 
 /**
  * @author Sophia Fantoni
@@ -11,12 +12,16 @@ package bzzbomber.view.hud;
 public class Hud {
 
 	private static final int NUM_HEART_INIT = 3;
-	private int numHeart=NUM_HEART_INIT;
+	private static final int NUM_MONSTER = 5;
+	private int numHeart;
+	private int numMonsterDied;
+	private Timer time;
 	
 	
-	
-	public Hud() {
+	public Hud(final int seconds) {
 		this.numHeart = Hud.NUM_HEART_INIT;
+		this.numMonsterDied = 0;
+		this.time = new Timer(seconds);
 	}
 
 	public int getHeart() {
@@ -31,8 +36,24 @@ public class Hud {
 		this.numHeart --;
 	}
 	
-	public boolean mustDie() {
-		return this.numHeart==0;
+	public boolean isLooser() {
+		return this.numHeart==0 || this.time.getSeconds()==0; 
+	}
+	
+	public void addMonsterDied() {
+		this.numMonsterDied ++;
+	}
+	
+	public int getMonsterDied() {
+		return this.numMonsterDied;
+	}
+	
+	public boolean isWinner() {
+		return this.numMonsterDied == Hud.NUM_MONSTER;
+	}
+	
+	public int getNumMonster() {
+		return Hud.NUM_MONSTER;
 	}
 	
 }

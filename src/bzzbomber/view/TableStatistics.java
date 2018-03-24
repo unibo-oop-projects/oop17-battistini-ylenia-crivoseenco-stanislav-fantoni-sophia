@@ -20,7 +20,7 @@ public class TableStatistics extends AbstractTableModel {
 	 * I use this class to change the name and value of the column and row
 	 */
 	private static final long serialVersionUID = 7501339001517090629L;
-	private static final int NUM_COLUMN = 3;
+	public static final int NUM_COLUMN = 3;
     private static final int NUM_ROW = 10;
     private final List<StatisticsLine> lines;
 

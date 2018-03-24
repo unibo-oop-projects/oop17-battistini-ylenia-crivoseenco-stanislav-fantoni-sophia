@@ -1,36 +1,62 @@
 package bzzbomber.view.menu;
 
 import java.awt.TextArea;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.Objects;
 
 import javax.swing.JFrame;
+import javax.swing.JScrollBar;
 
+import bzzbomber.game.Game;
 import bzzbomber.view.utilities.MenuFactory;
 
-public class InformationMenu implements Menu{
-   
-    private MenuFactory menu;
-    private JFrame frame;
-    private TextArea informationText; 
+/***
+ * 
+ */
+public class InformationMenu implements Menu {
+    private final MenuFactory menu;
+    private final JFrame frame;
+    private final TextArea informationArea; 
+    private File file;
     
+    /***
+     * 
+     */
     public InformationMenu() {
         this.menu = new MenuFactory();
         this.frame = menu.createBasicFrame();
-        this.informationText = new TextArea(" ");
-        this.informationText.setEditable(false);
+        this.informationArea = new TextArea(" ");
+        this.informationArea.setEditable(false);
+        this.file = Objects.requireNonNull(new File("Game'sRules.txt"));
         
+        this.frame.setSize((int)(Game.WINDOW_WIDTH*0.5), (int) (Game.WINDOW_HEIGHT*0.5));
+        this.frame.setLocationRelativeTo(null);
+        this.frame.add(new JScrollBar());
+        this.frame.add(informationArea);
         readRules();
     }
     
     private void readRules() {
-        this.frame.add(this.informationText);
+        String s;
         /* leggerà da file le regole di gioco*/
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            while ((s = reader.readLine()) != null) {
+                informationArea.setText(informationArea.getText() + "\n" + s);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
+    /***
+     * 
+     */
     @Override
-    public void show() {
+    public final void show() {
         this.frame.setVisible(true);
     }
-    
-    
 
 }

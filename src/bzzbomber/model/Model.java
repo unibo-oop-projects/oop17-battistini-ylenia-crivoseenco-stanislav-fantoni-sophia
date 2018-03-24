@@ -8,7 +8,6 @@ import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.utilities.FileLoader;
 import bzzbomber.model.utilities.Position;
-import bzzbomber.model.utilities.Timer;
 
 /**
  *

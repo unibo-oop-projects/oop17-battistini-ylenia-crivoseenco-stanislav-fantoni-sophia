@@ -55,13 +55,13 @@ public final class MainMenu implements Menu {
         /**
          * Create a button with MenuFactory method and set our property.
          */
-        JButton start = menufactory.createButton("START GAME", "res/Images/startfinal.png", WIDHTIMAGEBOTTON,
+        JButton start = menufactory.createButton("START GAME", "res/main/Start.png", WIDHTIMAGEBOTTON,
                 HEIGHTIMAGEBOTTON);
-        JButton besttenranking = menufactory.createButton("BEST SCORES", "res/Images/stella.png", WIDHTIMAGEBOTTON,
+        JButton besttenranking = menufactory.createButton("BEST SCORES", "res/main/Stella.png", WIDHTIMAGEBOTTON,
                 HEIGHTIMAGEBOTTON);
-        JButton preferences = menufactory.createButton("PREFERENCES", "res/Images/preferencesfinal.png",
+        JButton preferences = menufactory.createButton("PREFERENCES", "res/main/Preferences.png",
                 WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
-        JButton information = menufactory.createButton("INFORMATIONS", "res/Images/infofinal.png", WIDHTIMAGEBOTTON,
+        JButton information = menufactory.createButton("INFORMATIONS", "res/main/Info.png", WIDHTIMAGEBOTTON,
                 HEIGHTIMAGEBOTTON);
 
         /**
@@ -93,9 +93,9 @@ public final class MainMenu implements Menu {
          * Create another panel for the title.
          */
         JPanel panel = new JPanel(new GridBagLayout());
-        panel = menufactory.createTitleButton("res/Images/BzzBomberman.png", TOP, POSITION, DISTANCE, RIGHT, color);
+        panel = menufactory.createTitleButton("res/main/BzzBomberman.png", TOP, POSITION, DISTANCE, RIGHT, color);
 
-        final ImgPanel imagepane = new ImgPanel("res/Images/Bomberman.png");
+        final ImgPanel imagepane = new ImgPanel("res/main/Bomberman.png");
         imagepane.setBackground(Color.lightGray);
 
         start.addActionListener(e -> {
@@ -115,7 +115,7 @@ public final class MainMenu implements Menu {
         this.frame.getContentPane().add(panel, BorderLayout.NORTH);
         this.frame.getContentPane().add(pane, BorderLayout.WEST);
         this.frame.getContentPane().add(imagepane, BorderLayout.CENTER);
-        this.frame.pack();
+
 
     }
 
