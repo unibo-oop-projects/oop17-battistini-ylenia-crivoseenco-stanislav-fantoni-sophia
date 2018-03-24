@@ -12,7 +12,7 @@ import javax.swing.JPanel;
  * @author Ylenia Battistini, Enrico Gnagnarella
  *
  */
-public interface GUIFactory {
+public interface MenuFactory {
 
     /**
      * Create a basic frame with our setting.
@@ -67,10 +67,8 @@ public interface GUIFactory {
      * 
      * @param name
      * @param pathImage
-     * @param width
-     * @param height
      * @return
      */
-    JButton createButton( String name,  String pathImage,  int width,  int height);
+    JButton createButton( String name,  String pathImage);
 
 }
