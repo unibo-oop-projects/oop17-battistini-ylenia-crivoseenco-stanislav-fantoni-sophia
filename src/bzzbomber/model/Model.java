@@ -4,6 +4,7 @@ package bzzbomber.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import bzzbomber.controller.Controller;
 import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.utilities.FileLoader;
@@ -27,6 +28,8 @@ public class Model {
     private boolean timeExpired;
     private boolean gameWon;
     private boolean gameLost;
+    
+    private Controller controller;
 
     /**
      * 
@@ -199,6 +202,10 @@ public class Model {
     public void moveRight() {
         this.bomber.setxMove(this.bomber.getSpeed());
         this.bomber.move();
+    }
+    
+    public void setController(final Controller c) {
+    	this.controller = c;
     }
 
 }
