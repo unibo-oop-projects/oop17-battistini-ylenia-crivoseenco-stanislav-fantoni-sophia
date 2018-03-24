@@ -35,6 +35,7 @@ public class CollectionAvatar {
         this.avatarList.add(new Avatar("res/card3.png", "Asso"));
     }
 
+    
     /**
      * Getter of the Avatar's Icon.
      * 
