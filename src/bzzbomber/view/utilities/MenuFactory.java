@@ -45,13 +45,12 @@ public class MenuFactory implements GUIFactory {
     @Override
     public final JFrame createBasicFrame() {
         final JFrame frame = new JFrame(Game.GAME_TITLE);
-        frame.setSize(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT);
-       
+        frame.setSize(new Dimension(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT));
+        frame.setLocationRelativeTo(null);
         // Gestione posizione iniziale gioco
         
-        frame.setLocation((Toolkit.getDefaultToolkit().getScreenSize().width / 2) - (Game.WINDOW_WIDTH / 2),
-                (Toolkit.getDefaultToolkit().getScreenSize().height / 2) - (Game.WINDOW_HEIGHT / 2));
-         frame.setLocationRelativeTo(null);
+        frame.setLocation((Toolkit.getDefaultToolkit().getScreenSize().width / 4) - (Game.WINDOW_WIDTH / 2),
+                (Toolkit.getDefaultToolkit().getScreenSize().height / 4) - (Game.WINDOW_HEIGHT / 2));
         frame.setResizable(true);
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 

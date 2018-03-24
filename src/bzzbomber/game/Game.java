@@ -31,6 +31,9 @@ public class Game {
      * 
      */
     public void start() {
+        //if (this.controller != null) {
+          //  this.controller.start();
+        //}
         this.controller.startGame();
     }
 

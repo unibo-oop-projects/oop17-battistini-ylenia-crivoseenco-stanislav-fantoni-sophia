@@ -73,13 +73,13 @@ public final class MainMenu implements Menu {
         /**
          * Create a button with MenuFactory method and set our property.
          */
-        JButton start = menufactory.createButton("START GAME", "res/Images/Start.png", WIDHTIMAGEBOTTON,
+        JButton start = menufactory.createButton("START GAME", "res/Images/startfinal.png", WIDHTIMAGEBOTTON,
                 HEIGHTIMAGEBOTTON);
-        JButton besttenranking = menufactory.createButton("BEST SCORES", "res/Images/Stella.png", WIDHTIMAGEBOTTON,
+        JButton besttenranking = menufactory.createButton("BEST SCORES", "res/Images/stella.png", WIDHTIMAGEBOTTON,
                 HEIGHTIMAGEBOTTON);
-        JButton preferences = menufactory.createButton("PREFERENCES", "res/Images/Preferences.png",
+        JButton preferences = menufactory.createButton("PREFERENCES", "res/Images/preferencesfinal.png",
                 WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
-        JButton information = menufactory.createButton("INFORMATIONS", "res/Images/Info.png", WIDHTIMAGEBOTTON,
+        JButton information = menufactory.createButton("INFORMATIONS", "res/Images/infofinal.png", WIDHTIMAGEBOTTON,
                 HEIGHTIMAGEBOTTON);
 
         /**
@@ -89,15 +89,15 @@ public final class MainMenu implements Menu {
         final JPanel pannello = new JPanel(new GridBagLayout());
         pannello.setBackground(Color.lightGray);
         final GridBagConstraints constant = new GridBagConstraints();
-        constant.gridy = 2;
+        constant.gridy = 0;
         constant.insets = new Insets(TOP, LEFT, BOTTOM, RIGHTPANE);
         constant.fill = GridBagConstraints.HORIZONTAL;
         pannello.add(start, constant);
-        constant.gridy+=2;
+        constant.gridy++;
         pannello.add(besttenranking, constant);
-        constant.gridy+=2;
+        constant.gridy++;
         pannello.add(preferences, constant);
-        constant.gridy+=2;
+        constant.gridy++;
         pannello.add(information, constant);
 
         /**
@@ -134,7 +134,7 @@ public final class MainMenu implements Menu {
         this.frame.getContentPane().add(pane, BorderLayout.WEST);
         this.frame.getContentPane().add(imagepane, BorderLayout.CENTER);
         this.frame.pack();
-
+>>>>>>> master
 
   }
 
