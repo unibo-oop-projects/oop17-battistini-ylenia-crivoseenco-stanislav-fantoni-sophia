@@ -12,6 +12,7 @@ import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
 import bzzbomber.view.CollectionAvatar;
 import bzzbomber.view.utilities.MenuFactory;
+import bzzbomber.view.utilities.MenuFactoryImpl;
 
 /**
  * This class create a @JFrame with the component to select an @AvatarCard. The
@@ -44,7 +45,7 @@ public class SelectAvatarMenu implements Menu {
 
         this.controller = controller;
         this.avatar = new CollectionAvatar();
-        this.factory = new MenuFactory();
+        this.factory = new MenuFactoryImpl();
         this.frame = this.factory.createBasicFrame();
 
         final JPanel panelLeftRow = new JPanel(new BorderLayout());
@@ -58,8 +59,8 @@ public class SelectAvatarMenu implements Menu {
         final JPanel panelTitle = new JPanel();
         JLabel labelTitle = new JLabel("SELECT AVATAR");
         panelTitle.add(labelTitle, BorderLayout.CENTER);
-        labelTitle.setFont(MenuFactory.BUTTON_FONT);
-        labelTitle.setForeground(MenuFactory.COLOR_FOREGROUND);
+        labelTitle.setFont(MenuFactoryImpl.BUTTON_FONT);
+        labelTitle.setForeground(MenuFactoryImpl.COLOR_FOREGROUND);
 
         final JPanel panelAvatar = new JPanel();
         panelAvatar.setLayout(new BorderLayout());
@@ -105,8 +106,8 @@ public class SelectAvatarMenu implements Menu {
         this.buttonAvatar.setOpaque(true);
         this.buttonAvatar.setContentAreaFilled(false);
         this.labelAvatar.setText(this.avatar.getActualText());
-        this.labelAvatar.setFont(MenuFactory.BUTTON_FONT);
-        this.labelAvatar.setForeground(MenuFactory.COLOR_FOREGROUND);
+        this.labelAvatar.setFont(MenuFactoryImpl.BUTTON_FONT);
+        this.labelAvatar.setForeground(MenuFactoryImpl.COLOR_FOREGROUND);
         this.labelAvatar.setHorizontalAlignment(JLabel.CENTER);
 
     }
