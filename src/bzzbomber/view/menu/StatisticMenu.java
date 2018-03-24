@@ -60,7 +60,7 @@ public class StatisticMenu implements Menu {
         /* inutile ? */
        // final JButton readFF = this.menuFactory.createButton("Read ", "res/Menu", 100, 80);
         final JButton returnMenu = this.menuFactory.createBackButton();
-        final JButton exit = this.menuFactory.createButton("Exit", "res/exit.png", 80, 60);
+        final JButton exit = this.menuFactory.createButton("Exit", "res/exit.png");
        // panelButtons.add(readFF, BorderLayout.CENTER);
         panelButtons.add(returnMenu, BorderLayout.CENTER);
         panelButtons.add(exit, BorderLayout.CENTER);

@@ -36,7 +36,7 @@ public class MenuFactoryImpl implements MenuFactory {
     
    // private static final Dimension dimensionButton = new Dimension(100, 80);  //PER ME E' MEGLIO COSI TUTTI I BOTTONI SONO UGUALI
 
-    public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, 30);
+    public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, 35);
 
     @Override
     public final JFrame createBasicFrame() {
@@ -51,9 +51,11 @@ public class MenuFactoryImpl implements MenuFactory {
     }
 
     @Override
-    public final JButton createButton(final String name, final String pathImage, final int width, final int height) { ////farei i bottoni tutti della stessa altezza e larghezza per bellezza
+    public final JButton createButton(final String name, final String pathImage) { ////farei i bottoni tutti della stessa altezza e larghezza per bellezza
         JButton generic = new JButton();
-        generic = this.createImageButton(pathImage, width, height);
+//        generic.setSize((int)(Game.WINDOW_WIDTH*0.5), (int)(Game.WINDOW_HEIGHT*0.1));
+        final ImageIcon imageicon = new ImageIcon(pathImage);
+        generic.setIcon(imageicon);
         generic.setText(name);
         generic.setForeground(COLOR_FOREGROUND);
         generic.setBackground(COLOR_BUTTON);
@@ -93,7 +95,7 @@ public class MenuFactoryImpl implements MenuFactory {
 
     @Override
     public final JButton createBackButton() {
-    	return createButton("Return", "res/return.png", 80, 60);
+    	return createButton("Return", "res/return.png");
     }
 
 }
