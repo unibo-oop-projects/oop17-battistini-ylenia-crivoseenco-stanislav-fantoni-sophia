@@ -11,7 +11,9 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import bzzbomber.game.Game;
 import bzzbomber.view.utilities.MenuFactory;
+import bzzbomber.view.utilities.MenuFactoryImpl;
 
 /**
  * Class for a welcome menu that extends @Menu .
@@ -22,7 +24,7 @@ import bzzbomber.view.utilities.MenuFactory;
 public final class MainMenu implements Menu {
 
     private static final long serialVersionUID = 127333912;
-    private static final int WIDHTIMAGEBOTTON = 90;
+    private static final int WIDHTIMAGEBOTTON = Game.WINDOW_WIDTH;
     private static final int HEIGHTIMAGEBOTTON = 70;
     private static final int TOP = 5;
     private static final int POSITION = 290;
@@ -44,7 +46,7 @@ public final class MainMenu implements Menu {
     public MainMenu(final MenuManager manager) {
 
         this.manager = manager;
-        final MenuFactory menufactory = new MenuFactory();
+        final MenuFactory menufactory = new MenuFactoryImpl();
 
         /**
          * Using a MenuFactory method create a new basic frame.
@@ -55,14 +57,11 @@ public final class MainMenu implements Menu {
         /**
          * Create a button with MenuFactory method and set our property.
          */
-        JButton start = menufactory.createButton("START GAME", "res/main/Start.png", WIDHTIMAGEBOTTON,
-                HEIGHTIMAGEBOTTON);
-        JButton besttenranking = menufactory.createButton("BEST SCORES", "res/main/Stella.png", WIDHTIMAGEBOTTON,
-                HEIGHTIMAGEBOTTON);
-        JButton preferences = menufactory.createButton("PREFERENCES", "res/main/Preferences.png",
-                WIDHTIMAGEBOTTON, HEIGHTIMAGEBOTTON);
-        JButton information = menufactory.createButton("INFORMATIONS", "res/main/Info.png", WIDHTIMAGEBOTTON,
-                HEIGHTIMAGEBOTTON);
+        JButton start = menufactory.createButton("START GAME", "res/main/Start.png");
+       // start.setSize((int)(Game.WINDOW_WIDTH*0.5), (int)(Game.WINDOW_HEIGHT*0.1));
+        JButton besttenranking = menufactory.createButton("BEST SCORES", "res/main/Star.png");
+        JButton preferences = menufactory.createButton("PREFERENCES", "res/main/Preferences.png");
+        JButton information = menufactory.createButton("INFORMATIONS", "res/main/Info.png");
 
         /**
          * Create a new JPanel and set panel's background. Add to Panel all create
@@ -92,10 +91,12 @@ public final class MainMenu implements Menu {
         /**
          * Create another panel for the title.
          */
+        
         JPanel panel = new JPanel(new GridBagLayout());
         panel = menufactory.createTitleButton("res/main/BzzBomberman.png", TOP, POSITION, DISTANCE, RIGHT, color);
 
         final ImgPanel imagepane = new ImgPanel("res/main/Bomberman.png");
+        imagepane.setSize((int)(this.frame.getWidth()*0.2), (int)(this.frame.getHeight()*0.6));
         imagepane.setBackground(Color.lightGray);
 
         start.addActionListener(e -> {
