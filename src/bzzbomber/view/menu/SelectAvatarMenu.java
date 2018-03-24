@@ -33,6 +33,8 @@ public class SelectAvatarMenu implements Menu {
     private final MenuFactory factory;
     private final JButton buttonAvatar;
     private final JLabel labelAvatar;
+    private final JButton jbLeft;
+    private final JButton jbRight;
 
     /**
      * Constructor for @SelectAvatarMenu .
@@ -48,21 +50,21 @@ public class SelectAvatarMenu implements Menu {
         this.factory = new MenuFactoryImpl();
         this.frame = this.factory.createBasicFrame();
 
-        final JPanel panelLeftRow = new JPanel(new BorderLayout());
-        JButton jbLeft = factory.createImageButton("res/avatar/frecciasx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
+        JPanel panelLeftRow = new JPanel(new BorderLayout());
+        this.jbLeft = factory.createImageButton("res/avatar/frecciasx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
         panelLeftRow.add(jbLeft, BorderLayout.CENTER);
 
-        final JPanel panelRightRow = new JPanel(new BorderLayout());
-        JButton jbRight = factory.createImageButton("res/avatar/frecciadx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
+        JPanel panelRightRow = new JPanel(new BorderLayout());
+        this.jbRight = factory.createImageButton("res/avatar/frecciadx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
         panelRightRow.add(jbRight, BorderLayout.CENTER);
 
-        final JPanel panelTitle = new JPanel();
+        JPanel panelTitle = new JPanel();
         JLabel labelTitle = new JLabel("SELECT AVATAR");
         panelTitle.add(labelTitle, BorderLayout.CENTER);
         labelTitle.setFont(MenuFactoryImpl.BUTTON_FONT);
         labelTitle.setForeground(MenuFactoryImpl.COLOR_FOREGROUND);
 
-        final JPanel panelAvatar = new JPanel();
+        JPanel panelAvatar = new JPanel();
         panelAvatar.setLayout(new BorderLayout());
         this.buttonAvatar = new JButton();
         panelAvatar.add(this.buttonAvatar, BorderLayout.CENTER);
@@ -81,21 +83,21 @@ public class SelectAvatarMenu implements Menu {
         this.updateGraphic();
 
         // qui ci sono gli action listener
-        jbRight.addActionListener(e -> {
+        this.jbRight.addActionListener(e -> {
             this.avatar.slideRight();
             System.out.println(this.avatar.getIndex());
             this.updateGraphic();
         });
 
-        jbLeft.addActionListener(e -> {
+        this.jbLeft.addActionListener(e -> {
             this.avatar.slideLeft();
             System.out.println(this.avatar.getIndex());
             this.updateGraphic();
         });
 
         this.buttonAvatar.addActionListener(e -> {
+        	this.frame.setVisible(false);
             this.controller.start();
-            this.frame.setVisible(false);
         });
 
     }
@@ -115,6 +117,7 @@ public class SelectAvatarMenu implements Menu {
     @Override
     public void show() {
         this.frame.setVisible(true);
+        System.out.println("Show SelectAvatarMenu...");
     }
 
 }

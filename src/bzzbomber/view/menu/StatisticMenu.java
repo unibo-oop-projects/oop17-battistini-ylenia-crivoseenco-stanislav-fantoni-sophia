@@ -33,6 +33,7 @@ public class StatisticMenu implements Menu {
 
         menuFactory = new MenuFactoryImpl();
         frame = menuFactory.createBasicFrame();
+        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         List<Score> bestScores = new ArrayList<>();
         topScore.readFromFile("testReadWrite.txt"); /* DOVRA' ESSERE saveScore.txt */
         System.out.println(topScore.getScore()); /*da togliere*/
