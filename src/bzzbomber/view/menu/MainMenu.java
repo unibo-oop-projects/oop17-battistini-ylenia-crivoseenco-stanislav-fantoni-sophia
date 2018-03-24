@@ -12,6 +12,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import bzzbomber.view.utilities.MenuFactory;
+import bzzbomber.view.utilities.MenuFactoryImpl;
 
 /**
  * Class for a welcome menu that extends @Menu .
@@ -44,7 +45,7 @@ public final class MainMenu implements Menu {
     public MainMenu(final MenuManager manager) {
 
         this.manager = manager;
-        final MenuFactory menufactory = new MenuFactory();
+        final MenuFactory menufactory = new MenuFactoryImpl();
 
         /**
          * Using a MenuFactory method create a new basic frame.

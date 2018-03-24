@@ -4,19 +4,15 @@
 package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import bzzbomber.model.Score;
@@ -25,6 +21,7 @@ import bzzbomber.model.TopTenScoreInterface;
 import bzzbomber.view.StatisticsLine;
 import bzzbomber.view.TableStatistics;
 import bzzbomber.view.utilities.MenuFactory;
+import bzzbomber.view.utilities.MenuFactoryImpl;
 
 public class StatisticMenu implements Menu {
 
@@ -34,7 +31,7 @@ public class StatisticMenu implements Menu {
 
     public StatisticMenu() {
 
-        menuFactory = new MenuFactory();
+        menuFactory = new MenuFactoryImpl();
         frame = menuFactory.createBasicFrame();
         List<Score> bestScores = new ArrayList<>();
         topScore.readFromFile("testReadWrite.txt"); /* DOVRA' ESSERE saveScore.txt */

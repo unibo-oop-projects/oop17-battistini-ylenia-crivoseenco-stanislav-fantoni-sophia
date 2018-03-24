@@ -12,6 +12,7 @@ import javax.swing.JScrollBar;
 
 import bzzbomber.game.Game;
 import bzzbomber.view.utilities.MenuFactory;
+import bzzbomber.view.utilities.MenuFactoryImpl;
 
 /***
  * 
@@ -26,7 +27,7 @@ public class InformationMenu implements Menu {
      * 
      */
     public InformationMenu() {
-        this.menu = new MenuFactory();
+        this.menu = new MenuFactoryImpl();
         this.frame = menu.createBasicFrame();
         this.informationArea = new TextArea(" ");
         this.informationArea.setEditable(false);
