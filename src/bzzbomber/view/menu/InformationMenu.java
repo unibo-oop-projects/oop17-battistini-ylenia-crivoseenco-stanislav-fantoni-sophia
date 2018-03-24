@@ -29,6 +29,7 @@ public class InformationMenu implements Menu {
     public InformationMenu() {
         this.menu = new MenuFactoryImpl();
         this.frame = menu.createBasicFrame();
+        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         this.informationArea = new TextArea(" ");
         this.informationArea.setEditable(false);
         this.file = Objects.requireNonNull(new File("Game'sRules.txt"));
