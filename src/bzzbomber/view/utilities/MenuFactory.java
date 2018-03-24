@@ -28,7 +28,7 @@ import bzzbomber.game.Game;
 
 public class MenuFactory implements GUIFactory {
 
-    private static final String NAMEIMAGE = "res/Images/bomba.png";
+    private static final String NAMEIMAGE = "res/main/bomba.png";
     /*per me meglio private SOPHI*/
     public static final Color COLOR_BACKGROUND = Color.lightGray;
     public static final Color COLOR_FOREGROUND = Color.BLUE;
@@ -42,14 +42,10 @@ public class MenuFactory implements GUIFactory {
     public final JFrame createBasicFrame() {
         final JFrame frame = new JFrame(Game.GAME_TITLE);
         frame.setSize(new Dimension(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT));
-        // Gestione posizione iniziale gioco
-      /*  frame.setLocation((Toolkit.getDefaultToolkit().getScreenSize().width / 4) - (Game.WINDOW_WIDTH / 2),
-                (Toolkit.getDefaultToolkit().getScreenSize().height / 4) - (Game.WINDOW_HEIGHT / 2));*/
         frame.setResizable(true);
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         final ImageIcon icona = new ImageIcon(NAMEIMAGE);
         frame.setIconImage(icona.getImage());
-//        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         return frame;
     }
@@ -67,7 +63,7 @@ public class MenuFactory implements GUIFactory {
 
     @Override
     public final JPanel createTitleButton(final String image, final int top, final int position, final int distance,
-            final int right, final Color colore) {				////serve?
+            final int right, final Color colore) {
         final JPanel panel = new JPanel(new GridBagLayout());
         final GridBagConstraints constant = new GridBagConstraints();
         constant.insets = new Insets(top, position, distance, right);
@@ -97,10 +93,7 @@ public class MenuFactory implements GUIFactory {
 
     @Override
     public final JButton createBackButton() {
-    	////per me è meglio:
-    	JButton jb = createButton("Return", "res/return.png", 80, 60);
-    	return jb;
-      //  return new JButton("Back to menu");
+    	return createButton("Return", "res/return.png", 80, 60);
     }
 
 }
