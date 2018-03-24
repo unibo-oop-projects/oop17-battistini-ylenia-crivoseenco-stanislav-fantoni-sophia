@@ -1,4 +1,5 @@
 
+
 package bzzbomber.controller;
 
 import java.awt.event.KeyEvent;
@@ -8,6 +9,8 @@ import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.view.View;
 import bzzbomber.view.menu.MainMenu;
+import bzzbomber.view.menu.MenuManager;
+import bzzbomber.view.menu.MenuManagerImpl;
 /**
  *
  */
@@ -17,6 +20,7 @@ public class Controller implements KeyListener {
 
     private final View view;
     private final Model model;
+    private final MenuManager managerMenu;
     private final Looper looper;
 
     private boolean[] keys;
@@ -28,6 +32,7 @@ public class Controller implements KeyListener {
     public Controller(final View v, final Model m) {
         this.view = v;
         this.model = m;
+        this.managerMenu = new MenuManagerImpl(this);
         this.looper = new Looper(this);
 
         this.keys = new boolean[RANGE_KEYS];
@@ -42,8 +47,9 @@ public class Controller implements KeyListener {
     }
     
     public void startGame() {
-       //qui è dove si istanzia la classe menu, ma poi non sappiamo dove cambiarlo
-        new MainMenu();
+       //qui Ã¨ dove si istanzia la classe menu, ma poi non sappiamo dove cambiarlo
+        this.managerMenu.showMainMenu();
+        
     }
     /**
      * 
@@ -77,12 +83,12 @@ public class Controller implements KeyListener {
     /**
      * 
      */
-    public void secPassed() {
+   /* public void secPassed() {
         this.model.secPassed();
         if (this.model.getMinutes() == 0 && this.model.getSeconds() == 0) {
             this.model.setTimeExpired(true);
         }
-    }
+    }*/
 
     @Override
     public void keyTyped(final KeyEvent e) { }

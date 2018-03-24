@@ -1,17 +1,5 @@
 package bzzbomber.view.menu;
 
-import bzzbomber.controller.Controller;
-import bzzbomber.view.utilities.MenuFactory;
-import bzzbomber.view.utilities.MenuObserver;
-
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.*;
-import javax.xml.stream.events.StartDocument;
-
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
@@ -23,10 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-
 import bzzbomber.view.utilities.MenuFactory;
-
-
 
 /**
  * Class for a welcome menu that extends @Menu .
@@ -50,9 +35,6 @@ public final class MainMenu implements Menu {
     private final MenuManager manager;
     private final JFrame frame;
 
-    
-    
-    
     /**
      * Constructor for @MainMenu.
      * 
@@ -134,9 +116,8 @@ public final class MainMenu implements Menu {
         this.frame.getContentPane().add(pane, BorderLayout.WEST);
         this.frame.getContentPane().add(imagepane, BorderLayout.CENTER);
         this.frame.pack();
->>>>>>> master
 
-  }
+    }
 
     @Override
     public void show() {
