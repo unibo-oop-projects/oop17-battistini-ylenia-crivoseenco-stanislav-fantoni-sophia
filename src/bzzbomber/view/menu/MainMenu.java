@@ -50,6 +50,9 @@ public final class MainMenu implements Menu {
     private final MenuManager manager;
     private final JFrame frame;
 
+    
+    
+    
     /**
      * Constructor for @MainMenu.
      * 
