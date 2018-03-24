@@ -36,7 +36,7 @@ public final class MenuManagerImpl implements MenuManager {
 
     @Override
     public void showGame() {
-        //STANISLAV MAPPA + HUD SOPHIA DA FARE!!!!
+        // STANISLAV MAPPA + HUD SOPHIA DA FARE!!!!
         // TODO Auto-generated method stub
     }
 
@@ -54,4 +54,5 @@ public final class MenuManagerImpl implements MenuManager {
     public void showInformationMenu() {
         this.informationMenu.show();
     }
+
 }

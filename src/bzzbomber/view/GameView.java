@@ -12,6 +12,7 @@ import java.util.List;
 
 import javax.swing.JFrame;
 
+import bzzbomber.game.Game;
 import bzzbomber.model.Level;
 import bzzbomber.model.Model;
 import bzzbomber.model.entities.BomberMan;
@@ -22,13 +23,13 @@ import bzzbomber.model.utilities.PositionIntImpl;
 /**
  *
  */
-public class View extends JFrame {
+public class GameView extends JFrame {
 
     /**
      * 
      */
     private static final long serialVersionUID = 1L;
-    private static final int HUD_HEIGHT = 100;
+    private static final int HUD_HEIGHT = (int)(Game.WINDOW_HEIGHT * 0.10);
     private static final int BUFFERS_FOR_DOUBLE_BUFFERING_STRATEGY = 2;
 
     private final LayoutManager layout = new BorderLayout();
@@ -47,7 +48,7 @@ public class View extends JFrame {
      * @param w 
      * @param h 
      */
-    public View(final Model m, final String title, final int w, final int h) {
+    public GameView(final Model m, final String title, final int w, final int h) {
         this.model = m;
 
         this.gameField = new GameFieldImpl(
@@ -71,9 +72,9 @@ public class View extends JFrame {
 
         // HUD
         this.gameHUDCanvas = new Canvas();
-        this.gameHUDCanvas.setPreferredSize(new Dimension(this.getWidth(), View.HUD_HEIGHT));
-        this.gameHUDCanvas.setMinimumSize(new Dimension(this.getWidth(), View.HUD_HEIGHT));
-        this.gameHUDCanvas.setMaximumSize(new Dimension(this.getWidth(), View.HUD_HEIGHT));
+        this.gameHUDCanvas.setPreferredSize(new Dimension(this.getWidth(), GameView.HUD_HEIGHT));
+        this.gameHUDCanvas.setMinimumSize(new Dimension(this.getWidth(), GameView.HUD_HEIGHT));
+        this.gameHUDCanvas.setMaximumSize(new Dimension(this.getWidth(), GameView.HUD_HEIGHT));
         this.gameHUDCanvas.setBackground(Color.WHITE);
         // Remove focus from canvas in order to handle key input from JFrame
         this.gameHUDCanvas.setFocusable(false);
@@ -87,9 +88,9 @@ public class View extends JFrame {
 
         // Game Field
         this.gameFieldCanvas = new Canvas();
-        this.gameFieldCanvas.setPreferredSize(new Dimension(this.getWidth(), this.getHeight() - View.HUD_HEIGHT));
-        this.gameFieldCanvas.setMinimumSize(new Dimension(this.getWidth(), this.getHeight() - View.HUD_HEIGHT));
-        this.gameFieldCanvas.setMaximumSize(new Dimension(this.getWidth(), this.getHeight() - View.HUD_HEIGHT));
+        this.gameFieldCanvas.setPreferredSize(new Dimension(this.getWidth(), this.getHeight() - GameView.HUD_HEIGHT));
+        this.gameFieldCanvas.setMinimumSize(new Dimension(this.getWidth(), this.getHeight() - GameView.HUD_HEIGHT));
+        this.gameFieldCanvas.setMaximumSize(new Dimension(this.getWidth(), this.getHeight() - GameView.HUD_HEIGHT));
         // Remove focus from canvas in order to handle key input from JFrame
         this.gameFieldCanvas.setFocusable(false);
         this.add(this.gameFieldCanvas, BorderLayout.CENTER);
