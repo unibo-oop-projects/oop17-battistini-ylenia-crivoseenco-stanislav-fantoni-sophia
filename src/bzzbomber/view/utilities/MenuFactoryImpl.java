@@ -29,14 +29,11 @@ import bzzbomber.game.Game;
 public class MenuFactoryImpl implements MenuFactory {
 
     private static final String NAMEIMAGE = "res/main/bomba.png";
-    /*per me meglio private SOPHI*/
-    public static final Color COLOR_BACKGROUND = Color.lightGray;
-    public static final Color COLOR_FOREGROUND = Color.BLUE;
-    public static final Color COLOR_BUTTON = Color.WHITE;
+    private static final Color COLOR_FOREGROUND = Color.BLUE;
+    private static final Color COLOR_BUTTON = Color.WHITE;
     
-   // private static final Dimension dimensionButton = new Dimension(100, 80);  //PER ME E' MEGLIO COSI TUTTI I BOTTONI SONO UGUALI
 
-    public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, 35);
+    public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, (int)(Game.WINDOW_WIDTH*0.04));
 
     @Override
     public final JFrame createBasicFrame() {
@@ -51,10 +48,11 @@ public class MenuFactoryImpl implements MenuFactory {
     }
 
     @Override
-    public final JButton createButton(final String name, final String pathImage) { ////farei i bottoni tutti della stessa altezza e larghezza per bellezza
+    public final JButton createButton(final String name, final String pathImage) { 
         JButton generic = new JButton();
-//        generic.setSize((int)(Game.WINDOW_WIDTH*0.5), (int)(Game.WINDOW_HEIGHT*0.1));
         final ImageIcon imageicon = new ImageIcon(pathImage);
+        final Image scaledImage = imageicon.getImage().getScaledInstance((int)(Game.WINDOW_WIDTH*0.07), (int)(Game.WINDOW_HEIGHT*0.1), Image.SCALE_DEFAULT);
+        imageicon.setImage(scaledImage);
         generic.setIcon(imageicon);
         generic.setText(name);
         generic.setForeground(COLOR_FOREGROUND);
@@ -71,7 +69,10 @@ public class MenuFactoryImpl implements MenuFactory {
         constant.insets = new Insets(top, position, distance, right);
         final JLabel lblTitle = new JLabel();
         lblTitle.setHorizontalAlignment(SwingConstants.CENTER);
-        lblTitle.setIcon(new ImageIcon(image));
+        ImageIcon imageicon= new ImageIcon(image);
+        final Image scaledImage = imageicon.getImage().getScaledInstance((int)(Game.WINDOW_WIDTH*0.45), (int)(Game.WINDOW_HEIGHT*0.25), Image.SCALE_DEFAULT);
+        imageicon.setImage(scaledImage);
+        lblTitle.setIcon(imageicon);
         constant.gridwidth = 0;
         panel.add(lblTitle, constant);
         constant.gridy++;
@@ -88,6 +89,7 @@ public class MenuFactoryImpl implements MenuFactory {
         genericbutton.setIcon(imageicon);
         genericbutton.setBorderPainted(false);
         genericbutton.setContentAreaFilled(false);
+        
         genericbutton.setOpaque(true);
 
         return genericbutton;
