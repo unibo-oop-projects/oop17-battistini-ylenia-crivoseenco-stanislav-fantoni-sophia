@@ -30,11 +30,8 @@ public class SelectAvatarMenu implements Menu {
     private final CollectionAvatar avatar;
     private final Controller controller;
     private final JFrame frame;
-    private final MenuFactory factory;
     private final JButton buttonAvatar;
     private final JLabel labelAvatar;
-    private final JButton jbLeft;
-    private final JButton jbRight;
 
     /**
      * Constructor for @SelectAvatarMenu .
@@ -47,24 +44,26 @@ public class SelectAvatarMenu implements Menu {
 
         this.controller = controller;
         this.avatar = new CollectionAvatar();
-        this.factory = new MenuFactoryImpl();
-        this.frame = this.factory.createBasicFrame();
+        final MenuFactory factory = new MenuFactoryImpl();
+        this.frame = factory.createBasicFrame();
 
-        JPanel panelLeftRow = new JPanel(new BorderLayout());
-        this.jbLeft = factory.createImageButton("res/avatar/frecciasx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
+        final JPanel panelLeftRow = new JPanel(new BorderLayout());
+        final JButton jbLeft = factory.createImageButton("res/avatar/frecciasx.png", WIDTHIMAGEBOTTOM,
+                HEIGHTIMAGEBOTTOM);
         panelLeftRow.add(jbLeft, BorderLayout.CENTER);
 
-        JPanel panelRightRow = new JPanel(new BorderLayout());
-        this.jbRight = factory.createImageButton("res/avatar/frecciadx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
+        final JPanel panelRightRow = new JPanel(new BorderLayout());
+        final JButton jbRight = factory.createImageButton("res/avatar/frecciadx.png", WIDTHIMAGEBOTTOM,
+                HEIGHTIMAGEBOTTOM);
         panelRightRow.add(jbRight, BorderLayout.CENTER);
 
-        JPanel panelTitle = new JPanel();
-        JLabel labelTitle = new JLabel("SELECT AVATAR");
+        final JPanel panelTitle = new JPanel();
+        final JLabel labelTitle = new JLabel("SELECT AVATAR");
         panelTitle.add(labelTitle, BorderLayout.CENTER);
         labelTitle.setFont(MenuFactoryImpl.BUTTON_FONT);
         labelTitle.setForeground(MenuFactoryImpl.COLOR_FOREGROUND);
 
-        JPanel panelAvatar = new JPanel();
+        final JPanel panelAvatar = new JPanel();
         panelAvatar.setLayout(new BorderLayout());
         this.buttonAvatar = new JButton();
         panelAvatar.add(this.buttonAvatar, BorderLayout.CENTER);
@@ -83,20 +82,20 @@ public class SelectAvatarMenu implements Menu {
         this.updateGraphic();
 
         // qui ci sono gli action listener
-        this.jbRight.addActionListener(e -> {
+        jbRight.addActionListener(e -> {
             this.avatar.slideRight();
             System.out.println(this.avatar.getIndex());
             this.updateGraphic();
         });
 
-        this.jbLeft.addActionListener(e -> {
+        jbLeft.addActionListener(e -> {
             this.avatar.slideLeft();
             System.out.println(this.avatar.getIndex());
             this.updateGraphic();
         });
 
         this.buttonAvatar.addActionListener(e -> {
-        	this.frame.setVisible(false);
+            this.frame.setVisible(false);
             this.controller.start();
         });
 
