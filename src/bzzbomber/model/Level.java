@@ -4,7 +4,7 @@ package bzzbomber.model;
 import bzzbomber.model.entities.Box;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.EntityManager;
-import bzzbomber.model.entitiesNew.Bomb;
+import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.utilities.FileLoader;
 import bzzbomber.model.utilities.PositionFloatImpl;
 
