@@ -6,6 +6,8 @@ import java.util.Random;
 import java.util.Set;
 
 import bzzbomber.controller.collision.InsectCollision;
+import bzzbomber.controller.collision.InsectCollisionImpl;
+import bzzbomber.model.utilities.Direction;
 
 
 public class InsectsImpl extends LivingCreatureImpl implements Insects{
@@ -22,7 +24,7 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects{
 
   public InsectsImpl(final Point position, final Dimension hitboxdimension) {
      super(position, hitboxdimension);
-    this.insectCollision = new InsectCollision();
+    this.insectCollision = new InsectCollisionImpl(this);
   }
 
   @Override

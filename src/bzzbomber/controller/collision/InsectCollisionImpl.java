@@ -10,7 +10,7 @@ public class InsectCollisionImpl extends CollisionImpl implements InsectCollisio
     }
 
     @Override
-    public boolean heroCollision(final Hero hero) {
+    public final boolean heroCollision(final Hero hero) {
         return this.entityHitbox.intersects(hero.getHitbox());
     }
 

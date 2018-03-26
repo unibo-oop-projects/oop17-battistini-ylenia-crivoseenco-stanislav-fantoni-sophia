@@ -10,7 +10,7 @@ import bzzbomber.model.utilities.Direction;
  * collision must be managed differently. This class manages the hero's
  * collision and insects's collisions.
  * 
- * @author
+ * @author Enrico Gnagnarella, Ylenia Battistini
  *
  */
 
@@ -51,8 +51,10 @@ public interface Collision {
     boolean explosionCollision(Set<Bomb> explosionSet);
 
     /**
+     * This method update the position of entity's hitbox.
      * 
      * @param dir
+     *            The direction of the entity
      */
-    public void updateEntityRec(Direction dir);
+    void updateEntityHitbox(Direction direction);
 }

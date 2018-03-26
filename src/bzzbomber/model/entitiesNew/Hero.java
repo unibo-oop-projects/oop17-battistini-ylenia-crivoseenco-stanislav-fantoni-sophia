@@ -1,9 +1,9 @@
 package bzzbomber.model.entitiesNew;
 
-import java.awt.Rectangle;
 import java.util.Set;
 
 import bzzbomber.controller.collision.HeroCollision;
+
 import bzzbomber.model.utilities.Direction;
 
 /**
@@ -21,7 +21,7 @@ public interface Hero extends LivingCreature {
      * @param bombSet
      *            the set of bombs
      */
-    void move(Direction dir, Set<Rectangle> blockSet, Set<Rectangle> bombSet);
+    void move(Direction dir, Set<Block> blockSet, Set<Bomb> bombSet, Set<Insects> insectSet);
 
     /**
      * Verifies if hero can plant a bomb in that position.

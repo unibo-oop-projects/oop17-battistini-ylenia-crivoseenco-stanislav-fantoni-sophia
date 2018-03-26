@@ -41,10 +41,11 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
             final Set<Bomb> bombSet, final Set<Insects> insectSet) {
         this.heroCollision.updateEntityRec(dir);
         if (this.heroCollision.blockCollision(blockSet) && this.heroCollision.bombCollision(bombSet)
-                && this.heroCollision.powerUpCollision(powerUpSet)) {
+                && this.heroCollision.insectsCollision(insectSet)) {
             this.setMoving(true);
             super.move(dir);
         }
+        
     }
 
    

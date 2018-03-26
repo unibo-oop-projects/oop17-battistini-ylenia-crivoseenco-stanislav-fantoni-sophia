@@ -8,6 +8,6 @@ public interface InsectCollision extends Collision{
      * @param hero
      * @return
      */
-    boolean heroCollision(final Hero hero);
+    boolean heroCollision(Hero hero);
 
 }

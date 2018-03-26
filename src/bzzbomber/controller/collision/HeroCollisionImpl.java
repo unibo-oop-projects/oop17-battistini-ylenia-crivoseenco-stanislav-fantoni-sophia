@@ -2,9 +2,9 @@ package bzzbomber.controller.collision;
 
 import java.util.Set;
 
-import bzzbomber.model.entities.Insect;
 import bzzbomber.model.entitiesNew.Door;
 import bzzbomber.model.entitiesNew.Entity;
+import bzzbomber.model.entitiesNew.Insects;
 
 /**
  * Implementation of {@link HeroCollision}.
@@ -33,7 +33,7 @@ public class HeroCollisionImpl extends CollisionImpl implements HeroCollision {
     // funziona con una porta sola, se ci si vuole mettere la seconda è a mettere il
     // set
     @Override
-    public boolean openDoorCollision(final Door door) {
+    public final boolean openDoorCollision(final Door door) {
         if (!door.isClosed()) {
             return this.entityHitbox.intersects(door.getHitbox());
         } else {
@@ -44,9 +44,9 @@ public class HeroCollisionImpl extends CollisionImpl implements HeroCollision {
 
     // TODO: controllare se vanno bene con la filter di isALive
     @Override
-    public boolean insectsCollision(Set<Insect> insects) {
+    public final boolean insectsCollision(Set<Insects> insects) {
         return insects.stream().filter(elem -> elem.isAlive())
-                .anyMatch(rec -> this.entityHitbox.intersects(rec.getHitBox()));
+                .anyMatch(rec -> this.entityHitbox.intersects(rec.getHitbox()));
     }
 
 }
