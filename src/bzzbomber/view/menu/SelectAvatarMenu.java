@@ -24,8 +24,8 @@ import bzzbomber.view.utilities.MenuFactoryImpl;
 
 public class SelectAvatarMenu implements Menu {
 
-    private static final int HEIGHTIMAGEBOTTOM = 80;
-    private static final int WIDTHIMAGEBOTTOM = 120;
+    private static final int HEIGHTIMAGEBOTTOM = (int)(Game.WINDOW_HEIGHT * 0.2);//80
+    private static final int WIDTHIMAGEBOTTOM = (int)(Game.WINDOW_HEIGHT * 0.35);//120
 
     private final CollectionAvatar avatar;
     private final Controller controller;
@@ -101,6 +101,7 @@ public class SelectAvatarMenu implements Menu {
 
     }
 
+    //TODO: forse la dimensione dinamica va controllata qui e non in collectionAvatar
     private void updateGraphic() {
         this.buttonAvatar.setIcon(this.avatar.getActualIcon());
         this.buttonAvatar.setBorderPainted(false);
@@ -110,6 +111,7 @@ public class SelectAvatarMenu implements Menu {
         this.labelAvatar.setFont(MenuFactoryImpl.BUTTON_FONT);
         this.labelAvatar.setForeground(MenuFactoryImpl.COLOR_FOREGROUND);
         this.labelAvatar.setHorizontalAlignment(JLabel.CENTER);
+        this.labelAvatar.setVerticalAlignment(JLabel.NORTH);
 
     }
 

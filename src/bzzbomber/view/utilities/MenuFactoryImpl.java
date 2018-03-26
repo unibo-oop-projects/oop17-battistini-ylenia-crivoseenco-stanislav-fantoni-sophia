@@ -29,12 +29,13 @@ import bzzbomber.game.Game;
 public class MenuFactoryImpl implements MenuFactory {
 
     private static final String NAMEIMAGE = "res/main/bomba.png";
-    /*per me meglio private SOPHI*/
+    /* per me meglio private SOPHI */
     public static final Color COLOR_BACKGROUND = Color.lightGray;
     public static final Color COLOR_FOREGROUND = Color.BLUE;
     public static final Color COLOR_BUTTON = Color.WHITE;
-    
-   // private static final Dimension dimensionButton = new Dimension(100, 80);  //PER ME E' MEGLIO COSI TUTTI I BOTTONI SONO UGUALI
+
+    // private static final Dimension dimensionButton = new Dimension(100, 80);
+    // //PER ME E' MEGLIO COSI TUTTI I BOTTONI SONO UGUALI
 
     public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, 35);
 
@@ -51,12 +52,14 @@ public class MenuFactoryImpl implements MenuFactory {
     }
 
     @Override
-    public final JButton createButton(final String name, final String pathImage) { ////farei i bottoni tutti della stessa altezza e larghezza per bellezza
-        JButton generic = new JButton();
-//        generic.setSize((int)(Game.WINDOW_WIDTH*0.5), (int)(Game.WINDOW_HEIGHT*0.1));
+    public final JButton createButton(final String name, final String pathImage) { //// farei i bottoni tutti della
+                                                                                   //// stessa altezza e larghezza per
+                                                                                   //// bellezza
+        final JButton generic = new JButton();
         final ImageIcon imageicon = new ImageIcon(pathImage);
         generic.setIcon(imageicon);
         generic.setText(name);
+        //generic.setSize((int) (Game.WINDOW_WIDTH * 0.5), (int) (Game.WINDOW_HEIGHT * 0.1));
         generic.setForeground(COLOR_FOREGROUND);
         generic.setBackground(COLOR_BUTTON);
         generic.setFont(BUTTON_FONT);
@@ -95,7 +98,7 @@ public class MenuFactoryImpl implements MenuFactory {
 
     @Override
     public final JButton createBackButton() {
-    	return createButton("Return", "res/return.png");
+        return createButton("Return", "res/return.png");
     }
 
 }
