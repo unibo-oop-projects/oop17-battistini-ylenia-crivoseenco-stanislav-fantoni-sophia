@@ -22,56 +22,48 @@ import bzzbomber.view.utilities.MenuFactoryImpl;
  * 
  */
 
-
 public class SelectAvatarMenu implements Menu {
 
-    private static final long serialVersionUID = 1054676335389034713L;
+    private static final int HEIGHTIMAGEBOTTOM = (int)(Game.WINDOW_HEIGHT * 0.2);//80
+    private static final int WIDTHIMAGEBOTTOM = (int)(Game.WINDOW_HEIGHT * 0.35);//120
 
-    private static final int HEIGHTIMAGEBOTTOM = 80;
-    private static final int WIDTHIMAGEBOTTOM = 120;
-    private static final String FONT_FAMILY = "Char BB";
-    private static final Font MEDIUM_FONT = new Font(FONT_FAMILY, Font.PLAIN, 24);
-    private static final Color VIOLET_BOMBERMAN_COLOR = new Color(105, 93, 179);
-
-    private CollectionAvatar menu = new CollectionAvatar();
+    private final CollectionAvatar avatar;
     private final Controller controller;
-    private JButton buttonAvatar;
-    private JLabel labelAvatar;
-    private JButton jbLeft;
-    private JButton jbRight;
-    private JFrame frame;
-    private MenuFactoryImpl factory = new MenuFactoryImpl();
+    private final JFrame frame;
+    private final JButton buttonAvatar;
+    private final JLabel labelAvatar;
 
-    
     /**
-     * This is the constructor of SelectAvatarMenu.
+     * Constructor for @SelectAvatarMenu .
      * 
-     * @param widthet
-     *            The width of the game's frame.
-     * @param heightet
-     *            The height of the game'frame.
+     * @param controller
+     *            The controller of game.
      */
     /// TODO: capire se come vanno gestite le dimensioni
-    public SelectAvatarMenu(final Controller c) {
-        
+    public SelectAvatarMenu(final Controller controller) {
+
+        this.controller = controller;
+        this.avatar = new CollectionAvatar();
+        final MenuFactory factory = new MenuFactoryImpl();
         this.frame = factory.createBasicFrame();
-        this.controller = c;
-        
-        JPanel panelLeftRow = new JPanel(new BorderLayout());
-        this.jbLeft = factory.createImageButton("res/Menu/Avatar/frecciasx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
+
+        final JPanel panelLeftRow = new JPanel(new BorderLayout());
+        final JButton jbLeft = factory.createImageButton("res/avatar/frecciasx.png", WIDTHIMAGEBOTTOM,
+                HEIGHTIMAGEBOTTOM);
         panelLeftRow.add(jbLeft, BorderLayout.CENTER);
 
-        JPanel panelRightRow = new JPanel(new BorderLayout());
-        this.jbRight = factory.createImageButton("res/Menu/Avatar/frecciadx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
+        final JPanel panelRightRow = new JPanel(new BorderLayout());
+        final JButton jbRight = factory.createImageButton("res/avatar/frecciadx.png", WIDTHIMAGEBOTTOM,
+                HEIGHTIMAGEBOTTOM);
         panelRightRow.add(jbRight, BorderLayout.CENTER);
 
-        JPanel panelTitle = new JPanel();
-        JLabel labelTitle = new JLabel("SELECT AVATAR");
+        final JPanel panelTitle = new JPanel();
+        final JLabel labelTitle = new JLabel("SELECT AVATAR");
         panelTitle.add(labelTitle, BorderLayout.CENTER);
-        labelTitle.setFont(new Font("Marker Felt", Font.PLAIN, 48));
-        labelTitle.setForeground(VIOLET_BOMBERMAN_COLOR);
+        labelTitle.setFont(MenuFactoryImpl.BUTTON_FONT);
+        labelTitle.setForeground(MenuFactoryImpl.COLOR_FOREGROUND);
 
-        JPanel panelAvatar = new JPanel();
+        final JPanel panelAvatar = new JPanel();
         panelAvatar.setLayout(new BorderLayout());
         this.buttonAvatar = new JButton();
         panelAvatar.add(this.buttonAvatar, BorderLayout.CENTER);
@@ -90,40 +82,43 @@ public class SelectAvatarMenu implements Menu {
         this.updateGraphic();
 
         // qui ci sono gli action listener
-        this.jbRight.addActionListener(e -> {
-            this.menu.slideRight();
-            System.out.println(this.menu.getIndex());
+        jbRight.addActionListener(e -> {
+            this.avatar.slideRight();
+            System.out.println(this.avatar.getIndex());
             this.updateGraphic();
         });
 
-        this.jbLeft.addActionListener(e -> {
-            this.menu.slideLeft();
-            System.out.println(this.menu.getIndex());
+        jbLeft.addActionListener(e -> {
+            this.avatar.slideLeft();
+            System.out.println(this.avatar.getIndex());
             this.updateGraphic();
         });
 
         this.buttonAvatar.addActionListener(e -> {
-           this.controller.start();
+            this.frame.setVisible(false);
+            this.controller.start();
         });
 
     }
 
+    //TODO: forse la dimensione dinamica va controllata qui e non in collectionAvatar
     private void updateGraphic() {
-        this.buttonAvatar.setIcon(this.menu.getActualIcon());
+        this.buttonAvatar.setIcon(this.avatar.getActualIcon());
         this.buttonAvatar.setBorderPainted(false);
         this.buttonAvatar.setOpaque(true);
         this.buttonAvatar.setContentAreaFilled(false);
-        this.labelAvatar.setText(this.menu.getActualText());
-        this.labelAvatar.setFont(MEDIUM_FONT);
-        this.labelAvatar.setForeground(VIOLET_BOMBERMAN_COLOR);
+        this.labelAvatar.setText(this.avatar.getActualText());
+        this.labelAvatar.setFont(MenuFactoryImpl.BUTTON_FONT);
+        this.labelAvatar.setForeground(MenuFactoryImpl.COLOR_FOREGROUND);
         this.labelAvatar.setHorizontalAlignment(JLabel.CENTER);
+        this.labelAvatar.setVerticalAlignment(JLabel.NORTH);
 
     }
 
     @Override
     public void show() {
         this.frame.setVisible(true);
-        System.out.println("Show SelectAvatarMenu..."); 
+        System.out.println("Show SelectAvatarMenu...");
     }
 
 }

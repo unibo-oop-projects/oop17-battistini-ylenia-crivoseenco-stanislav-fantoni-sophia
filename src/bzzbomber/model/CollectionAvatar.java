@@ -30,9 +30,15 @@ public class CollectionAvatar {
      */
     public CollectionAvatar() {
         /// TODO: sono da cambiare i path di percorso per renderli globali
+<<<<<<< HEAD:src/bzzbomber/model/CollectionAvatar.java
         this.avatarList.add(new Avatar("res/card1.png", "Otto"));
         this.avatarList.add(new Avatar("res/card2.png", "Tre"));
         this.avatarList.add(new Avatar("res/card3.png", "Asso"));
+=======
+        this.avatarList.add(new Avatar("res/avatar/bomberman.png", "Bomberman"));
+        this.avatarList.add(new Avatar("res/avatar/pacman.png", "Pacman"));
+        this.avatarList.add(new Avatar("res/avatar/luigi.png", "Luigi"));
+>>>>>>> master:src/bzzbomber/view/CollectionAvatar.java
     }
 
     

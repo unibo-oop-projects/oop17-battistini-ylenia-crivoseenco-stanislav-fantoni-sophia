@@ -16,12 +16,8 @@ public class Avatar {
     /// TODO: controllare che una assegnamento del genere ad una costante si possa
     /// fare, cioè usando toolkit.gettoolkit per adattarsi alle immagini di schermo
 
-    private static final int HEIGHTIMAGE = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.33); // in
-                                                                                                                   // pixel
-                                                                                                                   // 250
-    private static final int WIDTHIMAGE = (int) (Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.18); // in
-                                                                                                                 // pixel
-                                                                                                                 // 200
+    private static final int HEIGHTIMAGE = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.33);
+    private static final int WIDTHIMAGE = (int) (Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.18);
 
     private final ImageIcon card;
     private final String name;

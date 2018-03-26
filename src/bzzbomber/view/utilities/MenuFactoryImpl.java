@@ -29,9 +29,11 @@ import bzzbomber.game.Game;
 public class MenuFactoryImpl implements MenuFactory {
 
     private static final String NAMEIMAGE = "res/main/bomba.png";
-    private static final Color COLOR_FOREGROUND = Color.BLUE;
+
+    public static final Color COLOR_FOREGROUND = Color.BLUE;
     private static final Color COLOR_BUTTON = Color.WHITE;
     
+
 
     public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, (int)(Game.WINDOW_WIDTH*0.04));
 
@@ -55,6 +57,7 @@ public class MenuFactoryImpl implements MenuFactory {
         imageicon.setImage(scaledImage);
         generic.setIcon(imageicon);
         generic.setText(name);
+        //generic.setSize((int) (Game.WINDOW_WIDTH * 0.5), (int) (Game.WINDOW_HEIGHT * 0.1));
         generic.setForeground(COLOR_FOREGROUND);
         generic.setBackground(COLOR_BUTTON);
         generic.setFont(BUTTON_FONT);
@@ -97,7 +100,7 @@ public class MenuFactoryImpl implements MenuFactory {
 
     @Override
     public final JButton createBackButton() {
-    	return createButton("Return", "res/return.png");
+        return createButton("Return", "res/return.png");
     }
 
 }
