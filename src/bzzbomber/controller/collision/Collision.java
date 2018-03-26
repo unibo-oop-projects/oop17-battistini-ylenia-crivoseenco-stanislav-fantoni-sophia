@@ -1,66 +1,52 @@
 package bzzbomber.controller.collision;
 
-import java.awt.Rectangle;
 import java.util.Set;
-import java.util.function.Predicate;
-
-import model.units.Direction;
-import model.units.Tile;
+import bzzbomber.model.entitiesNew.Block;
+import bzzbomber.model.entitiesNew.Bomb;
 
 /**
- * This class models a generic collision with
- * different game elements.
+ * This class control the collision. Some method are abstract because some
+ * collision must be managed differently. This class manages the hero's
+ * collision and insects's collisions.
+ * 
+ * @author
+ *
  */
 
 public interface Collision {
-    
+
     /**
-     * Checks if there's a collision with blocks.
+     * This method control a block collision.
      * 
      * @param blockSet
-     *          the set of blocks
+     *            Is a tile block.
      * @return true if there's a collision, false otherwise
      */
-    boolean blockCollision(final Set<Rectangle> blockSet);
-    
+
+    boolean blockCollision(Set<Block> blockSet);
+
     /**
-    * Checks if there's a collision with a bomb.
-    * 
-    * @param bombSet
-    *          the set of planted bombs
-    * @return true if there's a collision, false otherwise
-    */
-    boolean bombCollision(final Set<Rectangle> bombSet);
-    
-    /**
-     * Checks if there's a collision with fire.
+     * This method control a bomb collision.
      * 
-     * @param afflictedTiles
-     *          the set of tiles on fire
+     * @param bombSet
+     *            Is the Bomb's Rectangle.
+     * @return true if there's a collision, false otherwise
+     * 
+     *         This method is abstract because. Insects's collision with bomb. is
+     *         different by Hero's collision with bomb.
+     */
+
+    boolean bombCollision(Set<Bomb> bombSet);
+
+    /**
+     * This method control exploded bombs collision. This method is used only by Hero, when
+     * all Insects are died.
+     * 
+     * @param doorTile
+     *            Is a tile door(it only appears when all insects are died)
      * @return true if there's a collision, false otherwise
      */
-    boolean fireCollision(final Set<Tile> afflictedTiles);
-    
-    /**
-     * Checks if there's a collision with a
-     * generic element.
-     * 
-     * @param set
-     *          the set of elements 
-     * @param pred
-     *          the predicate
-     * @param <X>
-     *          the type of elements of the set
-     * @return true if the entity can move, false otherwise
-     */
-    <X> boolean elementCollision(final Set<X> set, final Predicate<X> pred);
-    
-    /**
-     * Updates entity's hitbox.
-     * 
-     * @param dir
-     *          the direction where he would move
-     */
-    void updateEntityRec(final Direction dir);
+
+    boolean explosionCollision(Set<Bomb> explosionSet);
 
 }

@@ -1,12 +1,10 @@
 package bzzbomber.controller.collision;
 
-import java.awt.Rectangle;
 import java.util.Set;
 
-import model.units.Entity;
-import model.units.Hero;
-import model.units.Tile;
-import model.units.TileType;
+import bzzbomber.model.entities.Insect;
+import bzzbomber.model.entitiesNew.Door;
+import bzzbomber.model.entitiesNew.Entity;
 
 /**
  * Implementation of {@link HeroCollision}.
@@ -18,27 +16,37 @@ public class HeroCollisionImpl extends CollisionImpl implements HeroCollision {
      * Constructs a new HeroCollision object.
      * 
      * @param entity
-     *          the hero
+     *            the hero
      */
     public HeroCollisionImpl(final Entity entity) {
         super(entity);
     }
 
+    /*
+     * @Override public boolean powerUpCollision(final Set<Tile> powerUpSet) {
+     * return super.elementCollision(powerUpSet, (tile) -> { if
+     * (entityRec.intersects(tile.getHitbox())) {
+     * tile.getPowerup().get().apply((Hero) entity); tile.removePowerUp();
+     * tile.setType(TileType.WALKABLE); } return false; }); }
+     */
+
+    // funziona con una porta sola, se ci si vuole mettere la seconda è a mettere il
+    // set
     @Override
-    public boolean powerUpCollision(final Set<Tile> powerUpSet) {
-        return super.elementCollision(powerUpSet, (tile) -> {
-            if (entityRec.intersects(tile.getHitbox())) {
-                tile.getPowerup().get().apply((Hero) entity);
-                tile.removePowerUp();
-                tile.setType(TileType.WALKABLE);
-            }
+    public boolean openDoorCollision(final Door door) {
+        if (!door.isClosed()) {
+            return this.entityHitbox.intersects(door.getHitbox());
+        } else {
             return false;
-        });
+        }
+
     }
 
+    // TODO: controllare se vanno bene con la filter di isALive
     @Override
-    public boolean openDoorCollision(final Rectangle doorOpened) {
-            return entityRec.intersects(doorOpened);
+    public boolean insectsCollision(Set<Insect> insects) {
+        return insects.stream().filter(elem -> elem.isAlive())
+                .anyMatch(rec -> this.entityHitbox.intersects(rec.getHitBox()));
     }
 
 }
