@@ -1,47 +1,33 @@
 
 package bzzbomber.model.entities;
 
-import bzzbomber.model.Model;
-import bzzbomber.model.utilities.Position;
-import bzzbomber.view.Tile;
-import bzzbomber.view.TileImg;
-import bzzbomber.view.TileImpl;
+import java.awt.Dimension;
+import java.awt.Point;
+
+import bzzbomber.model.entitiesNew.EntityImpl;
 
 /**
  *
  */
-public class Door extends NonLivingEntity {
+public class Door extends EntityImpl {
 
     private boolean closed;
 
-    /**
-     * @param m game world
-     * @param p position
-     */
-    public Door(final Model m, final Position<Number> p) {
-        super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.DOOR));
+    public Door(Point pos, Dimension dim) {
+        super(pos, dim);
         this.closed = true;
-
-        hitBox.x = 8;
-        hitBox.y = 8;
-        hitBox.width = 16;
-        hitBox.height = 16;
-    }
-
-    @Override
-    public void update() {
-
     }
 
     /**
      * @return is closed
      */
     public boolean isClosed() {
-        return closed;
+        return this.closed;
     }
 
     /**
-     * @param closed closed
+     * @param closed
+     *            closed
      */
     public void setClosed(final boolean closed) {
         this.closed = closed;
