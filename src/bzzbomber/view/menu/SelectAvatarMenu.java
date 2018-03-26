@@ -48,12 +48,12 @@ public class SelectAvatarMenu implements Menu {
         this.frame = factory.createBasicFrame();
 
         final JPanel panelLeftRow = new JPanel(new BorderLayout());
-        final JButton jbLeft = factory.createImageButton("res/avatar/frecciasx.png", WIDTHIMAGEBOTTOM,
+        final JButton jbLeft = factory.createImageButton("res/Menu/Avatar/frecciasx.png", WIDTHIMAGEBOTTOM,
                 HEIGHTIMAGEBOTTOM);
         panelLeftRow.add(jbLeft, BorderLayout.CENTER);
 
         final JPanel panelRightRow = new JPanel(new BorderLayout());
-        final JButton jbRight = factory.createImageButton("res/avatar/frecciadx.png", WIDTHIMAGEBOTTOM,
+        final JButton jbRight = factory.createImageButton("res/Menu/Avatar/frecciadx.png", WIDTHIMAGEBOTTOM,
                 HEIGHTIMAGEBOTTOM);
         panelRightRow.add(jbRight, BorderLayout.CENTER);
 
