@@ -40,7 +40,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     @Override
     public void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
             final Set<Insects> insectSet) {
-        this.heroCollision.updateEntityRec(dir);
+        this.heroCollision.updateEntityHitbox(dir);
         if (this.heroCollision.blockCollision(blockSet) && this.heroCollision.bombCollision(bombSet)
                 && this.heroCollision.insectsCollision(insectSet)) {
             this.setMoving(true);

@@ -12,7 +12,7 @@ public class ImgPanel extends JPanel {
 
 	private static final long serialVersionUID = 10020831;
 	private final int drawImageX= -3;
-	private final int drawImageY= 45; 
+	private final int drawImageY= 48; 
 	final private Image img1;
 	
 	/**
@@ -23,6 +23,7 @@ public class ImgPanel extends JPanel {
 	 */
 	
 	public  ImgPanel(final String urlimage){
+		super();
 		final Toolkit tk = Toolkit.getDefaultToolkit();
 		img1 = tk.getImage(urlimage);
 		final MediaTracker mt = new MediaTracker(this);

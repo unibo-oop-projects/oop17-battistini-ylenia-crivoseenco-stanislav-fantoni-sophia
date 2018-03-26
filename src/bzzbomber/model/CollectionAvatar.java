@@ -1,4 +1,4 @@
-package bzzbomber.view;
+package bzzbomber.model;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -30,11 +30,14 @@ public class CollectionAvatar {
      */
     public CollectionAvatar() {
         /// TODO: sono da cambiare i path di percorso per renderli globali
+
         this.avatarList.add(new Avatar("res/avatar/bomberman.png", "Bomberman"));
         this.avatarList.add(new Avatar("res/avatar/pacman.png", "Pacman"));
         this.avatarList.add(new Avatar("res/avatar/luigi.png", "Luigi"));
+
     }
 
+    
     /**
      * Getter of the Avatar's Icon.
      * 

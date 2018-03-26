@@ -1,4 +1,4 @@
-package bzzbomber.view;
+package bzzbomber.model;
 
 import java.awt.Image;
 import java.awt.Toolkit;
@@ -30,6 +30,8 @@ public class Avatar {
      * @param name
      *            The name of the @BzzBomber .
      */
+    
+    
     public Avatar(final String image, final String name) {
         this.card = new ImageIcon(image);
         Image scaledImage = this.card.getImage().getScaledInstance(WIDTHIMAGE, HEIGHTIMAGE, Image.SCALE_DEFAULT);

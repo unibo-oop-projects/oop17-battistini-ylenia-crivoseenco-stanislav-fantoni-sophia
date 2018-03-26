@@ -43,7 +43,7 @@ public class InformationMenu implements Menu {
     
     private void readRules() {
         String s;
-        /* leggerà da file le regole di gioco*/
+        /* leggerÃ  da file le regole di gioco*/
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             while ((s = reader.readLine()) != null) {
                 informationArea.setText(informationArea.getText() + "\n" + s);
