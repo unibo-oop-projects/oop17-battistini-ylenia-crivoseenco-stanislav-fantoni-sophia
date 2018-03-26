@@ -17,17 +17,18 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
 
     private static final int INITIAL_LIFE = 3;
     private static final int INITIAL_MONSTER = 0;
+   
     private final HeroCollision heroCollision;
     private int numberLife;
-    private int enemyKilled; 
-    
+    private int enemyKilled;
+
     /**
      * This allow to create a Hero.
      * 
      * @param pos
-     *          the initial position
+     *            the initial position
      * @param dim
-     *          the dimension of the hitBox
+     *            the dimension of the hitBox
      */
     public HeroImpl(final Point pos, final Dimension dim) {
         super(pos, dim);
@@ -37,38 +38,35 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public void move(final Direction dir, final Set<Block> blockSet, 
-            final Set<Bomb> bombSet, final Set<Insects> insectSet) {
+    public void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
+            final Set<Insects> insectSet) {
         this.heroCollision.updateEntityRec(dir);
         if (this.heroCollision.blockCollision(blockSet) && this.heroCollision.bombCollision(bombSet)
                 && this.heroCollision.insectsCollision(insectSet)) {
             this.setMoving(true);
             super.move(dir);
         }
-        
-    }
 
-   
+    }
 
     @Override
     public void plantBomb(final int nTiles) {
-        this.getDetonator().plantBomb(new Point(MapPoint.getCorrectPos(this.getX(), nTiles,
-                this.getHitbox().width), 
+        this.getDetonator().plantBomb(new Point(MapPoint.getCorrectPos(this.getX(), nTiles, this.getHitbox().width),
                 MapPoint.getCorrectPos(this.getY(), nTiles, this.getHitbox().height)));
     }
 
     @Override
     public void increaseScore(final int scoreToAdd) {
-        super.score += scoreToAdd; 
+        super.score += scoreToAdd;
     }
 
     @Override
     public void nextLevel(final int lives, final int attack, final int score) {
         this.modifyLife(lives - 1);
         this.increaseAttack(attack - 1);
-        this.increaseScore(score); 
+        this.increaseScore(score);
     }
-    
+
     @Override
     public HeroCollision getHeroCollision() {
         return this.heroCollision;
@@ -80,37 +78,8 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public Detonator getDetonator() {
-        return this.detonator;
-    }
-
-
-    @Override
     public void setMoving(final boolean bool) {
         super.inMovement = bool;
     }
 
-
-    @Override
-    public String toString() {
-        return new StringBuilder().append("HERO -  ")
-                .append(super.toString())
-                .toString();
-    }
-
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = super.hashCode();
-        result = prime * result + (inConfusion ? 1231 : 1237);
-        result = prime * result + (key ? 1231 : 1237);
-        return result;
-    }
-
-    @Override
-    public boolean equals(final Object obj) {
-        return obj instanceof HeroImpl && this.inConfusion == ((HeroImpl) obj).inConfusion
-                && this.key == ((HeroImpl) obj).key;
-    }
-    
 }

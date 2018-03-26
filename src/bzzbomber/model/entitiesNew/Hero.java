@@ -85,16 +85,6 @@ public interface Hero extends LivingCreature {
      */
     void setMoving(boolean bool);
 
-    /**
-     * Sets the key.
-     */
-    void setKey();
-
-    /**
-     * Checks if the hero's got the key.
-     * 
-     * @return true if he's got it, false otherwise
-     */
-    boolean hasKey();
+    
 
 }
