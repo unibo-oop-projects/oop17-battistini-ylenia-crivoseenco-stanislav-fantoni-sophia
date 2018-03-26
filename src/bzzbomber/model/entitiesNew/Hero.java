@@ -1,10 +1,10 @@
 package bzzbomber.model.entitiesNew;
 
-import java.awt.Rectangle;
 import java.util.Set;
 
+import bzzbomber.controller.collision.HeroCollision;
+
 import bzzbomber.model.utilities.Direction;
-import model.level.collision.HeroCollision;
 
 /**
  * This class models a Hero.
@@ -21,7 +21,7 @@ public interface Hero extends LivingCreature {
      * @param bombSet
      *            the set of bombs
      */
-    void move(Direction dir, Set<Rectangle> blockSet, Set<Rectangle> bombSet);
+    void move(Direction dir, Set<Block> blockSet, Set<Bomb> bombSet, Set<Insects> insectSet);
 
     /**
      * Verifies if hero can plant a bomb in that position.
@@ -30,7 +30,8 @@ public interface Hero extends LivingCreature {
      *            the gameMap's size
      * @return true if he can, false otherwise
      */
-    boolean canPlantBomb(int nTiles);
+    // boolean canPlantBomb(int nTiles); PIANTI LA BOMBA NEL POSTO IN CUI SEI E
+    // QUINDI GLIELA PUOI PIANTARE SEMPRE
 
     /**
      * Plants a bomb.
@@ -84,16 +85,6 @@ public interface Hero extends LivingCreature {
      */
     void setMoving(boolean bool);
 
-    /**
-     * Sets the key.
-     */
-    void setKey();
-
-    /**
-     * Checks if the hero's got the key.
-     * 
-     * @return true if he's got it, false otherwise
-     */
-    boolean hasKey();
+    
 
 }

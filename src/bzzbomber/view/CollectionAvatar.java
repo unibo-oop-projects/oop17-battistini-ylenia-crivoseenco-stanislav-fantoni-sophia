@@ -30,9 +30,9 @@ public class CollectionAvatar {
      */
     public CollectionAvatar() {
         /// TODO: sono da cambiare i path di percorso per renderli globali
-        this.avatarList.add(new Avatar("res/avatar/card1.png", "Otto"));
-        this.avatarList.add(new Avatar("res/avatar/card2.png", "Tre"));
-        this.avatarList.add(new Avatar("res/avatar/card3.png", "Asso"));
+        this.avatarList.add(new Avatar("res/avatar/bomberman.png", "Bomberman"));
+        this.avatarList.add(new Avatar("res/avatar/pacman.png", "Pacman"));
+        this.avatarList.add(new Avatar("res/avatar/luigi.png", "Luigi"));
     }
 
     /**
