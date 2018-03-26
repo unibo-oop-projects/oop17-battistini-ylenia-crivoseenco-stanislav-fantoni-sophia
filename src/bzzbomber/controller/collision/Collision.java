@@ -3,6 +3,7 @@ package bzzbomber.controller.collision;
 import java.util.Set;
 import bzzbomber.model.entitiesNew.Block;
 import bzzbomber.model.entitiesNew.Bomb;
+import bzzbomber.model.utilities.Direction;
 
 /**
  * This class control the collision. Some method are abstract because some
@@ -39,8 +40,8 @@ public interface Collision {
     boolean bombCollision(Set<Bomb> bombSet);
 
     /**
-     * This method control exploded bombs collision. This method is used only by Hero, when
-     * all Insects are died.
+     * This method control exploded bombs collision. This method is used only by
+     * Hero, when all Insects are died.
      * 
      * @param doorTile
      *            Is a tile door(it only appears when all insects are died)
@@ -49,4 +50,9 @@ public interface Collision {
 
     boolean explosionCollision(Set<Bomb> explosionSet);
 
+    /**
+     * 
+     * @param dir
+     */
+    public void updateEntityRec(Direction dir);
 }

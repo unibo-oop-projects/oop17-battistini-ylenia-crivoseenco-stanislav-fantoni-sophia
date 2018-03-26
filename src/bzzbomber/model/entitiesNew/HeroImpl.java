@@ -37,8 +37,8 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public void move(final Direction dir, final Set<Rectangle> blockSet, 
-            final Set<Rectangle> bombSet) {
+    public void move(final Direction dir, final Set<Block> blockSet, 
+            final Set<Bomb> bombSet, final Set<Insects> insectSet) {
         this.heroCollision.updateEntityRec(dir);
         if (this.heroCollision.blockCollision(blockSet) && this.heroCollision.bombCollision(bombSet)
                 && this.heroCollision.powerUpCollision(powerUpSet)) {
@@ -47,15 +47,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
         }
     }
 
-    @Override
-    public boolean canPlantBomb(final int nTiles) {
-        final Point point = new Point(MapPoint.getCorrectPos(this.getX(), nTiles,
-                this.getHitbox().width), 
-                MapPoint.getCorrectPos(this.getY(), nTiles, 
-                        this.getHitbox().height));
-        return !this.getDetonator().getPlantedBombs().stream()
-                .anyMatch(b -> b.getPosition().equals(point));
-    }
+   
 
     @Override
     public void plantBomb(final int nTiles) {
