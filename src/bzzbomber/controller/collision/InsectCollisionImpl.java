@@ -1,7 +1,7 @@
 package bzzbomber.controller.collision;
 
-import bzzbomber.model.entitiesNew.Entity;
-import bzzbomber.model.entitiesNew.Hero;
+import bzzbomber.model.entitiesnew.Entity;
+import bzzbomber.model.entitiesnew.Hero;
 
 public class InsectCollisionImpl extends CollisionImpl implements InsectCollision {
 
@@ -13,6 +13,5 @@ public class InsectCollisionImpl extends CollisionImpl implements InsectCollisio
     public final boolean heroCollision(final Hero hero) {
         return this.entityHitbox.intersects(hero.getHitbox());
     }
-
 
 }

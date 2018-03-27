@@ -2,9 +2,9 @@ package bzzbomber.controller.collision;
 
 import java.util.Set;
 
-import bzzbomber.model.entitiesNew.Door;
-import bzzbomber.model.entitiesNew.Entity;
-import bzzbomber.model.entitiesNew.Insects;
+import bzzbomber.model.entitiesnew.Door;
+import bzzbomber.model.entitiesnew.Entity;
+import bzzbomber.model.entitiesnew.Insects;
 
 /**
  * Implementation of {@link HeroCollision}.

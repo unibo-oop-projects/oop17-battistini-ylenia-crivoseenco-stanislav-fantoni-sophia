@@ -1,4 +1,4 @@
-package bzzbomber.model.entitiesNew;
+package bzzbomber.model.entitiesnew;
 
 import java.awt.Rectangle;
 import java.util.Set;

@@ -1,14 +1,13 @@
-package bzzbomber.model.entitiesNew;
+package bzzbomber.model.entitiesnew;
 
 import java.awt.Dimension;
 import java.awt.Point;
-import java.awt.Rectangle;
 import java.util.Set;
 
 import bzzbomber.controller.collision.HeroCollision;
 import bzzbomber.controller.collision.HeroCollisionImpl;
 import bzzbomber.model.utilities.Direction;
-import model.utilities.MapPoint;
+//import model.utilities.MapPoint;
 
 /**
  * Implementation of {@link Hero}.
@@ -17,7 +16,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
 
     private static final int INITIAL_LIFE = 3;
     private static final int INITIAL_MONSTER = 0;
-   
+
     private final HeroCollision heroCollision;
     private int numberLife;
     private int enemyKilled;
@@ -40,7 +39,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     @Override
     public void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
             final Set<Insects> insectSet) {
-        this.heroCollision.updateEntityRec(dir);
+        // this.heroCollision.updateEntityRec(dir);
         if (this.heroCollision.blockCollision(blockSet) && this.heroCollision.bombCollision(bombSet)
                 && this.heroCollision.insectsCollision(insectSet)) {
             this.setMoving(true);
@@ -51,8 +50,9 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
 
     @Override
     public void plantBomb(final int nTiles) {
-        this.getDetonator().plantBomb(new Point(MapPoint.getCorrectPos(this.getX(), nTiles, this.getHitbox().width),
-                MapPoint.getCorrectPos(this.getY(), nTiles, this.getHitbox().height)));
+        // this.getDetonator().plantBomb(new Point(MapPoint.getCorrectPos(this.getX(),
+        // nTiles, this.getHitbox().width),
+        // MapPoint.getCorrectPos(this.getY(), nTiles, this.getHitbox().height)));
     }
 
     @Override
@@ -63,7 +63,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     @Override
     public void nextLevel(final int lives, final int attack, final int score) {
         this.modifyLife(lives - 1);
-        this.increaseAttack(attack - 1);
+        // this.increaseAttack(attack - 1);
         this.increaseScore(score);
     }
 
@@ -74,7 +74,8 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
 
     @Override
     public Direction getCorrectDirection(final Direction dir) {
-        return this.inConfusion ? dir.getOppositeDirection() : dir;
+        return null;
+        // return this.inConfusion ? dir.getOppositeDirection() : dir;
     }
 
     @Override

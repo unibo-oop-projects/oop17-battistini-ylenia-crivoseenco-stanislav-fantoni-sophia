@@ -1,8 +1,7 @@
 package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Font;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -22,10 +21,10 @@ import bzzbomber.view.utilities.MenuFactoryImpl;
  * 
  */
 
-public class SelectAvatarMenu implements Menu {
+public class SelectAvatarMenuView implements GenericView {
 
-    private static final int HEIGHTIMAGEBOTTOM = (int)(Game.WINDOW_HEIGHT * 0.2);//80
-    private static final int WIDTHIMAGEBOTTOM = (int)(Game.WINDOW_HEIGHT * 0.35);//120
+    private static final int HEIGHTIMAGEBOTTOM = (int) (Game.WINDOW_HEIGHT * 0.2);// 80
+    private static final int WIDTHIMAGEBOTTOM = (int) (Game.WINDOW_HEIGHT * 0.35);// 120
 
     private final CollectionAvatar avatar;
     private final Controller controller;
@@ -40,7 +39,7 @@ public class SelectAvatarMenu implements Menu {
      *            The controller of game.
      */
     /// TODO: capire se come vanno gestite le dimensioni
-    public SelectAvatarMenu(final Controller controller) {
+    public SelectAvatarMenuView(final Controller controller) {
 
         this.controller = controller;
         this.avatar = new CollectionAvatar();
@@ -96,12 +95,13 @@ public class SelectAvatarMenu implements Menu {
 
         this.buttonAvatar.addActionListener(e -> {
             this.frame.setVisible(false);
-            this.controller.start();
+            this.controller.startPlayingGame();
         });
 
     }
 
-    //TODO: forse la dimensione dinamica va controllata qui e non in collectionAvatar
+    // TODO: forse la dimensione dinamica va controllata qui e non in
+    // collectionAvatar
     private void updateGraphic() {
         this.buttonAvatar.setIcon(this.avatar.getActualIcon());
         this.buttonAvatar.setBorderPainted(false);
@@ -119,6 +119,11 @@ public class SelectAvatarMenu implements Menu {
     public void show() {
         this.frame.setVisible(true);
         System.out.println("Show SelectAvatarMenu...");
+    }
+
+    @Override
+    public void draw() {
+        // It's an optional method, can be used if needed
     }
 
 }

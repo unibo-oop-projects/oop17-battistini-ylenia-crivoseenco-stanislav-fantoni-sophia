@@ -28,7 +28,7 @@ public class Model {
     private boolean timeExpired;
     private boolean gameWon;
     private boolean gameLost;
-    
+
     private Controller controller;
 
     /**
@@ -112,10 +112,8 @@ public class Model {
     /**
      * @return timer
      *//*
-    public Timer getTimer() {
-        return timer;
-    }
-*/
+        * public Timer getTimer() { return timer; }
+        */
     /**
      * @return game map
      */
@@ -203,9 +201,9 @@ public class Model {
         this.bomber.setxMove(this.bomber.getSpeed());
         this.bomber.move();
     }
-    
+
     public void setController(final Controller c) {
-    	this.controller = c;
+        this.controller = c;
     }
 
 }

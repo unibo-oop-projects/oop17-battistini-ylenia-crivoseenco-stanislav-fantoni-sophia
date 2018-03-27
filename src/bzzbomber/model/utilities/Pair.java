@@ -23,8 +23,8 @@ public class Pair<A, B> {
      *            The second element of the pair (type B)
      */
     public Pair(final A firstParam, final B secondParam) {
-            this.a = firstParam;
-            this.b = secondParam;
+        this.a = firstParam;
+        this.b = secondParam;
     }
 
     /**
@@ -33,7 +33,7 @@ public class Pair<A, B> {
      * @return The first element of the pair
      */
     public A getFirst() {
-            return this.a;
+        return this.a;
     }
 
     /**
@@ -42,7 +42,7 @@ public class Pair<A, B> {
      * @return The second element of the pair
      */
     public B getSecond() {
-            return this.b;
+        return this.b;
     }
 
     /**
@@ -52,7 +52,7 @@ public class Pair<A, B> {
      */
     @Override
     public String toString() {
-            return "<" + this.a + "," + this.b + ">";
+        return "<" + this.a + "," + this.b + ">";
     }
 
 }

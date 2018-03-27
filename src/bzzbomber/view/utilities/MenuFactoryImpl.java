@@ -7,7 +7,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
 import java.awt.Insets;
-import java.awt.Toolkit;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -59,7 +59,8 @@ public class MenuFactoryImpl implements MenuFactory {
         final ImageIcon imageicon = new ImageIcon(pathImage);
         generic.setIcon(imageicon);
         generic.setText(name);
-        //generic.setSize((int) (Game.WINDOW_WIDTH * 0.5), (int) (Game.WINDOW_HEIGHT * 0.1));
+        // generic.setSize((int) (Game.WINDOW_WIDTH * 0.5), (int) (Game.WINDOW_HEIGHT *
+        // 0.1));
         generic.setForeground(COLOR_FOREGROUND);
         generic.setBackground(COLOR_BUTTON);
         generic.setFont(BUTTON_FONT);

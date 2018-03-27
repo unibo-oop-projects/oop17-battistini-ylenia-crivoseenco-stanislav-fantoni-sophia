@@ -1,4 +1,4 @@
-package bzzbomber.model.entitiesNew;
+package bzzbomber.model.entitiesnew;
 
 import java.awt.Dimension;
 import java.awt.Point;

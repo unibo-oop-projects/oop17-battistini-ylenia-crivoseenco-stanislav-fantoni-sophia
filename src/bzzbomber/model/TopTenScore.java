@@ -1,4 +1,5 @@
 package bzzbomber.model;
+
 /**
  * @author Sophia Fantoni
  */
@@ -16,92 +17,91 @@ import com.sun.corba.se.impl.io.OptionalDataException;
 
 public class TopTenScore implements TopTenScoreInterface {
 
-	private static final int MAXNUM = 10;
-	private final List<Score> list;
-	
-	public TopTenScore() {
-		this.list = new LinkedList<Score>(); 
-	}
-	
-	@Override
-	public void addScore(final Score score) {
-		this.list.add(score);
-		this.list.sort((a,b)->b.getPoint()-a.getPoint());
-	}
+    private static final int MAXNUM = 10;
+    private final List<Score> list;
 
-	@Override
-	public List<Score> getScore() {
-		setBestScore();
-		return list;
-	}
+    public TopTenScore() {
+        this.list = new LinkedList<Score>();
+    }
 
-	private void setBestScore() {
-		while(this.list.size() > TopTenScore.MAXNUM) {
-			list.remove(list.size()-1);
-		}
-	}
+    @Override
+    public void addScore(final Score score) {
+        this.list.add(score);
+        this.list.sort((a, b) -> b.getPoint() - a.getPoint());
+    }
 
-	@Override
-	public void resetClassific() {
-		while(!list.isEmpty()) {
-			list.remove(0);
-		}
-	}
+    @Override
+    public List<Score> getScore() {
+        setBestScore();
+        return list;
+    }
 
-	public boolean isClassificEmpty() {
-		return list.isEmpty();
-	}
-	
-	
-	public String toString() {
-		return "\n" + list.get(0).getName() + list.get(0).getPoint();
-	}
-	
-	protected int getMax() {
-		return TopTenScore.MAXNUM;
-	}
-	
-	/**
-	 * it's OK!
-	 */
-	@Override
-	public void saveOnFile(final String fileName) throws IllegalStateException, IOException {
-		setBestScore();		
-		try (ObjectOutputStream os = new ObjectOutputStream(new FileOutputStream(fileName))) {
-	       	for(final Score s : list) {
-	       		os.writeObject(s);
-	       	}
-	    } catch(InvalidClassException e1) {
-			System.out.println("InvalidClassException");
-		} catch(StreamCorruptedException e2) {
-			System.out.println("StreamCorruptException");
-		} catch(OptionalDataException e3) {
-			System.out.println("OptionalDataExcception");
-		} catch (IOException e4) {
-			System.out.println("IOException");
-		}
-	    
-	}
-	
-	@Override
-	public void readFromFile(final String fileName) {	
-		try(ObjectInputStream is = new ObjectInputStream(new FileInputStream(fileName))){
-			Score s;
-			while((s = new Score((Score) is.readObject())) != null) {
-				list.add(s);
-			}
-		} catch (ClassNotFoundException e) {
-			System.out.println("ClassNotFound");
-		} catch(InvalidClassException e1) {
-			System.out.println("InvalidClassException");
-		} catch(StreamCorruptedException e2) {
-			System.out.println("StreamCorruptException");
-		} catch(OptionalDataException e3) {
-			System.out.println("OptionalDataExcception");
-		} catch (IOException e4) {
-			System.out.println("IOException");
-		}
-		setBestScore();		
-	}
-	
+    private void setBestScore() {
+        while (this.list.size() > TopTenScore.MAXNUM) {
+            list.remove(list.size() - 1);
+        }
+    }
+
+    @Override
+    public void resetClassific() {
+        while (!list.isEmpty()) {
+            list.remove(0);
+        }
+    }
+
+    public boolean isClassificEmpty() {
+        return list.isEmpty();
+    }
+
+    public String toString() {
+        return "\n" + list.get(0).getName() + list.get(0).getPoint();
+    }
+
+    protected int getMax() {
+        return TopTenScore.MAXNUM;
+    }
+
+    /**
+     * it's OK!
+     */
+    @Override
+    public void saveOnFile(final String fileName) throws IllegalStateException, IOException {
+        setBestScore();
+        try (ObjectOutputStream os = new ObjectOutputStream(new FileOutputStream(fileName))) {
+            for (final Score s : list) {
+                os.writeObject(s);
+            }
+        } catch (InvalidClassException e1) {
+            System.out.println("InvalidClassException");
+        } catch (StreamCorruptedException e2) {
+            System.out.println("StreamCorruptException");
+        } catch (OptionalDataException e3) {
+            System.out.println("OptionalDataExcception");
+        } catch (IOException e4) {
+            System.out.println("IOException");
+        }
+
+    }
+
+    @Override
+    public void readFromFile(final String fileName) {
+        try (ObjectInputStream is = new ObjectInputStream(new FileInputStream(fileName))) {
+            Score s;
+            while ((s = new Score((Score) is.readObject())) != null) {
+                list.add(s);
+            }
+        } catch (ClassNotFoundException e) {
+            System.out.println("ClassNotFound");
+        } catch (InvalidClassException e1) {
+            System.out.println("InvalidClassException");
+        } catch (StreamCorruptedException e2) {
+            System.out.println("StreamCorruptException");
+        } catch (OptionalDataException e3) {
+            System.out.println("OptionalDataExcception");
+        } catch (IOException e4) {
+            System.out.println("IOException");
+        }
+        setBestScore();
+    }
+
 }

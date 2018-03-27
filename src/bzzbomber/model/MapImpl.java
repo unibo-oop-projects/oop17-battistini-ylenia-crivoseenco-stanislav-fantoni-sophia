@@ -16,10 +16,11 @@ public class MapImpl implements Map {
     private final int height;
     private final Tile[][] gameMap;
 
-
     /**
-     * @param r rows
-     * @param c columns
+     * @param r
+     *            rows
+     * @param c
+     *            columns
      */
     public MapImpl(final int r, final int c) {
         this.rows = r;

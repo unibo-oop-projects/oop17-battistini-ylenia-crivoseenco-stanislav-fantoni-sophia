@@ -1,4 +1,4 @@
-package bzzbomber.model.entitiesNew;
+package bzzbomber.model.entitiesnew;
 
 import java.util.Set;
 
@@ -84,7 +84,5 @@ public interface Hero extends LivingCreature {
      *            true if he's in movements, false otherwise
      */
     void setMoving(boolean bool);
-
-    
 
 }

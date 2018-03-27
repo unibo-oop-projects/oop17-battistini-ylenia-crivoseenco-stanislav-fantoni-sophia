@@ -32,7 +32,7 @@ public class Avatar {
      */
     public Avatar(final String image, final String name) {
         this.card = new ImageIcon(image);
-        Image scaledImage = this.card.getImage().getScaledInstance(WIDTHIMAGE, HEIGHTIMAGE, Image.SCALE_DEFAULT);
+        final Image scaledImage = this.card.getImage().getScaledInstance(WIDTHIMAGE, HEIGHTIMAGE, Image.SCALE_DEFAULT);
         this.card.setImage(scaledImage);
         this.name = name;
     }

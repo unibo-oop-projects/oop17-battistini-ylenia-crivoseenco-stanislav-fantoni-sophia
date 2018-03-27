@@ -22,7 +22,7 @@ public class CollectionAvatar {
     private static final int INITLIST = 0;
 
     private final List<Avatar> avatarList = new LinkedList<>();
-    private int index = 0;
+    private int index;
 
     /**
      * The constructor of the class @CollectionAvatar .

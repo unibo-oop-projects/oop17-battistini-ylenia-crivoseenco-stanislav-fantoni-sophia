@@ -71,6 +71,6 @@ public interface MenuFactory {
      * @param height
      * @return
      */
-    JButton createButton( String name,  String pathImage);
+    JButton createButton(String name, String pathImage);
 
 }

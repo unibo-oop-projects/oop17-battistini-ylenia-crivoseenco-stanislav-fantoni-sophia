@@ -1,10 +1,7 @@
-package bzzbomber.model.entitiesNew;
+package bzzbomber.model.entitiesnew;
 
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.util.Set;
-
-import bzzbomber.model.utilities.Direction;
 
 /**
  * Model of a game entity.
