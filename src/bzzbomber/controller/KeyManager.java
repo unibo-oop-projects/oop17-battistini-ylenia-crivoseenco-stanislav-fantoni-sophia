@@ -9,8 +9,8 @@ import java.util.List;
 import bzzbomber.model.utilities.Input;
 
 /**
- * This class is responsible for manage the inputs of the user. 
- * This class use the pattern SINGLETON, for create only one instance of this class.
+ * This class is responsible for manage the inputs of the user. This class use
+ * the pattern SINGLETON, for create only one instance of this class.
  * 
  * @author enricognagnarella
  */
@@ -27,7 +27,8 @@ public final class KeyManager implements KeyListener {
     private List<Input> inputList;
 
     /**
-     * At the moment when this class is instanced, the list of command was set such as an empty list.
+     * At the moment when this class is instanced, the list of command was set such
+     * as an empty list.
      */
     private KeyManager() {
         this.inputList = new LinkedList<>();
@@ -44,8 +45,8 @@ public final class KeyManager implements KeyListener {
     }
 
     /**
-     * This method is used in a game looper in the class @Game,
-     * for update the list of input.
+     * This method is used in a game looper in the class @Game, for update the list
+     * of input.
      * 
      */
     public void update() {

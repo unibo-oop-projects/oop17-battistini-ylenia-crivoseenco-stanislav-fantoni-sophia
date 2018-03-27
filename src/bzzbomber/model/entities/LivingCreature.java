@@ -23,23 +23,23 @@ public abstract class LivingCreature extends Entity {
     protected float yMove;
 
     /**
-     * @param m game world
-     * @param p position
-     * @param w width
-     * @param h height
-     * @param t tile
-     * @param hp healt point
-     * @param speed speed
+     * @param m
+     *            game world
+     * @param p
+     *            position
+     * @param w
+     *            width
+     * @param h
+     *            height
+     * @param t
+     *            tile
+     * @param hp
+     *            healt point
+     * @param speed
+     *            speed
      */
-    public LivingCreature(
-                            final Model m, 
-                            final Position<Number> p, 
-                            final int w, 
-                            final int h, 
-                            final Tile t,
-                            final int hp,
-                            final float speed
-            ) {
+    public LivingCreature(final Model m, final Position<Number> p, final int w, final int h, final Tile t, final int hp,
+            final float speed) {
         super(m, p, w, h, t);
         this.health = hp;
         this.speed = speed;
@@ -69,12 +69,14 @@ public abstract class LivingCreature extends Entity {
             // Checking collision before moving
 
             // Upper right corner of the hitBox
-            final float tmpX = (int) (this.getPosition().getX().floatValue() + this.xMove + hitBox.x + hitBox.width) / Tile.WIDTH;
+            final float tmpX = (int) (this.getPosition().getX().floatValue() + this.xMove + hitBox.x + hitBox.width)
+                    / Tile.WIDTH;
             final float tmpYURC = (int) (this.getPosition().getY().floatValue() + hitBox.y) / Tile.HEIGHT;
             final Position<Number> tmpPURC = new PositionIntImpl((int) tmpX, (int) tmpYURC);
 
             // Lower right corner of the hitBox
-            final float tmpYLRC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height) / Tile.HEIGHT;
+            final float tmpYLRC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height)
+                    / Tile.HEIGHT;
             final Position<Number> tmpPLRC = new PositionIntImpl((int) tmpX, (int) tmpYLRC);
 
             if (!isColliedWithTile(tmpPURC) && !isColliedWithTile(tmpPLRC)) {
@@ -83,7 +85,7 @@ public abstract class LivingCreature extends Entity {
                 this.getPosition().setX(tmpX * Tile.WIDTH - hitBox.x - hitBox.width - 1);
             }
 
-        // Moving Left
+            // Moving Left
         } else if (this.xMove < 0) {
             // Upper left corner of the hitBox
             final float tmpX = (int) (this.getPosition().getX().floatValue() + this.xMove + hitBox.x) / Tile.WIDTH;
@@ -91,7 +93,8 @@ public abstract class LivingCreature extends Entity {
             final Position<Number> tmpPULC = new PositionIntImpl((int) tmpX, (int) tmpYULC);
 
             // Lower left corner of the hitBox
-            final float tmpYLLC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height) / Tile.HEIGHT;
+            final float tmpYLLC = (int) (this.getPosition().getY().floatValue() + hitBox.y + hitBox.height)
+                    / Tile.HEIGHT;
             final Position<Number> tmpPLLC = new PositionIntImpl((int) tmpX, (int) tmpYLLC);
 
             if (!isColliedWithTile(tmpPULC) && !isColliedWithTile(tmpPLLC)) {
@@ -126,10 +129,11 @@ public abstract class LivingCreature extends Entity {
                 this.getPosition().setY(tmpY * Tile.HEIGHT + Tile.HEIGHT - hitBox.y);
             }
 
-        // Moving Down
+            // Moving Down
         } else if (this.yMove > 0) {
             // Lower right corner of the hitBox
-            final float tmpY = (int) (this.getPosition().getY().floatValue() + this.yMove + hitBox.y + hitBox.height) / Tile.HEIGHT;
+            final float tmpY = (int) (this.getPosition().getY().floatValue() + this.yMove + hitBox.y + hitBox.height)
+                    / Tile.HEIGHT;
             final float tmpXLRC = (int) (this.getPosition().getX().floatValue() + hitBox.x + hitBox.width) / Tile.WIDTH;
             final Position<Number> tmpPLRC = new PositionIntImpl((int) tmpXLRC, (int) tmpY);
 
@@ -148,13 +152,13 @@ public abstract class LivingCreature extends Entity {
     }
 
     /**
-     * @param p position
+     * @param p
+     *            position
      * @return bool
      */
     protected boolean isColliedWithTile(final Position<Number> p) {
-        final int cell = this.gameWorld.getGameMap()
-                             .getCurrentLevel()
-                             .getGameMap()[p.getY().intValue()][p.getX().intValue()];
+        final int cell = this.gameWorld.getGameMap().getCurrentLevel().getGameMap()[p.getY().intValue()][p.getX()
+                .intValue()];
         return cell == TileType.NONWALKABLE.getNumVal();
     }
 
@@ -166,7 +170,8 @@ public abstract class LivingCreature extends Entity {
     }
 
     /**
-     * @param health health
+     * @param health
+     *            health
      */
     public void setHealth(final int health) {
         this.health = health;
@@ -180,7 +185,8 @@ public abstract class LivingCreature extends Entity {
     }
 
     /**
-     * @param speed speed
+     * @param speed
+     *            speed
      */
     public void setSpeed(final float speed) {
         this.speed = speed;
@@ -194,7 +200,7 @@ public abstract class LivingCreature extends Entity {
     }
 
     /**
-     * @param alive 
+     * @param alive
      */
     public void setAlive(final boolean alive) {
         this.alive = alive;
@@ -208,7 +214,8 @@ public abstract class LivingCreature extends Entity {
     }
 
     /**
-     * @param xMove xMove
+     * @param xMove
+     *            xMove
      */
     public void setxMove(final float xMove) {
         this.xMove = xMove;
@@ -222,7 +229,8 @@ public abstract class LivingCreature extends Entity {
     }
 
     /**
-     * @param yMove yMove
+     * @param yMove
+     *            yMove
      */
     public void setyMove(final float yMove) {
         this.yMove = yMove;

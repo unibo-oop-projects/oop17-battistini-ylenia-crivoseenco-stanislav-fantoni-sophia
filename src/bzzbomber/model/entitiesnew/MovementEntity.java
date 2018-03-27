@@ -1,11 +1,11 @@
-package bzzbomber.model.entitiesNew;
+package bzzbomber.model.entitiesnew;
 
 import java.awt.Dimension;
 import java.awt.Point;
 
 /**
- * Models the characteristics of a entity with the possibility
- * to move in the space.
+ * Models the characteristics of a entity with the possibility to move in the
+ * space.
  */
 
 public class MovementEntity extends EntityImpl {

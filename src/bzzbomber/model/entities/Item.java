@@ -13,12 +13,18 @@ public abstract class Item extends Entity {
     protected boolean pickedUp;
 
     /**
-     * @param m game world
-     * @param p position
-     * @param w width
-     * @param h height
-     * @param t tile
-     * @param pi pickup
+     * @param m
+     *            game world
+     * @param p
+     *            position
+     * @param w
+     *            width
+     * @param h
+     *            height
+     * @param t
+     *            tile
+     * @param pi
+     *            pickup
      */
     public Item(final Model m, final Position<Number> p, final int w, final int h, final Tile t, final boolean pi) {
         super(m, p, w, h, t);
@@ -26,7 +32,8 @@ public abstract class Item extends Entity {
     }
 
     /**
-     * @param e entity to impact
+     * @param e
+     *            entity to impact
      */
     public abstract void makeImpact(Entity e);
 
@@ -38,7 +45,7 @@ public abstract class Item extends Entity {
     }
 
     /**
-     * @param pickedUp 
+     * @param pickedUp
      */
     public void setPickedUp(final boolean pickedUp) {
         this.pickedUp = pickedUp;

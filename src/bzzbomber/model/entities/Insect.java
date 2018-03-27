@@ -18,19 +18,14 @@ public class Insect extends LivingCreature {
     private int damage;
 
     /**
-     * @param m game world
-     * @param p position
+     * @param m
+     *            game world
+     * @param p
+     *            position
      */
     public Insect(final Model m, final Position<Number> p) {
-        super(
-                m, 
-                p, 
-                LivingCreature.DEFAULT_CREATURE_WIDTH, 
-                LivingCreature.DEFAULT_CREATURE_HEIGHT, 
-                new TileImpl(TileImg.INSECT),
-                Insect.DEFAULT_HP,
-                Insect.DEFAULT_SPEED
-        );
+        super(m, p, LivingCreature.DEFAULT_CREATURE_WIDTH, LivingCreature.DEFAULT_CREATURE_HEIGHT,
+                new TileImpl(TileImg.INSECT), Insect.DEFAULT_HP, Insect.DEFAULT_SPEED);
 
         this.damage = Insect.DEFAULT_DAMAGE;
 
@@ -52,7 +47,7 @@ public class Insect extends LivingCreature {
     }
 
     /**
-     * @param damage 
+     * @param damage
      */
     public void setDamage(final int damage) {
         this.damage = damage;

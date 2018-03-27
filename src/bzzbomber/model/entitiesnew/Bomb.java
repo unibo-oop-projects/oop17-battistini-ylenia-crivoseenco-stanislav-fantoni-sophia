@@ -1,15 +1,8 @@
 
-package bzzbomber.model.entitiesNew;
+package bzzbomber.model.entitiesnew;
 
 import java.awt.Dimension;
 import java.awt.Point;
-
-import bzzbomber.model.Model;
-import bzzbomber.model.entities.Entity;
-import bzzbomber.model.utilities.Position;
-import bzzbomber.view.Tile;
-import bzzbomber.view.TileImg;
-import bzzbomber.view.TileImpl;
 
 /**
  *
@@ -23,14 +16,13 @@ public class Bomb extends EntityImpl {
     private int timer;
     private boolean exploded;
 
-    public Bomb(Point pos, Dimension dim) {
+    public Bomb(final Point pos, final Dimension dim) {
         super(pos, dim);
         this.exploded = false;
         this.damage = INITIAL_DAMAGE;
         this.timer = INITIAL_TIMER;
     }
 
-    
     /**
      * @return damage
      */
