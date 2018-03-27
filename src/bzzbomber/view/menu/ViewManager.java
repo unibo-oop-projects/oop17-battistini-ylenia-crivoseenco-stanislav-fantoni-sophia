@@ -33,7 +33,15 @@ public interface ViewManager {
      * 
      */
     void showInformationMenu();
-    
+
+    /**
+     * @param c
+     *            controller
+     */
     void setController(Controller c);
 
+    /**
+     * 
+     */
+    void draw();
 }

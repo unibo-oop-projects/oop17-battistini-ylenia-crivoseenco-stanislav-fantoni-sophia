@@ -14,10 +14,11 @@ public class GameFieldImpl implements GameField {
     private final int height;
     private final Tile[][] gameMap;
 
-
     /**
-     * @param r rows
-     * @param c columns
+     * @param r
+     *            rows
+     * @param c
+     *            columns
      */
     public GameFieldImpl(final int r, final int c) {
         this.rows = r;

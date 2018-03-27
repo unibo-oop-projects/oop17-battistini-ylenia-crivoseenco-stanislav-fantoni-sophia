@@ -21,11 +21,16 @@ public abstract class Entity {
     protected Model gameWorld;
 
     /**
-     * @param m game world
-     * @param p position
-     * @param w width
-     * @param h height
-     * @param t tile
+     * @param m
+     *            game world
+     * @param p
+     *            position
+     * @param w
+     *            width
+     * @param h
+     *            height
+     * @param t
+     *            tile
      */
     public Entity(final Model m, final Position<Number> p, final int w, final int h, final Tile t) {
         this.gameWorld = m;
@@ -50,11 +55,14 @@ public abstract class Entity {
     }
 
     /**
-     * @param pOffset position offset
-     * @return whether the entities in the world are colliding with the given position
+     * @param pOffset
+     *            position offset
+     * @return whether the entities in the world are colliding with the given
+     *         position
      */
     public boolean isCollidedWithEntity(final Position<Number> pOffset) {
-        // This collision logic part has to be done in a functional way which isn't working below this code
+        // This collision logic part has to be done in a functional way which isn't
+        // working below this code
         for (final Entity e : this.gameWorld.getEntities()) {
             if (e.equals(this)) {
                 continue;
@@ -64,40 +72,39 @@ public abstract class Entity {
             }
         }
         return false;
-//        return this.gameWorld.
-//                    .getEntityManager()
-//                    .getWorldEntities()
-//                    .stream()
-//                    .filter(isNotThisEntity(this))
-//                    .filter(isIntersected(pOffset))
-//                    .collect(Collectors.<Entity>toList())
-//                    .isEmpty();
+        // return this.gameWorld.
+        // .getEntityManager()
+        // .getWorldEntities()
+        // .stream()
+        // .filter(isNotThisEntity(this))
+        // .filter(isIntersected(pOffset))
+        // .collect(Collectors.<Entity>toList())
+        // .isEmpty();
     }
 
-//    private Predicate<Entity> isNotThisEntity(final Object obj) {
-//        return e -> e.equals(obj);
-//    }
-//
-//    private Predicate<Entity> isIntersected(final Position<Number> pOffset) {
-//        return e -> e.getHitboxBounds(new PositionFloatImpl(0f, 0f)).intersects(this.getHitboxBounds(pOffset));
-//    }
+    // private Predicate<Entity> isNotThisEntity(final Object obj) {
+    // return e -> e.equals(obj);
+    // }
+    //
+    // private Predicate<Entity> isIntersected(final Position<Number> pOffset) {
+    // return e -> e.getHitboxBounds(new PositionFloatImpl(0f,
+    // 0f)).intersects(this.getHitboxBounds(pOffset));
+    // }
 
     /**
-     * @param pOffset position offset 
+     * @param pOffset
+     *            position offset
      * @return area of the hitBox
      */
     public Rectangle getHitboxBounds(final Position<Number> pOffset) {
-        return new Rectangle(
-                    (int) (this.position.getX().floatValue() + hitBox.x + pOffset.getX().floatValue()),
-                    (int) (this.position.getY().floatValue() + hitBox.y + pOffset.getY().floatValue()),
-                    hitBox.width,
-                    hitBox.height
-        );
+        return new Rectangle((int) (this.position.getX().floatValue() + hitBox.x + pOffset.getX().floatValue()),
+                (int) (this.position.getY().floatValue() + hitBox.y + pOffset.getY().floatValue()), hitBox.width,
+                hitBox.height);
     }
 
-
     /**
-     * @param position position
+     * @param position
+     *            position
      */
     public void setPosition(final Position<Number> position) {
         this.position = position;
@@ -125,7 +132,8 @@ public abstract class Entity {
     }
 
     /**
-     * @param width width
+     * @param width
+     *            width
      */
     public void setWidth(final int width) {
         this.width = width;
@@ -139,11 +147,11 @@ public abstract class Entity {
     }
 
     /**
-     * @param height height
+     * @param height
+     *            height
      */
     public void setHeight(final int height) {
         this.height = height;
     }
-
 
 }

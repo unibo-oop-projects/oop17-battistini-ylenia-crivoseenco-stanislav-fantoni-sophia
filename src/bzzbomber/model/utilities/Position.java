@@ -7,12 +7,14 @@ package bzzbomber.model.utilities;
  */
 public interface Position<T extends Number> {
     /**
-     * @param x coordinate
+     * @param x
+     *            coordinate
      */
     void setX(T x);
 
     /**
-     * @param y coordinate
+     * @param y
+     *            coordinate
      */
     void setY(T y);
 

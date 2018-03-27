@@ -51,7 +51,7 @@ public class Timer {
      * 
      * @param ts
      */
-    public void returnPlay(JLabel ts) {
+    public void returnPlay(final JLabel ts) {
         clocks = new Clock(ts, clocks.getSeconds()); /* perdo il collegamento al vecchio OK */
         clocks.start();
     }
@@ -75,6 +75,7 @@ public class Timer {
         private final JLabel timerSquare;
 
         public Clock(final JLabel timerSquare, final int numSeconds) {
+            super();
             this.seconds = numSeconds;
             this.stop = false;
             this.timerSquare = timerSquare;
@@ -133,7 +134,7 @@ public class Timer {
             this.stop = false;
         }
 
-        private void setSeconds(int seconds) {
+        private void setSeconds(final int seconds) {
             this.seconds = seconds;
         }
 

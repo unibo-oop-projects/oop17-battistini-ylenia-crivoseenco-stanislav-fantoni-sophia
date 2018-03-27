@@ -1,0 +1,73 @@
+
+package bzzbomber.view;
+
+import java.awt.BorderLayout;
+import java.awt.Graphics;
+import java.awt.LayoutManager;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+import bzzbomber.controller.Controller;
+import bzzbomber.view.gamefield.GameFieldPanel;
+import bzzbomber.view.hud.HudPanel;
+import bzzbomber.view.menu.GenericView;
+import bzzbomber.view.utilities.MenuFactory;
+import bzzbomber.view.utilities.MenuFactoryImpl;
+
+/**
+ *
+ */
+public class GamePlayView implements GenericView {
+
+    /**
+     * 
+     */
+    private final Controller controller;
+    private final JFrame frame;
+    private final MenuFactory menu;
+    private final HudPanel hud;
+    private final GameFieldPanel gameFieldPanel;
+
+    /**
+     * @param m
+     *            model
+     * @param title
+     * @param w
+     * @param h
+     */
+    public GamePlayView(final Controller c) {
+        this.controller = c;
+        this.menu = new MenuFactoryImpl();
+        this.frame = this.menu.createBasicFrame();
+        this.hud = new HudPanel();
+        this.gameFieldPanel = new GameFieldPanel(this.controller, this.frame.getWidth(),
+                (int) (this.frame.getHeight() * 0.8));
+
+        this.initView();
+    }
+
+    private void initView() {
+        // HUD
+        final JPanel panelHud = this.hud.getPanel();
+        panelHud.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() * 0.2));
+        this.frame.add(panelHud, BorderLayout.NORTH);
+
+        // Game Field
+        final JPanel panelGameField = this.gameFieldPanel.getPanel();
+        panelGameField.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() * 0.8));
+        this.frame.add(panelGameField, BorderLayout.CENTER);
+    }
+
+    @Override
+    public void show() {
+        this.frame.setVisible(true);
+    }
+
+    @Override
+    public void draw() {
+        if (this.gameFieldPanel != null) {
+            this.gameFieldPanel.draw();
+        }
+    }
+}

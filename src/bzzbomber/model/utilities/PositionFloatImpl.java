@@ -10,8 +10,10 @@ public class PositionFloatImpl implements Position<Number> {
     private Float y;
 
     /**
-     * @param x coordinate
-     * @param y coordinate
+     * @param x
+     *            coordinate
+     * @param y
+     *            coordinate
      */
     public PositionFloatImpl(final Float x, final Float y) {
         this.x = x;

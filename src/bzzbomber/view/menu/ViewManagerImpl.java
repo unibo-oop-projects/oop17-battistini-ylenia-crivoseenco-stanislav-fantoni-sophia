@@ -1,8 +1,7 @@
 package bzzbomber.view.menu;
 
 import bzzbomber.controller.Controller;
-import bzzbomber.view.GameView;
-import bzzbomber.view.hud.CreateHud;
+import bzzbomber.view.GamePlayView;
 
 /**
  * Implementations of the Menu Manager. This class has the reference of all the
@@ -12,12 +11,13 @@ import bzzbomber.view.hud.CreateHud;
 public final class ViewManagerImpl implements ViewManager {
 
     private Controller controller;
-    private final InformationMenu informationMenu;
-    private MainMenu mainMenu;
-    private SelectAvatarMenu avatarMenu;
-    private final StatisticMenu statisticMenu;
-    private final GameView gameView;
-    
+    private final InformationMenuView informationMenu;
+    private MainMenuView mainMenu;
+    private SelectAvatarMenuView avatarMenu;
+    private final StatisticMenuView statisticMenu;
+    private GamePlayView gameView;
+
+    private GenericView currentView;
 
     /**
      * Constructor to get the controller reference and initialize variables.
@@ -26,44 +26,52 @@ public final class ViewManagerImpl implements ViewManager {
      *            The controller to which communicate the settings of the game.
      */
     public ViewManagerImpl() {
-        this.mainMenu = new MainMenu(this);
-        this.statisticMenu = new StatisticMenu();
-        this.informationMenu = new InformationMenu();
-        this.gameView = new GameView();
+        this.mainMenu = new MainMenuView(this);
+        this.statisticMenu = new StatisticMenuView();
+        this.informationMenu = new InformationMenuView();
     }
 
     @Override
     public void showMainMenu() {
+        this.currentView = this.mainMenu;
         this.mainMenu.show();
     }
 
     @Override
     public void showGame() {
-        //STANISLAV MAPPA + HUD SOPHIA DA FARE!!!!
-        // TODO Auto-generated method stub
-    	this.gameView.show();
-    	
+        this.currentView = this.gameView;
+        this.gameView.show();
+
     }
 
     @Override
     public void showStatisticMenu() {
+        this.currentView = this.statisticMenu;
         this.statisticMenu.show();
     }
 
     @Override
     public void showAvatarMenu() {
+        this.currentView = this.avatarMenu;
         this.avatarMenu.show();
     }
 
     @Override
     public void showInformationMenu() {
+        this.currentView = this.informationMenu;
         this.informationMenu.show();
     }
 
-	@Override
-	public void setController(Controller c) {
-		this.controller = c;
-		this.avatarMenu = new SelectAvatarMenu(this.controller);
-	}
+    @Override
+    public void setController(Controller c) {
+        this.controller = c;
+        this.avatarMenu = new SelectAvatarMenuView(this.controller);
+        this.gameView = new GamePlayView(this.controller);
+    }
+
+    @Override
+    public void draw() {
+        this.currentView.draw();
+    }
 
 }

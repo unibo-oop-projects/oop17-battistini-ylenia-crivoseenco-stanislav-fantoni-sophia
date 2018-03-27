@@ -10,13 +10,16 @@ import bzzbomber.view.Tile;
 public interface Map {
 
     /**
-     * @param p position of a new tile
-     * @param t new tile
+     * @param p
+     *            position of a new tile
+     * @param t
+     *            new tile
      */
     void addTile(Position<Number> p, Tile t);
 
     /**
-     * @param p position of an tile to remove
+     * @param p
+     *            position of an tile to remove
      */
     void removeTile(Position<Number> p);
 
@@ -26,7 +29,8 @@ public interface Map {
     void cleanMap();
 
     /**
-     * @param p position
+     * @param p
+     *            position
      * @return tile
      */
     Tile getTile(Position<Number> p);

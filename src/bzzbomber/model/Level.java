@@ -22,8 +22,10 @@ public class Level {
     private final Model model;
 
     /**
-     * @param m model
-     * @param path path to level file
+     * @param m
+     *            model
+     * @param path
+     *            path to level file
      */
     public Level(final Model m, final String path) {
         this.model = m;

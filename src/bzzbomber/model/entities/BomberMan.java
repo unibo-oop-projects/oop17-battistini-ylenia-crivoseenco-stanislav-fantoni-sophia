@@ -21,19 +21,14 @@ public class BomberMan extends LivingCreature {
     private boolean won;
 
     /**
-     * @param m game world
-     * @param p position
+     * @param m
+     *            game world
+     * @param p
+     *            position
      */
     public BomberMan(final Model m, final Position<Number> p) {
-        super(
-                m, 
-                p, 
-                LivingCreature.DEFAULT_CREATURE_WIDTH, 
-                LivingCreature.DEFAULT_CREATURE_HEIGHT, 
-                new TileImpl(TileImg.BOMBER),
-                BomberMan.DEFAULT_HP,
-                BomberMan.DEFAULT_SPEED
-        );
+        super(m, p, LivingCreature.DEFAULT_CREATURE_WIDTH, LivingCreature.DEFAULT_CREATURE_HEIGHT,
+                new TileImpl(TileImg.BOMBER), BomberMan.DEFAULT_HP, BomberMan.DEFAULT_SPEED);
 
         this.points = 0;
         this.bombs = BomberMan.DEFAULT_BOMBS;
@@ -60,7 +55,7 @@ public class BomberMan extends LivingCreature {
     }
 
     /**
-     * @param points 
+     * @param points
      */
     public void setPoints(final int points) {
         this.points = points;
@@ -74,7 +69,7 @@ public class BomberMan extends LivingCreature {
     }
 
     /**
-     * @param bombs 
+     * @param bombs
      */
     public void setBombs(final int bombs) {
         this.bombs = bombs;
@@ -88,7 +83,7 @@ public class BomberMan extends LivingCreature {
     }
 
     /**
-     * @param killedEnemies 
+     * @param killedEnemies
      */
     public void setKilledEnemies(final int killedEnemies) {
         this.killedEnemies = killedEnemies;
@@ -102,7 +97,7 @@ public class BomberMan extends LivingCreature {
     }
 
     /**
-     * @param won 
+     * @param won
      */
     public void setWon(final boolean won) {
         this.won = won;

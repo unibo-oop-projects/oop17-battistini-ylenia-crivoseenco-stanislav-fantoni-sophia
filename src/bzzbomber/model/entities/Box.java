@@ -15,8 +15,10 @@ public class Box extends NonLivingEntity {
     private boolean destroyed;
 
     /**
-     * @param m game world
-     * @param p position
+     * @param m
+     *            game world
+     * @param p
+     *            position
      */
     public Box(final Model m, final Position<Number> p) {
         super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.STONE));
@@ -40,7 +42,8 @@ public class Box extends NonLivingEntity {
     }
 
     /**
-     * @param destroyed destroyed
+     * @param destroyed
+     *            destroyed
      */
     public void setDestroyed(final boolean destroyed) {
         this.destroyed = destroyed;

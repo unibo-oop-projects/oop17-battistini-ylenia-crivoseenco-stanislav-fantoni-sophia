@@ -14,18 +14,14 @@ public class HealthPoint extends Item {
     private int points;
 
     /**
-     * @param m game world
-     * @param p position
+     * @param m
+     *            game world
+     * @param p
+     *            position
      */
     public HealthPoint(final Model m, final Position<Number> p) {
-        super(
-                m, 
-                p, 
-                LivingCreature.DEFAULT_CREATURE_WIDTH, 
-                LivingCreature.DEFAULT_CREATURE_HEIGHT, 
-                new TileImpl(TileImg.HEALTH),
-                false
-        );
+        super(m, p, LivingCreature.DEFAULT_CREATURE_WIDTH, LivingCreature.DEFAULT_CREATURE_HEIGHT,
+                new TileImpl(TileImg.HEALTH), false);
 
         this.points = 1;
     }
@@ -47,7 +43,7 @@ public class HealthPoint extends Item {
     }
 
     /**
-     * @param points 
+     * @param points
      */
     public void setPoints(final int points) {
         this.points = points;
