@@ -1,10 +1,8 @@
 
-package bzzbomber.model.entitiesNew;
+package bzzbomber.model.entitiesnew;
 
 import java.awt.Dimension;
 import java.awt.Point;
-
-import bzzbomber.model.entitiesNew.EntityImpl;
 
 /**
  *
@@ -13,7 +11,7 @@ public class Door extends EntityImpl {
 
     private boolean closed;
 
-    public Door(Point pos, Dimension dim) {
+    public Door(final Point pos, final Dimension dim) {
         super(pos, dim);
         this.closed = true;
     }

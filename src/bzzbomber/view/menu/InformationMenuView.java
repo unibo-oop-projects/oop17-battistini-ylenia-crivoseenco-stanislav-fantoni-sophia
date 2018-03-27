@@ -17,33 +17,33 @@ import bzzbomber.view.utilities.MenuFactoryImpl;
 /***
  * 
  */
-public class InformationMenu implements Menu {
+public class InformationMenuView implements GenericView {
     private final MenuFactory menu;
     private final JFrame frame;
-    private final TextArea informationArea; 
-    private File file;
-    
+    private final TextArea informationArea;
+    private final File file;
+
     /***
      * 
      */
-    public InformationMenu() {
+    public InformationMenuView() {
         this.menu = new MenuFactoryImpl();
         this.frame = menu.createBasicFrame();
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         this.informationArea = new TextArea(" ");
         this.informationArea.setEditable(false);
         this.file = Objects.requireNonNull(new File("Game'sRules.txt"));
-        
-        this.frame.setSize((int)(Game.WINDOW_WIDTH*0.5), (int) (Game.WINDOW_HEIGHT*0.5));
+
+        this.frame.setSize((int) (Game.WINDOW_WIDTH * 0.5), (int) (Game.WINDOW_HEIGHT * 0.5));
         this.frame.setLocationRelativeTo(null);
         this.frame.add(new JScrollBar());
         this.frame.add(informationArea);
         readRules();
     }
-    
+
     private void readRules() {
         String s;
-        /* leggerÃ  da file le regole di gioco*/
+        /* leggerà da file le regole di gioco */
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             while ((s = reader.readLine()) != null) {
                 informationArea.setText(informationArea.getText() + "\n" + s);
@@ -59,6 +59,11 @@ public class InformationMenu implements Menu {
     @Override
     public final void show() {
         this.frame.setVisible(true);
+    }
+
+    @Override
+    public void draw() {
+        // It's an optional method, can be used if needed
     }
 
 }

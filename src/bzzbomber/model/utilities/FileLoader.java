@@ -15,7 +15,8 @@ public final class FileLoader {
     }
 
     /**
-     * @param path to the map file
+     * @param path
+     *            to the map file
      * @return position
      */
     public static Position<Number> loadStartPositionBomber(final String path) {
@@ -39,7 +40,8 @@ public final class FileLoader {
     }
 
     /**
-     * @param path to the map file
+     * @param path
+     *            to the map file
      * @return loaded map
      */
     public static int[][] loadMap(final String path) {

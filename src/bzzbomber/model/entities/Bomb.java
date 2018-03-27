@@ -21,8 +21,10 @@ public class Bomb extends Entity {
     private boolean exploded;
 
     /**
-     * @param m game world
-     * @param p position
+     * @param m
+     *            game world
+     * @param p
+     *            position
      */
     public Bomb(final Model m, final Position<Number> p) {
         super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.BOMB));
@@ -48,7 +50,8 @@ public class Bomb extends Entity {
     }
 
     /**
-     * @param damage damage
+     * @param damage
+     *            damage
      */
     public void setDamage(final int damage) {
         this.damage = damage;
@@ -62,7 +65,8 @@ public class Bomb extends Entity {
     }
 
     /**
-     * @param timer timer
+     * @param timer
+     *            timer
      */
     public void setTimer(final int timer) {
         this.timer = timer;
@@ -76,7 +80,8 @@ public class Bomb extends Entity {
     }
 
     /**
-     * @param exploded exploded
+     * @param exploded
+     *            exploded
      */
     public void setExploded(final boolean exploded) {
         this.exploded = exploded;

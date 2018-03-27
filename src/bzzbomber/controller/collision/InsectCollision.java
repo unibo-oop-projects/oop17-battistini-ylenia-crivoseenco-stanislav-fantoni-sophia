@@ -1,8 +1,8 @@
 package bzzbomber.controller.collision;
 
-import bzzbomber.model.entitiesNew.Hero;
+import bzzbomber.model.entitiesnew.Hero;
 
-public interface InsectCollision extends Collision{
+public interface InsectCollision extends Collision {
     /**
      * 
      * @param hero

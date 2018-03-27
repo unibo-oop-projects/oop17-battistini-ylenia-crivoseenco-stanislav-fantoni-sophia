@@ -1,4 +1,4 @@
-package bzzbomber.model.entitiesNew;
+package bzzbomber.model.entitiesnew;
 
 import java.awt.Dimension;
 import java.awt.Point;
@@ -25,7 +25,7 @@ public class LivingCreatureImpl extends MovementEntity implements LivingCreature
      */
     protected boolean inMovement;
     /**
-     * The score. 
+     * The score.
      */
     protected int score;
     private int speed;

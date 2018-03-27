@@ -69,6 +69,6 @@ public interface MenuFactory {
      * @param pathImage
      * @return
      */
-    JButton createButton( String name,  String pathImage);
+    JButton createButton(String name, String pathImage);
 
 }

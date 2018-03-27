@@ -2,8 +2,8 @@ package bzzbomber.controller.collision;
 
 import java.util.Set;
 
-import bzzbomber.model.entitiesNew.Door;
-import bzzbomber.model.entitiesNew.Insects;
+import bzzbomber.model.entitiesnew.Door;
+import bzzbomber.model.entitiesnew.Insects;
 
 /**
  * This class models all the hero's collision with other game elements.
@@ -26,7 +26,7 @@ public interface HeroCollision extends Collision {
      *            the open door
      * @return true if there's a collision, false otherwise
      */
-    boolean openDoorCollision( Door doorOpened);
+    boolean openDoorCollision(Door doorOpened);
 
     /**
      * Checks the collision with the insects.
@@ -35,6 +35,6 @@ public interface HeroCollision extends Collision {
      *            The insetcs
      * @return true if there's a collision, false otherwise
      */
-    boolean insectsCollision( Set<Insects> insects);
+    boolean insectsCollision(Set<Insects> insects);
 
 }
