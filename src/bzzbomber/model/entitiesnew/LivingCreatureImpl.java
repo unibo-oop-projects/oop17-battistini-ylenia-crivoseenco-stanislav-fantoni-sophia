@@ -16,6 +16,7 @@ public class LivingCreatureImpl extends MovementEntity implements LivingCreature
     private static final Direction INITIAL_DIRECTION = Direction.DOWN;
     private static final int INITIAL_SPEED = 1;
 
+    ///TODO: riguardare tutte le variabili locali delle entità
     /**
      * The current direction.
      */
@@ -23,7 +24,7 @@ public class LivingCreatureImpl extends MovementEntity implements LivingCreature
     /**
      * The boolean variable of movement.
      */
-    protected boolean inMovement;
+    protected boolean isMoving;
     /**
      * The score.
      */
@@ -42,7 +43,7 @@ public class LivingCreatureImpl extends MovementEntity implements LivingCreature
     public LivingCreatureImpl(final Point pos, final Dimension dim) {
         super(pos, dim);
         this.currentDirection = INITIAL_DIRECTION;
-        this.inMovement = false;
+        this.isMoving = false;
         this.speed = INITIAL_SPEED;
         this.lives = INITIAL_LIVES;
         this.score = INITIAL_SCORE;
@@ -91,7 +92,7 @@ public class LivingCreatureImpl extends MovementEntity implements LivingCreature
 
     @Override
     public final boolean isMoving() {
-        return this.inMovement;
+        return this.isMoving;
     }
 
     @Override
