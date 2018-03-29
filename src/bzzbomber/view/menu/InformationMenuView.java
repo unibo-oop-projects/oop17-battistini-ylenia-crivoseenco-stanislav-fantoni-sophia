@@ -60,6 +60,7 @@ public class InformationMenuView implements GenericView {
      */
     @Override
     public final void show() {
+        System.out.println("Show InformationMenu");
         this.frame.setVisible(true);
     }
 
