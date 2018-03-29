@@ -44,7 +44,7 @@ public class HeroCollisionImpl extends CollisionImpl implements HeroCollision {
 
     // TODO: controllare se vanno bene con la filter di isALive
     @Override
-    public final boolean insectsCollision(Set<Insects> insects) {
+    public final boolean insectsCollision(final Set<Insects> insects) {
         return insects.stream().filter(elem -> elem.isAlive())
                 .anyMatch(rec -> this.entityHitbox.intersects(rec.getHitbox()));
     }

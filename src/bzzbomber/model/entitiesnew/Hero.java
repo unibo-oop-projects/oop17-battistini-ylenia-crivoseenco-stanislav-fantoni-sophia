@@ -47,7 +47,7 @@ public interface Hero extends LivingCreature {
      * @param scoreToAdd
      *            score to add
      */
-    void increaseScore(int scoreToAdd);
+    void increaseScore(int addScore);
 
     /**
      * This method sets correctly hero for the next level.
@@ -68,21 +68,14 @@ public interface Hero extends LivingCreature {
      */
     HeroCollision getHeroCollision();
 
-    /**
-     * Gets the direction where the hero would move.
-     * 
-     * @param dir
-     *            the direction
-     * @return the direction where to move
-     */
-    Direction getCorrectDirection(Direction dir);
+    void setMoving(final boolean bool);
 
-    /**
-     * This method sets the hero in movement or not.
-     * 
-     * @param bool
-     *            true if he's in movements, false otherwise
-     */
-    void setMoving(boolean bool);
+    void setNumberLife(int numberLife);
+
+    void setEnemyKilled(int enemyKilled);
+
+    int getNumberLife();
+
+    int getEnemyKilled();
 
 }
