@@ -1,5 +1,5 @@
 
-package bzzbomber.view;
+package bzzbomber.view.gamefield;
 
 import bzzbomber.model.utilities.Position;
 
@@ -8,6 +8,10 @@ import bzzbomber.model.utilities.Position;
  */
 public class GameFieldImpl implements GameField {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
     private final int rows;
     private final int columns;
     private final int width;
