@@ -5,13 +5,17 @@ import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.Image;
 import java.awt.Insets;
 import java.awt.event.KeyListener;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
 import bzzbomber.view.utilities.MenuFactory;
 import bzzbomber.view.utilities.MenuFactoryImpl;
@@ -24,16 +28,19 @@ import bzzbomber.view.utilities.MenuFactoryImpl;
  */
 public final class MainMenuView implements GenericView {
 
-    private static final int TOP = 5;
-    private static final int POSITION = 290;
-    private static final int DISTANCE = 25;
-    private static final int RIGHT = 250;
-    private static final int LEFT = 30;
-    private static final int BOTTOM = 5;
-    private static final int RIGHTPANE = 230;
-    private final Color color = Color.lightGray;
-    private final ViewManager manager;
-    private final JFrame frame;
+	private static final long serialVersionUID = 127333912;
+	private static final int TOP = 15;
+	private static final int TOPBOTTOM = 5;
+	private static final int POSITION = 290;
+	private static final int DISTANCE = 25;
+	private static final int RIGHT = 250;
+	private static final int LEFT = 30;
+	private static final int LEFTBOTTOM = 130;
+	private static final int BOTTOM = 5;
+	private static final int RIGHTPANE = 230;
+	private final Color color = Color.cyan;
+	private final ViewManager manager;
+	private final JFrame frame;
 
     /**
      * Constructor for @MainMenu.
@@ -56,7 +63,6 @@ public final class MainMenuView implements GenericView {
          * Create a button with MenuFactory method and set our property.
          */
         final JButton start = menufactory.createButton("START GAME", "res/main/Start.png");
-        // start.setSize((int)(Game.WINDOW_WIDTH*0.5), (int)(Game.WINDOW_HEIGHT*0.1));
         final JButton besttenranking = menufactory.createButton("BEST SCORES", "res/main/Star.png");
         final JButton preferences = menufactory.createButton("PREFERENCES", "res/main/Preferences.png");
         final JButton information = menufactory.createButton("INFORMATIONS", "res/main/Info.png");
@@ -66,10 +72,10 @@ public final class MainMenuView implements GenericView {
          * button.
          */
         final JPanel pannello = new JPanel(new GridBagLayout());
-        pannello.setBackground(Color.lightGray);
+        pannello.setBackground(color);
         final GridBagConstraints constant = new GridBagConstraints();
         constant.gridy = 0;
-        constant.insets = new Insets(TOP, LEFT, BOTTOM, RIGHTPANE);
+        constant.insets = new Insets(TOPBOTTOM, LEFTBOTTOM, BOTTOM, RIGHTPANE);
         constant.fill = GridBagConstraints.HORIZONTAL;
         pannello.add(start, constant);
         constant.gridy++;
@@ -80,22 +86,21 @@ public final class MainMenuView implements GenericView {
         pannello.add(information, constant);
 
         /**
-         * Create a new Jpanel and add it the Panel create before.
-         */
-        final JPanel pane = new JPanel(new FlowLayout());
-        pane.add(pannello, FlowLayout.LEFT);
-        pane.setBackground(Color.lightGray);
-
-        /**
          * Create another panel for the title.
          */
 
         JPanel panel = new JPanel(new GridBagLayout());
         panel = menufactory.createTitleButton("res/main/BzzBomberman.png", TOP, POSITION, DISTANCE, RIGHT, color);
+       
+        final JPanel imagepane= new JPanel();
+        final JLabel lbl = new JLabel();
+        ImageIcon imageicon= new ImageIcon("res/main/Bomberman.png");
+        final Image scaledImage = imageicon.getImage().getScaledInstance((int)(Game.WINDOW_WIDTH*0.3), (int)(Game.WINDOW_HEIGHT*0.55), Image.SCALE_DEFAULT);
+        lbl.setIcon(imageicon);
+        lbl.setBackground(color);
+        imagepane.add(lbl);
+        imagepane.setBackground(color);
 
-        final ImgPanel imagepane = new ImgPanel("res/main/Bomberman.png");
-        imagepane.setSize((int) (this.frame.getWidth() * 0.2), (int) (this.frame.getHeight() * 0.6));
-        imagepane.setBackground(Color.lightGray);
 
         start.addActionListener(e -> {
             this.frame.setVisible(false);
@@ -113,7 +118,7 @@ public final class MainMenuView implements GenericView {
          * Add to frame all components created. Also set frame's property.
          */
         this.frame.getContentPane().add(panel, BorderLayout.NORTH);
-        this.frame.getContentPane().add(pane, BorderLayout.WEST);
+        this.frame.getContentPane().add(pannello, BorderLayout.WEST);
         this.frame.getContentPane().add(imagepane, BorderLayout.CENTER);
 
     }
