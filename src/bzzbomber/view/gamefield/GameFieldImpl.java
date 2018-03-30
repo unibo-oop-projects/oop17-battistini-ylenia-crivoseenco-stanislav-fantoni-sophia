@@ -1,4 +1,3 @@
-
 package bzzbomber.view.gamefield;
 
 import bzzbomber.model.utilities.Position;
