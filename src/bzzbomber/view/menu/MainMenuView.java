@@ -6,13 +6,12 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.event.KeyListener;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-import bzzbomber.view.GenericView;
+import bzzbomber.game.Game;
 import bzzbomber.view.utilities.MenuFactory;
 import bzzbomber.view.utilities.MenuFactoryImpl;
 
@@ -24,6 +23,9 @@ import bzzbomber.view.utilities.MenuFactoryImpl;
  */
 public final class MainMenuView implements GenericView {
 
+    private static final long serialVersionUID = 127333912;
+    private static final int WIDHTIMAGEBOTTON = Game.WINDOW_WIDTH;
+    private static final int HEIGHTIMAGEBOTTON = 70;
     private static final int TOP = 5;
     private static final int POSITION = 290;
     private static final int DISTANCE = 25;
@@ -126,11 +128,6 @@ public final class MainMenuView implements GenericView {
 
     @Override
     public void draw() {
-        // It's an optional method, can be used if needed
-    }
-
-    @Override
-    public void addKeyListener(final KeyListener l) {
         // It's an optional method, can be used if needed
     }
 }

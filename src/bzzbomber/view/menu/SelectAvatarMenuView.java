@@ -1,7 +1,6 @@
 package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
-import java.awt.event.KeyListener;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -11,7 +10,6 @@ import javax.swing.JPanel;
 import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
 import bzzbomber.view.CollectionAvatar;
-import bzzbomber.view.GenericView;
 import bzzbomber.view.utilities.MenuFactory;
 import bzzbomber.view.utilities.MenuFactoryImpl;
 
@@ -125,11 +123,6 @@ public class SelectAvatarMenuView implements GenericView {
 
     @Override
     public void draw() {
-        // It's an optional method, can be used if needed
-    }
-
-    @Override
-    public void addKeyListener(final KeyListener l) {
         // It's an optional method, can be used if needed
     }
 
