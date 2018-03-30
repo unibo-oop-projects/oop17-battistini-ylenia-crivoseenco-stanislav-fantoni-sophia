@@ -8,8 +8,9 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.model.Timer;
 import bzzbomber.view.gamefield.GameFieldPanel;
-import bzzbomber.view.hud.HudPanel;
+import bzzbomber.view.hud.TimerGUI;
 import bzzbomber.view.utilities.MenuFactory;
 import bzzbomber.view.utilities.MenuFactoryImpl;
 
@@ -24,7 +25,7 @@ public class GamePlayView implements GenericView {
     private final Controller controller;
     private final JFrame frame;
     private final MenuFactory menu;
-    private final HudPanel hud;
+    private final TimerGUI hud;
     private final GameFieldPanel gameFieldPanel;
 
     /**
@@ -34,7 +35,7 @@ public class GamePlayView implements GenericView {
         this.controller = c;
         this.menu = new MenuFactoryImpl();
         this.frame = this.menu.createBasicFrame();
-        this.hud = new HudPanel();
+        this.hud = new TimerGUI(new Timer(100));
         this.gameFieldPanel = new GameFieldPanel(this.controller, this.frame.getWidth(),
                 (int) (this.frame.getHeight() * 0.8));
 
@@ -55,6 +56,10 @@ public class GamePlayView implements GenericView {
 
     @Override
     public void show() {
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            this.hud.setVisible(true);
+            this.hud.init();
+        });
         this.frame.setVisible(true);
     }
 

@@ -1,4 +1,5 @@
-package bzzbomber.view.menu;
+
+package bzzbomber.view.menu; 
 
 import java.awt.TextArea;
 import java.awt.event.KeyListener;
@@ -60,6 +61,7 @@ public class InformationMenuView implements GenericView {
      */
     @Override
     public final void show() {
+        System.out.println("Show InformationMenu");
         this.frame.setVisible(true);
     }
 

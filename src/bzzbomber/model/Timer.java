@@ -1,4 +1,9 @@
+/**
+ * 
+ */
 package bzzbomber.model;
+
+import java.util.ArrayList;
 
 /**
  * 
@@ -7,27 +12,32 @@ package bzzbomber.model;
  */
 public class Timer {
 
+    private final ArrayList<TimerEventListener> listeners;
     private int seconds;
-
-    public Timer(final int seconds) {
-        this.seconds = seconds;
-    }
-
-    public void decrement() {
-        this.seconds--;
-    }
-
-    public int getSeconds() {
-        return seconds;
-    }
-
-    public void setSeconds(final int seconds) {
-        this.seconds = seconds;
-    }
-
-    public void finished() {
-        // andrà a chiamare la view che si occuperò di far apparire la finestra
-        // LOOOOOOSE
-    }
-
+	
+    public Timer(int base) {
+        this.seconds = base;
+        this.listeners = new ArrayList<TimerEventListener>();
+	}
+	
+    public void dec() {
+		this.seconds--;
+		System.out.println(this.seconds + "s left");
+		notifyEvent(new TimerEvent(this.seconds));
+	}
+	
+	
+	public int getValue(){
+		return this.seconds;
+	}
+	
+	public void addListener(TimerEventListener l) {
+		listeners.add(l);
+	}
+	
+	private void notifyEvent(TimerEvent ev) {
+		for (TimerEventListener l: listeners) {
+			l.counterChanged(ev);
+		}
+	}
 }
