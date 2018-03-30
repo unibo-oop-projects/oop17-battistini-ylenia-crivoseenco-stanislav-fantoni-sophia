@@ -5,6 +5,9 @@ package bzzbomber.model;
 
 import java.util.ArrayList;
 
+import bzzbomber.controller.TimerAgent;
+import bzzbomber.view.hud.TimerGUI;
+
 /**
  * 
  * @author Sophia Fantoni
@@ -24,6 +27,10 @@ public class Timer {
 		this.seconds--;
 		System.out.println(this.seconds + "s left");
 		notifyEvent(new TimerEvent(this.seconds));
+		if(this.seconds==0) {
+			new TimerAgent(this).interrupt();
+			new TimerGUI(this).timeFinish();
+		}
 	}
 	
 	
