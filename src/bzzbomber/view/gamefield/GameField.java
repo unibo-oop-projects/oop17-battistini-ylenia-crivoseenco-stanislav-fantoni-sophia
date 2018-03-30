@@ -4,7 +4,6 @@ package bzzbomber.view.gamefield;
 import java.io.Serializable;
 
 import bzzbomber.model.utilities.Position;
-import bzzbomber.view.Tile;
 
 /**
  *
