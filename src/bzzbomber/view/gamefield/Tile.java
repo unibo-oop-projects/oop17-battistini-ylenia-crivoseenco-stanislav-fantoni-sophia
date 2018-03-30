@@ -1,12 +1,15 @@
 
-package bzzbomber.view;
+package bzzbomber.view.gamefield;
 
 import java.awt.image.BufferedImage;
+import java.io.Serializable;
+
+import bzzbomber.view.TileType;
 
 /**
  *
  */
-public interface Tile {
+public interface Tile extends Serializable {
 
     /**
      * Default width of every tile.
