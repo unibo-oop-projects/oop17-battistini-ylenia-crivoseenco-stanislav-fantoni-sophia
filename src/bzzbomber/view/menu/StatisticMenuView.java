@@ -81,7 +81,7 @@ public class StatisticMenuView implements GenericView {
          * });
          */
         returnMenu.addActionListener(e -> {
-            //// SE POSSIBILE DA METTERE IN GUI FACTORY TANTO è = PER TUTTI!!
+            //// SE POSSIBILE DA METTERE IN GUI FACTORY TANTO Ã¨ = PER TUTTI!!
             this.frame.setVisible(false);
         });
         exit.addActionListener(e -> {
@@ -94,7 +94,7 @@ public class StatisticMenuView implements GenericView {
     }
 
     /**
-     * è meglio perchè così non sei obbligato a rendere visibile.
+     * Ã¨ meglio perchÃ¨ cosÃ¬ non sei obbligato a rendere visibile.
      */
 
     @Override
