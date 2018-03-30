@@ -11,6 +11,7 @@ import bzzbomber.controller.Controller;
 import bzzbomber.model.Timer;
 import bzzbomber.view.gamefield.GameFieldPanel;
 import bzzbomber.view.hud.TimerGUI;
+import bzzbomber.view.menu.GenericView;
 import bzzbomber.view.utilities.MenuFactory;
 import bzzbomber.view.utilities.MenuFactoryImpl;
 
