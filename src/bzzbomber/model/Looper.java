@@ -18,7 +18,8 @@ public class Looper implements Runnable {
     private final Controller controller;
 
     /**
-     * @param c controller
+     * @param c
+     *            controller
      */
     public Looper(final Controller c) {
         this.controller = c;
@@ -36,34 +37,34 @@ public class Looper implements Runnable {
     @Override
     public void run() {
 
-         double delta = 0;
-         long now;
-         long lastTime = System.nanoTime();
-         long timer = 0;
-         int ticks = 0;
+        double delta = 0;
+        long now;
+        long lastTime = System.nanoTime();
+        long timer = 0;
+        int ticks = 0;
 
-         // This is our APPLICATION LOOP(or Game in our case)
-         while (this.isRunning()) {
-             now = System.nanoTime();
-             delta += (now - lastTime) / TIME_PER_UPDATE;
-             timer += now - lastTime;
-             lastTime = now;
+        // This is our APPLICATION LOOP(or Game in our case)
+        while (this.isRunning()) {
+            now = System.nanoTime();
+            delta += (now - lastTime) / TIME_PER_UPDATE;
+            timer += now - lastTime;
+            lastTime = now;
 
-             if (delta >= 1) {
-                 update();
-                 ticks++;
-                 delta--;
-             }
+            if (delta >= 1) {
+                update();
+                ticks++;
+                delta--;
+            }
 
-             if (timer >= NANOSECS_IN_ONE_SEC) {
-                 System.out.println("One sec passed");
-                 //this.controller.secPassed();
-                 ticks = 0;
-                 timer = 0;
-             }
-         }
+            if (timer >= NANOSECS_IN_ONE_SEC) {
+                System.out.println("One sec passed" + ", current FPS:" + ticks);
+                this.controller.secPassed();
+                ticks = 0;
+                timer = 0;
+            }
+        }
 
-         stop();
+        stop();
     }
 
     /**
@@ -99,7 +100,8 @@ public class Looper implements Runnable {
     }
 
     /**
-     * @param running switcher
+     * @param running
+     *            switcher
      */
     public void setRunning(final boolean running) {
         this.running = running;

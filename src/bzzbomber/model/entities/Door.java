@@ -1,11 +1,7 @@
 
 package bzzbomber.model.entities;
 
-import java.awt.Dimension;
-import java.awt.Point;
-
 import bzzbomber.model.Model;
-import bzzbomber.model.entitiesNew.EntityImpl;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.view.Tile;
 import bzzbomber.view.TileImg;

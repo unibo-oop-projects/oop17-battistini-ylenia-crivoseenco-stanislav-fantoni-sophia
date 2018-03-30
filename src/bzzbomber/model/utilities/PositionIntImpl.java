@@ -10,8 +10,10 @@ public class PositionIntImpl implements Position<Number> {
     private Integer y;
 
     /**
-     * @param x coordinate
-     * @param y coordinate
+     * @param x
+     *            coordinate
+     * @param y
+     *            coordinate
      */
     public PositionIntImpl(final Integer x, final Integer y) {
         this.x = x;

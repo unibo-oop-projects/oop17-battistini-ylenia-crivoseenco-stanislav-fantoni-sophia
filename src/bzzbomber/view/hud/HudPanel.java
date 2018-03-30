@@ -11,28 +11,19 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.management.monitor.MonitorSettingException;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-import com.sun.org.apache.xerces.internal.util.SynchronizedSymbolTable;
-import com.sun.xml.internal.fastinfoset.algorithm.HexadecimalEncodingAlgorithm;
-
-import bzzbomber.game.Game;
 import bzzbomber.model.Timer;
-import bzzbomber.view.Menu;
-import bzzbomber.view.PauseMenu;
 
 /**
  * @author Sophia Fantoni
  *
  */
-public class CreateHud extends JPanel {
+public class HudPanel extends JPanel {
 
     /**
      * 
@@ -41,9 +32,8 @@ public class CreateHud extends JPanel {
     private static final int NUM_SEC_INIT = 100;
     private final Dimension sizeScreen = Toolkit.getDefaultToolkit().getScreenSize();
 
-   // private int monsterDead = 0;
-    private final Hud hud = new Hud(CreateHud.NUM_SEC_INIT);
-
+    // private int monsterDead = 0;
+    private final Hud hud = new Hud(HudPanel.NUM_SEC_INIT);
 
     private final ImageIcon heart1 = new ImageIcon("res/hud/heart.png");
     private final List<JLabel> heartSquare = new ArrayList<>();
@@ -52,10 +42,11 @@ public class CreateHud extends JPanel {
     private final JButton pause = new JButton();
 
     private final JLabel timeSquare = new JLabel();
-    private final Timer clock = new Timer(CreateHud.NUM_SEC_INIT);
+    private final Timer clock = new Timer(HudPanel.NUM_SEC_INIT);
 
     private final ImageIcon monsterIcon = new ImageIcon("res/hud/insect-icon.png");
-    private final JLabel monsterSquare = new JLabel("Mostri uccisi: " + Integer.valueOf(hud.getMonsterDied()) + "/" + Integer.valueOf(hud.getNumMonster()));
+    private final JLabel monsterSquare = new JLabel(
+            "Mostri uccisi: " + Integer.valueOf(hud.getMonsterDied()) + "/" + Integer.valueOf(hud.getNumMonster()));
 
     private final ImageIcon playIcon = new ImageIcon("res/hud/play.png");
     private final JButton play = new JButton();
@@ -63,18 +54,19 @@ public class CreateHud extends JPanel {
     /***
      * 
      */
-    public CreateHud() {
+    public HudPanel() {
+        super();
 
         this.setOpaque(true);
         this.setBackground(new Color(0, 250, 0));
-        
+
         pause.setIcon(pauseIcon);
         pause.addActionListener(e -> {
-           // clock.stop();
+            // clock.stop();
             play.setEnabled(true);
             pause.setEnabled(false);
-            //new PauseMenu(f);
-//            new Menu(f, "Pause Menu");
+            // new PauseMenu(f);
+            // new Menu(f, "Pause Menu");
             // JOptionPane.showMessageDialog(f, "Your game is in pause, click the button to
             // return play");
         });
@@ -82,7 +74,7 @@ public class CreateHud extends JPanel {
         play.setIcon(playIcon);
         play.setEnabled(false);
         play.addActionListener(e -> {
-            //clock.returnPlay(timeSquare);
+            // clock.returnPlay(timeSquare);
             pause.setEnabled(true);
             play.setEnabled(false);
         });
@@ -102,27 +94,21 @@ public class CreateHud extends JPanel {
         this.add(monsterSquare);
         this.add(pause, BorderLayout.EAST);
         this.add(play);
-        
+
     }
 
     /* dopo dovrò fare metodo che aggiorna la grafica */
     /*
-    public void addMonsterDied() {
-       
-        if (hud.isWinner()) {
-             salta fuori l afinestra WIINN 
-        }
-    }
-
-    public void lostHeart() {
-        heartSquare.remove(heartSquare.size() - 1);
-    }
-
-    public void addHeart() { VEDIAMO PERCHE' FORSE METTO SOLO IN UN SECONDO MOMENTO
-        heartSquare.add(new JLabel());
-        heartSquare.get(heartSquare.size() - 1).setIcon(heart1);
-    }
-
+     * public void addMonsterDied() {
+     * 
+     * if (hud.isWinner()) { salta fuori l afinestra WIINN } }
+     * 
+     * public void lostHeart() { heartSquare.remove(heartSquare.size() - 1); }
+     * 
+     * public void addHeart() { VEDIAMO PERCHE' FORSE METTO SOLO IN UN SECONDO
+     * MOMENTO heartSquare.add(new JLabel()); heartSquare.get(heartSquare.size() -
+     * 1).setIcon(heart1); }
+     * 
      */
     public class HudManage extends Thread {
 
@@ -130,6 +116,7 @@ public class CreateHud extends JPanel {
         private int seconds;
 
         public HudManage() {
+            super();
             this.stop = false;
         }
 
@@ -139,7 +126,7 @@ public class CreateHud extends JPanel {
                 try {
                     SwingUtilities.invokeAndWait(new Runnable() {
                         public void run() {
-                            CreateHud.this.timeSquare.setText(" " + Integer.toString(seconds) + "s  left   ");
+                            HudPanel.this.timeSquare.setText(" " + Integer.toString(seconds) + "s  left   ");
                         }
                     });
                 } catch (InvocationTargetException e) {
@@ -152,7 +139,8 @@ public class CreateHud extends JPanel {
                     stopped();
                     /* manderà un segnale all'osservatore per dire LOOSER */
                 }
-                ///TODO: la sleep on ci sarà perchè il controller decide quanto spesso aggiornare
+                /// TODO: la sleep on ci sarà perchè il controller decide quanto spesso
+                /// aggiornare
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
@@ -172,14 +160,14 @@ public class CreateHud extends JPanel {
          * 
          */
         public void rePlay() {
-            //setSeconds(seconds);
+            // setSeconds(seconds);
             this.stop = false;
         }
-        
-        
+
     }
+
     public JPanel getPanel() {
-    	return this;
+        return this;
     }
 
 }

@@ -3,16 +3,15 @@ package bzzbomber.controller.collision;
 import java.awt.Rectangle;
 import java.util.Set;
 
-import bzzbomber.model.entitiesNew.Block;
-import bzzbomber.model.entitiesNew.Bomb;
-import bzzbomber.model.entitiesNew.Entity;
+import bzzbomber.model.entitiesnew.Block;
+import bzzbomber.model.entitiesnew.Bomb;
+import bzzbomber.model.entitiesnew.Entity;
 import bzzbomber.model.utilities.Direction;
 
 public class CollisionImpl implements Collision {
 
     protected final Entity entity;
     protected final Rectangle entityHitbox;
-
 
     public CollisionImpl(final Entity entity) {
         this.entity = entity;

@@ -18,7 +18,8 @@ public class EntityManager {
     private final Comparator<Entity> entitySorter = new Comparator<Entity>() {
         @Override
         public int compare(final Entity o1, final Entity o2) {
-            if (o1.getPosition().getY().floatValue() + o1.getHeight()  < o2.getPosition().getY().floatValue() + o2.getHeight()) {
+            if (o1.getPosition().getY().floatValue() + o1.getHeight() < o2.getPosition().getY().floatValue()
+                    + o2.getHeight()) {
                 return -1;
             } else {
                 return 1;
@@ -27,7 +28,8 @@ public class EntityManager {
     };
 
     /**
-     * @param m model
+     * @param m
+     *            model
      */
     public EntityManager(final Model m) {
         this.model = m;
@@ -38,15 +40,15 @@ public class EntityManager {
      * 
      */
     public void update() {
-        this.worldEntities.stream()
-                .forEach(e -> {
-                    e.update();
-                });
+        this.worldEntities.stream().forEach(e -> {
+            e.update();
+        });
         this.worldEntities.sort(this.entitySorter);
     }
 
     /**
-     * @param e entity
+     * @param e
+     *            entity
      */
     public void addEntity(final Entity e) {
         this.worldEntities.add(e);
@@ -60,7 +62,8 @@ public class EntityManager {
     }
 
     /**
-     * @param worldEntities entities
+     * @param worldEntities
+     *            entities
      */
     public void setWorldEntities(final List<Entity> worldEntities) {
         this.worldEntities = worldEntities;

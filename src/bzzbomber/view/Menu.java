@@ -22,47 +22,52 @@ import javax.swing.WindowConstants;
 /*
  * 
  * per creare i vari Menu WIN LOSE PAUSE
+
  * */
 
-public  class Menu {
-		
-	private static final double WIDTH = 0.1;
+public class Menu {
+
+    private static final double WIDTH = 0.1;
+
     private static final double HEIGHT = 0.15;
-    
+
     private final Dimension sizeScreen = Toolkit.getDefaultToolkit().getScreenSize();
     private final JDialog window;
-        
-    public Menu(JFrame jf, String title) {
-    	window = new JDialog(jf, title, true);
-    	window.setLayout(new FlowLayout());
-    	window.setSize((int) (this.sizeScreen.getWidth()*WIDTH), (int) (this.sizeScreen.getHeight()*HEIGHT));
-    	
-    	addButton();
-    	
-    	window.setVisible(true);
-    	window.setSize(100, 100);
+
+    public Menu(final JFrame jf, final String title) {
+        window = new JDialog(jf, title, true);
+        window.setLayout(new FlowLayout());
+        window.setSize((int) (this.sizeScreen.getWidth() * WIDTH), (int) (this.sizeScreen.getHeight() * HEIGHT));
+
+        addButton();
+
+        window.setVisible(true);
+        window.setSize(100, 100);
         window.setResizable(true);
         window.setLocationRelativeTo(null);
-        window.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE); //così chiude solo finestra, non il gioco
+
+
+        window.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE); /* così chiude solo finestra, non il gioco */
+
     }
-    
+
     public void addButton() {
-    	JPanel buttonPanel = new JPanel();
-    	List<JButton> buttonList = new ArrayList<>();
-    	
-    	JButton exit = new JButton("Exit");
-    	buttonList.add(exit);
-    	
-    	for( JButton b : buttonList) {
-        	buttonPanel.add(b, BorderLayout.SOUTH);
-    	}
-    	window.add(buttonPanel, BorderLayout.SOUTH);
+        final JPanel buttonPanel = new JPanel();
+        final List<JButton> buttonList = new ArrayList<>();
+
+        final JButton exit = new JButton("Exit");
+        buttonList.add(exit);
+
+        for (final JButton b : buttonList) {
+            buttonPanel.add(b, BorderLayout.SOUTH);
+        }
+        window.add(buttonPanel, BorderLayout.SOUTH);
     }
-    
-    public void addText(String text) {
-    	window.add(new JLabel(text));
+
+    public void addText(final String text) {
+        window.add(new JLabel(text));
     }
-      
-//	public abstract void showText();
+
+    // public abstract void showText();
 
 }
