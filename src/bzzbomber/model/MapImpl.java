@@ -2,8 +2,8 @@
 package bzzbomber.model;
 
 import bzzbomber.model.utilities.Position;
-import bzzbomber.view.Tile;
-import bzzbomber.view.TileImpl;
+import bzzbomber.view.gamefield.Tile;
+import bzzbomber.view.gamefield.TileImpl;
 
 /**
  *

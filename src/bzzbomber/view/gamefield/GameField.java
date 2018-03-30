@@ -1,12 +1,15 @@
 
-package bzzbomber.view;
+package bzzbomber.view.gamefield;
+
+import java.io.Serializable;
 
 import bzzbomber.model.utilities.Position;
+import bzzbomber.view.Tile;
 
 /**
  *
  */
-public interface GameField {
+public interface GameField extends Serializable {
 
     /**
      * @param p

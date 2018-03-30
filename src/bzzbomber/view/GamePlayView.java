@@ -1,9 +1,8 @@
-
 package bzzbomber.view;
 
 import java.awt.BorderLayout;
-import java.awt.Graphics;
-import java.awt.LayoutManager;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -30,11 +29,7 @@ public class GamePlayView implements GenericView {
     private final GameFieldPanel gameFieldPanel;
 
     /**
-     * @param m
-     *            model
-     * @param title
-     * @param w
-     * @param h
+     * @param c controller
      */
     public GamePlayView(final Controller c) {
         this.controller = c;
@@ -69,5 +64,10 @@ public class GamePlayView implements GenericView {
         if (this.gameFieldPanel != null) {
             this.gameFieldPanel.draw();
         }
+    }
+
+    @Override
+    public void addKeyListener(final KeyListener l) {
+        this.frame.addKeyListener(l);
     }
 }

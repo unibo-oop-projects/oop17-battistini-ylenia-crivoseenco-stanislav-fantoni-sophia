@@ -5,8 +5,8 @@ import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionFloatImpl;
 import bzzbomber.model.utilities.PositionIntImpl;
-import bzzbomber.view.Tile;
 import bzzbomber.view.TileType;
+import bzzbomber.view.gamefield.Tile;
 
 /**
  *

@@ -1,9 +1,11 @@
 package bzzbomber.view.menu;
 
+import java.awt.event.KeyListener;
+
 import bzzbomber.controller.Controller;
 
 /**
- * This is the interface
+ * This is the interface.
  *
  */
 public interface ViewManager {
@@ -39,6 +41,11 @@ public interface ViewManager {
      *            controller
      */
     void setController(Controller c);
+
+    /**
+     * @param l key listener
+     */
+    void setKeyListenerOnCurrentView(KeyListener l);
 
     /**
      * 

@@ -5,6 +5,7 @@ package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,17 +19,24 @@ import javax.swing.border.TitledBorder;
 import bzzbomber.model.Score;
 import bzzbomber.model.TopTenScore;
 import bzzbomber.model.TopTenScoreInterface;
+import bzzbomber.view.GenericView;
 import bzzbomber.view.StatisticsLine;
 import bzzbomber.view.TableStatistics;
 import bzzbomber.view.utilities.MenuFactory;
 import bzzbomber.view.utilities.MenuFactoryImpl;
 
+/**
+ *
+ */
 public class StatisticMenuView implements GenericView {
 
     private final MenuFactory menuFactory;
     private final JFrame frame; /* ABBIAMO ESCLUSO OPTIONAL */
     private final TopTenScoreInterface topScore = new TopTenScore();
 
+    /**
+     * 
+     */
     public StatisticMenuView() {
 
         menuFactory = new MenuFactoryImpl();
@@ -73,7 +81,7 @@ public class StatisticMenuView implements GenericView {
          * });
          */
         returnMenu.addActionListener(e -> {
-            //// SE POSSIBILE DA METTERE IN GUI FACTORY TANTO è = PER TUTTI!!
+            //// SE POSSIBILE DA METTERE IN GUI FACTORY TANTO Ã¨ = PER TUTTI!!
             this.frame.setVisible(false);
         });
         exit.addActionListener(e -> {
@@ -86,7 +94,7 @@ public class StatisticMenuView implements GenericView {
     }
 
     /**
-     * è meglio perchè così non sei obbligato a rendere visibile.
+     * Ã¨ meglio perchÃ¨ cosÃ¬ non sei obbligato a rendere visibile.
      */
 
     @Override
@@ -97,6 +105,11 @@ public class StatisticMenuView implements GenericView {
 
     @Override
     public void draw() {
+        // It's an optional method, can be used if needed
+    }
+
+    @Override
+    public void addKeyListener(final KeyListener l) {
         // It's an optional method, can be used if needed
     }
 

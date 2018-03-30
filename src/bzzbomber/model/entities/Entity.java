@@ -6,7 +6,7 @@ import java.awt.Rectangle;
 import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionFloatImpl;
-import bzzbomber.view.Tile;
+import bzzbomber.view.gamefield.Tile;
 
 /**
  *

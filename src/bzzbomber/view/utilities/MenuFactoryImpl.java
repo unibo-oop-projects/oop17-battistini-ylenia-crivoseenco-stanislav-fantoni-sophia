@@ -7,7 +7,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
 import java.awt.Insets;
-import java.awt.Toolkit;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -28,12 +28,10 @@ import bzzbomber.game.Game;
 
 public class MenuFactoryImpl implements MenuFactory {
 
-    private static final String NAMEIMAGE = "res/main/bomba.png";
     public static final Color COLOR_FOREGROUND = Color.BLUE;
+    public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, (int) (Game.WINDOW_WIDTH * 0.04));
+    private static final String NAMEIMAGE = "res/main/bomba.png";
     private static final Color COLOR_BUTTON = Color.WHITE;
-    
-
-    public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, (int)(Game.WINDOW_WIDTH*0.04));
 
     @Override
     public final JFrame createBasicFrame() {
@@ -44,17 +42,21 @@ public class MenuFactoryImpl implements MenuFactory {
         final ImageIcon icona = new ImageIcon(NAMEIMAGE);
         frame.setIconImage(icona.getImage());
         frame.setLocationRelativeTo(null);
+        frame.setFocusable(true);
         return frame;
     }
 
     @Override
-    public final JButton createButton(final String name, final String pathImage) { 
-        JButton generic = new JButton();
+    public final JButton createButton(final String name, final String pathImage) {
+        final JButton generic = new JButton();
         final ImageIcon imageicon = new ImageIcon(pathImage);
-        final Image scaledImage = imageicon.getImage().getScaledInstance((int)(Game.WINDOW_WIDTH*0.07), (int)(Game.WINDOW_HEIGHT*0.1), Image.SCALE_DEFAULT);
+        final Image scaledImage = imageicon.getImage().getScaledInstance((int) (Game.WINDOW_WIDTH * 0.07),
+                (int) (Game.WINDOW_HEIGHT * 0.1), Image.SCALE_DEFAULT);
         imageicon.setImage(scaledImage);
         generic.setIcon(imageicon);
         generic.setText(name);
+        // generic.setSize((int) (Game.WINDOW_WIDTH * 0.5), (int) (Game.WINDOW_HEIGHT *
+        // 0.1));
         generic.setForeground(COLOR_FOREGROUND);
         generic.setBackground(COLOR_BUTTON);
         generic.setFont(BUTTON_FONT);
@@ -69,8 +71,9 @@ public class MenuFactoryImpl implements MenuFactory {
         constant.insets = new Insets(top, position, distance, right);
         final JLabel lblTitle = new JLabel();
         lblTitle.setHorizontalAlignment(SwingConstants.CENTER);
-        ImageIcon imageicon= new ImageIcon(image);
-        final Image scaledImage = imageicon.getImage().getScaledInstance((int)(Game.WINDOW_WIDTH*0.45), (int)(Game.WINDOW_HEIGHT*0.25), Image.SCALE_DEFAULT);
+        final ImageIcon imageicon = new ImageIcon(image);
+        final Image scaledImage = imageicon.getImage().getScaledInstance((int) (Game.WINDOW_WIDTH * 0.45),
+                (int) (Game.WINDOW_HEIGHT * 0.25), Image.SCALE_DEFAULT);
         imageicon.setImage(scaledImage);
         lblTitle.setIcon(imageicon);
         constant.gridwidth = 0;
@@ -89,7 +92,7 @@ public class MenuFactoryImpl implements MenuFactory {
         genericbutton.setIcon(imageicon);
         genericbutton.setBorderPainted(false);
         genericbutton.setContentAreaFilled(false);
-        
+
         genericbutton.setOpaque(true);
 
         return genericbutton;
@@ -97,7 +100,7 @@ public class MenuFactoryImpl implements MenuFactory {
 
     @Override
     public final JButton createBackButton() {
-    	return createButton("Return", "res/return.png");
+        return createButton("Return", "res/return.png");
     }
 
 }

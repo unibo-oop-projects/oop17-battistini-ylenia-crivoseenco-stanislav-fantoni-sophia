@@ -1,4 +1,3 @@
-
 package bzzbomber.model;
 
 import java.util.ArrayList;
@@ -55,20 +54,13 @@ public class Model {
 
     }
 
-    // /**
-    // *
-    // */
-    // public void update() {
-    // this.levels.get(this.currentLevel).update();
-    // }
-    //
-    // /**
-    // *
-    // */
-    // public void secPassed() {
-    // this.timer.subtractSec();
-    // }
-    //
+    /**
+    *
+    */
+    public void update() {
+        this.levels.get(this.currentLevel).update();
+    }
+
     // /**
     // * @return secs
     // */
@@ -81,13 +73,6 @@ public class Model {
     // */
     // public int getMinutes() {
     // return this.timer.getMinutes();
-    // }
-    //
-    // /**
-    // * @param value
-    // */
-    // public void setTimeExpired(final boolean value) {
-    // this.timeExpired = value;
     // }
 
     /**
@@ -109,11 +94,6 @@ public class Model {
         return this.levels.get(this.currentLevel);
     }
 
-    /**
-     * @return timer
-     *//*
-        * public Timer getTimer() { return timer; }
-        */
     /**
      * @return game map
      */
@@ -150,24 +130,10 @@ public class Model {
     }
 
     /**
-     * @param gameWon
-     */
-    public void setGameWon(final boolean gameWon) {
-        this.gameWon = gameWon;
-    }
-
-    /**
      * @return game lost
      */
     public boolean isGameLost() {
         return gameLost;
-    }
-
-    /**
-     * @param gameLost
-     */
-    public void setGameLost(final boolean gameLost) {
-        this.gameLost = gameLost;
     }
 
     /**
@@ -202,6 +168,9 @@ public class Model {
         this.bomber.move();
     }
 
+    /**
+     * @param c controller
+     */
     public void setController(final Controller c) {
         this.controller = c;
     }
