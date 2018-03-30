@@ -1,6 +1,3 @@
-/**
- * 
- */
 package bzzbomber.view;
 
 import java.awt.BorderLayout;
@@ -26,6 +23,7 @@ import javax.swing.WindowConstants;
  * 
  * per creare i vari Menu WIN LOSE PAUSE
  * */
+
 public  class Menu {
 		
 	private static final double WIDTH = 0.1;
@@ -45,7 +43,7 @@ public  class Menu {
     	window.setSize(100, 100);
         window.setResizable(true);
         window.setLocationRelativeTo(null);
-        window.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE); /*così chiude solo finestra, non il gioco*/
+        window.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE); //così chiude solo finestra, non il gioco
     }
     
     public void addButton() {
