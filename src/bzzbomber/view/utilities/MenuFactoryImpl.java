@@ -55,8 +55,6 @@ public class MenuFactoryImpl implements MenuFactory {
         imageicon.setImage(scaledImage);
         generic.setIcon(imageicon);
         generic.setText(name);
-        // generic.setSize((int) (Game.WINDOW_WIDTH * 0.5), (int) (Game.WINDOW_HEIGHT *
-        // 0.1));
         generic.setForeground(COLOR_FOREGROUND);
         generic.setBackground(COLOR_BUTTON);
         generic.setFont(BUTTON_FONT);
