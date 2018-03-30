@@ -14,7 +14,9 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
@@ -35,10 +37,12 @@ public class TimerGUI extends JPanel implements ActionListener, TimerEventListen
 	private static final long serialVersionUID = -4057157155188288825L;
 	
 	private final JButton play;
-	private final JButton stop;
+	private final JButton pause;
 	private final JLabel timerSquare;
 	private final JLabel monsterSquare;
 	private final List<JLabel> heartSquare;
+    private JOptionPane option;
+    private JDialog dialog;
 	
 	private final Timer counter;
 	private TimerAgent agent;
@@ -51,7 +55,7 @@ public class TimerGUI extends JPanel implements ActionListener, TimerEventListen
 		this.timerSquare = new JLabel();
 		this.timerSquare.setText("" + c.getValue());
 		this.play = new JButton();
-		this.stop = new JButton();
+		this.pause = new JButton();
 		this.heartSquare = new ArrayList<>();
 		/*I valori dovrò andarli a prendere da HeroImpl e */
 		this.monsterSquare = new JLabel(
@@ -68,7 +72,7 @@ public class TimerGUI extends JPanel implements ActionListener, TimerEventListen
 		monsterIcon = new ImageIcon("res/hud/insect-icon.png");
 
 		play.setIcon(playIcon);
-		stop.setIcon(pauseIcon);
+		pause.setIcon(pauseIcon);
 		monsterSquare.setIcon(monsterIcon);
 
 		/*NON 3!! leggo da HeroImpl*/
@@ -81,7 +85,7 @@ public class TimerGUI extends JPanel implements ActionListener, TimerEventListen
             this.add(l, BorderLayout.WEST);
         }
 
-		stop.setEnabled(true);
+        pause.setEnabled(true);
 		play.setEnabled(false);
 
 		counter = c;
@@ -91,19 +95,19 @@ public class TimerGUI extends JPanel implements ActionListener, TimerEventListen
 		left.add(new JLabel("   		"));
 		left.add(this.monsterSquare);
 
-		Box center = new Box(BoxLayout.X_AXIS);
+		final Box center = new Box(BoxLayout.X_AXIS);
 		center.add(new JLabel("		"));
 
 		Box right = new Box(BoxLayout.X_AXIS);
 		right.add(this.play);
-		right.add(this.stop);
+		right.add(this.pause);
 
 		this.add(left, BorderLayout.WEST);
 		this.add(center, BorderLayout.CENTER);
 		this.add(right, BorderLayout.EAST);
 
 		play.addActionListener(this);
-		stop.addActionListener(this);
+		pause.addActionListener(this);
 		counter.addListener(this);
 		this.setVisible(false);
 	}
@@ -123,11 +127,12 @@ public class TimerGUI extends JPanel implements ActionListener, TimerEventListen
 			agent = new TimerAgent(counter);
 			agent.start();
 			play.setEnabled(false);
-			stop.setEnabled(true);
-		} else if (src == stop) {
+			pause.setEnabled(true);
+		} else if (src == pause) {
 			agent.interrupt();
+			JOptionPane.showMessageDialog(this, "Il gioco è in pausa. Vuoi continuare a giocare?", "PAUSA", JOptionPane.QUESTION_MESSAGE);
 			play.setEnabled(true);
-			stop.setEnabled(false);
+			pause.setEnabled(false);
 		}
 	}
 
@@ -138,7 +143,7 @@ public class TimerGUI extends JPanel implements ActionListener, TimerEventListen
 		agent = new TimerAgent(counter);
 		agent.start();
 		play.setEnabled(false);
-		stop.setEnabled(true);
+		pause.setEnabled(true);
 	}
 	
     /** 
@@ -149,4 +154,10 @@ public class TimerGUI extends JPanel implements ActionListener, TimerEventListen
 		return this;
 	}
 
+	public void timeFinish() {
+		this.play.setEnabled(false);
+		this.pause.setEnabled(false);
+		JOptionPane.showMessageDialog(this, "HAI PERSO, IL TEMPO E' SCADUTO", "LOOSER", JOptionPane.INFORMATION_MESSAGE);
+		this.agent.interrupt();
+	}
 }
