@@ -1,5 +1,5 @@
 
-package bzzbomber.view.gamefield;
+package bzzbomber.view;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -7,24 +7,19 @@ import java.net.URL;
 
 import javax.imageio.ImageIO;
 
-import bzzbomber.view.TileImg;
-import bzzbomber.view.TileType;
-
 /**
  *
  */
 public class TileImpl implements Tile {
 
-    /**
-     * 
-     */
-    private static final long serialVersionUID = 1L;
     private BufferedImage image;
     private final TileType type;
 
     /**
-     * @param tileImage
-     *            image
+     * @param path
+     *            to image
+     * @param type
+     *            of image
      */
     public TileImpl(final TileImg tileImage) {
         loadImage(tileImage.getVal().getSecond().getFirst());

@@ -1,10 +1,7 @@
 package bzzbomber.view.menu;
 
-import java.awt.event.KeyListener;
-
 import bzzbomber.controller.Controller;
 import bzzbomber.view.GamePlayView;
-import bzzbomber.view.GenericView;
 
 /**
  * Implementations of the Menu Manager. This class has the reference of all the
@@ -15,15 +12,18 @@ public final class ViewManagerImpl implements ViewManager {
 
     private Controller controller;
     private final InformationMenuView informationMenu;
-    private final MainMenuView mainMenu;
-    private final StatisticMenuView statisticMenu;
+    private MainMenuView mainMenu;
     private SelectAvatarMenuView avatarMenu;
+    private final StatisticMenuView statisticMenu;
     private GamePlayView gameView;
 
     private GenericView currentView;
 
     /**
+     * Constructor to get the controller reference and initialize variables.
      * 
+     * @param c
+     *            The controller to which communicate the settings of the game.
      */
     public ViewManagerImpl() {
         this.mainMenu = new MainMenuView(this);
@@ -63,7 +63,7 @@ public final class ViewManagerImpl implements ViewManager {
     }
 
     @Override
-    public void setController(final Controller c) {
+    public void setController(Controller c) {
         this.controller = c;
         this.avatarMenu = new SelectAvatarMenuView(this.controller);
         this.gameView = new GamePlayView(this.controller);
@@ -72,18 +72,6 @@ public final class ViewManagerImpl implements ViewManager {
     @Override
     public void draw() {
         this.currentView.draw();
-    }
-
-    /**
-     * @return current view
-     */
-    public GenericView getCurrentView() {
-        return currentView;
-    }
-
-    @Override
-    public void setKeyListenerOnCurrentView(final KeyListener l) {
-        this.currentView.addKeyListener(l);
     }
 
 }

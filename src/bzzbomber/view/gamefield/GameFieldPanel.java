@@ -15,11 +15,12 @@ import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.utilities.Position;
 import bzzbomber.model.utilities.PositionIntImpl;
+import bzzbomber.view.GameField;
+import bzzbomber.view.GameFieldImpl;
+import bzzbomber.view.Tile;
 import bzzbomber.view.TileImg;
+import bzzbomber.view.TileImpl;
 
-/**
- *
- */
 public class GameFieldPanel extends JPanel {
 
     /**
@@ -32,11 +33,6 @@ public class GameFieldPanel extends JPanel {
 
     private final GameField gameField;
 
-    /**
-     * @param c controller
-     * @param width tile width
-     * @param height tile height
-     */
     public GameFieldPanel(final Controller c, final int width, final int height) {
         super();
         this.controller = c;
@@ -74,11 +70,8 @@ public class GameFieldPanel extends JPanel {
         }
     }
 
-    /* (non-Javadoc)
-     * @see javax.swing.JComponent#paintComponent(java.awt.Graphics)
-     */
     @Override
-    public void paintComponent(final Graphics g) {
+    public void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.clearRect(0, 0, this.gameFieldCanvas.getWidth(), this.gameFieldCanvas.getHeight());
         final int tileWidth = this.getWidth() / this.gameField.getColumns();
@@ -88,9 +81,6 @@ public class GameFieldPanel extends JPanel {
         drawHero(g, tileWidth, tileHeigth);
     }
 
-    /**
-     * 
-     */
     public void draw() {
         this.repaint();
     }
@@ -130,16 +120,10 @@ public class GameFieldPanel extends JPanel {
                 bomber.getHitBox().height);
     }
 
-    /**
-     * @return this panel
-     */
     public JPanel getPanel() {
         return this;
     }
 
-    /**
-     * @return gamefield canvas
-     */
     public Canvas getGameFieldCanvas() {
         return gameFieldCanvas;
     }

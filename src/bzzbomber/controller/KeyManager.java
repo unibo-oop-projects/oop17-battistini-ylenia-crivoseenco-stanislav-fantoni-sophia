@@ -17,9 +17,12 @@ import bzzbomber.model.utilities.Input;
 
 public final class KeyManager implements KeyListener {
 
-    private static final KeyManager KEYMANAGER_SINGELTON = new KeyManager();
+    private static final KeyManager KEYMANAGER = new KeyManager();
 
-    private boolean up, down, left, right;
+    private boolean up;
+    private boolean down;
+    private boolean left;
+    private boolean right;
     private boolean space;
     private List<Input> inputList;
 
@@ -29,6 +32,7 @@ public final class KeyManager implements KeyListener {
      */
     private KeyManager() {
         this.inputList = new LinkedList<>();
+
     }
 
     /**
@@ -37,7 +41,7 @@ public final class KeyManager implements KeyListener {
      * @return The singleton instance of this class.
      */
     public static KeyManager getKeyManager() {
-        return KeyManager.KEYMANAGER_SINGELTON;
+        return KeyManager.KEYMANAGER;
     }
 
     /**
@@ -81,8 +85,8 @@ public final class KeyManager implements KeyListener {
      */
     @Override
     public void keyPressed(final KeyEvent e) {
-        System.out.println("Key " + KeyEvent.getKeyText(e.getKeyCode()) + " has been pressed");
         this.process(e, true);
+        System.out.println("Key " + KeyEvent.getKeyText(e.getKeyCode()) + " has been pressed");
     }
 
     /**
@@ -102,7 +106,7 @@ public final class KeyManager implements KeyListener {
      * @return A list of the current inputs (a defensive copy).
      * 
      */
-    public List<Input> getInputList() {
+    public List<Input> getList() {
         return Collections.unmodifiableList(this.inputList);
     }
 
