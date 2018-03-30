@@ -4,9 +4,9 @@ package bzzbomber.model.entities;
 import bzzbomber.model.Model;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.utilities.Position;
+import bzzbomber.view.Tile;
 import bzzbomber.view.TileImg;
-import bzzbomber.view.gamefield.Tile;
-import bzzbomber.view.gamefield.TileImpl;
+import bzzbomber.view.TileImpl;
 
 /**
  *

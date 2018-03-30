@@ -2,7 +2,6 @@
 package bzzbomber.view.menu; 
 
 import java.awt.TextArea;
-import java.awt.event.KeyListener;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -13,7 +12,6 @@ import javax.swing.JFrame;
 import javax.swing.JScrollBar;
 
 import bzzbomber.game.Game;
-import bzzbomber.view.GenericView;
 import bzzbomber.view.utilities.MenuFactory;
 import bzzbomber.view.utilities.MenuFactoryImpl;
 
@@ -67,11 +65,6 @@ public class InformationMenuView implements GenericView {
 
     @Override
     public void draw() {
-        // It's an optional method, can be used if needed
-    }
-
-    @Override
-    public void addKeyListener(final KeyListener l) {
         // It's an optional method, can be used if needed
     }
 

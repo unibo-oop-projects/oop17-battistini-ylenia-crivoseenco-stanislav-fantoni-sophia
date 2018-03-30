@@ -2,7 +2,6 @@
 package bzzbomber.model.entities;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
@@ -14,7 +13,6 @@ import bzzbomber.model.Model;
 public class EntityManager {
 
     private List<Entity> worldEntities;
-    private List<Entity> immutableWorldEntities;
     private final Model model;
     // This Comparator shoud be created and used as an inner class i think
     private final Comparator<Entity> entitySorter = new Comparator<Entity>() {
@@ -36,7 +34,6 @@ public class EntityManager {
     public EntityManager(final Model m) {
         this.model = m;
         this.worldEntities = new ArrayList<>();
-        this.immutableWorldEntities = Collections.unmodifiableList(this.worldEntities);
     }
 
     /**
@@ -61,7 +58,7 @@ public class EntityManager {
      * @return list of entities
      */
     public List<Entity> getWorldEntities() {
-        return immutableWorldEntities;
+        return worldEntities;
     }
 
     /**
