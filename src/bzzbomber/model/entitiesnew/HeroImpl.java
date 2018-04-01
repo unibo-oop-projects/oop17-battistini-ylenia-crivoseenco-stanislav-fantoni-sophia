@@ -32,8 +32,8 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     public HeroImpl(final Point pos, final Dimension dim) {
         super(pos, dim);
         this.heroCollision = new HeroCollisionImpl(this);
-        this.setNumberLife(INITIAL_LIFE);
-        this.setEnemyKilled(INITIAL_MONSTER);
+        this.numberLife = INITIAL_LIFE;
+        this.enemyKilled = INITIAL_MONSTER;
     }
 
     @Override
@@ -85,18 +85,18 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public final void setEnemyKilled(final int enemyKilled) {
-        this.enemyKilled = enemyKilled;
-    }
-
-    @Override
     public final int getNumberLife() {
-        return numberLife;
+        return this.numberLife;
     }
 
     @Override
-    public final void setNumberLife(final int numberLife) {
-        this.numberLife = numberLife;
+    public final void removeLife(final int numberLife) {
+        this.numberLife -= numberLife;
+    }
+
+    @Override
+    public final void addEnemyKilled(final int enemyKilled) {
+        this.enemyKilled += enemyKilled;
     }
 
 }
