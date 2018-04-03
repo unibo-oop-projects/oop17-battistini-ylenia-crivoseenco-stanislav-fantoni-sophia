@@ -1,15 +1,17 @@
 package bzzbomber.controller.collision;
 
+import java.awt.Rectangle;
 import java.util.Set;
 
 import bzzbomber.model.entitiesnew.Block;
 import bzzbomber.model.entitiesnew.Bomb;
+import bzzbomber.model.entitiesnew.Entity;
 import bzzbomber.model.utilities.Direction;
 
 /**
- * This class control the collision. Some method are abstract because some
- * collision must be managed differently. This class manages the hero's
- * collision and insects's collisions.
+ * Manage the general aspects of collision for every @LivingCreature, such as
+ * collision with the following object: blocks, bombs, explosions.
+ * 
  * 
  * @author Enrico Gnagnarella, Ylenia Battistini
  *
@@ -18,44 +20,55 @@ import bzzbomber.model.utilities.Direction;
 public interface Collision {
 
     /**
-     * This method control a block collision.
+     * Control a block collision.
      * 
      * @param blockSet
-     *            Is a tile block.
-     * @return true if there's a collision, false otherwise
+     *            The set of blocks in @GameField .
+     * @return true if there's a collision, false otherwise.
      */
 
     boolean blockCollision(Set<Block> blockSet);
 
     /**
-     * This method control a bomb collision.
+     * Control a bomb collision.
      * 
      * @param bombSet
-     *            Is the Bomb's Rectangle.
-     * @return true if there's a collision, false otherwise
-     * 
-     *         This method is abstract because. Insects's collision with bomb. is
-     *         different by Hero's collision with bomb.
+     *            The set of bombs in @GameField .
+     * @return true if there's a collision, false otherwise.
      */
 
     boolean bombCollision(Set<Bomb> bombSet);
 
     /**
-     * This method control exploded bombs collision. This method is used only by
-     * Hero, when all Insects are died.
+     * Control exploded bombs collision.
      * 
-     * @param doorTile
-     *            Is a tile door(it only appears when all insects are died)
-     * @return true if there's a collision, false otherwise
+     * @param explosionSet
+     *            The set of exploded bombs in @GameField .
+     * @return true if there's a collision, false otherwise.
      */
 
     boolean explosionCollision(Set<Bomb> explosionSet);
 
     /**
-     * This method update the position of entity's hitbox.
+     * This method update the position of entity's collisionBox.
      * 
-     * @param dir
+     * @param direction
      *            The direction of the entity
      */
     void updateEntityHitbox(Direction direction);
+
+    /**
+     * Getter of entity.
+     * 
+     * @return the @Entity .
+     */
+    Entity getEntity();
+
+    /**
+     * Getter of collision box.
+     * 
+     * @return the @Entity collision box.
+     */
+    Rectangle getCollisionBox();
+
 }
