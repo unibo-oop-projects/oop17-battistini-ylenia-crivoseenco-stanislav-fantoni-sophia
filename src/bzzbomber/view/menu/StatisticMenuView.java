@@ -1,8 +1,11 @@
-
+/**
+ *@author Sophia Fantoni
+ */
 package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,17 +19,18 @@ import javax.swing.border.TitledBorder;
 import bzzbomber.model.Score;
 import bzzbomber.model.TopTenScore;
 import bzzbomber.model.TopTenScoreInterface;
+import bzzbomber.view.GenericView;
 import bzzbomber.view.StatisticsLine;
 import bzzbomber.view.TableStatistics;
 import bzzbomber.view.utilities.MenuFactory;
 import bzzbomber.view.utilities.MenuFactoryImpl;
+
 /**
- * 
- * @author Sophia Fantoni
  *
  */
 public class StatisticMenuView implements GenericView {
 
+    private final MenuFactory menuFactory;
     private final JFrame frame; /* ABBIAMO ESCLUSO OPTIONAL */
     private final TopTenScoreInterface topScore = new TopTenScore();
 
@@ -35,12 +39,9 @@ public class StatisticMenuView implements GenericView {
      */
     public StatisticMenuView() {
 
-        final MenuFactory menuFactory;
         menuFactory = new MenuFactoryImpl();
         frame = menuFactory.createBasicFrame();
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        frame.setSize((int) (frame.getWidth() * 0.5), (int) (frame.getHeight() * 0.5));
-
         List<Score> bestScores = new ArrayList<>();
         topScore.readFromFile("testReadWrite.txt"); /* DOVRA' ESSERE saveScore.txt */
         System.out.println(topScore.getScore()); /* da togliere */
@@ -58,7 +59,7 @@ public class StatisticMenuView implements GenericView {
             list.add(new StatisticsLine(i, new Score(s)));
             i++;
         }
-
+        System.out.println(list); // Evito
         final JTable table = new JTable(new TableStatistics(list));
         final JScrollPane scroll = new JScrollPane(table);
         panelTTS.add(scroll);
@@ -69,8 +70,8 @@ public class StatisticMenuView implements GenericView {
         /* inutile ? */
         // final JButton readFF = this.menuFactory.createButton("Read ", "res/Menu",
         // 100, 80);
-        final JButton returnMenu = menuFactory.createBackButton();
-        final JButton exit = menuFactory.createButton("Exit", "res/exit.png");
+        final JButton returnMenu = this.menuFactory.createBackButton();
+        final JButton exit = this.menuFactory.createButton("Exit", "res/exit.png");
         // panelButtons.add(readFF, BorderLayout.CENTER);
         panelButtons.add(returnMenu, BorderLayout.CENTER);
         panelButtons.add(exit, BorderLayout.CENTER);
@@ -80,6 +81,7 @@ public class StatisticMenuView implements GenericView {
          * });
          */
         returnMenu.addActionListener(e -> {
+            //// SE POSSIBILE DA METTERE IN GUI FACTORY TANTO Ã¨ = PER TUTTI!!
             this.frame.setVisible(false);
         });
         exit.addActionListener(e -> {
@@ -92,18 +94,22 @@ public class StatisticMenuView implements GenericView {
     }
 
     /**
-     * è meglio perchè così non sei obbligato a rendere visibile.
+     * Ã¨ meglio perchÃ¨ cosÃ¬ non sei obbligato a rendere visibile.
      */
 
     @Override
     public void show() {
-        System.out.println("Show StatisticMenu...");
         this.frame.setVisible(true);
 
     }
 
     @Override
     public void draw() {
+        // It's an optional method, can be used if needed
+    }
+
+    @Override
+    public void addKeyListener(final KeyListener l) {
         // It's an optional method, can be used if needed
     }
 

@@ -6,7 +6,7 @@ package bzzbomber.model;
 import java.util.ArrayList;
 
 import bzzbomber.controller.TimerAgent;
-import bzzbomber.view.hud.TimerGUI;
+import bzzbomber.view.hud.HudPanel;
 
 /**
  * 
@@ -29,7 +29,7 @@ public class Timer {
 		notifyEvent(new TimerEvent(this.seconds));
 		if(this.seconds==0) {
 			new TimerAgent(this).interrupt();
-			new TimerGUI(this).timeFinish();
+			new HudPanel(this).timeFinish();
 		}
 	}
 	
