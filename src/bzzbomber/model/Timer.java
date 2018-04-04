@@ -17,12 +17,12 @@ public class Timer {
 
     private final ArrayList<TimerEventListener> listeners;
     private int seconds;
-	
+        
     public Timer(int base) {
         this.seconds = base;
         this.listeners = new ArrayList<TimerEventListener>();
-	}
-	
+        }
+        
     public void dec() {
 		this.seconds--;
 		System.out.println(this.seconds + "s left");
@@ -32,7 +32,6 @@ public class Timer {
 			new HudPanel(this).timeFinish();
 		}
 	}
-	
 	
 	public int getValue(){
 		return this.seconds;

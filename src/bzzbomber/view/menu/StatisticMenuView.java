@@ -112,5 +112,5 @@ public class StatisticMenuView implements GenericView {
     public void addKeyListener(final KeyListener l) {
         // It's an optional method, can be used if needed
     }
-
 }
+
