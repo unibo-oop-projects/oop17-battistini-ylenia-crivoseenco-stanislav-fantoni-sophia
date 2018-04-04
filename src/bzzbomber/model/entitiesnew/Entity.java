@@ -3,6 +3,8 @@ package bzzbomber.model.entitiesnew;
 import java.awt.Point;
 import java.awt.Rectangle;
 
+import bzzbomber.view.gamefield.TileImpl;
+
 /**
  * Model of a game entity.
  * 
@@ -31,7 +33,7 @@ public interface Entity {
      * 
      * @return the geometric figure of the entity
      */
-    Rectangle getHitbox();
+    Rectangle getCollisionBox();
 
     /**
      * Get the x coordinate of the entity's position.
@@ -46,4 +48,12 @@ public interface Entity {
      * @return the y coordinate
      */
     int getY();
+
+    /**
+     * Get the tile of entity.
+     * 
+     * @return the @Tile of entity.
+     */
+
+    TileImpl getTile();
 }

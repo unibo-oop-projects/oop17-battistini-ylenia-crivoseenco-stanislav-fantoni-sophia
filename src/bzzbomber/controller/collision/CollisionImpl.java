@@ -27,32 +27,32 @@ public class CollisionImpl implements Collision {
      */
     public CollisionImpl(final Entity entity) {
         this.entity = entity;
-        this.entityCollisionBox = this.entity.getHitbox();
+        this.entityCollisionBox = this.entity.getCollisionBox();
     }
 
     @Override
     public final boolean blockCollision(final Set<Block> blockSet) {
-        return blockSet.stream().anyMatch((block) -> this.entityCollisionBox.intersects(block.getHitbox()));
+        return blockSet.stream().anyMatch((block) -> this.entityCollisionBox.intersects(block.getCollisionBox()));
     }
 
     // TODO: si posso migliorare per evitare ripetizione di codice
     @Override
     public final boolean bombCollision(final Set<Bomb> bombSet) {
         return bombSet.stream().filter(elem -> !elem.isExploded())
-                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getHitbox()));
+                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
     }
 
     @Override
     public final boolean explosionCollision(final Set<Bomb> bombSet) {
         return bombSet.stream().filter(elem -> elem.isExploded())
-                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getHitbox()));
+                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
     }
 
     // TODO: non controlla se le posizione sono possibili ma aggiorna e basta
     @Override
     public final void updateEntityHitbox(final Direction direction) {
         this.entityCollisionBox.setBounds(direction.getTranslation().x, direction.getTranslation().y,
-                this.entity.getHitbox().width, this.entity.getHitbox().height);
+                this.entity.getCollisionBox().width, this.entity.getCollisionBox().height);
 
     }
 

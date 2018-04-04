@@ -3,6 +3,8 @@ package bzzbomber.model.entitiesnew;
 import java.awt.Dimension;
 import java.awt.Point;
 
+import bzzbomber.view.gamefield.TileImpl;
+
 /**
  * Models the characteristics of a entity with the possibility to move in the
  * space.
@@ -17,9 +19,11 @@ public class MovementEntity extends EntityImpl {
      *            the position
      * @param dim
      *            the dimension
+     * @param tile
+     *            the tile
      */
-    public MovementEntity(final Point pos, final Dimension dim) {
-        super(pos, dim);
+    public MovementEntity(final Point pos, final Dimension dim, final TileImpl tile) {
+        super(pos, dim, tile);
     }
 
     /**
