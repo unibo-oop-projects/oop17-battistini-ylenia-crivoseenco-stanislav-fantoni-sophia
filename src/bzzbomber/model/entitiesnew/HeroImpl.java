@@ -7,6 +7,8 @@ import java.util.Set;
 import bzzbomber.controller.collision.BomberCollision;
 import bzzbomber.controller.collision.BomberCollisionImpl;
 import bzzbomber.model.utilities.Direction;
+import bzzbomber.view.TileImg;
+import bzzbomber.view.gamefield.TileImpl;
 //import model.utilities.MapPoint;
 
 /**
@@ -30,7 +32,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
      *            the dimension of the hitBox
      */
     public HeroImpl(final Point pos, final Dimension dim) {
-        super(pos, dim);
+        super(pos, dim, new TileImpl(TileImg.BOMBER));
         this.heroCollision = new BomberCollisionImpl(this);
         this.numberLife = INITIAL_LIFE;
         this.enemyKilled = INITIAL_MONSTER;

@@ -25,8 +25,8 @@ import bzzbomber.view.utilities.MenuFactoryImpl;
 
 public class SelectAvatarMenuView implements GenericView {
 
-    private static final int HEIGHTIMAGEBOTTOM = (int) (Game.WINDOW_HEIGHT * 0.2);// 80
-    private static final int WIDTHIMAGEBOTTOM = (int) (Game.WINDOW_HEIGHT * 0.35);// 120
+    private static final int HEIGHTIMAGEBOTTOM = (int) (Game.WINDOW_HEIGHT * 0.2);
+    private static final int WIDTHIMAGEBOTTOM = (int) (Game.WINDOW_HEIGHT * 0.35);
 
     private final CollectionAvatar avatar;
     private final Controller controller;

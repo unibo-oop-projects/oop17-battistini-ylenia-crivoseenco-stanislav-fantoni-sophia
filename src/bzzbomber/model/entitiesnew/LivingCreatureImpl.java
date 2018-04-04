@@ -4,6 +4,7 @@ import java.awt.Dimension;
 import java.awt.Point;
 
 import bzzbomber.model.utilities.Direction;
+import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * Implementation of interface @LivingCreature and extend @MovementEntity.
@@ -16,7 +17,7 @@ public class LivingCreatureImpl extends MovementEntity implements LivingCreature
     private static final Direction INITIAL_DIRECTION = Direction.DOWN;
     private static final int INITIAL_SPEED = 1;
 
-    ///TODO: riguardare tutte le variabili locali delle entità
+    /// TODO: riguardare tutte le variabili locali delle entità
     /**
      * The current direction.
      */
@@ -39,9 +40,11 @@ public class LivingCreatureImpl extends MovementEntity implements LivingCreature
      *            The creature's initial position
      * @param dim
      *            The creature's dimension
+     * @param tile
+     *            The tile
      */
-    public LivingCreatureImpl(final Point pos, final Dimension dim) {
-        super(pos, dim);
+    public LivingCreatureImpl(final Point pos, final Dimension dim, final TileImpl tile) {
+        super(pos, dim, tile);
         this.currentDirection = INITIAL_DIRECTION;
         this.isMoving = false;
         this.speed = INITIAL_SPEED;

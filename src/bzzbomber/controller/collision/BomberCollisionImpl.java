@@ -35,7 +35,7 @@ public class BomberCollisionImpl extends CollisionImpl implements BomberCollisio
     @Override
     public final boolean openDoorCollision(final Door door) {
         if (!door.isClosed()) {
-            return this.getCollisionBox().intersects(door.getHitbox());
+            return this.getCollisionBox().intersects(door.getCollisionBox());
         } else {
             return false;
         }
@@ -46,7 +46,7 @@ public class BomberCollisionImpl extends CollisionImpl implements BomberCollisio
     @Override
     public final boolean insectsCollision(final Set<Insects> insects) {
         return insects.stream().filter(elem -> elem.isAlive())
-                .anyMatch(rec -> this.getCollisionBox().intersects(rec.getHitbox()));
+                .anyMatch(rec -> this.getCollisionBox().intersects(rec.getCollisionBox()));
     }
 
 }

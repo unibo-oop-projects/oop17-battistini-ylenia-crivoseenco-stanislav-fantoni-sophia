@@ -9,6 +9,8 @@ import java.util.Set;
 import bzzbomber.controller.collision.InsectCollision;
 import bzzbomber.controller.collision.InsectCollisionImpl;
 import bzzbomber.model.utilities.Direction;
+import bzzbomber.view.TileImg;
+import bzzbomber.view.gamefield.TileImpl;
 
 public class InsectsImpl extends LivingCreatureImpl implements Insects {
 
@@ -24,7 +26,8 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
      */
 
     public InsectsImpl(final Point position, final Dimension hitboxdimension) {
-        super(position, hitboxdimension);
+        //da mettere più immmagini per i vari mostri
+        super(position, hitboxdimension, new TileImpl(TileImg.INSECT));
         this.insectCollision = new InsectCollisionImpl(this);
     }
 
