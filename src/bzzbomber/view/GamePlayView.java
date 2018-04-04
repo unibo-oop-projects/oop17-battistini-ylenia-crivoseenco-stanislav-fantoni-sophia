@@ -35,7 +35,7 @@ public class GamePlayView implements GenericView {
         this.controller = c;
         this.menu = new MenuFactoryImpl();
         this.frame = this.menu.createBasicFrame();
-        this.hud = new HudPanel(new Timer(10));
+        this.hud = new HudPanel(new Timer(10), c);
         this.gameFieldPanel = new GameFieldPanel(this.controller, this.frame.getWidth(),
                 (int) (this.frame.getHeight() * 0.8));
 

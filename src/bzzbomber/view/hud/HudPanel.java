@@ -20,6 +20,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import bzzbomber.controller.Controller;
 import bzzbomber.controller.TimerAgent;
 import bzzbomber.model.Timer;
 import bzzbomber.model.TimerEvent;
@@ -36,6 +37,8 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 	 */
 	private static final long serialVersionUID = -4057157155188288825L;
 	
+	private Controller controller;
+	
 	private final JButton play;
 	private final JButton pause;
 	private final JLabel timerSquare;
@@ -48,9 +51,10 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 	private TimerAgent agent;
 
 
-	public HudPanel(Timer c) {
+	public HudPanel(Timer c, Controller controller) {
 		/*SET IMAGE*/
 		this.setBackground(new Color(0, 255, 0));
+		this.controller = controller;
 
 		this.timerSquare = new JLabel();
 		this.timerSquare.setText("" + c.getValue());
@@ -117,6 +121,9 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 		SwingUtilities.invokeLater(() -> {
 			timerSquare.setText("" + ev.getValue());
 		});
+		if (this.counter.getValue()==0) {
+			this.timeFinish();
+		}
 	}
 
 
@@ -133,6 +140,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 			JOptionPane.showMessageDialog(this, "Il gioco è in pausa. Vuoi continuare a giocare?", "PAUSA", JOptionPane.QUESTION_MESSAGE);
 			play.setEnabled(true);
 			pause.setEnabled(false);
+			this.controller.setGamePause(true);
 		}
 	}
 

@@ -29,7 +29,6 @@ public class Timer {
 		notifyEvent(new TimerEvent(this.seconds));
 		if(this.seconds==0) {
 			new TimerAgent(this).interrupt();
-			new HudPanel(this).timeFinish();
 		}
 	}
 	

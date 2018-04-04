@@ -19,11 +19,13 @@ public class Controller {
     private ViewManager view;
     private final Looper looper;
     private final KeyManager gamePlayKeyListener;
-
+    private volatile boolean gamePause;
+    
     /**
      * 
      */
     public Controller() {
+    	this.gamePause = false;
         this.looper = new Looper(this);
         this.gamePlayKeyListener = KeyManager.getKeyManager();
     }
@@ -111,4 +113,12 @@ public class Controller {
     public BomberMan getBomber() {
         return this.model.getBomber();
     }
+
+	public boolean isGamePause() {
+		return gamePause;
+	}
+
+	public void setGamePause(boolean gamePause) {
+		this.gamePause = gamePause;
+	}
 }
