@@ -29,7 +29,7 @@ import bzzbomber.model.TimerEventListener;
  * @author Sophia Fantoni
  *
  */
-public class TimerGUI extends JPanel implements ActionListener, TimerEventListener {
+public class HudPanel extends JPanel implements ActionListener, TimerEventListener {
 
 	/**
 	 * 
@@ -48,7 +48,7 @@ public class TimerGUI extends JPanel implements ActionListener, TimerEventListen
 	private TimerAgent agent;
 
 
-	public TimerGUI(Timer c) {
+	public HudPanel(Timer c) {
 		/*SET IMAGE*/
 		this.setBackground(new Color(0, 255, 0));
 
