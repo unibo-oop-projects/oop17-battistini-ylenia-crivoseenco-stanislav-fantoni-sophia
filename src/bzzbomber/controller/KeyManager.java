@@ -23,10 +23,7 @@ public final class KeyManager implements KeyListener {
     private boolean space;
     private List<Input> inputList;
 
-    /**
-     * At the moment when this class is instanced, the list of command was set such
-     * as an empty list.
-     */
+    
     private KeyManager() {
         this.inputList = new LinkedList<>();
     }
@@ -46,6 +43,7 @@ public final class KeyManager implements KeyListener {
      * 
      */
     public void update() {
+        this.inputList.clear();
         if (this.up) {
             this.inputList.add(Input.UP);
         }
@@ -81,7 +79,6 @@ public final class KeyManager implements KeyListener {
      */
     @Override
     public void keyPressed(final KeyEvent e) {
-        System.out.println("Key " + KeyEvent.getKeyText(e.getKeyCode()) + " has been pressed");
         this.process(e, true);
     }
 
@@ -104,21 +101,6 @@ public final class KeyManager implements KeyListener {
      */
     public List<Input> getInputList() {
         return Collections.unmodifiableList(this.inputList);
-    }
-
-    /**
-     * This method empties the list of the input. It must be called every time a new
-     * game is started to be sure that there are no inputs in memory from the
-     * previous game.
-     * 
-     */
-    void emptyList() {
-        this.up = false;
-        this.down = false;
-        this.left = false;
-        this.right = false;
-        this.space = false;
-        this.inputList = new LinkedList<>();
     }
 
     /**
