@@ -12,7 +12,7 @@ import bzzbomber.model.utilities.Input;
  * This class is responsible for manage the inputs of the user. This class use
  * the pattern SINGLETON, for create only one instance of this class.
  * 
- * @author enricognagnarella
+ * @author Enrico Gnagnarella
  */
 
 public final class KeyManager implements KeyListener {
@@ -21,9 +21,8 @@ public final class KeyManager implements KeyListener {
 
     private boolean up, down, left, right;
     private boolean space;
-    private List<Input> inputList;
+    private final List<Input> inputList;
 
-    
     private KeyManager() {
         this.inputList = new LinkedList<>();
     }
@@ -38,8 +37,7 @@ public final class KeyManager implements KeyListener {
     }
 
     /**
-     * This method is used in a game looper in the class @Game, for update the list
-     * of input.
+     * Update the list of input, that used to move the @Bomberman .
      * 
      */
     public void update() {
@@ -61,33 +59,15 @@ public final class KeyManager implements KeyListener {
         }
     }
 
-    /**
-     * This method is not used in my case, so it's not implemented.
-     * 
-     * @param e
-     *            The KeyEvent of the pressed key
-     */
     @Override
     public void keyTyped(final KeyEvent e) {
     }
 
-    /**
-     * This method is called when a key is pressed.
-     * 
-     * @param e
-     *            The KeyEvent of the pressed key
-     */
     @Override
     public void keyPressed(final KeyEvent e) {
         this.process(e, true);
     }
 
-    /**
-     * This method is called when a key is released.
-     * 
-     * @param e
-     *            The KeyEvent of the released key.
-     */
     @Override
     public void keyReleased(final KeyEvent e) {
         this.process(e, false);
@@ -96,7 +76,7 @@ public final class KeyManager implements KeyListener {
     /**
      * Getter of the current inputs. This method must be called every frame.
      * 
-     * @return A list of the current inputs (a defensive copy).
+     * @return a defensive copy of the current input's list.
      * 
      */
     public List<Input> getInputList() {
