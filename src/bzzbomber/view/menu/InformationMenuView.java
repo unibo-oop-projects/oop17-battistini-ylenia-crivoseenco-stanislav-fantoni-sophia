@@ -45,7 +45,7 @@ public class InformationMenuView implements GenericView {
 
     private void readRules() {
         String s;
-        /* leggerà da file le regole di gioco */
+        /* leggerÃ  da file le regole di gioco */
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             while ((s = reader.readLine()) != null) {
                 informationArea.setText(informationArea.getText() + "\n" + s);
@@ -72,5 +72,4 @@ public class InformationMenuView implements GenericView {
     public void addKeyListener(final KeyListener l) {
         // It's an optional method, can be used if needed
     }
-
 }

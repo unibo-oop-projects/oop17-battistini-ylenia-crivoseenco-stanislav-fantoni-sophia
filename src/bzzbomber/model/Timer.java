@@ -6,7 +6,7 @@ package bzzbomber.model;
 import java.util.ArrayList;
 
 import bzzbomber.controller.TimerAgent;
-import bzzbomber.view.hud.TimerGUI;
+import bzzbomber.view.hud.HudPanel;
 
 /**
  * 
@@ -24,27 +24,26 @@ public class Timer {
         }
         
     public void dec() {
-                this.seconds--;
-                System.out.println(this.seconds + "s left");
-                notifyEvent(new TimerEvent(this.seconds));
-                if(this.seconds==0) {
-                        new TimerAgent(this).interrupt();
-                        new TimerGUI(this).timeFinish();
-                }
-        }
-        
-        
-        public int getValue(){
-                return this.seconds;
-        }
-        
-        public void addListener(TimerEventListener l) {
-                listeners.add(l);
-        }
-        
-        private void notifyEvent(TimerEvent ev) {
-                for (TimerEventListener l: listeners) {
-                        l.counterChanged(ev);
-                }
-        }
+		this.seconds--;
+		System.out.println(this.seconds + "s left");
+		notifyEvent(new TimerEvent(this.seconds));
+		if(this.seconds==0) {
+			new TimerAgent(this).interrupt();
+			new HudPanel(this).timeFinish();
+		}
+	}
+	
+	public int getValue(){
+		return this.seconds;
+	}
+	
+	public void addListener(TimerEventListener l) {
+		listeners.add(l);
+	}
+	
+	private void notifyEvent(TimerEvent ev) {
+		for (TimerEventListener l: listeners) {
+			l.counterChanged(ev);
+		}
+	}
 }
