@@ -2,7 +2,7 @@ package bzzbomber.model.entitiesnew;
 
 import java.util.Set;
 
-import bzzbomber.controller.collision.HeroCollision;
+import bzzbomber.controller.collision.BomberCollision;
 
 import bzzbomber.model.utilities.Direction;
 
@@ -22,7 +22,7 @@ public interface Hero extends LivingCreature {
 
     void nextLevel(int lives, int attack, int score);
 
-    HeroCollision getHeroCollision();
+    BomberCollision getHeroCollision();
 
     void setMoving(boolean bool);
 

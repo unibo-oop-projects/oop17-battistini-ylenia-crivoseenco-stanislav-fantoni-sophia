@@ -10,7 +10,7 @@ import bzzbomber.model.entitiesnew.Insects;
  * 
  * @author Enrico Gnagnarella
  */
-public interface HeroCollision extends Collision {
+public interface BomberCollision extends Collision {
 
     // boolean powerUpCollision(final Set<Tile> powerUpSet);
 
