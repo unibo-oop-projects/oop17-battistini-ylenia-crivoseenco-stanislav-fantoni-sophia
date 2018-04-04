@@ -67,21 +67,12 @@ public class StatisticMenuView implements GenericView {
         /* creo il pannello per mettere i bottoni */
         final JPanel panelButtons = new JPanel();
         /* creo i bottoni */
-        /* inutile ? */
-        // final JButton readFF = this.menuFactory.createButton("Read ", "res/Menu",
-        // 100, 80);
         final JButton returnMenu = this.menuFactory.createBackButton();
         final JButton exit = this.menuFactory.createButton("Exit", "res/exit.png");
-        // panelButtons.add(readFF, BorderLayout.CENTER);
         panelButtons.add(returnMenu, BorderLayout.CENTER);
         panelButtons.add(exit, BorderLayout.CENTER);
 
-        /*
-         * readFF.addActionListener(e -> { topScore.readFromFile("testReadWrite.txt");
-         * });
-         */
         returnMenu.addActionListener(e -> {
-            //// SE POSSIBILE DA METTERE IN GUI FACTORY TANTO Ã¨ = PER TUTTI!!
             this.frame.setVisible(false);
         });
         exit.addActionListener(e -> {
@@ -99,8 +90,10 @@ public class StatisticMenuView implements GenericView {
 
     @Override
     public void show() {
+    	this.frame.setSize((int)(this.frame.getWidth()*0.6), (int)(this.frame.getHeight()*0.6));
+    	this.frame.setLocationRelativeTo(null);
         this.frame.setVisible(true);
-
+    	System.out.println("Show Statistic Menu...");
     }
 
     @Override

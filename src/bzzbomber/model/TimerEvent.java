@@ -9,10 +9,12 @@ package bzzbomber.model;
  */
 public class TimerEvent {
 	private int value;
-	public TimerEvent(int v){
+
+	public TimerEvent(int v) {
 		value = v;
 	}
-	public int getValue(){
+
+	public int getValue() {
 		return value;
 	}
 }
