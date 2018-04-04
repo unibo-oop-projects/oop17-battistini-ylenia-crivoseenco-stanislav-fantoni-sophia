@@ -1,8 +1,9 @@
 
 package bzzbomber.model.entities;
 
+import java.awt.geom.Point2D;
+
 import bzzbomber.model.Model;
-import bzzbomber.model.utilities.Position;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.Tile;
 import bzzbomber.view.gamefield.TileImpl;
@@ -14,7 +15,11 @@ public class Door extends Entity {
 
     private boolean closed;
 
-    public Door(final Model m, final Position<Number> p) {
+    /**
+     * @param m 
+     * @param p 
+     */
+    public Door(final Model m, final Point2D p) {
         super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.STONE));
         this.closed = true;
 

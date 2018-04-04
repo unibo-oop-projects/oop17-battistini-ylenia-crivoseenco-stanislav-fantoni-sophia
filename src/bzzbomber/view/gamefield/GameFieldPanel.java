@@ -5,6 +5,7 @@ import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.Point;
 import java.util.List;
 
 import javax.swing.JPanel;
@@ -13,8 +14,6 @@ import bzzbomber.controller.Controller;
 import bzzbomber.model.Level;
 import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
-import bzzbomber.model.utilities.Position;
-import bzzbomber.model.utilities.PositionIntImpl;
 import bzzbomber.view.TileImg;
 
 /**
@@ -33,9 +32,12 @@ public class GameFieldPanel extends JPanel {
     private final GameField gameField;
 
     /**
-     * @param c controller
-     * @param width tile width
-     * @param height tile height
+     * @param c
+     *            controller
+     * @param width
+     *            tile width
+     * @param height
+     *            tile height
      */
     public GameFieldPanel(final Controller c, final int width, final int height) {
         super();
@@ -68,13 +70,15 @@ public class GameFieldPanel extends JPanel {
                     }
                 }
 
-                final Position<Number> p = new PositionIntImpl(x, y);
+                final Point p = new Point(x, y);
                 this.gameField.addTile(p, new TileImpl(tileToInsert));
             }
         }
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.swing.JComponent#paintComponent(java.awt.Graphics)
      */
     @Override
@@ -99,8 +103,8 @@ public class GameFieldPanel extends JPanel {
         for (int y = 0; y < this.gameField.getRows(); y++) {
             for (int x = 0; x < this.gameField.getColumns(); x++) {
                 final Tile tile = this.gameField.getMap()[y][x];
-                final Position<Number> position = new PositionIntImpl(x * w, y * h);
-                g.drawImage(tile.getImage(), position.getX().intValue(), position.getY().intValue(), w, h, null);
+                final Point position = new Point(x * w, y * h);
+                g.drawImage(tile.getImage(), (int) position.getX(), (int) position.getY(), w, h, null);
             }
         }
     }
@@ -108,25 +112,23 @@ public class GameFieldPanel extends JPanel {
     private void drawEntities(final Graphics g, final int w, final int h) {
         final List<Entity> entities = this.controller.getEntities();
         entities.stream().forEach((e) -> {
-            g.drawImage(e.getTile().getImage(), (int) e.getPosition().getX().floatValue(),
-                    (int) e.getPosition().getY().floatValue(), w, h, null);
+            g.drawImage(e.getTile().getImage(), (int) e.getPosition().getX(), (int) e.getPosition().getY(), w, h, null);
 
             // Temporary for collision purposes
             g.setColor(Color.RED);
-            g.fillRect((int) e.getPosition().getX().floatValue() + e.getHitBox().x,
-                    (int) e.getPosition().getY().floatValue() + e.getHitBox().y, e.getHitBox().width,
-                    e.getHitBox().height);
+            g.fillRect((int) e.getPosition().getX() + e.getHitBox().x, (int) e.getPosition().getY() + e.getHitBox().y,
+                    e.getHitBox().width, e.getHitBox().height);
         });
     }
 
     private void drawHero(final Graphics g, final int w, final int h) {
         final BomberMan bomber = this.controller.getBomber();
-        g.drawImage(bomber.getTile().getImage(), (int) bomber.getPosition().getX().floatValue(),
-                (int) bomber.getPosition().getY().floatValue(), w, h, null);
+        g.drawImage(bomber.getTile().getImage(), (int) bomber.getPosition().getX(), (int) bomber.getPosition().getY(),
+                w, h, null);
         // Temporary for collision purposes
         g.setColor(Color.RED);
-        g.fillRect((int) bomber.getPosition().getX().floatValue() + bomber.getHitBox().x,
-                (int) bomber.getPosition().getY().floatValue() + bomber.getHitBox().y, bomber.getHitBox().width,
+        g.fillRect((int) bomber.getPosition().getX() + bomber.getHitBox().x,
+                (int) bomber.getPosition().getY() + bomber.getHitBox().y, bomber.getHitBox().width,
                 bomber.getHitBox().height);
     }
 

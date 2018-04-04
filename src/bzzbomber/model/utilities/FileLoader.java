@@ -1,6 +1,7 @@
 
 package bzzbomber.model.utilities;
 
+import java.awt.geom.Point2D;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -19,8 +20,8 @@ public final class FileLoader {
      *            to the map file
      * @return position
      */
-    public static Position<Number> loadStartPositionBomber(final String path) {
-        final Position<Number> position = new PositionFloatImpl(0.0f, 0.0f);
+    public static Point2D loadStartPositionBomber(final String path) {
+        final Point2D position = new Point2D.Float(0.0f, 0.0f);
         try {
             final InputStream in = FileLoader.class.getResourceAsStream(path);
             final BufferedReader br = new BufferedReader(new InputStreamReader(in));
@@ -28,8 +29,7 @@ public final class FileLoader {
             final Float startX = Float.valueOf(br.readLine());
             final Float startY = Float.valueOf(br.readLine());
 
-            position.setX(startX);
-            position.setY(startY);
+            position.setLocation(new Point2D.Float(startX, startY));
             br.close();
 
         } catch (Exception e) {

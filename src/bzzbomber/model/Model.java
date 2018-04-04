@@ -1,5 +1,6 @@
 package bzzbomber.model;
 
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,7 +8,6 @@ import bzzbomber.controller.Controller;
 import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.utilities.FileLoader;
-import bzzbomber.model.utilities.Position;
 
 /**
  *
@@ -18,7 +18,7 @@ public class Model {
     private static final String BOMBER_POSITION_LVL2 = "/Positions/bomber_pos_lvl2.txt";
     private static final String BOMBER_POSITION_LVL3 = "/Positions/bomber_pos_lvl3.txt";
 
-    private final List<Position<Number>> bomberPositions;
+    private final List<Point2D> bomberPositions;
     private final List<Level> levels;
     private int currentLevel;
     private final BomberMan bomber;

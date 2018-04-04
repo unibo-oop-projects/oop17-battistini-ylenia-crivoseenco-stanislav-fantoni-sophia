@@ -1,9 +1,8 @@
 
 package bzzbomber.view.gamefield;
 
+import java.awt.Point;
 import java.io.Serializable;
-
-import bzzbomber.model.utilities.Position;
 
 /**
  *
@@ -16,13 +15,13 @@ public interface GameField extends Serializable {
      * @param t
      *            new tile
      */
-    void addTile(Position<Number> p, Tile t);
+    void addTile(Point p, Tile t);
 
     /**
      * @param p
      *            position of an tile to remove
      */
-    void removeTile(Position<Number> p);
+    void removeTile(Point p);
 
     /**
      * 
@@ -34,7 +33,7 @@ public interface GameField extends Serializable {
      *            position
      * @return tile
      */
-    Tile getTile(Position<Number> p);
+    Tile getTile(Point p);
 
     /**
      * @return whole map

@@ -1,8 +1,9 @@
 
 package bzzbomber.model.entities;
 
+import java.awt.geom.Point2D;
+
 import bzzbomber.model.Model;
-import bzzbomber.model.utilities.Position;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.Tile;
 import bzzbomber.view.gamefield.TileImpl;
@@ -23,7 +24,7 @@ public class Explosion extends Entity {
      * @param p
      *            position
      */
-    public Explosion(final Model m, final Position<Number> p) {
+    public Explosion(final Model m, final Point2D p) {
         super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.BOMB));
 
         this.timer = Explosion.DEFAULT_TIMER;
