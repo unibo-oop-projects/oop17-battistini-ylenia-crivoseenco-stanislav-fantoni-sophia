@@ -8,40 +8,62 @@ import bzzbomber.model.entitiesnew.Bomb;
 import bzzbomber.model.entitiesnew.Entity;
 import bzzbomber.model.utilities.Direction;
 
+/**
+ * This class implements the interface @Collision .
+ * 
+ * @author Enrico Gnagnarella, Ylenia Battistini
+ *
+ */
 public class CollisionImpl implements Collision {
 
-    protected final Entity entity;
-    protected final Rectangle entityHitbox;
+    private final Entity entity;
+    private final Rectangle entityCollisionBox;
 
+    /**
+     * Constructor of @CollisionImpl .
+     * 
+     * @param entity
+     *            The associated @Entity .
+     */
     public CollisionImpl(final Entity entity) {
         this.entity = entity;
-        this.entityHitbox = this.entity.getHitbox();
+        this.entityCollisionBox = this.entity.getHitbox();
     }
 
     @Override
     public final boolean blockCollision(final Set<Block> blockSet) {
-        return blockSet.stream().anyMatch((block) -> this.entityHitbox.intersects(block.getHitbox()));
+        return blockSet.stream().anyMatch((block) -> this.entityCollisionBox.intersects(block.getHitbox()));
     }
 
     // TODO: si posso migliorare per evitare ripetizione di codice
     @Override
     public final boolean bombCollision(final Set<Bomb> bombSet) {
         return bombSet.stream().filter(elem -> !elem.isExploded())
-                .anyMatch((bomb) -> this.entityHitbox.intersects(bomb.getHitbox()));
+                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getHitbox()));
     }
 
     @Override
     public final boolean explosionCollision(final Set<Bomb> bombSet) {
         return bombSet.stream().filter(elem -> elem.isExploded())
-                .anyMatch((bomb) -> this.entityHitbox.intersects(bomb.getHitbox()));
+                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getHitbox()));
     }
 
-    // non controlla se le posizione sono possibili ma aggiorna e basta
+    // TODO: non controlla se le posizione sono possibili ma aggiorna e basta
     @Override
-    public void updateEntityHitbox(Direction direction) {
-        this.entityHitbox.setBounds(direction.getTranslation().x, direction.getTranslation().y,
+    public final void updateEntityHitbox(final Direction direction) {
+        this.entityCollisionBox.setBounds(direction.getTranslation().x, direction.getTranslation().y,
                 this.entity.getHitbox().width, this.entity.getHitbox().height);
 
+    }
+
+    @Override
+    public final Entity getEntity() {
+        return this.entity;
+    }
+
+    @Override
+    public final Rectangle getCollisionBox() {
+        return this.entityCollisionBox;
     }
 
 }

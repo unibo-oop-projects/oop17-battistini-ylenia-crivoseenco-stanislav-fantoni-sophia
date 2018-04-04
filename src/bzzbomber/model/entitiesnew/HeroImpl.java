@@ -37,13 +37,15 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
+    public final void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
             final Set<Insects> insectSet) {
-        // this.heroCollision.updateEntityRec(dir);
-        if (this.heroCollision.blockCollision(blockSet) && this.heroCollision.bombCollision(bombSet)
-                && this.heroCollision.insectsCollision(insectSet)) {
+        this.heroCollision.updateEntityHitbox(dir);
+        if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.bombCollision(bombSet)
+                && !this.heroCollision.insectsCollision(insectSet)) {
             this.setMoving(true);
             super.move(dir);
+        } else {
+            this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
         }
 
     }
@@ -56,31 +58,45 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public void increaseScore(final int scoreToAdd) {
-        super.score += scoreToAdd;
+    public final void increaseScore(final int addScore) {
+        super.score += addScore;
     }
 
     @Override
-    public void nextLevel(final int lives, final int attack, final int score) {
+    public final void nextLevel(final int lives, final int attack, final int score) {
         this.modifyLife(lives - 1);
         // this.increaseAttack(attack - 1);
         this.increaseScore(score);
     }
 
     @Override
-    public HeroCollision getHeroCollision() {
+    public final HeroCollision getHeroCollision() {
         return this.heroCollision;
     }
 
     @Override
-    public Direction getCorrectDirection(final Direction dir) {
-        return null;
-        // return this.inConfusion ? dir.getOppositeDirection() : dir;
+    public final void setMoving(final boolean bool) {
+        super.isMoving = bool;
     }
 
     @Override
-    public void setMoving(final boolean bool) {
-        super.inMovement = bool;
+    public final int getEnemyKilled() {
+        return this.enemyKilled;
+    }
+
+    @Override
+    public final int getNumberLife() {
+        return this.numberLife;
+    }
+
+    @Override
+    public final void removeLife(final int numberLife) {
+        this.numberLife -= numberLife;
+    }
+
+    @Override
+    public final void addEnemyKilled(final int enemyKilled) {
+        this.enemyKilled += enemyKilled;
     }
 
 }

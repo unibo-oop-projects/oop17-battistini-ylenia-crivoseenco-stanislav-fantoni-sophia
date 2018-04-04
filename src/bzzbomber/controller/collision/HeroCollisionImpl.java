@@ -7,16 +7,16 @@ import bzzbomber.model.entitiesnew.Entity;
 import bzzbomber.model.entitiesnew.Insects;
 
 /**
- * Implementation of {@link HeroCollision}.
+ * Implementation of @HeroCollision .
  */
 
 public class HeroCollisionImpl extends CollisionImpl implements HeroCollision {
 
     /**
-     * Constructs a new HeroCollision object.
+     * Constructor of HeroCollisionImpl.
      * 
      * @param entity
-     *            the hero
+     *            the entity of hero.
      */
     public HeroCollisionImpl(final Entity entity) {
         super(entity);
@@ -35,7 +35,7 @@ public class HeroCollisionImpl extends CollisionImpl implements HeroCollision {
     @Override
     public final boolean openDoorCollision(final Door door) {
         if (!door.isClosed()) {
-            return this.entityHitbox.intersects(door.getHitbox());
+            return this.getCollisionBox().intersects(door.getHitbox());
         } else {
             return false;
         }
@@ -44,9 +44,9 @@ public class HeroCollisionImpl extends CollisionImpl implements HeroCollision {
 
     // TODO: controllare se vanno bene con la filter di isALive
     @Override
-    public final boolean insectsCollision(Set<Insects> insects) {
+    public final boolean insectsCollision(final Set<Insects> insects) {
         return insects.stream().filter(elem -> elem.isAlive())
-                .anyMatch(rec -> this.entityHitbox.intersects(rec.getHitbox()));
+                .anyMatch(rec -> this.getCollisionBox().intersects(rec.getHitbox()));
     }
 
 }
