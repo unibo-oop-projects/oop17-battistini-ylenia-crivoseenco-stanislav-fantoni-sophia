@@ -10,7 +10,7 @@ import bzzbomber.model.entitiesnew.Insects;
  * Implementation of @HeroCollision .
  */
 
-public class HeroCollisionImpl extends CollisionImpl implements HeroCollision {
+public class BomberCollisionImpl extends CollisionImpl implements BomberCollision {
 
     /**
      * Constructor of HeroCollisionImpl.
@@ -18,7 +18,7 @@ public class HeroCollisionImpl extends CollisionImpl implements HeroCollision {
      * @param entity
      *            the entity of hero.
      */
-    public HeroCollisionImpl(final Entity entity) {
+    public BomberCollisionImpl(final Entity entity) {
         super(entity);
     }
 

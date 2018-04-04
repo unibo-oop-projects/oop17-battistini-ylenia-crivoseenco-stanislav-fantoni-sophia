@@ -4,8 +4,8 @@ import java.awt.Dimension;
 import java.awt.Point;
 import java.util.Set;
 
-import bzzbomber.controller.collision.HeroCollision;
-import bzzbomber.controller.collision.HeroCollisionImpl;
+import bzzbomber.controller.collision.BomberCollision;
+import bzzbomber.controller.collision.BomberCollisionImpl;
 import bzzbomber.model.utilities.Direction;
 //import model.utilities.MapPoint;
 
@@ -17,7 +17,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     private static final int INITIAL_LIFE = 3;
     private static final int INITIAL_MONSTER = 0;
 
-    private final HeroCollision heroCollision;
+    private final BomberCollision heroCollision;
     private int numberLife;
     private int enemyKilled;
 
@@ -31,7 +31,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
      */
     public HeroImpl(final Point pos, final Dimension dim) {
         super(pos, dim);
-        this.heroCollision = new HeroCollisionImpl(this);
+        this.heroCollision = new BomberCollisionImpl(this);
         this.numberLife = INITIAL_LIFE;
         this.enemyKilled = INITIAL_MONSTER;
     }
@@ -70,7 +70,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public final HeroCollision getHeroCollision() {
+    public final BomberCollision getHeroCollision() {
         return this.heroCollision;
     }
 
