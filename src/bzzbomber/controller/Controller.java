@@ -17,17 +17,18 @@ public class Controller {
 
     private Model model;
     private ViewManager view;
-    private final Looper looper;
+    private Thread thLooper;
+    private Looper looper;
     private final KeyManager gamePlayKeyListener;
-    private volatile boolean gamePause;
-    
+    private volatile GameState gameState;
+
     /**
      * 
      */
     public Controller() {
-    	this.gamePause = false;
-        this.looper = new Looper(this);
+        this.gameState = GameState.PLAY;
         this.gamePlayKeyListener = KeyManager.getKeyManager();
+        this.looper = null;
     }
 
     /**
@@ -36,7 +37,8 @@ public class Controller {
     public void startPlayingGame() {
         this.view.showGame();
         this.view.setKeyListenerOnCurrentView(this.gamePlayKeyListener);
-        this.looper.start();
+
+        this.setGamePause(false);
     }
 
     /**
@@ -54,6 +56,8 @@ public class Controller {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
             this.view.draw();
+        } else {
+            this.setGameLose(true);
         }
     }
 
@@ -61,21 +65,22 @@ public class Controller {
         this.gamePlayKeyListener.update();
         for (final Input i : this.gamePlayKeyListener.getInputList()) {
             switch (i) {
-            case UP: this.model.moveUp(); break;
-            case DOWN: this.model.moveDown(); break;
-            case LEFT: this.model.moveLeft(); break;
-            case RIGHT: this.model.moveRight(); break;
+            case UP:
+                this.model.moveUp();
+                break;
+            case DOWN:
+                this.model.moveDown();
+                break;
+            case LEFT:
+                this.model.moveLeft();
+                break;
+            case RIGHT:
+                this.model.moveRight();
+                break;
             default:
                 break;
             }
         }
-    }
-
-    /**
-     * 
-     */
-    public void secPassed() {
-//        In theory, this has to update hud status
     }
 
     /**
@@ -113,11 +118,69 @@ public class Controller {
         return this.model.getBomber();
     }
 
-	public boolean isGamePause() {
-		return gamePause;
-	}
+    /**
+     * @return game in pause
+     */
+    public boolean isGamePause() {
+        return gameState.equals(GameState.PAUSE);
+    }
 
-	public void setGamePause(boolean gamePause) {
-		this.gamePause = gamePause;
-	}
+    /**
+     * @param gamePause 
+     */
+    public void setGamePause(final boolean gamePause) {
+        if (gamePause) {
+            this.gameState = GameState.PAUSE;
+        } else {
+            this.gameState = GameState.PLAY;
+        }
+        this.handleGameState();
+    }
+
+    /**
+     * @param gameLose 
+     */
+    public void setGameLose(final boolean gameLose) {
+        if (gameLose) {
+            this.gameState = GameState.LOST;
+        }
+        this.handleGameState();
+    }
+
+    private void handleGameState() {
+        switch (this.gameState) {
+        case PLAY:
+            this.terminateThread();
+            this.looper = new Looper(this, true);
+            this.thLooper = new Thread(this.looper);
+            this.thLooper.start();
+            System.out.println("GAME IS RUNNING");
+            break;
+        case PAUSE:
+            this.terminateThread();
+            System.out.println("GAME PAUSED");
+            break;
+        case LOST:
+            this.terminateThread();
+            System.out.println("GAME FINISHED");
+            break;
+        case WON:
+            this.terminateThread();
+            System.out.println("YOU WON THE GAME");
+            break;
+        default:
+            break;
+        }
+    }
+
+    private void terminateThread() {
+        if (this.thLooper != null) {
+            this.looper.stop();
+            try {
+                this.thLooper.join();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 }

@@ -12,17 +12,18 @@ public class Looper implements Runnable {
     private static final double TIME_PER_UPDATE = 1000000000 / FPS; // 10^9 nanosecs in 1 sec
     private static final long NANOSECS_IN_ONE_SEC = 1000000000;
 
-    private Thread thread;
     private volatile boolean running;
 
     private final Controller controller;
 
     /**
-     * @param c
-     *            controller
+     * @param c controller
+     * @param running running
      */
-    public Looper(final Controller c) {
+    public Looper(final Controller c, final boolean running) {
+        System.out.println("I'm a new Looper");
         this.controller = c;
+        this.running = running;
     }
 
     /**
@@ -61,13 +62,10 @@ public class Looper implements Runnable {
 
             if (timer >= NANOSECS_IN_ONE_SEC) {
                 System.out.println("One sec passed" + ", current FPS:" + ticks);
-                this.controller.secPassed();
                 ticks = 0;
                 timer = 0;
             }
         }
-
-        stop();
     }
 
     /**
@@ -76,8 +74,6 @@ public class Looper implements Runnable {
     public synchronized void start() {
         if (!this.isRunning()) {
             this.setRunning(true);
-            this.thread = new Thread(this);
-            this.thread.start();
         }
     }
 
@@ -87,11 +83,6 @@ public class Looper implements Runnable {
     public synchronized void stop() {
         if (this.isRunning()) {
             this.setRunning(false);
-            try {
-                this.thread.join();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
         }
     }
 
@@ -106,7 +97,7 @@ public class Looper implements Runnable {
      * @param running
      *            switcher
      */
-    public void setRunning(final boolean running) {
+    private void setRunning(final boolean running) {
         this.running = running;
     }
 

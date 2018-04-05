@@ -65,6 +65,7 @@ public class GamePlayView implements GenericView {
 
     @Override
     public void draw() {
+        this.frame.requestFocus(); //This line is very important in order to resume focus on jframe
         if (this.gameFieldPanel != null) {
             this.gameFieldPanel.draw();
         }
