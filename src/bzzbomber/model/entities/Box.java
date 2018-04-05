@@ -1,8 +1,9 @@
 
 package bzzbomber.model.entities;
 
+import java.awt.geom.Point2D;
+
 import bzzbomber.model.Model;
-import bzzbomber.model.utilities.Position;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.Tile;
 import bzzbomber.view.gamefield.TileImpl;
@@ -20,7 +21,7 @@ public class Box extends NonLivingEntity {
      * @param p
      *            position
      */
-    public Box(final Model m, final Position<Number> p) {
+    public Box(final Model m, final Point2D p) {
         super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.STONE));
         this.destroyed = false;
 

@@ -2,10 +2,9 @@
 package bzzbomber.model.entities;
 
 import java.awt.Rectangle;
+import java.awt.geom.Point2D;
 
 import bzzbomber.model.Model;
-import bzzbomber.model.utilities.Position;
-import bzzbomber.model.utilities.PositionFloatImpl;
 import bzzbomber.view.gamefield.Tile;
 
 /**
@@ -13,7 +12,7 @@ import bzzbomber.view.gamefield.Tile;
  */
 public abstract class Entity {
 
-    protected Position<Number> position;
+    protected Point2D position;
     protected int width;
     protected int height;
     protected Rectangle hitBox;
@@ -32,7 +31,7 @@ public abstract class Entity {
      * @param t
      *            tile
      */
-    public Entity(final Model m, final Position<Number> p, final int w, final int h, final Tile t) {
+    public Entity(final Model m, final Point2D p, final int w, final int h, final Tile t) {
         this.gameWorld = m;
         this.position = p;
         this.width = w;
@@ -50,7 +49,7 @@ public abstract class Entity {
     /**
      * @return position
      */
-    public Position<Number> getPosition() {
+    public Point2D getPosition() {
         return position;
     }
 
@@ -60,14 +59,14 @@ public abstract class Entity {
      * @return whether the entities in the world are colliding with the given
      *         position
      */
-    public boolean isCollidedWithEntity(final Position<Number> pOffset) {
+    public boolean isCollidedWithEntity(final Point2D pOffset) {
         // This collision logic part has to be done in a functional way which isn't
         // working below this code
         for (final Entity e : this.gameWorld.getEntities()) {
             if (e.equals(this)) {
                 continue;
             }
-            if (e.getHitboxBounds(new PositionFloatImpl(0f, 0f)).intersects(this.getHitboxBounds(pOffset))) {
+            if (e.getHitboxBounds(new Point2D.Float(0f, 0f)).intersects(this.getHitboxBounds(pOffset))) {
                 return true;
             }
         }
@@ -96,9 +95,9 @@ public abstract class Entity {
      *            position offset
      * @return area of the hitBox
      */
-    public Rectangle getHitboxBounds(final Position<Number> pOffset) {
-        return new Rectangle((int) (this.position.getX().floatValue() + hitBox.x + pOffset.getX().floatValue()),
-                (int) (this.position.getY().floatValue() + hitBox.y + pOffset.getY().floatValue()), hitBox.width,
+    public Rectangle getHitboxBounds(final Point2D pOffset) {
+        return new Rectangle((int) (this.position.getX() + hitBox.x + pOffset.getX()),
+                (int) (this.position.getY() + hitBox.y + pOffset.getY()), hitBox.width,
                 hitBox.height);
     }
 
@@ -106,7 +105,7 @@ public abstract class Entity {
      * @param position
      *            position
      */
-    public void setPosition(final Position<Number> position) {
+    public void setPosition(final Point2D position) {
         this.position = position;
     }
 

@@ -1,8 +1,9 @@
 
 package bzzbomber.model.entities;
 
+import java.awt.geom.Point2D;
+
 import bzzbomber.model.Model;
-import bzzbomber.model.utilities.Position;
 import bzzbomber.view.gamefield.Tile;
 
 /**
@@ -26,7 +27,7 @@ public abstract class Item extends Entity {
      * @param pi
      *            pickup
      */
-    public Item(final Model m, final Position<Number> p, final int w, final int h, final Tile t, final boolean pi) {
+    public Item(final Model m, final Point2D p, final int w, final int h, final Tile t, final boolean pi) {
         super(m, p, w, h, t);
         this.pickedUp = pi;
     }

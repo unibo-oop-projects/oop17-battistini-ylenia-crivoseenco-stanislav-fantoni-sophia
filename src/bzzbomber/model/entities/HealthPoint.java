@@ -1,8 +1,9 @@
 
 package bzzbomber.model.entities;
 
+import java.awt.geom.Point2D;
+
 import bzzbomber.model.Model;
-import bzzbomber.model.utilities.Position;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
@@ -19,7 +20,7 @@ public class HealthPoint extends Item {
      * @param p
      *            position
      */
-    public HealthPoint(final Model m, final Position<Number> p) {
+    public HealthPoint(final Model m, final Point2D p) {
         super(m, p, LivingCreature.DEFAULT_CREATURE_WIDTH, LivingCreature.DEFAULT_CREATURE_HEIGHT,
                 new TileImpl(TileImg.HEALTH), false);
 
@@ -43,7 +44,7 @@ public class HealthPoint extends Item {
     }
 
     /**
-     * @param points
+     * @param points 
      */
     public void setPoints(final int points) {
         this.points = points;

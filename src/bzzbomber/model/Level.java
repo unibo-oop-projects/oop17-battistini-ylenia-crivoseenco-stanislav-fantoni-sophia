@@ -1,12 +1,13 @@
 
 package bzzbomber.model;
 
+import java.awt.geom.Point2D;
+
+import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.entities.Box;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.EntityManager;
-import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.utilities.FileLoader;
-import bzzbomber.model.utilities.PositionFloatImpl;
 
 /**
  *
@@ -31,9 +32,9 @@ public class Level {
         this.model = m;
         this.gameMap = FileLoader.loadMap(path);
         this.entityManager = new EntityManager(this.model);
-        this.entityManager.addEntity(new Door(this.model, new PositionFloatImpl(80.0f, 100.0f)));
-        this.entityManager.addEntity(new Box(this.model, new PositionFloatImpl(180.0f, 100.0f)));
-        this.entityManager.addEntity(new Bomb(this.model, new PositionFloatImpl(280.0f, 100.0f)));
+        this.entityManager.addEntity(new Door(this.model, new Point2D.Float(80.0f, 100.0f)));
+        this.entityManager.addEntity(new Box(this.model, new Point2D.Float(180.0f, 100.0f)));
+        this.entityManager.addEntity(new Bomb(this.model, new Point2D.Float(280.0f, 100.0f)));
     }
 
     /**

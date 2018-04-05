@@ -1,8 +1,9 @@
 
 package bzzbomber.model.entities;
 
+import java.awt.geom.Point2D;
+
 import bzzbomber.model.Model;
-import bzzbomber.model.utilities.Position;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
@@ -23,7 +24,7 @@ public class Insect extends LivingCreature {
      * @param p
      *            position
      */
-    public Insect(final Model m, final Position<Number> p) {
+    public Insect(final Model m, final Point2D p) {
         super(m, p, LivingCreature.DEFAULT_CREATURE_WIDTH, LivingCreature.DEFAULT_CREATURE_HEIGHT,
                 new TileImpl(TileImg.INSECT), Insect.DEFAULT_HP, Insect.DEFAULT_SPEED);
 
@@ -47,7 +48,7 @@ public class Insect extends LivingCreature {
     }
 
     /**
-     * @param damage
+     * @param damage 
      */
     public void setDamage(final int damage) {
         this.damage = damage;

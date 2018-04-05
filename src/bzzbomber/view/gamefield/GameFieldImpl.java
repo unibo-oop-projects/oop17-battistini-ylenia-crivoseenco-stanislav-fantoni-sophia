@@ -1,7 +1,7 @@
 
 package bzzbomber.view.gamefield;
 
-import bzzbomber.model.utilities.Position;
+import java.awt.Point;
 
 /**
  *
@@ -33,16 +33,16 @@ public class GameFieldImpl implements GameField {
     }
 
     @Override
-    public void addTile(final Position<Number> p, final Tile t) {
+    public void addTile(final Point p, final Tile t) {
         if (p != null) {
-            this.gameMap[p.getY().intValue()][p.getX().intValue()] = t;
+            this.gameMap[(int) p.getY()][(int) p.getX()] = t;
         }
     }
 
     @Override
-    public void removeTile(final Position<Number> p) {
+    public void removeTile(final Point p) {
         if (p != null) {
-            this.gameMap[p.getY().intValue()][p.getX().intValue()] = null;
+            this.gameMap[(int) p.getY()][(int) p.getX()] = null;
         }
     }
 
@@ -56,9 +56,9 @@ public class GameFieldImpl implements GameField {
     }
 
     @Override
-    public Tile getTile(final Position<Number> p) {
+    public Tile getTile(final Point p) {
         if (p != null) {
-            return this.gameMap[p.getY().intValue()][p.getX().intValue()];
+            return this.gameMap[(int) p.getY()][(int) p.getX()];
         }
         return null;
     }
