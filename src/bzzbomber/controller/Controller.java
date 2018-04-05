@@ -63,6 +63,7 @@ public class Controller {
         this.gamePlayKeyListener.update();
         for (final Input i : this.gamePlayKeyListener.getInputList()) {
             switch (i) {
+            ///TODO: il move è da usare quello con le collision come parametri
             case UP:
                 this.model.getBomber().move(Direction.UP);
                 break;
