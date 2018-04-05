@@ -1,7 +1,8 @@
 
 package bzzbomber.model;
 
-import bzzbomber.model.utilities.Position;
+import java.awt.Point;
+
 import bzzbomber.view.gamefield.Tile;
 
 /**
@@ -15,13 +16,13 @@ public interface Map {
      * @param t
      *            new tile
      */
-    void addTile(Position<Number> p, Tile t);
+    void addTile(Point p, Tile t);
 
     /**
      * @param p
      *            position of an tile to remove
      */
-    void removeTile(Position<Number> p);
+    void removeTile(Point p);
 
     /**
      * 
@@ -33,7 +34,7 @@ public interface Map {
      *            position
      * @return tile
      */
-    Tile getTile(Position<Number> p);
+    Tile getTile(Point p);
 
     /**
      * @return whole map
