@@ -1,11 +1,15 @@
 package bzzbomber.model;
 
+import java.awt.Dimension;
+import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entitiesnew.Hero;
+import bzzbomber.model.entitiesnew.HeroImpl;
 import bzzbomber.model.utilities.FileLoader;
 import bzzbomber.model.utilities.Position;
 
@@ -21,7 +25,8 @@ public class Model {
     private final List<Position<Number>> bomberPositions;
     private final List<Level> levels;
     private int currentLevel;
-    private final BomberMan bomber;
+    // private final Bomberman bomber;
+    private final Hero bzzbomber;
 
     // private final Timer timer;
     private boolean timeExpired;
@@ -38,7 +43,10 @@ public class Model {
         this.timeExpired = false;
         this.gameWon = false;
         this.gameLost = false;
-        this.bomber = new BomberMan(this, FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1));
+        this.bzzbomber = new HeroImpl(new Point(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1).getX().intValue(),
+                FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1).getY().intValue()), new Dimension(16, 16));
+        // this.bomber = new BomberMan(this,
+        // FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1));
 
         this.levels = new ArrayList<>();
         this.levels.add(new Level(this, Level.LEVEL1_FILE));
@@ -81,7 +89,8 @@ public class Model {
     public void nextLevel() {
         if (this.currentLevel < this.levels.size()) {
             this.currentLevel++;
-            this.bomber.setPosition(this.bomberPositions.get(this.currentLevel));
+            //this.bomber.setPosition(this.bomberPositions.get(this.currentLevel));
+            this.bzzbomber.setPosition(new Point(this.bomberPositions.get(this.currentLevel).getX().intValue(), this.bomberPositions.get(this.currentLevel).getY().intValue()));
         } else {
             this.gameWon = true;
         }
@@ -101,12 +110,12 @@ public class Model {
         return this;
     }
 
-    /**
-     * @return bomberman
-     */
-    public BomberMan getBomber() {
-        return this.bomber;
-    }
+//    /**
+//     * @return bomberman
+//     */
+//    public BomberMan getBomber() {
+//        return this.bomber;
+//    }
 
     /**
      * @return entities
@@ -169,7 +178,8 @@ public class Model {
     }
 
     /**
-     * @param c controller
+     * @param c
+     *            controller
      */
     public void setController(final Controller c) {
         this.controller = c;

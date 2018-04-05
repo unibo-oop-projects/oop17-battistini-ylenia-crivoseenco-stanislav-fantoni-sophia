@@ -59,7 +59,6 @@ public class Controller {
 
     private void handleGamePlayViewKeyInput() {
         this.gamePlayKeyListener.update();
-        System.out.println("current number of keys in list:" + this.gamePlayKeyListener.getInputList().size());
         for (final Input i : this.gamePlayKeyListener.getInputList()) {
             switch (i) {
             case UP: this.model.moveUp(); break;
