@@ -1,6 +1,5 @@
 package bzzbomber.model.entitiesnew;
 
-import java.awt.Dimension;
 import java.awt.Point;
 import java.util.Set;
 
@@ -20,21 +19,17 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     private static final int INITIAL_MONSTER = 0;
 
     private final BomberCollision heroCollision;
-    private int numberLife;
     private int enemyKilled;
 
     /**
-     * This allow to create a Hero.
+     * Constructor for @Hero .
      * 
      * @param pos
-     *            the initial position
-     * @param dim
-     *            the dimension of the hitBox
+     *            The initial position of Hero
      */
-    public HeroImpl(final Point pos, final Dimension dim) {
-        super(pos, dim, new TileImpl(TileImg.BOMBER));
+    public HeroImpl(final Point pos) {
+        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE);
         this.heroCollision = new BomberCollisionImpl(this);
-        this.numberLife = INITIAL_LIFE;
         this.enemyKilled = INITIAL_MONSTER;
     }
 
@@ -44,7 +39,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
         this.heroCollision.updateEntityHitbox(dir);
         if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.bombCollision(bombSet)
                 && !this.heroCollision.insectsCollision(insectSet)) {
-            this.setMoving(true);
+            //this.setMoving(true);
             super.move(dir);
         } else {
             this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
@@ -60,40 +55,18 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public final void increaseScore(final int addScore) {
-        super.score += addScore;
-    }
-
-    @Override
-    public final void nextLevel(final int lives, final int attack, final int score) {
-        this.modifyLife(lives - 1);
-        // this.increaseAttack(attack - 1);
-        this.increaseScore(score);
-    }
-
-    @Override
     public final BomberCollision getHeroCollision() {
         return this.heroCollision;
     }
 
-    @Override
-    public final void setMoving(final boolean bool) {
-        super.isMoving = bool;
-    }
+    // @Override
+    // public final void setMoving(final boolean bool) {
+    // super.isMoving = bool;
+    // }
 
     @Override
     public final int getEnemyKilled() {
         return this.enemyKilled;
-    }
-
-    @Override
-    public final int getNumberLife() {
-        return this.numberLife;
-    }
-
-    @Override
-    public final void removeLife(final int numberLife) {
-        this.numberLife -= numberLife;
     }
 
     @Override

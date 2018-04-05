@@ -18,19 +18,11 @@ public interface Hero extends LivingCreature {
 
     void plantBomb(int nTiles);
 
-    void increaseScore(int addScore);
-
-    void nextLevel(int lives, int attack, int score);
-
     BomberCollision getHeroCollision();
 
-    void setMoving(boolean bool);
-
-    void removeLife(int numberLife);
+    // void setMoving(boolean bool);
 
     void addEnemyKilled(int enemyKilled);
-
-    int getNumberLife();
 
     int getEnemyKilled();
 

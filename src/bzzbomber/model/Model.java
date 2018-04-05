@@ -7,6 +7,8 @@ import java.util.List;
 import bzzbomber.controller.Controller;
 import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entitiesnew.Hero;
+import bzzbomber.model.entitiesnew.HeroImpl;
 import bzzbomber.model.utilities.FileLoader;
 
 /**
@@ -21,7 +23,8 @@ public class Model {
     private final List<Point2D> bomberPositions;
     private final List<Level> levels;
     private int currentLevel;
-    private final BomberMan bomber;
+    //private final BomberMan bomber;
+    private Hero hero;
 
     // private final Timer timer;
     private boolean timeExpired;
@@ -38,7 +41,8 @@ public class Model {
         this.timeExpired = false;
         this.gameWon = false;
         this.gameLost = false;
-        this.bomber = new BomberMan(this, FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1));
+        this.hero = new HeroImpl(pos, dim);
+        //this.bomber = new BomberMan(this, FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1));
 
         this.levels = new ArrayList<>();
         this.levels.add(new Level(this, Level.LEVEL1_FILE));

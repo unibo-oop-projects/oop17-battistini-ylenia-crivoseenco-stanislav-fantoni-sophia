@@ -12,6 +12,9 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public class EntityImpl implements Entity {
 
+    private static final int ENTITY_WIDTH = 16;
+    private static final int ENTITY_HEIGHT = 16;
+
     private Point currentPosition;
     /**
      * Collision box of entity.
@@ -23,15 +26,13 @@ public class EntityImpl implements Entity {
      * It creates a EntityImpl, a game element.
      * 
      * @param pos
-     *            the initial position.
-     * @param dim
-     *            the dimension.
+     *            the initial position
      * @param tile
      *            the tile.
      */
-    public EntityImpl(final Point pos, final Dimension dim, final TileImpl tile) {
+    public EntityImpl(final Point pos, final TileImpl tile) {
         this.currentPosition = pos;
-        this.collisionBox = new Rectangle(pos.x, pos.y, dim.width, dim.height);
+        this.collisionBox = new Rectangle(pos.x, pos.y, ENTITY_WIDTH, ENTITY_HEIGHT);
         this.tile = tile;
     }
 
@@ -48,16 +49,6 @@ public class EntityImpl implements Entity {
     @Override
     public final Rectangle getCollisionBox() {
         return this.collisionBox;
-    }
-
-    @Override
-    public final int getX() {
-        return this.currentPosition.x;
-    }
-
-    @Override
-    public final int getY() {
-        return this.currentPosition.y;
     }
 
     @Override
