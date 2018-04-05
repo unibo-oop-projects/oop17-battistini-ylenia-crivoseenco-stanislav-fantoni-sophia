@@ -6,11 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import bzzbomber.controller.Controller;
-import bzzbomber.model.entities.BomberMan;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entitiesnew.Hero;
 import bzzbomber.model.entitiesnew.HeroImpl;
-import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.FileLoader;
 
 /**

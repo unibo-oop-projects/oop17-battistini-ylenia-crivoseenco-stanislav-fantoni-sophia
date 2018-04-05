@@ -1,24 +1,44 @@
 package bzzbomber.model.entitiesnew;
 
-import java.awt.Dimension;
 import java.awt.Point;
 
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
+/**
+ * Class for model a block .
+ *
+ */
 public class Block extends EntityImpl {
 
     private boolean destroyed;
 
-    public Block(final Point pos, final Dimension dim) {
-        super(pos, dim, new TileImpl(TileImg.WALL));
+    /**
+     * Constructor of Block.
+     * 
+     * @param pos
+     *            The position
+     */
+    public Block(final Point pos) {
+        super(pos, new TileImpl(TileImg.WALL));
         this.destroyed = false;
     }
 
+    /**
+     * Getter for destroyed.
+     * 
+     * @return true if it's destroyed, false otherwise
+     */
     public boolean isDestroyed() {
         return destroyed;
     }
 
+    /**
+     * Setter for destroyed.
+     * 
+     * @param destroyed
+     *            A boolean state
+     */
     public void setDestroyed(final boolean destroyed) {
         this.destroyed = destroyed;
     }
