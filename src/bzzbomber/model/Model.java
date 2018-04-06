@@ -4,11 +4,15 @@ import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import bzzbomber.controller.Controller;
-import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entitiesnew.Bomb;
+import bzzbomber.model.entitiesnew.Block;
+import bzzbomber.model.entitiesnew.Entity;
 import bzzbomber.model.entitiesnew.Hero;
 import bzzbomber.model.entitiesnew.HeroImpl;
+import bzzbomber.model.entitiesnew.Insects;
 import bzzbomber.model.utilities.FileLoader;
 
 /**
@@ -130,6 +134,27 @@ public class Model {
      */
     public List<Entity> getEntities() {
         return this.levels.get(this.currentLevel).getEntityManager().getWorldEntities();
+    }
+
+    /**
+     * @return entities
+     */
+    public Set<Bomb> getAllBombs() {
+        return this.levels.get(this.currentLevel).getEntityManager().getBombEntities();
+    }
+
+    /**
+     * @return entities
+     */
+    public Set<Block> getAllBlock() {
+        return this.levels.get(this.currentLevel).getEntityManager().getBlockEntities();
+    }
+
+    /**
+     * @return entities
+     */
+    public Set<Insects> getAllInsects() {
+        return this.levels.get(this.currentLevel).getEntityManager().getInsectEntities();
     }
 
     /**

@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 import bzzbomber.controller.Controller;
 import bzzbomber.model.Level;
 import bzzbomber.model.entities.BomberMan;
-import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entitiesnew.Entity;
 import bzzbomber.model.entitiesnew.Hero;
 import bzzbomber.view.TileImg;
 
@@ -117,8 +117,9 @@ public class GameFieldPanel extends JPanel {
 
             // Temporary for collision purposes
             g.setColor(Color.RED);
-            g.fillRect((int) e.getPosition().getX() + e.getHitBox().x, (int) e.getPosition().getY() + e.getHitBox().y,
-                    e.getHitBox().width, e.getHitBox().height);
+            g.fillRect((int) e.getPosition().getX() + e.getCollisionBox().x,
+                    (int) e.getPosition().getY() + e.getCollisionBox().y, e.getCollisionBox().width,
+                    e.getCollisionBox().height);
         });
     }
 
@@ -136,9 +137,9 @@ public class GameFieldPanel extends JPanel {
         final Hero bomber = this.controller.getBomber();
         g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
         // Temporary for collision purposes
-        //g.setColor(Color.RED);
-        //g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
-                //bomber.getCollisionBox().height);
+        g.setColor(Color.RED);
+        g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
+                bomber.getCollisionBox().height);
 
     }
 

@@ -20,8 +20,7 @@ public class EntityManager {
     private final Comparator<Entity> entitySorter = new Comparator<Entity>() {
         @Override
         public int compare(final Entity o1, final Entity o2) {
-            if (o1.getPosition().getY() + o1.getHeight() < o2.getPosition().getY()
-                    + o2.getHeight()) {
+            if (o1.getPosition().getY() + o1.getHeight() < o2.getPosition().getY() + o2.getHeight()) {
                 return -1;
             } else {
                 return 1;
