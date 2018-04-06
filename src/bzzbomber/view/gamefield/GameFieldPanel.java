@@ -117,8 +117,8 @@ public class GameFieldPanel extends JPanel {
 
             // Temporary for collision purposes
             g.setColor(Color.RED);
-            g.fillRect((int) e.getPosition().getX() + e.getCollisionBox().x,
-                    (int) e.getPosition().getY() + e.getCollisionBox().y, e.getCollisionBox().width,
+            g.fillRect((int) e.getPosition().getX(),
+                    (int) e.getPosition().getY(), e.getCollisionBox().width,
                     e.getCollisionBox().height);
         });
     }
@@ -135,7 +135,8 @@ public class GameFieldPanel extends JPanel {
         // bomber.getHitBox().width,
         // bomber.getHitBox().height);
         final Hero bomber = this.controller.getBomber();
-        g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
+        g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w,
+                h, null);
         // Temporary for collision purposes
         g.setColor(Color.RED);
         g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,

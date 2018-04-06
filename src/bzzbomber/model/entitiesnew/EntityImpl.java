@@ -12,8 +12,8 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public class EntityImpl implements Entity {
 
-    private static final int ENTITY_WIDTH = 16;
-    private static final int ENTITY_HEIGHT = 16;
+    private static final int ENTITY_WIDTH = 25;
+    private static final int ENTITY_HEIGHT = 25;
 
     private Point currentPosition;
     /**
