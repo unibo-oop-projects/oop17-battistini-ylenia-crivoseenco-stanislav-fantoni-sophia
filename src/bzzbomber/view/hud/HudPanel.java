@@ -156,7 +156,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
             choose = (Integer) (option.getValue());
             if (choose == JOptionPane.NO_OPTION) {
                 System.out.println("Bye bye, partita terminata dopo PAUSA");
-                System.exit(0);
+                System.exit(1);
             } else if (choose == JOptionPane.YES_OPTION) {
                 this.init();
             }
@@ -193,7 +193,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         final int choose = (Integer) (option.getValue());
         if (choose == JOptionPane.NO_OPTION) {
             System.out.println("Bye bye, partita terminata dopo PAUSA");
-            System.exit(0);
+            System.exit(1);
         } else if (choose == JOptionPane.YES_OPTION) {
             // restart
         }

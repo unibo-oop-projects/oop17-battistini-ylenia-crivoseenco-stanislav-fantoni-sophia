@@ -68,7 +68,7 @@ public class TopTenScore implements TopTenScoreInterface {
     public void saveOnFile(final String fileName) throws IllegalStateException, IOException {
         setBestScore();
         try (ObjectOutputStream os = new ObjectOutputStream(new FileOutputStream(fileName))) {
-            for (final Score s : list) {
+            for (Score s : list) {
                 os.writeObject(s);
             }
         } catch (InvalidClassException e1) {
@@ -78,15 +78,15 @@ public class TopTenScore implements TopTenScoreInterface {
         } catch (OptionalDataException e3) {
             System.out.println("OptionalDataExcception");
         } catch (IOException e4) {
-            System.out.println("IOException");
+            System.out.println("IOException save on file");
         }
 
     }
 
     @Override
     public void readFromFile(final String fileName) {
+        Score s;
         try (ObjectInputStream is = new ObjectInputStream(new FileInputStream(fileName))) {
-            Score s;
             while ((s = new Score((Score) is.readObject())) != null) {
                 list.add(s);
             }
@@ -99,7 +99,7 @@ public class TopTenScore implements TopTenScoreInterface {
         } catch (OptionalDataException e3) {
             System.out.println("OptionalDataExcception");
         } catch (IOException e4) {
-            System.out.println("IOException");
+            System.out.println("IOException read from file");
         }
         setBestScore();
     }
