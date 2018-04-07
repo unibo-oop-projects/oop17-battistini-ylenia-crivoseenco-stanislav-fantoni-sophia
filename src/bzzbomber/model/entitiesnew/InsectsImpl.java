@@ -1,8 +1,6 @@
 package bzzbomber.model.entitiesnew;
 
-import java.awt.Dimension;
 import java.awt.Point;
-import java.awt.Rectangle;
 import java.util.Random;
 import java.util.Set;
 
@@ -14,7 +12,9 @@ import bzzbomber.view.gamefield.TileImpl;
 
 public class InsectsImpl extends LivingCreatureImpl implements Insects {
 
+    private static final int INITIAL_LIFE = 1;
     private final InsectCollision insectCollision;
+    private boolean check = true;
 
     /**
      * Constructor of InsectsImpl
@@ -25,22 +25,10 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
      *            The dimension of Hit Box.
      */
 
-    public InsectsImpl(final Point position, final Dimension hitboxdimension) {
-        //da mettere più immmagini per i vari mostri
-        super(position, hitboxdimension, new TileImpl(TileImg.INSECT));
+    public InsectsImpl(final Point position) {
+        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE);
         this.insectCollision = new InsectCollisionImpl(this);
     }
-
-    // @Override
-    // public void move(final Direction dr, final Rectangle blok, final Hero hero,
-    // final Rectangle bom) {
-    // this.enemyCollision.updateEntityRec(dir);
-    // if (this.enemyCollision.blockCollision(blockSet) &&
-    // this.enemyCollision.bombCollision(bombSet)
-    // && this.enemyCollision.heroCollision(hero)) {
-    // super.move(dir);
-    // }
-    // }
 
     /**
      * This method checks if the enemy collides with blocks or with the hero or with
@@ -55,58 +43,55 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
      * @return false if it collides, true otherwise
      */
 
-    // private boolean checkCollision(final Rectangle block, final Hero hero,final
-    // Rectangle bomb) {
-    // return this.insectCollision.blockCollision(block)
-    // && this.insectCollision.bombCollision(bomb)
-    // && this.insectCollision.heroCollision(hero) ? false : true;
-    // }
-
     @Override
-    // public void updateMove(final Rectangle block, final Hero hero,
-    // final Direction dir, final Rectangle bomb) {
-    // this.move(this.getNewDirection(block, hero, dir, bomb), block, hero, bomb);
-    // }
-
-    /**
-     * This method returns a different direction from the current direction if it
-     * collides.
-     * 
-     * @param blockSet
-     *            the set of blocks that are in the map
-     * @param hero
-     *            the hero's entity
-     * @param dir
-     *            the direction where the enemy wants to go
-     * @return the direction where the enemy must go
-     */
-    // private Direction getNewDirection(final Rectangle block, final Hero hero,
-    // final Direction dir, final Rectangle bomb) {
-    // if (this.checkCollision(blockSet, hero, bombSet)) {
-    // return dir;
-    // }
-    // return super.getDirection();
-    // }
-
     public Direction getRandomDirection() {
         final Direction[] vet = Direction.values();
         return vet[new Random().nextInt(vet.length)];
     }
 
-    // public EnemyCollision getEnemyCollision() {
-    // return this.enemyCollision;
-    // }
+    private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
+        return this.insectCollision.blockCollision(blockSet) && this.insectCollision.bombCollision(bombSet)
+                && this.insectCollision.heroCollision(hero) ? true : false;// DA DIRE AD ENRICO!!!! da vero se collide e
+                                                                           // falso altrimenti cosi ha piu senso logico
+    }
 
-    @Override
-    public void updateMove(Set<Rectangle> blockSet, Direction dir, Set<Rectangle> bombSet) {
-        // TODO Auto-generated method stub
+    private void effectiveMove() {
 
+        this.collisionBox = this.insectCollision.getCollisionBox();
+    }
+
+    private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
+        while (!this.check) {
+            this.insectCollision.updateEntityHitbox(getRandomDirection());
+            this.check = checkCollision(blockSet, bombSet, hero);
+        }
+
+        // if (checkExlposionCollision()) {
+        // this.live = false;
+        // chiamare il metodo nella classe di enrico per incrementare l'uccisione dei
+        // mostri
+        // elimino la tile quindi mi servira un metodo per cancellare l'immagine
+
+        // }
+
+        effectiveMove();
     }
 
     @Override
     public InsectCollision getEnemyCollision() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.insectCollision;
+    }
+
+    // CHIEDERE AL GRUPPO: possibile che non mi serva?
+    /*
+     * @Override public void possibleMove(Direction dirRandom, Set<Block> blockSet,
+     * Set<Bomb> bombSet, Hero hero) { // TODO Auto-generated method stub
+     * 
+     * }
+     */
+
+    public boolean isInsectLives() {
+        return this.getRemainingLives() > 0;
     }
 
 }

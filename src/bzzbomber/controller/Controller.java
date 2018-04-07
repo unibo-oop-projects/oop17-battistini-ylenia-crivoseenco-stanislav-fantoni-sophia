@@ -5,8 +5,9 @@ import java.util.List;
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
-import bzzbomber.model.entities.BomberMan;
-import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entitiesnew.Entity;
+import bzzbomber.model.entitiesnew.Hero;
+import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.Input;
 import bzzbomber.view.menu.ViewManager;
 
@@ -20,7 +21,7 @@ public class Controller {
     private Thread thLooper;
     private Looper looper;
     private final KeyManager gamePlayKeyListener;
-    private volatile GameState gameState;
+	private volatile GameState gameState;
 
     /**
      * 
@@ -65,17 +66,18 @@ public class Controller {
         this.gamePlayKeyListener.update();
         for (final Input i : this.gamePlayKeyListener.getInputList()) {
             switch (i) {
+            /// TODO: il move è da usare quello con le collision come parametri
             case UP:
-                this.model.moveUp();
+                this.model.getBomber().move(Direction.UP, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
                 break;
             case DOWN:
-                this.model.moveDown();
+                this.model.getBomber().move(Direction.DOWN, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
                 break;
             case LEFT:
-                this.model.moveLeft();
+                this.model.getBomber().move(Direction.LEFT, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
                 break;
             case RIGHT:
-                this.model.moveRight();
+                this.model.getBomber().move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
                 break;
             default:
                 break;
@@ -91,7 +93,7 @@ public class Controller {
     }
 
     /**
-     * @param v 
+     * @param v
      */
     public void setView(final ViewManager v) {
         this.view = v;
@@ -114,7 +116,7 @@ public class Controller {
     /**
      * @return defensive copy of bomber
      */
-    public BomberMan getBomber() {
+    public Hero getBomber() {
         return this.model.getBomber();
     }
 

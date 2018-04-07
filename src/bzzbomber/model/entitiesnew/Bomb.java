@@ -1,7 +1,6 @@
 
 package bzzbomber.model.entitiesnew;
 
-import java.awt.Dimension;
 import java.awt.Point;
 
 import bzzbomber.view.TileImg;
@@ -24,11 +23,9 @@ public class Bomb extends EntityImpl {
      * 
      * @param pos
      *            The position of bomb.
-     * @param dim
-     *            The dimension of bomb
      */
-    public Bomb(final Point pos, final Dimension dim) {
-        super(pos, dim, new TileImpl(TileImg.BOMB));
+    public Bomb(final Point pos) {
+        super(pos, new TileImpl(TileImg.BOMB));
         this.exploded = false;
         this.damage = INITIAL_DAMAGE;
         this.timer = INITIAL_TIMER;

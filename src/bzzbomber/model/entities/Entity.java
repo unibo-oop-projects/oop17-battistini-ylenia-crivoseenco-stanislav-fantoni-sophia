@@ -62,14 +62,14 @@ public abstract class Entity {
     public boolean isCollidedWithEntity(final Point2D pOffset) {
         // This collision logic part has to be done in a functional way which isn't
         // working below this code
-        for (final Entity e : this.gameWorld.getEntities()) {
-            if (e.equals(this)) {
-                continue;
-            }
-            if (e.getHitboxBounds(new Point2D.Float(0f, 0f)).intersects(this.getHitboxBounds(pOffset))) {
-                return true;
-            }
-        }
+//        for (final Entity e : this.gameWorld.getEntities()) {
+//            if (e.equals(this)) {
+//                continue;
+//            }
+//            if (e.getHitboxBounds(new Point2D.Float(0f, 0f)).intersects(this.getHitboxBounds(pOffset))) {
+//                return true;
+//            }
+//        }
         return false;
         // return this.gameWorld.
         // .getEntityManager()

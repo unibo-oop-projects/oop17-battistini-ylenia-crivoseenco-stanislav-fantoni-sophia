@@ -122,7 +122,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         SwingUtilities.invokeLater(() -> {
             this.remove(heartSquare.get(heartSquare.size() - 1));
             heartSquare.remove(heartSquare.size() - 1);
-            if (hero.getNumberLife() == 0) {
+            if (hero.getRemainingLives() == 0) {
                 this.agent.interrupt();
                 JOptionPane.showMessageDialog(this, "Il gioco è terminato. HAI PERSO", "LOOSER",
                         JOptionPane.CANCEL_OPTION);

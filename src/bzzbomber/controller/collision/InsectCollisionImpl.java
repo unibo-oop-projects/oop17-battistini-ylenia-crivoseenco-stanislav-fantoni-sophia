@@ -13,9 +13,6 @@ public class InsectCollisionImpl extends CollisionImpl implements InsectCollisio
 
     /**
      * Constructor of @InsectCollisionImpl .
-     * 
-     * @param entity
-     *            The insect associated at this collision controller.
      */
     public InsectCollisionImpl(final Entity entity) {
         super(entity);
