@@ -22,7 +22,7 @@ public class Box extends NonLivingEntity {
      *            position
      */
     public Box(final Model m, final Point2D p) {
-        super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.STONE));
+        super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.BOX));
         this.destroyed = false;
 
         hitBox.x = 8;

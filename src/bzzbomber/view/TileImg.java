@@ -10,7 +10,7 @@ public enum TileImg {
     // There is a small issue with walkable/nonwalkable for the living creatures
     // We need to think on it
     WALL(new Pair<>(0, new Pair<>("Tiles/Blocks/SolidBlock.png", TileType.NONWALKABLE))),
-    STONE(new Pair<>(1, new Pair<>("Tiles/Blocks/ExplodableBlock.png", TileType.NONWALKABLE))),
+    BOX(new Pair<>(1, new Pair<>("Tiles/Blocks/box.png", TileType.NONWALKABLE))),
     GROUND(new Pair<>(2, new Pair<>("Tiles/Blocks/BackgroundTile.png", TileType.WALKABLE))),
 
     DOOR(new Pair<>(3, new Pair<>("Tiles/Blocks/Portal.png", TileType.WALKABLE))),

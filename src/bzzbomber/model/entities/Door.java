@@ -20,7 +20,7 @@ public class Door extends Entity {
      * @param p 
      */
     public Door(final Model m, final Point2D p) {
-        super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.STONE));
+        super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.DOOR));
         this.closed = true;
 
         hitBox.x = 8;
