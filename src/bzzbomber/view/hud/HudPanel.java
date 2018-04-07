@@ -25,7 +25,7 @@ import bzzbomber.controller.TimerAgent;
 import bzzbomber.model.Timer;
 import bzzbomber.model.TimerEvent;
 import bzzbomber.model.TimerEventListener;
-import bzzbomber.model.entitiesnew.Hero;
+import bzzbomber.model.entities.Hero;
 
 /**
  * @author Sophia Fantoni

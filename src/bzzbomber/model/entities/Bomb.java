@@ -1,70 +1,68 @@
 
 package bzzbomber.model.entities;
 
-import java.awt.geom.Point2D;
+import java.awt.Point;
 
 import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
-import bzzbomber.view.gamefield.Tile;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
- *
+ * Model Bomb's entity.
  */
-public class Bomb extends Entity {
+public class Bomb extends EntityImpl {
 
-    private static final int DEFAULT_DAMAGE = 1;
-    private static final int DEFAULT_TIMER = 3;
+    private static final int INITIAL_DAMAGE = 1;
+    private static final int INITIAL_TIMER = 3;
 
     private int damage;
     private int timer;
     private boolean exploded;
 
     /**
-     * @param m
-     *            game world
-     * @param p
-     *            position
+     * Constructor of @Bomb .
+     * 
+     * @param pos
+     *            The position of bomb.
      */
-    public Bomb(final Model m, final Point2D p) {
-        super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.BOMB));
-        this.damage = Bomb.DEFAULT_DAMAGE;
-        this.timer = Bomb.DEFAULT_TIMER;
+    public Bomb(final Point pos, final Model model) {
+        super(pos, new TileImpl(TileImg.BOMB), model);
         this.exploded = false;
-
-        hitBox.x = 8;
-        hitBox.y = 8;
-        hitBox.width = 0;
-        hitBox.height = 0;
-    }
-
-    @Override
-    public void update() {
+        this.damage = INITIAL_DAMAGE;
+        this.timer = INITIAL_TIMER;
     }
 
     /**
+     * Getter of damage.
+     * 
      * @return damage
      */
     public int getDamage() {
-        return damage;
+        return this.damage;
     }
 
     /**
+     * Setter of damage.
+     * 
      * @param damage
-     *            damage
+     *            the damage
      */
     public void setDamage(final int damage) {
         this.damage = damage;
     }
 
     /**
+     * Getter of timer.
+     * 
      * @return timer
      */
     public int getTimer() {
-        return timer;
+        return this.timer;
     }
 
     /**
+     * Setter of timer.
+     * 
      * @param timer
      *            timer
      */
@@ -73,15 +71,19 @@ public class Bomb extends Entity {
     }
 
     /**
-     * @return exploded
+     * Getter of exploded.
+     * 
+     * @return true if is exploded, false otherwise
      */
     public boolean isExploded() {
-        return exploded;
+        return this.exploded;
     }
 
     /**
+     * Setter of explosion.
+     * 
      * @param exploded
-     *            exploded
+     *            true if is exploded, false otherwise
      */
     public void setExploded(final boolean exploded) {
         this.exploded = exploded;

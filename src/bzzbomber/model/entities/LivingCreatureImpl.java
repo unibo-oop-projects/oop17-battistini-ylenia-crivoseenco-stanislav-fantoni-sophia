@@ -1,7 +1,8 @@
-package bzzbomber.model.entitiesnew;
+package bzzbomber.model.entities;
 
 import java.awt.Point;
 
+import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.gamefield.TileImpl;
 
@@ -34,8 +35,8 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
      * @param tile
      *            The tile
      */
-    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life) {
-        super(pos, tile);
+    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life, final Model model) {
+        super(pos, tile, model);
         this.life = life;
         // this.currentDirection = INITIAL_DIRECTION;
         // this.isMoving = false;

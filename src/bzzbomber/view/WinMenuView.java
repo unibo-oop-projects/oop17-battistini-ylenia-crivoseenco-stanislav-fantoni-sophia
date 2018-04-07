@@ -14,9 +14,9 @@ import javax.swing.JTextField;
 
 import bzzbomber.model.Score;
 import bzzbomber.model.TopTenScore;
+import bzzbomber.view.menu.MenuFactory;
+import bzzbomber.view.menu.MenuFactoryImpl;
 import bzzbomber.view.menu.StatisticMenuView;
-import bzzbomber.view.utilities.MenuFactory;
-import bzzbomber.view.utilities.MenuFactoryImpl;
 
 /**
  * @author Sophia Fantoni

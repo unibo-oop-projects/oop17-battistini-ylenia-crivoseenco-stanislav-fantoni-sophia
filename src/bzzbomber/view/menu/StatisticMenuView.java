@@ -22,8 +22,6 @@ import bzzbomber.model.TopTenScoreInterface;
 import bzzbomber.view.GenericView;
 import bzzbomber.view.StatisticsLine;
 import bzzbomber.view.TableStatistics;
-import bzzbomber.view.utilities.MenuFactory;
-import bzzbomber.view.utilities.MenuFactoryImpl;
 
 /**
  *

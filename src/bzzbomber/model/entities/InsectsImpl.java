@@ -1,4 +1,4 @@
-package bzzbomber.model.entitiesnew;
+package bzzbomber.model.entities;
 
 import java.awt.Point;
 import java.util.Random;
@@ -6,6 +6,7 @@ import java.util.Set;
 
 import bzzbomber.controller.collision.InsectCollision;
 import bzzbomber.controller.collision.InsectCollisionImpl;
+import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
@@ -25,8 +26,8 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
      *            The dimension of Hit Box.
      */
 
-    public InsectsImpl(final Point position) {
-        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE);
+    public InsectsImpl(final Point position, final Model model) {
+        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE, model);
         this.insectCollision = new InsectCollisionImpl(this);
     }
 

@@ -1,4 +1,4 @@
-package bzzbomber.model.entitiesnew;
+package bzzbomber.model.entities;
 
 /**
  * This class create an Insect Tile.

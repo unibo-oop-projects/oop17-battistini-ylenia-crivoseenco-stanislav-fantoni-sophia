@@ -11,8 +11,8 @@ import bzzbomber.controller.Controller;
 import bzzbomber.model.Timer;
 import bzzbomber.view.gamefield.GameFieldPanel;
 import bzzbomber.view.hud.HudPanel;
-import bzzbomber.view.utilities.MenuFactory;
-import bzzbomber.view.utilities.MenuFactoryImpl;
+import bzzbomber.view.menu.MenuFactory;
+import bzzbomber.view.menu.MenuFactoryImpl;
 
 /**
  *
@@ -78,5 +78,9 @@ public class GamePlayView implements GenericView {
     
     public void reset() {
     	this.frame.setVisible(false);
+    }
+    
+    public HudPanel getHudPanel() {
+    	return this.hud;
     }
 }

@@ -13,8 +13,6 @@ import javax.swing.JScrollBar;
 
 import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
-import bzzbomber.view.utilities.MenuFactory;
-import bzzbomber.view.utilities.MenuFactoryImpl;
 
 /***
  * 

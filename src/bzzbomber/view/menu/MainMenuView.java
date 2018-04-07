@@ -17,8 +17,6 @@ import javax.swing.JPanel;
 
 import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
-import bzzbomber.view.utilities.MenuFactory;
-import bzzbomber.view.utilities.MenuFactoryImpl;
 
 /**
  * Class for a welcome menu that extends @Menu .

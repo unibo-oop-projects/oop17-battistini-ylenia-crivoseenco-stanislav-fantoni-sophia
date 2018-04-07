@@ -1,7 +1,7 @@
 package bzzbomber.controller.collision;
 
-import bzzbomber.model.entitiesnew.Entity;
-import bzzbomber.model.entitiesnew.Hero;
+import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entities.Hero;
 
 /**
  * Implementation of @InsectCollision .

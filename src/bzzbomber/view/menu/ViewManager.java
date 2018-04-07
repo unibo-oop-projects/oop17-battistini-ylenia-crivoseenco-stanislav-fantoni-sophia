@@ -3,6 +3,7 @@ package bzzbomber.view.menu;
 import java.awt.event.KeyListener;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.view.hud.HudPanel;
 
 /**
  * This is the interface.
@@ -53,4 +54,6 @@ public interface ViewManager {
     void draw();
 
 	void reset();
+	
+	HudPanel getHudPanel();
 }

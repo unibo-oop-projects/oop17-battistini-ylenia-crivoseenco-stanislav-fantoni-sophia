@@ -5,6 +5,7 @@ import java.awt.event.KeyListener;
 import bzzbomber.controller.Controller;
 import bzzbomber.view.GamePlayView;
 import bzzbomber.view.GenericView;
+import bzzbomber.view.hud.HudPanel;
 
 /**
  * Implementations of the Menu Manager. This class has the reference of all the
@@ -91,5 +92,10 @@ public final class ViewManagerImpl implements ViewManager {
     	this.gameView.reset();
     	this.showMainMenu();
     }
+
+	@Override
+	public HudPanel getHudPanel() {
+		return this.gameView.getHudPanel();
+	}
 
 }
