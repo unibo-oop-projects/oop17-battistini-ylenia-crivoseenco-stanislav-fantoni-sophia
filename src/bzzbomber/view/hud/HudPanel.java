@@ -122,7 +122,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         SwingUtilities.invokeLater(() -> {
             this.remove(heartSquare.get(heartSquare.size() - 1));
             heartSquare.remove(heartSquare.size() - 1);
-            if (hero.getNumberLife() == 0) {
+            if (hero.getRemainingLives() == 0) {
                 this.agent.interrupt();
                 JOptionPane.showMessageDialog(this, "Il gioco è terminato. HAI PERSO", "LOOSER",
                         JOptionPane.CANCEL_OPTION);
@@ -147,6 +147,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         int choose;
         Object src = ev.getSource();
         if (src.equals(this.pause)) {
+            this.controller.setGamePause(true);
             agent.interrupt();
             this.option = new JOptionPane("Il gioco è in pausa. Vuoi continuare a giocare?",
                     JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
@@ -158,9 +159,9 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
                 System.out.println("Bye bye, partita terminata dopo PAUSA");
                 System.exit(1);
             } else if (choose == JOptionPane.YES_OPTION) {
+                this.controller.setGamePause(false);
                 this.init();
             }
-            this.controller.setGamePause(true);
         }
     }
 
