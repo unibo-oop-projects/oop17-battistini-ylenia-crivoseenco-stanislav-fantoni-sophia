@@ -92,11 +92,6 @@ public class WinMenuView {
     	System.out.println("Show Win Menu...");
     }
 
-
-    public static void main(final String[] args) {
-        new WinMenuView().show();
-        
-    }
     /**
      * devo decidere se creare una nuova finestra o usare OptionalPane
      */
