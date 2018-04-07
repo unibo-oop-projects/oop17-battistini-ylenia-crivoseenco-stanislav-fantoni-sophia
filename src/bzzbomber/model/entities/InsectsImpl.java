@@ -11,7 +11,11 @@ import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
-
+/**
+ * 
+ * @author Battistini Ylenia 
+ *
+ */
 public class InsectsImpl extends LivingCreatureImpl implements Insects {
 
 	public static final int INITIAL_LIFE = 1;
