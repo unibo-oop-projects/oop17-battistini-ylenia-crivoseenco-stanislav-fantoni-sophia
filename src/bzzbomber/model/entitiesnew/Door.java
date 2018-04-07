@@ -1,7 +1,6 @@
 
 package bzzbomber.model.entitiesnew;
 
-import java.awt.Dimension;
 import java.awt.Point;
 
 import bzzbomber.view.TileImg;
@@ -14,8 +13,14 @@ public class Door extends EntityImpl {
 
     private boolean closed;
 
-    public Door(final Point pos, final Dimension dim) {
-        super(pos, dim, new TileImpl(TileImg.DOOR));
+    /**
+     * Constructor of Door.
+     * 
+     * @param pos
+     *            The position
+     */
+    public Door(final Point pos) {
+        super(pos, new TileImpl(TileImg.DOOR));
         this.closed = true;
     }
 

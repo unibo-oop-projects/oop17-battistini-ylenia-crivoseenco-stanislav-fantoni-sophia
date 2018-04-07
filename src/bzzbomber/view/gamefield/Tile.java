@@ -15,12 +15,12 @@ public interface Tile extends Serializable {
     /**
      * Default width of every tile.
      */
-    int WIDTH = 32;
+    int WIDTH = 38;
 
     /**
      * Default height of every tile.
      */
-    int HEIGHT = 32;
+    int HEIGHT = 38;
 
     /**
      * @return image of the tile

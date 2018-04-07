@@ -36,20 +36,6 @@ public interface Entity {
     Rectangle getCollisionBox();
 
     /**
-     * Get the x coordinate of the entity's position.
-     * 
-     * @return the x coordinate
-     */
-    int getX();
-
-    /**
-     * Get the y coordinate of the entity's position.
-     * 
-     * @return the y coordinate
-     */
-    int getY();
-
-    /**
      * Get the tile of entity.
      * 
      * @return the @Tile of entity.

@@ -1,6 +1,5 @@
 package bzzbomber.model.entitiesnew;
 
-import java.awt.Dimension;
 import java.awt.Point;
 
 import bzzbomber.model.utilities.Direction;
@@ -10,102 +9,84 @@ import bzzbomber.view.gamefield.TileImpl;
  * Implementation of interface @LivingCreature and extend @MovementEntity.
  *
  */
-public class LivingCreatureImpl extends MovementEntity implements LivingCreature {
+public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
 
-    private static final int INITIAL_LIVES = 1;
-    private static final int INITIAL_SCORE = 0;
-    private static final Direction INITIAL_DIRECTION = Direction.DOWN;
-    private static final int INITIAL_SPEED = 1;
+    // private static final int INITIAL_SCORE = 0;
+    // private static final Direction INITIAL_DIRECTION = Direction.DOWN;
+    // private static final int INITIAL_SPEED = 1;
 
-    /// TODO: riguardare tutte le variabili locali delle entità
-    /**
-     * The current direction.
-     */
-    protected Direction currentDirection;
-    /**
-     * The boolean variable of movement.
-     */
-    protected boolean isMoving;
-    /**
-     * The score.
-     */
-    protected int score;
-    private int speed;
-    private int lives;
+    // TODO: riguardare tutte le variabili locali delle entità
+    // /**
+    // * The current direction.
+    // */
+    // protected Direction currentDirection;
+    // /**
+    // * The boolean variable of movement.
+    // */
+    // protected boolean isMoving;
+    private int life;
 
     /**
      * Constructs a new LivingCreature.
      * 
      * @param pos
      *            The creature's initial position
-     * @param dim
-     *            The creature's dimension
      * @param tile
      *            The tile
      */
-    public LivingCreatureImpl(final Point pos, final Dimension dim, final TileImpl tile) {
-        super(pos, dim, tile);
-        this.currentDirection = INITIAL_DIRECTION;
-        this.isMoving = false;
-        this.speed = INITIAL_SPEED;
-        this.lives = INITIAL_LIVES;
-        this.score = INITIAL_SCORE;
+    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life) {
+        super(pos, tile);
+        this.life = life;
+        // this.currentDirection = INITIAL_DIRECTION;
+        // this.isMoving = false;
     }
 
     @Override
     public final void move(final Direction dir) {
-        this.update(this.getPossiblePos(dir.getTranslation()));
-        this.updateDirection(dir);
+        this.setPosition(new Point(this.getNextPosition(dir.getTranslation())));
+        this.collisionBox.setLocation(this.getPosition());
+
+        // this.updateDirection(dir);
     }
 
     @Override
-    public final void modifyLife(final int change) {
-        this.lives += change;
+    public final void addLife(final int change) {
+        this.life += change;
     }
 
     @Override
-    public final void updateDirection(final Direction dir) {
-        this.currentDirection = dir;
+    public final void removeLife(final int numberLife) {
+        this.life -= numberLife;
     }
 
-    @Override
-    public final Point getPossiblePos(final Point pos) {
-        return new Point(super.getX() + pos.x, super.getY() + pos.y);
-    }
+    // @Override
+    // public final void updateDirection(final Direction dir) {
+    // this.currentDirection = dir;
+    // }
 
     @Override
-    public final Direction getDirection() {
-        return this.currentDirection;
+    public final Point getNextPosition(final Point pos) {
+        return new Point(super.getPosition().x + pos.x, super.getPosition().y + pos.y);
     }
 
-    @Override
-    public final int getScore() {
-        return this.score;
-    }
+    // @Override
+    // public final Direction getDirection() {
+    // return this.currentDirection;
+    // }
 
     @Override
     public final int getRemainingLives() {
-        return this.lives;
+        return this.life;
     }
 
     @Override
     public final boolean isAlive() {
-        return this.lives > 0;
+        return this.life > 0;
     }
 
-    @Override
-    public final boolean isMoving() {
-        return this.isMoving;
-    }
-
-    @Override
-    public final int getSpeed() {
-        return this.speed;
-    }
-
-    @Override
-    public final void setSpeed(final int speed) {
-        this.speed = speed;
-    }
+    // @Override
+    // public final boolean isMoving() {
+    // return this.isMoving;
+    // }
 
 }

@@ -5,8 +5,9 @@ import java.util.List;
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
-import bzzbomber.model.entities.BomberMan;
-import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entitiesnew.Entity;
+import bzzbomber.model.entitiesnew.Hero;
+import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.Input;
 import bzzbomber.view.menu.ViewManager;
 
@@ -20,12 +21,12 @@ public class Controller {
     private final Looper looper;
     private final KeyManager gamePlayKeyListener;
     private volatile boolean gamePause;
-    
+
     /**
      * 
      */
     public Controller() {
-    	this.gamePause = false;
+        this.gamePause = false;
         this.looper = new Looper(this);
         this.gamePlayKeyListener = KeyManager.getKeyManager();
     }
@@ -61,10 +62,19 @@ public class Controller {
         this.gamePlayKeyListener.update();
         for (final Input i : this.gamePlayKeyListener.getInputList()) {
             switch (i) {
-            case UP: this.model.moveUp(); break;
-            case DOWN: this.model.moveDown(); break;
-            case LEFT: this.model.moveLeft(); break;
-            case RIGHT: this.model.moveRight(); break;
+            /// TODO: il move è da usare quello con le collision come parametri
+            case UP:
+                this.model.getBomber().move(Direction.UP, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
+                break;
+            case DOWN:
+                this.model.getBomber().move(Direction.DOWN, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
+                break;
+            case LEFT:
+                this.model.getBomber().move(Direction.LEFT, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
+                break;
+            case RIGHT:
+                this.model.getBomber().move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
+                break;
             default:
                 break;
             }
@@ -75,18 +85,18 @@ public class Controller {
      * 
      */
     public void secPassed() {
-//        In theory, this has to update hud status
+        // In theory, this has to update hud status
     }
 
     /**
-     * @param m 
+     * @param m
      */
     public void setModel(final Model m) {
         this.model = m;
     }
 
     /**
-     * @param v 
+     * @param v
      */
     public void setView(final ViewManager v) {
         this.view = v;
@@ -109,15 +119,15 @@ public class Controller {
     /**
      * @return defensive copy of bomber
      */
-    public BomberMan getBomber() {
+    public Hero getBomber() {
         return this.model.getBomber();
     }
 
-	public boolean isGamePause() {
-		return gamePause;
-	}
+    public boolean isGamePause() {
+        return gamePause;
+    }
 
-	public void setGamePause(boolean gamePause) {
-		this.gamePause = gamePause;
-	}
+    public void setGamePause(boolean gamePause) {
+        this.gamePause = gamePause;
+    }
 }
