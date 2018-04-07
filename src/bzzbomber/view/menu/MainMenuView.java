@@ -26,13 +26,12 @@ import bzzbomber.view.GenericView;
  */
 public final class MainMenuView implements GenericView {
 
-	private static final long serialVersionUID = 127333912;
+	private static final long serialVersionUID = -127333912;
 	private static final int TOP = 15;
 	private static final int TOPBOTTOM = 5;
 	private static final int POSITION = 290;
 	private static final int DISTANCE = 25;
 	private static final int RIGHT = 250;
-	private static final int LEFT = 30;
 	private static final int LEFTBOTTOM = 130;
 	private static final int BOTTOM = 5;
 	private static final int RIGHTPANE = 230;
@@ -55,7 +54,7 @@ public final class MainMenuView implements GenericView {
          * Using a MenuFactory method create a new basic frame.
          */
         this.frame = menufactory.createBasicFrame();
-        frame.setLayout(new BorderLayout());
+        this.frame.setLayout(new BorderLayout());
 
         /**
          * Create a button with MenuFactory method and set our property.
@@ -93,7 +92,8 @@ public final class MainMenuView implements GenericView {
         final JPanel imagepane= new JPanel();
         final JLabel lbl = new JLabel();
         ImageIcon imageicon= new ImageIcon("res/main/Bomberman.png");
-        final Image scaledImage = imageicon.getImage().getScaledInstance((int)(Game.WINDOW_WIDTH*0.3), (int)(Game.WINDOW_HEIGHT*0.55), Image.SCALE_DEFAULT);
+        //perche mi dice di toglierlo ??
+        //final Image scaledImage = imageicon.getImage().getScaledInstance((int)(Game.WINDOW_WIDTH*0.3), (int)(Game.WINDOW_HEIGHT*0.55), Image.SCALE_DEFAULT);
         lbl.setIcon(imageicon);
         lbl.setBackground(color);
         imagepane.add(lbl);
@@ -107,6 +107,10 @@ public final class MainMenuView implements GenericView {
 
         besttenranking.addActionListener(e -> {
             this.manager.showStatisticMenu();
+        });
+        
+        preferences.addActionListener(e->{
+        	this.manager.showPreferencesMenu();
         });
 
         information.addActionListener(e -> {

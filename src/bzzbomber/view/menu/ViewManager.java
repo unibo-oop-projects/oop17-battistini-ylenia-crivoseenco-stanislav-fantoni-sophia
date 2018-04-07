@@ -31,11 +31,17 @@ public interface ViewManager {
      * 
      */
     void showAvatarMenu();
+    
 
     /**
      * 
      */
     void showInformationMenu();
+    
+    /**
+     * 
+     */
+	void showPreferencesMenu();
 
     /**
      * @param c
