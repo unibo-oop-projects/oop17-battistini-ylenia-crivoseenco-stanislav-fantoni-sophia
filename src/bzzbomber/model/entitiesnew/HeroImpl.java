@@ -17,8 +17,8 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public class HeroImpl extends LivingCreatureImpl implements Hero {
 
-    private static final int INITIAL_LIFE = 3;
-    private static final int INITIAL_MONSTER = 0;
+    public static final int INITIAL_LIFE = 3;
+    public static final int INITIAL_MONSTER = 0;
 
     private final BomberCollision heroCollision;
     
@@ -80,5 +80,10 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     public final void addEnemyKilled(final int enemyKilled) {
         this.enemyKilled += enemyKilled;
     }
+
+	@Override
+	public void setEnemyKilled(int enemyKilled) {
+		this.enemyKilled = enemyKilled;
+	}
 
 }

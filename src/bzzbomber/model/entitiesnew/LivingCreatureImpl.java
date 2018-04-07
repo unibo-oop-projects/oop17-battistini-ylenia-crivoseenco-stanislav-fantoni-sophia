@@ -84,9 +84,15 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
         return this.life > 0;
     }
 
+	@Override
+	public void setLife(int life) {
+		this.life = life;
+	}
+
     // @Override
     // public final boolean isMoving() {
     // return this.isMoving;
     // }
 
+    
 }

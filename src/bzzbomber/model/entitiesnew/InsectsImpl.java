@@ -12,7 +12,7 @@ import bzzbomber.view.gamefield.TileImpl;
 
 public class InsectsImpl extends LivingCreatureImpl implements Insects {
 
-    private static final int INITIAL_LIFE = 1;
+    public static final int INITIAL_LIFE = 1;
     private final InsectCollision insectCollision;
     private boolean check = true;
 

@@ -104,5 +104,13 @@ public final class KeyManager implements KeyListener {
             this.space = action;
         }
     }
-
+    
+    public void clearAll() {
+    	this.down = false;
+    	this.left = false;
+    	this.right = false;
+    	this.up = false;
+    	this.space = false;
+    	this.inputList.clear();
+    }
 }

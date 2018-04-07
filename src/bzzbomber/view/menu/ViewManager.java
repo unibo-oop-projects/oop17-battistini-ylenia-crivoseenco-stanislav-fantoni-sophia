@@ -51,4 +51,6 @@ public interface ViewManager {
      * 
      */
     void draw();
+
+	void reset();
 }

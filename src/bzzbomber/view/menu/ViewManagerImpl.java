@@ -85,5 +85,11 @@ public final class ViewManagerImpl implements ViewManager {
     public void setKeyListenerOnCurrentView(final KeyListener l) {
         this.currentView.addKeyListener(l);
     }
+    
+    @Override
+    public void reset() {
+    	this.gameView.reset();
+    	this.showMainMenu();
+    }
 
 }

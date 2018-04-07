@@ -45,12 +45,13 @@ public class InformationMenuView implements GenericView {
 
     private void readRules() {
         String s;
-        /* leggerÃ  da file le regole di gioco */
+        /* legge  da file le regole di gioco */
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             while ((s = reader.readLine()) != null) {
                 informationArea.setText(informationArea.getText() + "\n" + s);
             }
         } catch (IOException e) {
+        	System.out.println("IOException readRules");
             e.printStackTrace();
         }
     }
