@@ -1,4 +1,4 @@
-package bzzbomber.view.utilities;
+package bzzbomber.view.menu;
 
 import java.awt.Color;
 

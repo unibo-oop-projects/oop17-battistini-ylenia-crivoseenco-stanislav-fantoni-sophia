@@ -12,8 +12,6 @@ import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
 import bzzbomber.view.CollectionAvatar;
 import bzzbomber.view.GenericView;
-import bzzbomber.view.utilities.MenuFactory;
-import bzzbomber.view.utilities.MenuFactoryImpl;
 
 /**
  * This class create a @JFrame with the component to select an @AvatarCard. The

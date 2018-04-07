@@ -1,4 +1,4 @@
-package bzzbomber.model.entitiesnew;
+package bzzbomber.model.entities;
 
 import bzzbomber.controller.collision.InsectCollision;
 import bzzbomber.model.utilities.Direction;

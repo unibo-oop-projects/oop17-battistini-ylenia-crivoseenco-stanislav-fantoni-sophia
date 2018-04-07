@@ -1,10 +1,11 @@
-package bzzbomber.model.entitiesnew;
+package bzzbomber.model.entities;
 
 import java.awt.Point;
 import java.util.Set;
 
 import bzzbomber.controller.collision.BomberCollision;
 import bzzbomber.controller.collision.BomberCollisionImpl;
+import bzzbomber.model.Model;
 import bzzbomber.model.TimerEvent;
 import bzzbomber.model.TimerEventListener;
 import bzzbomber.model.utilities.Direction;
@@ -21,6 +22,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     public static final int INITIAL_MONSTER = 0;
 
     private final BomberCollision heroCollision;
+    private final Model model;
     
     private int enemyKilled;
 
@@ -30,10 +32,11 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
      * @param pos
      *            The initial position of Hero
      */
-    public HeroImpl(final Point pos) {
-        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE);
+    public HeroImpl(final Point pos, final Model model) {
+        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE, model);
         this.heroCollision = new BomberCollisionImpl(this);
         this.enemyKilled = INITIAL_MONSTER;
+        this.model = model;
     }
 
     @Override
@@ -47,7 +50,8 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
         } else {
             if (this.heroCollision.insectsCollision(insectSet)) {
                 this.removeLife();
-                
+                this.model.changeLife();
+                System.out.println(this.getRemainingLives());
             }
             this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
         }

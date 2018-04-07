@@ -8,13 +8,13 @@ import java.util.Set;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.controller.GameState;
-import bzzbomber.model.entitiesnew.Bomb;
-import bzzbomber.model.entitiesnew.Block;
-import bzzbomber.model.entitiesnew.Entity;
-import bzzbomber.model.entitiesnew.Hero;
-import bzzbomber.model.entitiesnew.HeroImpl;
-import bzzbomber.model.entitiesnew.Insects;
-import bzzbomber.model.entitiesnew.InsectsImpl;
+import bzzbomber.model.entities.Block;
+import bzzbomber.model.entities.Bomb;
+import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.HeroImpl;
+import bzzbomber.model.entities.Insects;
+import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 
 /**
@@ -160,7 +160,7 @@ public class Model {
          
          /// TODO: ho dovuto riconvertirli ad interi e vanno lo stesso
          Point2D point2d = FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1);
-         this.hero = new HeroImpl(new Point((int) (point2d.getX()), (int) (point2d.getY())));
+         this.hero = new HeroImpl(new Point((int) (point2d.getX()), (int) (point2d.getY())), this);
      
          this.levels.add(new Level(this, Level.LEVEL1_FILE));
          this.levels.add(new Level(this, Level.LEVEL2_FILE));
@@ -187,6 +187,12 @@ public class Model {
     	return this.timer;
     }
     
-
+    public void changeLife() {
+    	this.controller.changeLife();
+    }
+    
+    public void changeEnemy() {
+    	this.controller.changeEnemy();
+    }
 
 }

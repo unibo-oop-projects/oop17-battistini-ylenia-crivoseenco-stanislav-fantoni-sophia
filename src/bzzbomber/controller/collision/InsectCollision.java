@@ -1,6 +1,6 @@
 package bzzbomber.controller.collision;
 
-import bzzbomber.model.entitiesnew.Hero;
+import bzzbomber.model.entities.Hero;
 
 /**
  * Interface for the specific monster collisions.

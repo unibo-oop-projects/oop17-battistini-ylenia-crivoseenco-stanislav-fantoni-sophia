@@ -1,51 +1,43 @@
 
 package bzzbomber.model.entities;
 
-import java.awt.geom.Point2D;
+import java.awt.Point;
 
 import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
-import bzzbomber.view.gamefield.Tile;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
  *
  */
-public class Door extends Entity {
+public class Door extends EntityImpl {
 
-    private boolean closed;
+	private boolean closed;
 
-    /**
-     * @param m 
-     * @param p 
-     */
-    public Door(final Model m, final Point2D p) {
-        super(m, p, Tile.WIDTH, Tile.HEIGHT, new TileImpl(TileImg.DOOR));
-        this.closed = true;
+	/**
+	 * Constructor of Door.
+	 * 
+	 * @param pos
+	 *            The position
+	 */
+	public Door(final Point pos, final Model model) {
+		super(pos, new TileImpl(TileImg.DOOR), model);
+		this.closed = true;
+	}
 
-        hitBox.x = 8;
-        hitBox.y = 8;
-        hitBox.width = 0;
-        hitBox.height = 0;
-    }
+	/**
+	 * @return is closed
+	 */
+	public boolean isClosed() {
+		return this.closed;
+	}
 
-    /**
-     * @return is closed
-     */
-    public boolean isClosed() {
-        return this.closed;
-    }
-
-    /**
-     * @param closed
-     *            closed
-     */
-    public void setClosed(final boolean closed) {
-        this.closed = closed;
-    }
-
-    @Override
-    public void update() {
-    }
+	/**
+	 * @param closed
+	 *            closed
+	 */
+	public void setClosed(final boolean closed) {
+		this.closed = closed;
+	}
 
 }

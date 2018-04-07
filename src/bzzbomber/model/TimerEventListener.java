@@ -3,7 +3,7 @@
  */
 package bzzbomber.model;
 
-import bzzbomber.model.entitiesnew.Hero;
+import bzzbomber.model.entities.Hero;
 
 /**
  * @author Sophia Fantoni

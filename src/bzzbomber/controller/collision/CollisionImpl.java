@@ -3,9 +3,9 @@ package bzzbomber.controller.collision;
 import java.awt.Rectangle;
 import java.util.Set;
 
-import bzzbomber.model.entitiesnew.Block;
-import bzzbomber.model.entitiesnew.Bomb;
-import bzzbomber.model.entitiesnew.Entity;
+import bzzbomber.model.entities.Block;
+import bzzbomber.model.entities.Bomb;
+import bzzbomber.model.entities.Entity;
 import bzzbomber.model.utilities.Direction;
 
 /**

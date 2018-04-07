@@ -4,11 +4,11 @@ package bzzbomber.model;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 
-import bzzbomber.model.entitiesnew.Bomb;
-import bzzbomber.model.entitiesnew.Block;
-import bzzbomber.model.entitiesnew.Door;
-import bzzbomber.model.entitiesnew.EntityManager;
-import bzzbomber.model.entitiesnew.InsectsImpl;
+import bzzbomber.model.entities.Block;
+import bzzbomber.model.entities.Bomb;
+import bzzbomber.model.entities.Door;
+import bzzbomber.model.entities.EntityManager;
+import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 
 /**
@@ -40,11 +40,11 @@ public class Level {
         // 100.0f)));
         // this.entityManager.addEntity(new Bomb(this.model, new Point2D.Float(280.0f,
         // 100.0f)));
-        this.entityManager.addEntity(new Door(new Point(80, 100)));
-        this.entityManager.addEntity(new Block(new Point(180, 100)));
-        this.entityManager.addEntity(new Bomb(new Point(100, 120)));
-        this.entityManager.addEntity(new InsectsImpl(new Point(300, 300)));
-        this.entityManager.addEntity(new InsectsImpl(new Point(200, 200)));
+        this.entityManager.addEntity(new Door(new Point(80, 100), this.model));
+        this.entityManager.addEntity(new Block(new Point(180, 100), this.model));
+        this.entityManager.addEntity(new Bomb(new Point(100, 120), this.model));
+        this.entityManager.addEntity(new InsectsImpl(new Point(300, 300), this.model));
+        this.entityManager.addEntity(new InsectsImpl(new Point(200, 200), this.model));
 
     }
 

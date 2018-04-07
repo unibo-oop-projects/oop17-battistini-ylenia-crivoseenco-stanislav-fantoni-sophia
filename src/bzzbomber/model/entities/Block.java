@@ -1,7 +1,8 @@
-package bzzbomber.model.entitiesnew;
+package bzzbomber.model.entities;
 
 import java.awt.Point;
 
+import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
@@ -19,8 +20,8 @@ public class Block extends EntityImpl {
      * @param pos
      *            The position
      */
-    public Block(final Point pos) {
-        super(pos, new TileImpl(TileImg.WALL));
+    public Block(final Point pos, final Model model) {
+        super(pos, new TileImpl(TileImg.WALL), model);
         this.destroyed = false;
     }
 

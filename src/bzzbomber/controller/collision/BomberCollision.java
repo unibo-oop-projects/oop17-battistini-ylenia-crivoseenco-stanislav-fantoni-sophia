@@ -2,8 +2,8 @@ package bzzbomber.controller.collision;
 
 import java.util.Set;
 
-import bzzbomber.model.entitiesnew.Door;
-import bzzbomber.model.entitiesnew.Insects;
+import bzzbomber.model.entities.Door;
+import bzzbomber.model.entities.Insects;
 
 /**
  * Models the specific hero's collision.

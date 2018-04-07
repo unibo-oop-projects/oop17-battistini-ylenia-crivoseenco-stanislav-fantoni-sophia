@@ -1,4 +1,4 @@
-package bzzbomber.model.entitiesnew;
+package bzzbomber.model.entities;
 
 import java.util.Set;
 
