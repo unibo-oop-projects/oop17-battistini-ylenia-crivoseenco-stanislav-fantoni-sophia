@@ -40,15 +40,20 @@ public class Level {
         // 100.0f)));
         // this.entityManager.addEntity(new Bomb(this.model, new Point2D.Float(280.0f,
         // 100.0f)));
-        this.entityManager.addEntity(new Door(new Point(80, 100), this.model));
-        this.entityManager.addEntity(new Block(new Point(180, 100), this.model));
-        this.entityManager.addEntity(new Bomb(new Point(100, 120), this.model));
-        this.entityManager.addEntity(new InsectsImpl(new Point(300, 300), this.model));
-        this.entityManager.addEntity(new InsectsImpl(new Point(200, 200), this.model));
+        //this.entityManager.addEntity(new Door(new Point(80, 100), this.model));
+        //this.entityManager.addEntity(new Block(new Point(180, 100), this.model)); 
+        //this.entityManager.addEntity(new Bomb(new Point(100, 120), this.model));
+         this.entityManager.addEntity(new InsectsImpl(new Point(300, 300), this.model));
+         this.entityManager.addEntity(new InsectsImpl(new Point(750, 570), this.model));
+         this.entityManager.addEntity(new InsectsImpl(new Point(600, 140), this.model));
+         this.entityManager.addEntity(new InsectsImpl(new Point(980, 85), this.model));
+         this.entityManager.addEntity(new InsectsImpl(new Point(1200, 490), this.model));
+        
 
     }
 
     /**
+     * 
      * 
      */
     public void update() {
