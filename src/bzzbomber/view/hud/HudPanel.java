@@ -184,6 +184,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     }
 
     private void timeFinish() {
+    	this.controller.setGamePause(true);
         this.pause.setEnabled(false);
         this.agent.interrupt();
         this.option = new JOptionPane("La partita è terminata. Hai perso! \n Vuoi ricominciare una nuova partita?",
