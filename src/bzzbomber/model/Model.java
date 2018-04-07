@@ -7,12 +7,14 @@ import java.util.List;
 import java.util.Set;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.controller.GameState;
 import bzzbomber.model.entitiesnew.Bomb;
 import bzzbomber.model.entitiesnew.Block;
 import bzzbomber.model.entitiesnew.Entity;
 import bzzbomber.model.entitiesnew.Hero;
 import bzzbomber.model.entitiesnew.HeroImpl;
 import bzzbomber.model.entitiesnew.Insects;
+import bzzbomber.model.entitiesnew.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 
 /**
@@ -30,7 +32,7 @@ public class Model {
     // private final BomberMan bomber;
     private Hero hero;
 
-    // private final Timer timer;
+    private Timer timer;
     private boolean timeExpired;
     private boolean gameWon;
     private boolean gameLost;
@@ -41,28 +43,11 @@ public class Model {
      * 
      */
     public Model() {
-        // this.timer = new Timer(null, currentLevel);
-        this.timeExpired = false;
-        this.gameWon = false;
-        this.gameLost = false;
-        /// TODO: ho dovuto riconvertirli ad interi e vanno lo stesso
-        Point2D point2d = FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1);
-        this.hero = new HeroImpl(new Point((int) (point2d.getX()), (int) (point2d.getY())));
-        // this.bomber = new BomberMan(this,
-        // FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1));
+    	 this.bomberPositions = new ArrayList<>();
+         this.levels = new ArrayList<>();
+    	 this.timer = new Timer(Controller.NUM_SEC_INIT);
 
-        this.levels = new ArrayList<>();
-        this.levels.add(new Level(this, Level.LEVEL1_FILE));
-        this.levels.add(new Level(this, Level.LEVEL2_FILE));
-        this.levels.add(new Level(this, Level.LEVEL3_FILE));
-
-        this.bomberPositions = new ArrayList<>();
-        this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1));
-        this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL2));
-        this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL3));
-
-        this.currentLevel = 0;
-
+    	 this.reset(GameState.INIT);
     }
 
     /**
@@ -71,20 +56,6 @@ public class Model {
     public void update() {
         this.levels.get(this.currentLevel).update();
     }
-
-    // /**
-    // * @return secs
-    // */
-    // public int getSeconds() {
-    // return this.timer.getSeconds();
-    // }
-    //
-    // /**
-    // * @return mins
-    // */
-    // public int getMinutes() {
-    // return this.timer.getMinutes();
-    // }
 
     /**
      * 
@@ -114,13 +85,6 @@ public class Model {
     public Model getGameMap() {
         return this;
     }
-
-    // /**
-    // * @return bomberman
-    // */
-    // public BomberMan getBomber() {
-    // return this.bomber;
-    // }
 
     /**
      * @return bomberman
@@ -178,38 +142,6 @@ public class Model {
         return gameLost;
     }
 
-    // /**
-    // *
-    // */
-    // public void moveUp() {
-    // this.bomber.setyMove(-this.bomber.getSpeed());
-    // this.bomber.move();
-    // }
-    //
-    // /**
-    // *
-    // */
-    // public void moveDown() {
-    // this.bomber.setyMove(this.bomber.getSpeed());
-    // this.bomber.move();
-    // }
-    //
-    // /**
-    // *
-    // */
-    // public void moveLeft() {
-    // this.bomber.setxMove(-this.bomber.getSpeed());
-    // this.bomber.move();
-    // }
-    //
-    // /**
-    // *
-    // */
-    // public void moveRight() {
-    // this.bomber.setxMove(this.bomber.getSpeed());
-    // this.bomber.move();
-    // }
-
     /**
      * @param c
      *            controller
@@ -217,5 +149,44 @@ public class Model {
     public void setController(final Controller c) {
         this.controller = c;
     }
+    
+    public void reset(GameState gamestate) {
+         this.timeExpired = false;
+         this.gameWon = false;
+         this.gameLost = false;
+         
+         this.levels.clear();
+         this.bomberPositions.clear();
+         
+         /// TODO: ho dovuto riconvertirli ad interi e vanno lo stesso
+         Point2D point2d = FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1);
+         this.hero = new HeroImpl(new Point((int) (point2d.getX()), (int) (point2d.getY())));
+     
+         this.levels.add(new Level(this, Level.LEVEL1_FILE));
+         this.levels.add(new Level(this, Level.LEVEL2_FILE));
+         this.levels.add(new Level(this, Level.LEVEL3_FILE));  
+         
+         this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1));
+         this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL2));
+         this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL3));
+
+         this.currentLevel = 0;
+         
+         if(gamestate == GameState.RELAUNCH) {
+        	// this.timer.setSecond(Controller.NUM_SEC_INIT);
+        	 this.timer = new Timer(Controller.NUM_SEC_INIT);
+        	 this.hero.setEnemyKilled(HeroImpl.INITIAL_MONSTER);
+        	 this.hero.setLife(HeroImpl.INITIAL_LIFE);
+        	
+        	 
+        	 this.getAllInsects().forEach(e -> e.setLife(InsectsImpl.INITIAL_LIFE));
+         }
+    }
+    
+    public Timer getTimer() {
+    	return this.timer;
+    }
+    
+
 
 }

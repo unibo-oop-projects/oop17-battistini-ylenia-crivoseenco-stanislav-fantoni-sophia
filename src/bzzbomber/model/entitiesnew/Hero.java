@@ -26,4 +26,6 @@ public interface Hero extends LivingCreature {
 
     int getEnemyKilled();
 
+    void setEnemyKilled(int enemyKilled);
+    
 }

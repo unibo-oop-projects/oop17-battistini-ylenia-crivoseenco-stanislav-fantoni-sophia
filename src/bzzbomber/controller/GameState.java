@@ -4,5 +4,5 @@ package bzzbomber.controller;
  *
  */
 public enum GameState {
-    PLAY, PAUSE, WON, LOST;
+    INIT, PLAY, PAUSE, WON, LOST, RELAUNCH;
 }
