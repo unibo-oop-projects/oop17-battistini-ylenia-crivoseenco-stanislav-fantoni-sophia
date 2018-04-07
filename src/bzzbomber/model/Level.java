@@ -42,10 +42,9 @@ public class Level {
         // 100.0f)));
         this.entityManager.addEntity(new Door(new Point(80, 100)));
         this.entityManager.addEntity(new Block(new Point(180, 100)));
-        this.entityManager.addEntity(new Bomb(new Point(280, 100)));
+        this.entityManager.addEntity(new Bomb(new Point(100, 120)));
         this.entityManager.addEntity(new InsectsImpl(new Point(300, 300)));
-        this.entityManager.addEntity(new InsectsImpl(new Point(250, 250)));
-
+        this.entityManager.addEntity(new InsectsImpl(new Point(200, 200)));
 
     }
 

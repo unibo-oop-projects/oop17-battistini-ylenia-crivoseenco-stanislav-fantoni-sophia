@@ -5,6 +5,8 @@ import java.util.Set;
 
 import bzzbomber.controller.collision.BomberCollision;
 import bzzbomber.controller.collision.BomberCollisionImpl;
+import bzzbomber.model.TimerEvent;
+import bzzbomber.model.TimerEventListener;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
@@ -19,6 +21,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     private static final int INITIAL_MONSTER = 0;
 
     private final BomberCollision heroCollision;
+    
     private int enemyKilled;
 
     /**
@@ -37,11 +40,15 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     public final void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
             final Set<Insects> insectSet) {
         this.heroCollision.updateEntityHitbox(dir);
-        if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.bombCollision(bombSet)
+        if (!this.heroCollision.bombCollision(bombSet) && !this.heroCollision.blockCollision(blockSet)
                 && !this.heroCollision.insectsCollision(insectSet)) {
-            //this.setMoving(true);
+            // this.setMoving(true);
             super.move(dir);
         } else {
+            if (this.heroCollision.insectsCollision(insectSet)) {
+                this.removeLife();
+                
+            }
             this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
         }
 
