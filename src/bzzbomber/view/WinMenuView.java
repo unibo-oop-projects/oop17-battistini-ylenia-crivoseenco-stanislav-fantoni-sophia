@@ -8,6 +8,7 @@ import java.io.IOException;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
@@ -35,6 +36,7 @@ public class WinMenuView {
 	public WinMenuView() {
         this.menuFactory = new MenuFactoryImpl();
         this.frame = this.menuFactory.createBasicFrame();
+    	this.frame.setSize((int)(this.frame.getWidth()*0.3), (int)(this.frame.getHeight()*0.3));
         
         this.frame.setTitle("WIN");
         JTextField textField = new JTextField("COMPLIMENTI \n Hai VINTO! \n Inserisci il nome e salva il punteggo");
@@ -42,7 +44,7 @@ public class WinMenuView {
         
         JTextArea textArea = new JTextArea("NickName");
         
-        JButton save = new JButton("Save Score");
+        JButton save = menuFactory.createImageButton("res/save.png", (int)(this.frame.getWidth()*0.3), (int)(this.frame.getHeight()*0.2));
         
         this.topTenScore = new TopTenScore();
         this.topTenScore.readFromFile("saveScore.txt");
@@ -61,18 +63,23 @@ public class WinMenuView {
         	save.setEnabled(false);
         });
         
-        JButton back = menuFactory.createBackButton();
-        back.setSize(20, 20);
+        JButton back = this.menuFactory.createImageButton("res/return.png", (int)(this.frame.getWidth()*0.3), (int)(this.frame.getHeight()*0.2));
         
         back.addActionListener(e -> {
         	this.frame.setVisible(false);
         	new StatisticMenuView().show();
         });
         
+        JPanel panelButton = new JPanel(new BorderLayout());
+        
+        panelButton.add(back,BorderLayout.EAST);
+        panelButton.add(save, BorderLayout.WEST);
+        
+        textArea.setSize((int)(this.frame.getWidth()*0.3), (int)(this.frame.getHeight()*0.3));
+        
         this.frame.add(textField, BorderLayout.NORTH);
         this.frame.add(textArea, BorderLayout.CENTER);
-        this.frame.add(save, BorderLayout.NORTH);
-        this.frame.add(back, BorderLayout.SOUTH);
+        this.frame.add(panelButton, BorderLayout.SOUTH);
         
         
         
@@ -80,7 +87,6 @@ public class WinMenuView {
     }
     
     public void show() {
-    	this.frame.setSize((int)(this.frame.getWidth()*0.3), (int)(this.frame.getHeight()*0.3));
     	this.frame.setLocationRelativeTo(null);
         this.frame.setVisible(true);
     	System.out.println("Show Win Menu...");
