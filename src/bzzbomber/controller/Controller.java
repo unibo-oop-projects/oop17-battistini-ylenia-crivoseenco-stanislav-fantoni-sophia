@@ -27,7 +27,7 @@ public class Controller {
     private Thread thLooper;
     private Looper looper;
     private final KeyManager gamePlayKeyListener;
-	private volatile GameState gameState;
+    private volatile GameState gameState;
 
     /**
      * 
@@ -74,16 +74,21 @@ public class Controller {
             switch (i) {
             /// TODO: il move è da usare quello con le collision come parametri
             case UP:
-                this.model.getBomber().move(Direction.UP, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
+
+                this.model.getBomber().move(Direction.UP, this.model.getAllBlock(), this.model.getAllBombs(),
+                        this.model.getAllInsects());
                 break;
             case DOWN:
-                this.model.getBomber().move(Direction.DOWN, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
+                this.model.getBomber().move(Direction.DOWN, this.model.getAllBlock(), this.model.getAllBombs(),
+                        this.model.getAllInsects());
                 break;
             case LEFT:
-                this.model.getBomber().move(Direction.LEFT, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
+                this.model.getBomber().move(Direction.LEFT, this.model.getAllBlock(), this.model.getAllBombs(),
+                        this.model.getAllInsects());
                 break;
             case RIGHT:
-                this.model.getBomber().move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(), this.model.getAllInsects());
+                this.model.getBomber().move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(),
+                        this.model.getAllInsects());
                 break;
             default:
                 break;
@@ -92,7 +97,7 @@ public class Controller {
     }
 
     /**
-     * @param m 
+     * @param m
      */
     public void setModel(final Model m) {
         this.model = m;
@@ -134,7 +139,7 @@ public class Controller {
     }
 
     /**
-     * @param gamePause 
+     * @param gamePause
      */
     public void setGamePause(final boolean gamePause) {
         if (gamePause) {
@@ -146,7 +151,7 @@ public class Controller {
     }
 
     /**
-     * @param gameLose 
+     * @param gameLose
      */
     public void setGameLose(final boolean gameLose) {
         if (gameLose) {

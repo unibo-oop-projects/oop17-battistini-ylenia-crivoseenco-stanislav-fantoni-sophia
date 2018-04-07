@@ -28,10 +28,8 @@ public interface LivingCreature extends Entity {
     /**
      * Remove lives from LivingCreature.
      * 
-     * @param numberLife
-     *            The number to decrement.
      */
-    void removeLife(int numberLife);
+    void removeLife();
 
     // /**
     // * Updates the entity's direction.

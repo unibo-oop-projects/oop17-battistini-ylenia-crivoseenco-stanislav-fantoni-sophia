@@ -55,8 +55,8 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
     }
 
     @Override
-    public final void removeLife(final int numberLife) {
-        this.life -= numberLife;
+    public final void removeLife() {
+        this.life -= 1;
     }
 
     // @Override
