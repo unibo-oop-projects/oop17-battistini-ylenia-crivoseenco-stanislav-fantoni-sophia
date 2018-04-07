@@ -27,7 +27,7 @@ public class CollisionImpl implements Collision {
      */
     public CollisionImpl(final Entity entity) {
         this.entity = entity;
-        this.entityCollisionBox = this.entity.getCollisionBox();
+        this.entityCollisionBox = entity.getCollisionBox();
     }
 
     @Override
@@ -38,8 +38,23 @@ public class CollisionImpl implements Collision {
     // TODO: si posso migliorare per evitare ripetizione di codice
     @Override
     public final boolean bombCollision(final Set<Bomb> bombSet) {
-        return bombSet.stream().filter(elem -> !elem.isExploded())
-                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
+        System.out.println(bombSet.stream().filter(elem -> !elem.isExploded())
+                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox())));
+        // return bombSet.stream().filter(elem -> !elem.isExploded())
+        // .anyMatch((bomb) ->
+        // this.entityCollisionBox.intersects(bomb.getCollisionBox()));
+        for (Bomb b : bombSet) {
+            System.out.println(this.entityCollisionBox.x);
+            System.out.println(this.entityCollisionBox.y);
+            System.out.println(b.getCollisionBox().x);
+            System.out.println(b.getCollisionBox().y);
+
+            if (this.entityCollisionBox.intersects(b.getCollisionBox())) {
+                return true;
+            }
+        }
+        return false;
+
     }
 
     @Override
@@ -51,8 +66,9 @@ public class CollisionImpl implements Collision {
     // TODO: non controlla se le posizione sono possibili ma aggiorna e basta
     @Override
     public final void updateEntityHitbox(final Direction direction) {
-        this.entityCollisionBox.setBounds(direction.getTranslation().x, direction.getTranslation().y,
-                this.entity.getCollisionBox().width, this.entity.getCollisionBox().height);
+        this.entityCollisionBox.setBounds(direction.getTranslation().x + this.entityCollisionBox.x,
+                direction.getTranslation().y + this.entityCollisionBox.y, this.entity.getCollisionBox().width,
+                this.entity.getCollisionBox().height);
 
     }
 
