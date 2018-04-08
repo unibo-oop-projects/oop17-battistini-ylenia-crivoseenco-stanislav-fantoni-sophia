@@ -17,13 +17,17 @@ import bzzbomber.view.gamefield.TileImpl;
  * Implementation of {@link Hero}.
  */
 public class HeroImpl extends LivingCreatureImpl implements Hero {
-
+    /**
+     * Number of initial life.
+     */
     public static final int INITIAL_LIFE = 3;
+    /**
+     * Number of initial monster that hero killed.
+     */
     public static final int INITIAL_MONSTER = 0;
 
     private final BomberCollision heroCollision;
     private final Model model;
-    
     private int enemyKilled;
 
     /**
@@ -31,6 +35,8 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
      * 
      * @param pos
      *            The initial position of Hero
+     * @param model
+     *            The model
      */
     public HeroImpl(final Point pos, final Model model) {
         super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE, model);
@@ -51,7 +57,6 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
             if (this.heroCollision.insectsCollision(insectSet)) {
                 this.removeLife();
                 this.model.changeLife();
-                System.out.println(this.getRemainingLives());
             }
             this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
         }
@@ -59,10 +64,14 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public void plantBomb(final int nTiles) {
+    public final void plantBomb() {
         // this.getDetonator().plantBomb(new Point(MapPoint.getCorrectPos(this.getX(),
         // nTiles, this.getHitbox().width),
         // MapPoint.getCorrectPos(this.getY(), nTiles, this.getHitbox().height)));
+        /// TODO: non controllo dove piazzarla perchè in teoria ogni punto dove passa
+        // l'omino, va bene! A parte la porta.
+        this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition(), this.model));
+
     }
 
     @Override
@@ -81,13 +90,13 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public final void addEnemyKilled(final int enemyKilled) {
-        this.enemyKilled += enemyKilled;
+    public final void addEnemyKilled() {
+        this.enemyKilled++;
     }
 
-	@Override
-	public void setEnemyKilled(int enemyKilled) {
-		this.enemyKilled = enemyKilled;
-	}
+    @Override
+    public final void setEnemyKilled(final int enemyKilled) {
+        this.enemyKilled = enemyKilled;
+    }
 
 }

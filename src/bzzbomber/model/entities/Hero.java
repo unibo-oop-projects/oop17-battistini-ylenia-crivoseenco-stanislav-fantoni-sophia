@@ -7,7 +7,7 @@ import bzzbomber.controller.collision.BomberCollision;
 import bzzbomber.model.utilities.Direction;
 
 /**
- * This class models a Hero.
+ * The interface of the Hero.
  */
 public interface Hero extends LivingCreature {
 
@@ -16,13 +16,13 @@ public interface Hero extends LivingCreature {
     // boolean canPlantBomb(int nTiles); PIANTI LA BOMBA NEL POSTO IN CUI SEI E
     // QUINDI GLIELA PUOI PIANTARE SEMPRE
 
-    void plantBomb(int nTiles);
+    void plantBomb();
 
     BomberCollision getHeroCollision();
 
     // void setMoving(boolean bool);
 
-    void addEnemyKilled(int enemyKilled);
+    void addEnemyKilled();
 
     int getEnemyKilled();
 

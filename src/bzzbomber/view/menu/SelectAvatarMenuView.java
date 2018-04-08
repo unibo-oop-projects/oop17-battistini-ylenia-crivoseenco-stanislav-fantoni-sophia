@@ -17,7 +17,7 @@ import bzzbomber.view.GenericView;
  * This class create a @JFrame with the component to select an @AvatarCard. The
  * instance of this class can be use to replace the generic frame of menu.
  * 
- * @author enrico gnagnarella
+ * @author Enrico Gnagnarella
  * 
  */
 
@@ -116,7 +116,7 @@ public class SelectAvatarMenuView implements GenericView {
     }
 
     @Override
-    public void show() {
+    public final void show() {
         this.frame.setVisible(true);
         System.out.println("Show SelectAvatarMenu...");
     }
