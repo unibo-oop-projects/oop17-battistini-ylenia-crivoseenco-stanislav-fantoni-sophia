@@ -102,4 +102,8 @@ public class EntityManager {
     public void removeWorldEntities() {
         this.worldEntities.clear();
     }
+    
+    public void removeEntity(final Entity entity) {
+    	this.worldEntities.remove(entity);
+    }
 }

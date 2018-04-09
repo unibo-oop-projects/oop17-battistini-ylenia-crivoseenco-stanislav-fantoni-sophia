@@ -15,8 +15,9 @@ public class Bomb extends EntityImpl {
     private static final int INITIAL_DAMAGE = 1;
     private static final int INITIAL_TIMER = 3;
 
+    private EntityManager entitymanager;
     private int damage;
-    private int timer;
+    private int explosionrange;
     private boolean exploded;
 
     /**
@@ -29,7 +30,7 @@ public class Bomb extends EntityImpl {
         super(pos, new TileImpl(TileImg.BOMB), model);
         this.exploded = false;
         this.damage = INITIAL_DAMAGE;
-        this.timer = INITIAL_TIMER;
+        this.explosionrange = INITIAL_TIMER;
     }
 
     /**
@@ -51,12 +52,21 @@ public class Bomb extends EntityImpl {
         this.damage = damage;
     }
 
+    public void decrement() {
+    	this.explosionrange--;
+    	if (this.explosionrange==0) {
+    		this.entitymanager.removeEntity(this);
+    		// Explosion explosion = new Explosion(this.getPosition()); SECONDO ME ALL'ESPLOSIONE NON SERVE IL MODEL 
+    	}
+    	
+    }
+   
     /**
      * Getter of timer.
      * 
      * @return timer
      */
-    public int getTimer() {
+   /* public int getTimer() {
         return this.timer;
     }
 
@@ -66,10 +76,11 @@ public class Bomb extends EntityImpl {
      * @param timer
      *            timer
      */
+    /*
     public void setTimer(final int timer) {
         this.timer = timer;
     }
-
+*/
     /**
      * Getter of exploded.
      * 

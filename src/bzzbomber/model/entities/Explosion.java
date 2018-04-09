@@ -15,7 +15,9 @@ public class Explosion extends EntityImpl {
     private static final int DEFAULT_TIMER = 2;
 
     private int timer;
-    private boolean dissolved;
+    //private boolean dissolved;
+    private EntityManager entitymanager;
+    
 
     /**
      * Constructor of Explosion.
@@ -23,42 +25,56 @@ public class Explosion extends EntityImpl {
      * @param pos
      *            The position
      */
-    public Explosion(final Point pos, final Model model) {
+    public Explosion(final Point pos, final Model model) { // SECONDO ME ALL'ESPLOSIONE NON SERVE IL MODEL 
         super(pos, new TileImpl(TileImg.BOMB), model);
 
         this.timer = Explosion.DEFAULT_TIMER;
-        this.dissolved = false;
+        //this.dissolved = false;
 
     }
-
-    /**
-     * @return timer
-     */
-    public int getTimer() {
-        return timer;
+    
+  
+    public void removeExplosion() {
+    	this.entitymanager.removeEntity(this);
+    }
+    
+    //questo metodo fovra essere chiamato dal timer ogni 2 secondi
+    public void decrement() {
+    	this.timer--;
+    	if(this.timer==0) {
+    		removeExplosion();
+    	}
     }
 
-    /**
-     * @param timer
-     *            timer
-     */
-    public void setTimer(final int timer) {
-        this.timer = timer;
-    }
+    ///**
+    // * @return timer
+    // */
+    // public int getTimer() {
+    //    return timer;
+    //}
+    //
+    ///**
+    //  * @param timer
+    //*            timer
+    //*/
+    // public void setTimer(final int timer) {
+    //    this.timer = timer;
+    //}
 
-    /**
-     * @return dissolved
-     */
-    public boolean isDissolved() {
-        return dissolved;
-    }
-
-    /**
-     * @param dissolved
-     *            dissolved
-     */
-    public void setDissolved(final boolean dissolved) {
-        this.dissolved = dissolved;
-    }
+//   /**
+    //     * @return dissolved
+    //    */
+    //    public boolean isDissolved() {
+    //        return dissolved;
+    //    }
+    //
+    //
+    //   /**
+    //     * @param dissolved
+    //     *            dissolved
+    //*/
+     // public void setDissolved(final boolean dissolved) {
+    //  this.dissolved = dissolved;
+    //}
 
 }
