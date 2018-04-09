@@ -16,11 +16,10 @@ import bzzbomber.view.menu.ViewManager;
  *
  */
 public class Controller {
-	
-	public static final int NUM_SEC_INIT = 100;
-	public static final int NUM_LIFE_TOT = 3;
-	public static final int NUM_INSECT_TOT = 5;
 
+    public static final int NUM_SEC_INIT = 100;
+    public static final int NUM_LIFE_TOT = 3;
+    public static final int NUM_INSECT_TOT = 5;
 
     private Model model;
     private ViewManager view;
@@ -90,6 +89,8 @@ public class Controller {
                 this.model.getBomber().move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(),
                         this.model.getAllInsects());
                 break;
+            case SPACE:
+                this.model.getBomber().plantBomb(this.model.getAllBombs());
             default:
                 break;
             }
@@ -159,12 +160,12 @@ public class Controller {
         }
         this.handleGameState();
     }
-    
+
     public void setGameRelaunch(final boolean gameRelaunch) {
-    	if(gameRelaunch) {
-    		this.gameState = GameState.RELAUNCH;
-    	}
-    	this.handleGameState();
+        if (gameRelaunch) {
+            this.gameState = GameState.RELAUNCH;
+        }
+        this.handleGameState();
     }
 
     private void handleGameState() {
@@ -189,10 +190,10 @@ public class Controller {
             System.out.println("YOU WON THE GAME");
             break;
         case RELAUNCH:
-        	this.terminateThread();
-        	this.view.reset();
-        	
-        	System.out.println("RESTART GAME");
+            this.terminateThread();
+            this.view.reset();
+
+            System.out.println("RESTART GAME");
         default:
             break;
         }
@@ -208,25 +209,25 @@ public class Controller {
             }
         }
     }
-    
+
     public Timer getTimer() {
-    	return this.model.getTimer();
+        return this.model.getTimer();
     }
-    
+
     public void reset() {
-    	this.gamePlayKeyListener.clearAll();
-    	this.model.reset(this.gameState);
+        this.gamePlayKeyListener.clearAll();
+        this.model.reset(this.gameState);
     }
-    
+
     public GameState getGameState() {
-    	return this.gameState;
+        return this.gameState;
     }
-    
+
     public void changeLife() {
-    	this.view.getHudPanel().lifeChanged(this.model.getBomber());
+        this.view.getHudPanel().lifeChanged(this.model.getBomber());
     }
-    
+
     public void changeEnemy() {
-    	this.view.getHudPanel().monsterChanged(this.model.getBomber());
+        this.view.getHudPanel().monsterChanged(this.model.getBomber());
     }
 }

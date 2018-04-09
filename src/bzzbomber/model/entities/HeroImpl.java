@@ -6,8 +6,6 @@ import java.util.Set;
 import bzzbomber.controller.collision.BomberCollision;
 import bzzbomber.controller.collision.BomberCollisionImpl;
 import bzzbomber.model.Model;
-import bzzbomber.model.TimerEvent;
-import bzzbomber.model.TimerEventListener;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
@@ -17,25 +15,34 @@ import bzzbomber.view.gamefield.TileImpl;
  * Implementation of {@link Hero}.
  */
 public class HeroImpl extends LivingCreatureImpl implements Hero {
-
+    /**
+     * Number of initial life.
+     */
     public static final int INITIAL_LIFE = 3;
+    /**
+     * Number of initial monster that hero killed.
+     */
     public static final int INITIAL_MONSTER = 0;
+    private static final int INITIAL_BOMB = 1;
 
     private final BomberCollision heroCollision;
     private final Model model;
-    
     private int enemyKilled;
+    private int numberBomb;
 
     /**
      * Constructor for @Hero .
      * 
      * @param pos
      *            The initial position of Hero
+     * @param model
+     *            The model
      */
     public HeroImpl(final Point pos, final Model model) {
         super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE, model);
         this.heroCollision = new BomberCollisionImpl(this);
         this.enemyKilled = INITIAL_MONSTER;
+        this.numberBomb = INITIAL_BOMB;
         this.model = model;
     }
 
@@ -43,15 +50,14 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     public final void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
             final Set<Insects> insectSet) {
         this.heroCollision.updateEntityHitbox(dir);
-        if (!this.heroCollision.bombCollision(bombSet) && !this.heroCollision.blockCollision(blockSet)
-                && !this.heroCollision.insectsCollision(insectSet)) {
+        if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.insectsCollision(insectSet)) {
             // this.setMoving(true);
             super.move(dir);
         } else {
+            // TODO: guardare se si possa fare in un altro modo
             if (this.heroCollision.insectsCollision(insectSet)) {
                 this.removeLife();
                 this.model.changeLife();
-                System.out.println(this.getRemainingLives());
             }
             this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
         }
@@ -59,10 +65,14 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public void plantBomb(final int nTiles) {
-        // this.getDetonator().plantBomb(new Point(MapPoint.getCorrectPos(this.getX(),
-        // nTiles, this.getHitbox().width),
-        // MapPoint.getCorrectPos(this.getY(), nTiles, this.getHitbox().height)));
+    public final void plantBomb(final Set<Bomb> bombSet) {
+        /// TODO: non controllo dove piazzarla perchè in teoria ogni punto dove passa
+        // l'omino, va bene! A parte la porta.
+        if (!this.heroCollision.bombCollision(bombSet) && this.numberBomb > 0) {
+            this.numberBomb--;
+            this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition(), this.model));
+        }
+
     }
 
     @Override
@@ -81,13 +91,13 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public final void addEnemyKilled(final int enemyKilled) {
-        this.enemyKilled += enemyKilled;
+    public final void addEnemyKilled() {
+        this.enemyKilled++;
     }
 
-	@Override
-	public void setEnemyKilled(int enemyKilled) {
-		this.enemyKilled = enemyKilled;
-	}
+    @Override
+    public final void setEnemyKilled(final int enemyKilled) {
+        this.enemyKilled = enemyKilled;
+    }
 
 }

@@ -124,7 +124,7 @@ public class GameFieldPanel extends JPanel {
 	private void drawHero(final Graphics g, final int w, final int h) {
 		final Hero bomber = this.controller.getBomber();
 		g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
-		// Temporary for collision purposes
+		//Temporary for collision purposes
 		g.setColor(Color.RED);
 		g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
 				bomber.getCollisionBox().height);
