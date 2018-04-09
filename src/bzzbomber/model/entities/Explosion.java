@@ -16,7 +16,7 @@ public class Explosion extends EntityImpl {
 
     private int timer;
     //private boolean dissolved;
-    private EntityManager entitymanager;
+    private Model model;
     
 
     /**
@@ -35,7 +35,7 @@ public class Explosion extends EntityImpl {
     
   
     public void removeExplosion() {
-    	this.entitymanager.removeEntity(this);
+    	this.model.getCurrentLevel().getEntityManager().removeEntity(this);
     }
     
     //questo metodo fovra essere chiamato dal timer ogni 2 secondi

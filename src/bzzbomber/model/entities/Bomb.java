@@ -15,7 +15,7 @@ public class Bomb extends EntityImpl {
     private static final int INITIAL_DAMAGE = 1;
     private static final int INITIAL_TIMER = 3;
 
-    private EntityManager entitymanager;
+    private Model model;
     private int damage;
     private int explosionrange;
     private boolean exploded;
@@ -55,7 +55,7 @@ public class Bomb extends EntityImpl {
     public void decrement() {
     	this.explosionrange--;
     	if (this.explosionrange==0) {
-    		this.entitymanager.removeEntity(this);
+    		this.model.getCurrentLevel().getEntityManager().removeEntity(this);
     		// Explosion explosion = new Explosion(this.getPosition()); SECONDO ME ALL'ESPLOSIONE NON SERVE IL MODEL 
     	}
     	
