@@ -90,7 +90,7 @@ public class Controller {
                         this.model.getAllInsects());
                 break;
             case SPACE:
-                this.model.getBomber().plantBomb();
+                this.model.getBomber().plantBomb(this.model.getAllBombs());
             default:
                 break;
             }

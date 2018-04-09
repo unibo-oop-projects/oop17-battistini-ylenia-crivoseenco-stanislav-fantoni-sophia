@@ -16,7 +16,7 @@ public interface Hero extends LivingCreature {
     // boolean canPlantBomb(int nTiles); PIANTI LA BOMBA NEL POSTO IN CUI SEI E
     // QUINDI GLIELA PUOI PIANTARE SEMPRE
 
-    void plantBomb();
+    void plantBomb(Set<Bomb> bombSet);
 
     BomberCollision getHeroCollision();
 
@@ -27,5 +27,5 @@ public interface Hero extends LivingCreature {
     int getEnemyKilled();
 
     void setEnemyKilled(int enemyKilled);
-    
+
 }

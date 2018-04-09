@@ -6,8 +6,6 @@ import java.util.Set;
 import bzzbomber.controller.collision.BomberCollision;
 import bzzbomber.controller.collision.BomberCollisionImpl;
 import bzzbomber.model.Model;
-import bzzbomber.model.TimerEvent;
-import bzzbomber.model.TimerEventListener;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
@@ -25,10 +23,12 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
      * Number of initial monster that hero killed.
      */
     public static final int INITIAL_MONSTER = 0;
+    private static final int INITIAL_BOMB = 1;
 
     private final BomberCollision heroCollision;
     private final Model model;
     private int enemyKilled;
+    private int numberBomb;
 
     /**
      * Constructor for @Hero .
@@ -42,6 +42,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
         super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE, model);
         this.heroCollision = new BomberCollisionImpl(this);
         this.enemyKilled = INITIAL_MONSTER;
+        this.numberBomb = INITIAL_BOMB;
         this.model = model;
     }
 
@@ -64,10 +65,13 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public final void plantBomb() {
+    public final void plantBomb(final Set<Bomb> bombSet) {
         /// TODO: non controllo dove piazzarla perchè in teoria ogni punto dove passa
         // l'omino, va bene! A parte la porta.
-        this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition(), this.model));
+        if (!this.heroCollision.bombCollision(bombSet) && this.numberBomb > 0) {
+            this.numberBomb--;
+            this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition(), this.model));
+        }
 
     }
 
