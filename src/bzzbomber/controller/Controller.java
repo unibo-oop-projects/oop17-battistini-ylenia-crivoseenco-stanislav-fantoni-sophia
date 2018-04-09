@@ -202,11 +202,13 @@ public class Controller {
     private void terminateThread() {
         if (this.thLooper != null) {
             this.looper.stop();
+            this.thLooper.interrupt();
             try {
                 this.thLooper.join();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
+            this.gamePlayKeyListener.clearAll();
         }
     }
 
