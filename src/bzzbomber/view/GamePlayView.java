@@ -17,12 +17,14 @@ import bzzbomber.view.menu.GUIFactoryImpl;
  */
 public class GamePlayView implements GenericView {
 
+    private static final double HUD_HEIGHT_PERCENTAGE = 0.2;
+    private static final double GAMEFIELD_HEIGHT_PERCENTAGE = 0.8;
     /**
      * 
      */
     private final Controller controller;
     private final JFrame frame;
-    private final GUIFactory menu;
+    private final GUIFactory guiFactory;
     private final HudPanel hud;
     private final GameFieldPanel gameFieldPanel;
 
@@ -32,11 +34,13 @@ public class GamePlayView implements GenericView {
      */
     public GamePlayView(final Controller c) {
         this.controller = c;
-        this.menu = new GUIFactoryImpl();
-        this.frame = this.menu.createBasicFrame();
+
+        this.guiFactory = new GUIFactoryImpl();
+        this.frame = this.guiFactory.createBasicFrame();
+        this.frame.setResizable(false);
         this.hud = new HudPanel(controller.getTimer(), c);
         this.gameFieldPanel = new GameFieldPanel(this.controller, this.frame.getWidth(),
-                (int) (this.frame.getHeight() * 0.8));
+                (int) (this.frame.getHeight() * GAMEFIELD_HEIGHT_PERCENTAGE));
 
         this.initView();
     }
@@ -44,13 +48,11 @@ public class GamePlayView implements GenericView {
     private void initView() {
         // HUD
         final JPanel panelHud = this.hud.getPanel();
-        panelHud.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() * 0.2));
+        panelHud.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() * HUD_HEIGHT_PERCENTAGE));
         this.frame.add(panelHud, BorderLayout.NORTH);
 
         // Game Field
-        final JPanel panelGameField = this.gameFieldPanel.getPanel();
-        panelGameField.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() * 0.8));
-        this.frame.add(panelGameField, BorderLayout.CENTER);
+        this.frame.add(this.gameFieldPanel, BorderLayout.CENTER);
     }
 
     @Override
@@ -67,6 +69,8 @@ public class GamePlayView implements GenericView {
         this.frame.requestFocus(); // This line is very important in order to resume focus on jframe
         if (this.gameFieldPanel != null) {
             this.gameFieldPanel.draw();
+        } else {
+            System.out.println("GameFieldPanel is null");
         }
     }
 
