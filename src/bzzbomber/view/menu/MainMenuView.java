@@ -48,7 +48,7 @@ public final class MainMenuView implements GenericView {
     public MainMenuView(final ViewManager manager) {
 
         this.manager = manager;
-        final MenuFactory menufactory = new MenuFactoryImpl();
+        final GUIFactory menufactory = new GUIFactoryImpl();
 
         /**
          * Using a MenuFactory method create a new basic frame.

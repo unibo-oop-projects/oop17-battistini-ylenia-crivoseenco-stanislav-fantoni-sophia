@@ -26,7 +26,7 @@ import bzzbomber.game.Game;
  * 
  */
 
-public class MenuFactoryImpl implements MenuFactory {
+public class GUIFactoryImpl implements GUIFactory {
 
     public static final Color COLOR_FOREGROUND = Color.BLUE;
     public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, (int) (Game.WINDOW_WIDTH * 0.04));

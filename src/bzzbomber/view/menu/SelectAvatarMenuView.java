@@ -43,7 +43,7 @@ public class SelectAvatarMenuView implements GenericView {
 
         this.controller = controller;
         this.avatar = new CollectionAvatar();
-        final MenuFactory factory = new MenuFactoryImpl();
+        final GUIFactory factory = new GUIFactoryImpl();
         this.frame = factory.createBasicFrame();
 
         final JPanel panelLeftRow = new JPanel(new BorderLayout());
@@ -59,8 +59,8 @@ public class SelectAvatarMenuView implements GenericView {
         final JPanel panelTitle = new JPanel();
         final JLabel labelTitle = new JLabel("SELECT AVATAR");
         panelTitle.add(labelTitle, BorderLayout.CENTER);
-        labelTitle.setFont(MenuFactoryImpl.BUTTON_FONT);
-        labelTitle.setForeground(MenuFactoryImpl.COLOR_FOREGROUND);
+        labelTitle.setFont(GUIFactoryImpl.BUTTON_FONT);
+        labelTitle.setForeground(GUIFactoryImpl.COLOR_FOREGROUND);
 
         final JPanel panelAvatar = new JPanel();
         panelAvatar.setLayout(new BorderLayout());
@@ -108,8 +108,8 @@ public class SelectAvatarMenuView implements GenericView {
         this.buttonAvatar.setOpaque(true);
         this.buttonAvatar.setContentAreaFilled(false);
         this.labelAvatar.setText(this.avatar.getActualText());
-        this.labelAvatar.setFont(MenuFactoryImpl.BUTTON_FONT);
-        this.labelAvatar.setForeground(MenuFactoryImpl.COLOR_FOREGROUND);
+        this.labelAvatar.setFont(GUIFactoryImpl.BUTTON_FONT);
+        this.labelAvatar.setForeground(GUIFactoryImpl.COLOR_FOREGROUND);
         this.labelAvatar.setHorizontalAlignment(JLabel.CENTER);
         this.labelAvatar.setVerticalAlignment(JLabel.NORTH);
 
