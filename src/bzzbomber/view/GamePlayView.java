@@ -43,6 +43,7 @@ public class GamePlayView implements GenericView {
     }
 
     private void initView() {
+        this.frame.setResizable(false);
         // HUD
         final JPanel panelHud = this.hud.getPanel();
         panelHud.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() * 0.2));

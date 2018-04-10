@@ -34,7 +34,7 @@ public class Music  {
 	
 	private boolean isOn=false;
 
-	AudioPlayer MGP=AudioPlayer.player;
+    AudioPlayer MGP = AudioPlayer.player;
 	AudioStream BGM;
 	AudioData MD;
 	ContinuousAudioDataStream loop=null;

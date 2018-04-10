@@ -72,7 +72,7 @@ public class EntityManager {
     /// NON MI RICORDO COME SI FA, Gnagna
 
     /// TODO: devo selezionare le entità dal mio package e non questo qui vecchio
-   
+
     public Set<Bomb> getBombEntities() {
         return new HashSet<>(this.worldEntities.stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
                 .collect(Collectors.toSet()));
@@ -101,5 +101,9 @@ public class EntityManager {
      */
     public void removeWorldEntities() {
         this.worldEntities.clear();
+    }
+
+    public void removeEntity(final Entity entity) {
+        this.worldEntities.remove(entity);
     }
 }

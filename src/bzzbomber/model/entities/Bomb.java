@@ -15,8 +15,9 @@ public class Bomb extends EntityImpl {
     private static final int INITIAL_DAMAGE = 1;
     private static final int INITIAL_TIMER = 3;
 
+    private Model model;
     private int damage;
-    private int timer;
+    private int explosionrange;
     private boolean exploded;
 
     /**
@@ -24,12 +25,14 @@ public class Bomb extends EntityImpl {
      * 
      * @param pos
      *            The position of bomb.
+     * @param model
+     *            The model.
      */
     public Bomb(final Point pos, final Model model) {
         super(pos, new TileImpl(TileImg.BOMB), model);
         this.exploded = false;
         this.damage = INITIAL_DAMAGE;
-        this.timer = INITIAL_TIMER;
+        this.explosionrange = INITIAL_TIMER;
     }
 
     /**
@@ -52,22 +55,15 @@ public class Bomb extends EntityImpl {
     }
 
     /**
-     * Getter of timer.
-     * 
-     * @return timer
+     * Method to decrement the time in range.
      */
-    public int getTimer() {
-        return this.timer;
-    }
+    public void decrement() {
+        this.explosionrange--;
+        if (this.explosionrange == 0) {
+            this.model.getCurrentLevel().getEntityManager().removeEntity(this);
+            this.model.getCurrentLevel().getEntityManager().addEntity(new Explosion(this.getPosition(), this.model));
+        }
 
-    /**
-     * Setter of timer.
-     * 
-     * @param timer
-     *            timer
-     */
-    public void setTimer(final int timer) {
-        this.timer = timer;
     }
 
     /**
