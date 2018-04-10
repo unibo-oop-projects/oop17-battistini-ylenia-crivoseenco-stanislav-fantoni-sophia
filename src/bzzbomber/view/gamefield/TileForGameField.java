@@ -5,7 +5,7 @@ import bzzbomber.view.TileImg;
 /**
  *
  */
-public class TileForGameField extends TileImpl {
+public class TileForGameField extends TileImpl implements TileAdvanced {
 
     /**
      * 

@@ -218,7 +218,7 @@ public class Controller {
 
     public void reset() {
         this.gamePlayKeyListener.clearAll();
-        this.model.reset(this.gameState);
+        this.model.pubReset(this.gameState);
     }
 
     public GameState getGameState() {

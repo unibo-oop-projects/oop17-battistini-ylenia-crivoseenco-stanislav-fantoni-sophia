@@ -7,6 +7,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.game.Game;
 import bzzbomber.view.gamefield.GameFieldPanel;
 import bzzbomber.view.hud.HudPanel;
 import bzzbomber.view.menu.GUIFactory;
@@ -17,8 +18,6 @@ import bzzbomber.view.menu.GUIFactoryImpl;
  */
 public class GamePlayView implements GenericView {
 
-    private static final double HUD_HEIGHT_PERCENTAGE = 0.2;
-    private static final double GAMEFIELD_HEIGHT_PERCENTAGE = 0.8;
     /**
      * 
      */
@@ -40,7 +39,7 @@ public class GamePlayView implements GenericView {
         this.frame.setResizable(false);
         this.hud = new HudPanel(controller.getTimer(), c);
         this.gameFieldPanel = new GameFieldPanel(this.controller, this.frame.getWidth(),
-                (int) (this.frame.getHeight() * GAMEFIELD_HEIGHT_PERCENTAGE));
+                (int) (this.frame.getHeight() * Game.GAMEFIELD_HEIGHT_PERCENTAGE));
 
         this.initView();
     }
@@ -48,7 +47,7 @@ public class GamePlayView implements GenericView {
     private void initView() {
         // HUD
         final JPanel panelHud = this.hud.getPanel();
-        panelHud.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() * HUD_HEIGHT_PERCENTAGE));
+        panelHud.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() * Game.HUD_HEIGHT_PERCENTAGE));
         this.frame.add(panelHud, BorderLayout.NORTH);
 
         // Game Field
