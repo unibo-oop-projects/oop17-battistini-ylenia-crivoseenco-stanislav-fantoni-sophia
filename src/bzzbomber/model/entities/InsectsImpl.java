@@ -21,7 +21,7 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	public static final int INITIAL_LIFE = 1;
 	private final InsectCollision insectCollision;
 	//private final Controller controller;
-	private boolean check = true;
+	private boolean check = false;
 	private boolean death= false;
 
 	/**
@@ -59,8 +59,8 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	 */
 
 	private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
-		return this.insectCollision.blockCollision(blockSet) && this.insectCollision.bombCollision(bombSet)
-				&& this.insectCollision.heroCollision(hero) ? true : false;// DA DIRE AD ENRICO!!!! da vero se collide e
+		return this.insectCollision.blockCollision(blockSet) || this.insectCollision.bombCollision(bombSet)
+				|| this.insectCollision.heroCollision(hero) ? true : false;// DA DIRE AD ENRICO!!!! da vero se collide e
 																			// falso altrimenti cosi ha piu senso logico
 	}
 
@@ -84,9 +84,15 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	 *            is the hero Entity
 	 */
 	private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
-
-		while (!this.check) {
-			this.insectCollision.updateEntityHitbox(getRandomDirection());
+	       
+	        Direction dir = this.getRandomDirection(); 
+	        this.insectCollision.updateEntityHitbox(dir);
+                this.check = checkCollision(blockSet, bombSet, hero);
+		while (this.check) {
+		    
+			this.insectCollision.updateEntityHitbox(dir.getOppositeDirection());
+			dir = this.getRandomDirection(); 
+	                this.insectCollision.updateEntityHitbox(dir);
 			this.check = checkCollision(blockSet, bombSet, hero);
 			// this.check= checkWallCollision(); METODO DA IMPLEMENTARE NEL GAME FIELD??
 			//this.controller.removeTile(this.getPosition());
@@ -100,7 +106,7 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 		// elimino la tile quindi mi servira un metodo per cancellare l'immagine
 
 		// }
-
+		 System.out.println("effectivemove");
 		effectiveMove();
 	}
 

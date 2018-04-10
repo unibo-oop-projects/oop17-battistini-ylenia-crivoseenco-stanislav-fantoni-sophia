@@ -69,7 +69,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
         /// TODO: non controllo dove piazzarla perchè in teoria ogni punto dove passa
         // l'omino, va bene! A parte la porta.
         if (!this.heroCollision.bombCollision(bombSet) && this.numberBomb > 0) {
-            this.numberBomb--;
+            //this.numberBomb--;
             this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition(), this.model));
         }
 
