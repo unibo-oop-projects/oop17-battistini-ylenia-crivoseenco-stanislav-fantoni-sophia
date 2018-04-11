@@ -59,8 +59,8 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	 */
 
 	private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
-		return this.insectCollision.blockCollision(blockSet) && this.insectCollision.bombCollision(bombSet)
-				&& this.insectCollision.heroCollision(hero) ? true : false;// DA DIRE AD ENRICO!!!! da vero se collide e
+		return this.insectCollision.blockCollision(blockSet) || this.insectCollision.bombCollision(bombSet)
+				|| this.insectCollision.heroCollision(hero) ? true : false;// DA DIRE AD ENRICO!!!! da vero se collide e
 																			// falso altrimenti cosi ha piu senso logico
 	}
 
@@ -85,9 +85,15 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	 */
 	private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
 
-		while (!this.check) {
-			this.insectCollision.updateEntityHitbox(getRandomDirection());
-			this.check = checkCollision(blockSet, bombSet, hero);
+        Direction dir = this.getRandomDirection(); 
+        this.insectCollision.updateEntityHitbox(dir);
+            this.check = checkCollision(blockSet, bombSet, hero);
+	while (this.check) {
+	    
+		this.insectCollision.updateEntityHitbox(dir.getOppositeDirection());
+		dir = this.getRandomDirection(); 
+                this.insectCollision.updateEntityHitbox(dir);
+		this.check = checkCollision(blockSet, bombSet, hero);
 			// this.check= checkWallCollision(); METODO DA IMPLEMENTARE NEL GAME FIELD??
 			//this.controller.removeTile(this.getPosition());
 			// SENTIRE CON STANISLAV SAREBBE MEGLIO PER ME SE RESTITUISSE TRUE O FALSE
@@ -109,15 +115,6 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 		return this.insectCollision;
 	}
 
-	/**
-	 * This method says if the insects are lives or not
-	 * 
-	 * @return true if insects lives or false otherwise
-	 */
-
-	private boolean isInsectLives() {
-		return this.getRemainingLives() > 0;// SE NON SERVE A NESSUNO LO ELIMINO A ME NON SERVE 
-	}
 
 	@Override
 	public void move(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
