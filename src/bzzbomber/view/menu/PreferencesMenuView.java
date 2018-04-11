@@ -54,8 +54,8 @@ public class PreferencesMenuView extends Music implements GenericView {
 		final JPanel buttonpanel = new JPanel(new GridBagLayout());
 		buttonpanel.setBackground(Color.WHITE);
 
-		final JButton musicOn = menu.createButton("On", "res/main/Onmusic.png");
-		final JButton musicOff = menu.createButton("Off", "res/main/ofMusic.png");
+		final JButton musicOn = menu.createButton("On", "res/preferences/Onmusic.png");
+		final JButton musicOff = menu.createButton("Off", "res/preferences/ofMusic.png");
 		final GridBagConstraints constant = new GridBagConstraints();
 		constant.gridy = 0;
 		constant.insets = new Insets(TOPBOTTOM, LEFTBOTTOM, BOTTOM, RIGHTPANE);
@@ -68,7 +68,7 @@ public class PreferencesMenuView extends Music implements GenericView {
 		imagepane.setBackground(Color.WHITE);
 		final JLabel lbl = new JLabel();
 		lbl.setBackground(Color.WHITE);
-		final ImageIcon imageicon = new ImageIcon("res/main/BombermanMusic.jpg");
+		final ImageIcon imageicon = new ImageIcon("res/preferences/BombermanMusic.jpg");
 		lbl.setIcon(imageicon);
 		imagepane.add(label, BorderLayout.BEFORE_FIRST_LINE);
 		imagepane.add(lbl, BorderLayout.EAST);

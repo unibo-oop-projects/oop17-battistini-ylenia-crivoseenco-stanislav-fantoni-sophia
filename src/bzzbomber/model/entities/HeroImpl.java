@@ -24,7 +24,10 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
      */
     public static final int INITIAL_MONSTER = 0;
     private static final int INITIAL_BOMB = 1;
+    private static final int MOLTIPLY_LIFE = 10;
+    private static final int MOLTIPLY_TIME = 5;
 
+    
     private final BomberCollision heroCollision;
     private final Model model;
     private int enemyKilled;
@@ -93,11 +96,18 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     @Override
     public final void addEnemyKilled() {
         this.enemyKilled++;
+        this.model.changeEnemy();
     }
 
     @Override
     public final void setEnemyKilled(final int enemyKilled) {
         this.enemyKilled = enemyKilled;
+        this.model.changeEnemy();
     }
+
+	@Override
+	public int calculateScore() {
+		return this.getRemainingLives()*HeroImpl.MOLTIPLY_LIFE + this.model.getTimer().getValue()*HeroImpl.MOLTIPLY_TIME;
+	}
 
 }

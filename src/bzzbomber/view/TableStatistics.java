@@ -20,7 +20,6 @@ public class TableStatistics extends AbstractTableModel {
      */
     private static final long serialVersionUID = 7501339001517090629L;
     public static final int NUM_COLUMN = 3;
-    private static final int NUM_ROW = 10;
     private final List<StatisticsLine> lines;
 
     public TableStatistics(final List<StatisticsLine> list) {
@@ -33,7 +32,7 @@ public class TableStatistics extends AbstractTableModel {
      */
     @Override
     public int getRowCount() {
-        return NUM_ROW;
+        return this.lines.size();
     }
 
     @Override
