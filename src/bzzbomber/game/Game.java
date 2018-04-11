@@ -17,6 +17,9 @@ public class Game {
     public static final int WINDOW_WIDTH = (int) (Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.7);
     public static final int WINDOW_HEIGHT = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.7);
 
+    public static final double HUD_HEIGHT_PERCENTAGE = 0.2;
+    public static final double GAMEFIELD_HEIGHT_PERCENTAGE = 0.8;
+
     private final Model model;
     private final Controller controller;
     private final ViewManager view;

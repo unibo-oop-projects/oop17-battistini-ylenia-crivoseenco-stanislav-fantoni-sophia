@@ -51,9 +51,4 @@ public class TileImpl implements Tile {
         return this.type;
     }
 
-    @Override
-    public void update() {
-
-    }
-
 }

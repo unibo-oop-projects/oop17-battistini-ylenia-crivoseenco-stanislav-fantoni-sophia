@@ -2,11 +2,11 @@
 package bzzbomber.model;
 
 import java.awt.Point;
-import java.awt.geom.Point2D;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-import bzzbomber.model.entities.Block;
-import bzzbomber.model.entities.Bomb;
-import bzzbomber.model.entities.Door;
+import bzzbomber.game.Game;
 import bzzbomber.model.entities.EntityManager;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
@@ -16,40 +16,34 @@ import bzzbomber.model.utilities.FileLoader;
  */
 public class Level {
 
-    public static final String LEVEL1_FILE = "/Map/level1.map";
-    public static final String LEVEL2_FILE = "/Map/level2.map";
-    public static final String LEVEL3_FILE = "/Map/level3.map";
+    public static final String LEVELS_FILE[] = new String[] { "/Map/level1.map", "/Map/level2.map", "/Map/level3.map" };
+
+    private static final String INSECTS_POSITIONS_LVL1 = "/Positions/insects_pos_lvl1.txt";
 
     private final int[][] gameMap;
     private final EntityManager entityManager;
     private final Model model;
 
+    private final List<Point> insectsPositions;
+
     /**
      * @param m
      *            model
-     * @param path
-     *            path to level file
+     * @param levelNum
+     *            level number path to level file
      */
-    public Level(final Model m, final String path) {
+    public Level(final Model m, final int levelNum) {
         this.model = m;
-        this.gameMap = FileLoader.loadMap(path);
-        this.entityManager = new EntityManager(this.model);
-        // this.entityManager.addEntity(new Door(this.model, new Point2D.Float(80.0f,
-        // 100.0f)));
-        // this.entityManager.addEntity(new Box(this.model, new Point2D.Float(180.0f,
-        // 100.0f)));
-        // this.entityManager.addEntity(new Bomb(this.model, new Point2D.Float(280.0f,
-        // 100.0f)));
-        //this.entityManager.addEntity(new Door(new Point(80, 100), this.model));
-        //this.entityManager.addEntity(new Block(new Point(180, 100), this.model)); 
-        //this.entityManager.addEntity(new Bomb(new Point(100, 120), this.model));
-         this.entityManager.addEntity(new InsectsImpl(new Point(300, 300), this.model));
-         this.entityManager.addEntity(new InsectsImpl(new Point(750, 570), this.model));
-         this.entityManager.addEntity(new InsectsImpl(new Point(600, 140), this.model));
-         this.entityManager.addEntity(new InsectsImpl(new Point(980, 85), this.model));
-         this.entityManager.addEntity(new InsectsImpl(new Point(1200, 490), this.model));
-        
+        this.gameMap = FileLoader.loadMap(LEVELS_FILE[levelNum]);
 
+        this.insectsPositions = new ArrayList<>();
+        this.entityManager = new EntityManager(this.model);
+        this.insectsPositions.addAll(FileLoader.loadStartPositionsInsects(INSECTS_POSITIONS_LVL1, Game.WINDOW_WIDTH,
+                Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
+
+        for (int i = 0; i < this.insectsPositions.size(); i++) {
+            this.entityManager.addEntity(new InsectsImpl(this.insectsPositions.get(i), this.model));
+        }
     }
 
     /**
@@ -89,6 +83,13 @@ public class Level {
             return gameMap[0].length;
         }
         return 0;
+    }
+
+    /**
+     * @return insect positions of this level
+     */
+    public List<Point> getInsectsPositions() {
+        return Collections.unmodifiableList(insectsPositions);
     }
 
 }

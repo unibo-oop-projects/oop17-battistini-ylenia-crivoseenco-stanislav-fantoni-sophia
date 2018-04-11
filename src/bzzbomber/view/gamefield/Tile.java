@@ -32,9 +32,4 @@ public interface Tile extends Serializable {
      */
     TileType getTileType();
 
-    /**
-     * 
-     */
-    void update();
-
 }

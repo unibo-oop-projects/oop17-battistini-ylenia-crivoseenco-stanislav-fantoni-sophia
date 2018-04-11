@@ -1,10 +1,12 @@
 
 package bzzbomber.model.utilities;
 
-import java.awt.geom.Point2D;
+import java.awt.Point;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -16,20 +18,30 @@ public final class FileLoader {
     }
 
     /**
-     * @param path
-     *            to the map file
-     * @return position
+     * @param path to the file
+     * @param totalW total width to make calculations from
+     * @param totalH total height to make calculations from
+     * @param partialW percentage of width of total
+     * @param partialH percentage of height of total
+     * @param totalRows total rows
+     * @param totalCols total cols
+     * @return point
      */
-    public static Point2D loadStartPositionBomber(final String path) {
-        final Point2D position = new Point2D.Float(0.0f, 0.0f);
+    public static Point loadStartPositionBomber(final String path, final int totalW, final int totalH,
+            final double partialW, final double partialH, final int totalRows, final int totalCols) {
+
+        final Point position = new Point(0, 0);
         try {
             final InputStream in = FileLoader.class.getResourceAsStream(path);
             final BufferedReader br = new BufferedReader(new InputStreamReader(in));
 
-            final Float startX = Float.valueOf(br.readLine());
-            final Float startY = Float.valueOf(br.readLine());
+            Integer startX = Integer.valueOf(br.readLine());
+            Integer startY = Integer.valueOf(br.readLine());
 
-            position.setLocation(new Point2D.Float(startX, startY));
+            startX = Integer.valueOf((int) (startX * ((totalW * partialW) / totalCols)));
+            startY = Integer.valueOf((int) (startY * ((totalH * partialH) / totalRows)));
+
+            position.setLocation(new Point(startX.intValue(), startY.intValue()));
             br.close();
 
         } catch (Exception e) {
@@ -37,6 +49,53 @@ public final class FileLoader {
         }
 
         return position;
+    }
+
+    /**
+     * @param path to the file
+     * @param totalW total width to make calculations from
+     * @param totalH total height to make calculations from
+     * @param partialW percentage of width of total
+     * @param partialH percentage of height of total
+     * @param totalRows total rows
+     * @param totalCols total cols
+     * @return point
+     */
+    public static List<Point> loadStartPositionsInsects(final String path, final int totalW, final int totalH,
+            final double partialW, final double partialH, final int totalRows, final int totalCols) {
+        final List<Point> positions = new ArrayList<>();
+        try {
+            final InputStream in = FileLoader.class.getResourceAsStream(path);
+            final BufferedReader br = new BufferedReader(new InputStreamReader(in));
+
+            final String firstLine = br.readLine(); 
+            if (firstLine != null && firstLine.equals("[")) {
+                final String delims = "\\,";
+                final int pairLen = 2;
+                String tmpLine = br.readLine();
+                while (!tmpLine.equals("]")) {
+                    if (tmpLine != null) {
+                        final String[] pairXY = tmpLine.split(delims);
+                        if (pairXY != null && pairXY.length == pairLen) {
+
+                            Integer startX = Integer.valueOf(pairXY[0]);
+                            Integer startY = Integer.valueOf(pairXY[1]);
+
+                            startX = Integer.valueOf((int) (startX * ((totalW * partialW) / totalCols)));
+                            startY = Integer.valueOf((int) (startY * ((totalH * partialH) / totalRows)));
+
+                            positions.add(new Point(startX.intValue(), startY.intValue()));
+                        }
+                    } 
+                    tmpLine = br.readLine();
+                }
+            }
+            br.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return positions;
     }
 
     /**
