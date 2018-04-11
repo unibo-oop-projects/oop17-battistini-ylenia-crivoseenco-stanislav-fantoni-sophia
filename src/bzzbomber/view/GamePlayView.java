@@ -57,10 +57,8 @@ public class GamePlayView implements GenericView {
 
     @Override
     public void show() {
-        javax.swing.SwingUtilities.invokeLater(() -> {
-            this.hud.setVisible(true);
-            this.hud.init();
-        });
+        this.hud.setVisible(true);
+        this.hud.init();
         this.frame.setVisible(true);
     }
 
