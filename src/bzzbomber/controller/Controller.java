@@ -23,8 +23,7 @@ public class Controller {
 
     private Model model;
     private ViewManager view;
-    private Thread thLooper;
-    private Looper looper;
+    private final Looper looper;
     private final KeyManager gamePlayKeyListener;
     private volatile GameState gameState;
 
@@ -34,7 +33,7 @@ public class Controller {
     public Controller() {
         this.gameState = GameState.PLAY;
         this.gamePlayKeyListener = KeyManager.getKeyManager();
-        this.looper = null;
+        this.looper = new Looper(this);
     }
 
     /**
@@ -95,6 +94,13 @@ public class Controller {
                 break;
             }
         }
+    }
+
+    /**
+     * 
+     */
+    public void secPassed() {
+        // Update hud here
     }
 
     /**
@@ -171,26 +177,23 @@ public class Controller {
     private void handleGameState() {
         switch (this.gameState) {
         case PLAY:
-            this.terminateThread();
-            this.looper = new Looper(this, true);
-            this.thLooper = new Thread(this.looper);
-            this.thLooper.start();
+            this.turnOnLooper();
             System.out.println("GAME IS RUNNING");
             break;
         case PAUSE:
-            this.terminateThread();
+            this.turnOffLooper();
             System.out.println("GAME PAUSED");
             break;
         case LOST:
-            this.terminateThread();
+            this.turnOffLooper();
             System.out.println("GAME FINISHED");
             break;
         case WON:
-            this.terminateThread();
+            this.turnOffLooper();
             System.out.println("YOU WON THE GAME");
             break;
         case RELAUNCH:
-            this.terminateThread();
+            this.turnOffLooper();
             this.view.reset();
 
             System.out.println("RESTART GAME");
@@ -199,17 +202,14 @@ public class Controller {
         }
     }
 
-    private void terminateThread() {
-        if (this.thLooper != null) {
-            this.looper.stop();
-            this.thLooper.interrupt();
-            try {
-                this.thLooper.join();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            this.gamePlayKeyListener.clearAll();
-        }
+    private void turnOnLooper() {
+        this.gamePlayKeyListener.clearAll();
+        this.looper.start();
+    }
+
+    private void turnOffLooper() {
+        this.gamePlayKeyListener.clearAll();
+        this.looper.stop();
     }
 
     public Timer getTimer() {
