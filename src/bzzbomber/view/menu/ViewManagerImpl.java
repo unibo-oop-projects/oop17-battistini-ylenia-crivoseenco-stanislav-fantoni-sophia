@@ -31,7 +31,7 @@ public final class ViewManagerImpl implements ViewManager {
         this.mainMenu = new MainMenuView(this);
         this.statisticMenu = new StatisticMenuView();
         this.informationMenu = new InformationMenuView();
-        this.preferencesMenu= new PreferencesMenuView();
+        this.preferencesMenu = new PreferencesMenuView();
     }
 
     @Override
@@ -58,13 +58,14 @@ public final class ViewManagerImpl implements ViewManager {
         this.currentView = this.avatarMenu;
         this.avatarMenu.show();
     }
-    
+
     @Override
-	public void showPreferencesMenu() {
-		this.currentView= this.preferencesMenu;
-		this.preferencesMenu.show();
-		
-	}
+    public void showPreferencesMenu() {
+        this.currentView = this.preferencesMenu;
+        this.preferencesMenu.show();
+
+    }
+
     @Override
     public void showInformationMenu() {
         this.currentView = this.informationMenu;
@@ -94,18 +95,16 @@ public final class ViewManagerImpl implements ViewManager {
     public void setKeyListenerOnCurrentView(final KeyListener l) {
         this.currentView.addKeyListener(l);
     }
-    
+
     @Override
     public void reset() {
-    	this.gameView.reset();
-    	this.showMainMenu();
+        this.gameView.reset();
+        this.showMainMenu();
     }
 
-	@Override
-	public HudPanel getHudPanel() {
-		return this.gameView.getHudPanel();
-	}
-
-	
+    @Override
+    public HudPanel getHudPanel() {
+        return this.gameView.getHudPanel();
+    }
 
 }

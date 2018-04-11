@@ -18,13 +18,13 @@ import javax.swing.JPanel;
 import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
 import bzzbomber.view.Music;
-import bzzbomber.view.menu.MenuFactory;
-import bzzbomber.view.menu.MenuFactoryImpl;
+import bzzbomber.view.menu.GUIFactory;
+import bzzbomber.view.menu.GUIFactoryImpl;
 
 public class PreferencesMenuView extends Music implements GenericView {
 
 	private final Music music;
-	private final MenuFactory menu;
+	private final GUIFactory menu;
 	private final JFrame frame;
 	private final JLabel label;
 	private static final int TOPBOTTOM = 10;
@@ -43,9 +43,9 @@ public class PreferencesMenuView extends Music implements GenericView {
 	public PreferencesMenuView() {
 		//super();
 		this.music=new Music();
-		this.menu = new MenuFactoryImpl();
+		this.menu = new GUIFactoryImpl();
 		this.label = new JLabel("MUSIC:");
-		this.label.setFont(MenuFactoryImpl.BUTTON_FONT);
+		this.label.setFont(GUIFactoryImpl.BUTTON_FONT);
 		this.label.setBackground(Color.WHITE);
 		this.label.setForeground(Color.RED);
 		this.frame = menu.createBasicFrame();

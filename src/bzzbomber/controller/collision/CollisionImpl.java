@@ -38,23 +38,8 @@ public class CollisionImpl implements Collision {
     // TODO: si posso migliorare per evitare ripetizione di codice
     @Override
     public final boolean bombCollision(final Set<Bomb> bombSet) {
-        System.out.println(bombSet.stream().filter(elem -> !elem.isExploded())
-                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox())));
-        // return bombSet.stream().filter(elem -> !elem.isExploded())
-        // .anyMatch((bomb) ->
-        // this.entityCollisionBox.intersects(bomb.getCollisionBox()));
-        for (Bomb b : bombSet) {
-            System.out.println(this.entityCollisionBox.x);
-            System.out.println(this.entityCollisionBox.y);
-            System.out.println(b.getCollisionBox().x);
-            System.out.println(b.getCollisionBox().y);
-
-            if (this.entityCollisionBox.intersects(b.getCollisionBox())) {
-                return true;
-            }
-        }
-        return false;
-
+        return bombSet.stream().filter(elem -> !elem.isExploded())
+                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
     }
 
     @Override
@@ -63,7 +48,6 @@ public class CollisionImpl implements Collision {
                 .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
     }
 
-    // TODO: non controlla se le posizione sono possibili ma aggiorna e basta
     @Override
     public final void updateEntityHitbox(final Direction direction) {
         this.entityCollisionBox.setBounds(direction.getTranslation().x + this.entityCollisionBox.x,

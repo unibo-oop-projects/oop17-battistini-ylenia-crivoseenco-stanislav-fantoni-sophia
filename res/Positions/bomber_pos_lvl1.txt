@@ -1,2 +1,4 @@
-40
-50
+1
+1
+
+// 1st num is x coordinate, 2nd is y coordinate
