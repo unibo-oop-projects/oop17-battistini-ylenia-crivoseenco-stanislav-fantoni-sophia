@@ -28,7 +28,7 @@ import bzzbomber.view.TableStatistics;
  */
 public class StatisticMenuView implements GenericView {
 
-    private final MenuFactory menuFactory;
+    private final GUIFactory menuFactory;
     private final JFrame frame; /* ABBIAMO ESCLUSO OPTIONAL */
     private final TopTenScoreInterface topScore = new TopTenScore();
 
@@ -37,7 +37,7 @@ public class StatisticMenuView implements GenericView {
      */
     public StatisticMenuView() {
 
-        menuFactory = new MenuFactoryImpl();
+        menuFactory = new GUIFactoryImpl();
         frame = menuFactory.createBasicFrame();
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         List<Score> bestScores = new ArrayList<>();
