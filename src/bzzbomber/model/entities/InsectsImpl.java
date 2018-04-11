@@ -21,7 +21,7 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	public static final int INITIAL_LIFE = 1;
 	private final InsectCollision insectCollision;
 	//private final Controller controller;
-	private boolean check = false;
+	private boolean check = true;
 	private boolean death= false;
 
 	/**
@@ -84,16 +84,16 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	 *            is the hero Entity
 	 */
 	private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
-	       
-	        Direction dir = this.getRandomDirection(); 
-	        this.insectCollision.updateEntityHitbox(dir);
-                this.check = checkCollision(blockSet, bombSet, hero);
-		while (this.check) {
-		    
-			this.insectCollision.updateEntityHitbox(dir.getOppositeDirection());
-			dir = this.getRandomDirection(); 
-	                this.insectCollision.updateEntityHitbox(dir);
-			this.check = checkCollision(blockSet, bombSet, hero);
+
+        Direction dir = this.getRandomDirection(); 
+        this.insectCollision.updateEntityHitbox(dir);
+            this.check = checkCollision(blockSet, bombSet, hero);
+	while (this.check) {
+	    
+		this.insectCollision.updateEntityHitbox(dir.getOppositeDirection());
+		dir = this.getRandomDirection(); 
+                this.insectCollision.updateEntityHitbox(dir);
+		this.check = checkCollision(blockSet, bombSet, hero);
 			// this.check= checkWallCollision(); METODO DA IMPLEMENTARE NEL GAME FIELD??
 			//this.controller.removeTile(this.getPosition());
 			// SENTIRE CON STANISLAV SAREBBE MEGLIO PER ME SE RESTITUISSE TRUE O FALSE
@@ -106,7 +106,7 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 		// elimino la tile quindi mi servira un metodo per cancellare l'immagine
 
 		// }
-		 System.out.println("effectivemove");
+
 		effectiveMove();
 	}
 
@@ -115,15 +115,6 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 		return this.insectCollision;
 	}
 
-	/**
-	 * This method says if the insects are lives or not
-	 * 
-	 * @return true if insects lives or false otherwise
-	 */
-
-	private boolean isInsectLives() {
-		return this.getRemainingLives() > 0;// SE NON SERVE A NESSUNO LO ELIMINO A ME NON SERVE 
-	}
 
 	@Override
 	public void move(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {

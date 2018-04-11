@@ -25,8 +25,6 @@ public class Bomb extends EntityImpl {
      * 
      * @param pos
      *            The position of bomb.
-     * @param model
-     *            The model.
      */
     public Bomb(final Point pos, final Model model) {
         super(pos, new TileImpl(TileImg.BOMB), model);
@@ -54,18 +52,35 @@ public class Bomb extends EntityImpl {
         this.damage = damage;
     }
 
-    /**
-     * Method to decrement the time in range.
-     */
     public void decrement() {
-        this.explosionrange--;
-        if (this.explosionrange == 0) {
-            this.model.getCurrentLevel().getEntityManager().removeEntity(this);
-            this.model.getCurrentLevel().getEntityManager().addEntity(new Explosion(this.getPosition(), this.model));
-        }
-
+    	this.explosionrange--;
+    	if (this.explosionrange==0) {
+    		this.model.getCurrentLevel().getEntityManager().removeEntity(this);
+    		// Explosion explosion = new Explosion(this.getPosition()); SECONDO ME ALL'ESPLOSIONE NON SERVE IL MODEL 
+    	}
+    	
+    }
+   
+    /**
+     * Getter of timer.
+     * 
+     * @return timer
+     */
+   /* public int getTimer() {
+        return this.timer;
     }
 
+    /**
+     * Setter of timer.
+     * 
+     * @param timer
+     *            timer
+     */
+    /*
+    public void setTimer(final int timer) {
+        this.timer = timer;
+    }
+*/
     /**
      * Getter of exploded.
      * 
