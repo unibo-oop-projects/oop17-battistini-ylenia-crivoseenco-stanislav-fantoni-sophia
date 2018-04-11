@@ -1,4 +1,3 @@
-
 package bzzbomber.view.gamefield;
 
 import java.awt.Canvas;
@@ -21,128 +20,133 @@ import bzzbomber.view.TileImg;
  */
 public class GameFieldPanel extends JPanel {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
 
-	private final Controller controller;
-	private final Canvas gameFieldCanvas;
+    private final Controller controller;
+    private final Canvas gameFieldCanvas;
+    private final int tileWidth;
+    private final int tileHeight;
 
-	private final GameField gameField;
+    private final GameField gameField;
 
-	/**
-	 * @param c
-	 *            controller
-	 * @param width
-	 *            tile width
-	 * @param height
-	 *            tile height
-	 */
-	public GameFieldPanel(final Controller c, final int width, final int height) {
-		super();
-		this.controller = c;
-		this.gameField = new GameFieldImpl(this.controller.getCurrentLevel().getRows(),
-				this.controller.getCurrentLevel().getCols());
+    /**
+     * @param c
+     *            controller
+     * @param width
+     *            panel width
+     * @param height
+     *            panel height
+     */
+    public GameFieldPanel(final Controller c, final int width, final int height) {
+        super();
+        this.controller = c;
 
-		this.gameFieldCanvas = new Canvas();
-		this.gameFieldCanvas.setSize(new Dimension(width, height));
-		this.gameFieldCanvas.setPreferredSize(new Dimension(width, height));
-		this.gameFieldCanvas.setMinimumSize(new Dimension(width, height));
-		this.gameFieldCanvas.setMaximumSize(new Dimension(width, height));
-		// Remove focus from canvas in order to handle key input from JFrame
-		this.gameFieldCanvas.setFocusable(false);
+        this.setSize(width, height);
+        this.gameField = new GameFieldImpl(this.controller.getCurrentLevel().getRows(),
+                this.controller.getCurrentLevel().getCols());
 
-		this.initGameField();
-	}
+        this.gameFieldCanvas = new Canvas();
+        this.gameFieldCanvas.setSize(new Dimension(width, height));
+        this.gameFieldCanvas.setPreferredSize(new Dimension(width, height));
+        this.gameFieldCanvas.setMinimumSize(new Dimension(width, height));
+        this.gameFieldCanvas.setMaximumSize(new Dimension(width, height));
+        // Remove focus from canvas in order to handle key input from JFrame
+        this.gameFieldCanvas.setFocusable(false);
 
-	private void initGameField() {
-		final Level level = this.controller.getCurrentLevel();
-		final int[][] map = level.getGameMap();
-		for (int y = 0; y < level.getRows(); y++) {
-			for (int x = 0; x < level.getCols(); x++) {
+        this.tileWidth = this.gameFieldCanvas.getWidth() / this.gameField.getColumns();
+        this.tileHeight = this.gameFieldCanvas.getHeight() / this.gameField.getRows();
 
-				final int tileToDecode = map[y][x];
-				TileImg tileToInsert = null;
-				for (final TileImg tmpTile : TileImg.values()) {
-					if (tmpTile.getVal().getFirst() == tileToDecode) {
-						tileToInsert = tmpTile;
-					}
-				}
+        this.initGameField();
+    }
 
-				final Point p = new Point(x, y);
-				this.gameField.addTile(p, new TileImpl(tileToInsert));
-			}
-		}
-	}
+    private void initGameField() {
+        final Level level = this.controller.getCurrentLevel();
+        final int[][] map = level.getGameMap();
+        for (int y = 0; y < level.getRows(); y++) {
+            for (int x = 0; x < level.getCols(); x++) {
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see javax.swing.JComponent#paintComponent(java.awt.Graphics)
-	 */
-	@Override
-	public void paintComponent(final Graphics g) {
-		super.paintComponent(g);
-		g.clearRect(0, 0, this.gameFieldCanvas.getWidth(), this.gameFieldCanvas.getHeight());
-		final int tileWidth = this.getWidth() / this.gameField.getColumns();
-		final int tileHeigth = this.getHeight() / this.gameField.getRows();
-		drawGround(g, tileWidth, tileHeigth);
-		drawEntities(g, tileWidth, tileHeigth);
-		drawHero(g, tileWidth, tileHeigth);
-	}
+                final int tileToDecode = map[y][x];
+                TileImg tileToInsert = null;
+                for (final TileImg tmpTile : TileImg.values()) {
+                    if (tmpTile.getVal().getFirst() == tileToDecode) {
+                        tileToInsert = tmpTile;
+                    }
+                }
 
-	/**
-	 * 
-	 */
-	public void draw() {
-		this.repaint();
-	}
+                final Point p = new Point(x, y);
+                this.gameField.addTile(p, new TileForGameField(tileToInsert, this.tileWidth, this.tileHeight));
+            }
+        }
+    }
 
-	private void drawGround(final Graphics g, final int w, final int h) {
-		for (int y = 0; y < this.gameField.getRows(); y++) {
-			for (int x = 0; x < this.gameField.getColumns(); x++) {
-				final Tile tile = this.gameField.getMap()[y][x];
-				final Point position = new Point(x * w, y * h);
-				g.drawImage(tile.getImage(), (int) position.getX(), (int) position.getY(), w, h, null);
-			}
-		}
-	}
+    /*
+     * (non-Javadoc)
+     * 
+     * @see javax.swing.JComponent#paintComponent(java.awt.Graphics)
+     */
+    @Override
+    public void paintComponent(final Graphics g) {
+        super.paintComponent(g);
+        g.clearRect(0, 0, this.gameFieldCanvas.getWidth(), this.gameFieldCanvas.getHeight());
+        drawGround(g, this.tileWidth, this.tileHeight);
+        drawEntities(g, this.tileWidth, this.tileHeight);
+        drawHero(g, this.tileWidth, this.tileHeight);
+    }
 
-	private void drawEntities(final Graphics g, final int w, final int h) {
-		final List<Entity> entities = this.controller.getEntities();
-		entities.stream().forEach((e) -> {
-			g.drawImage(e.getTile().getImage(), (int) e.getPosition().getX(), (int) e.getPosition().getY(), w, h, null);
+    /**
+     * 
+     */
+    public void draw() {
+        this.repaint();
+    }
 
-			// Temporary for collision purposes
-			g.setColor(Color.RED);
-			g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width,
-					e.getCollisionBox().height);
-		});
-	}
+    private void drawGround(final Graphics g, final int w, final int h) {
+        for (int y = 0; y < this.gameField.getRows(); y++) {
+            for (int x = 0; x < this.gameField.getColumns(); x++) {
+                final Tile tile = this.gameField.getMap()[y][x];
+                final Point position = new Point(x * w, y * h);
+                g.drawImage(tile.getImage(), (int) position.getX(), (int) position.getY(), w, h, null);
+            }
+        }
+    }
 
-	private void drawHero(final Graphics g, final int w, final int h) {
-		final Hero bomber = this.controller.getBomber();
-		g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
-		//Temporary for collision purposes
-		g.setColor(Color.RED);
-		g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
-				bomber.getCollisionBox().height);
+    private void drawEntities(final Graphics g, final int w, final int h) {
+        final List<Entity> entities = this.controller.getEntities();
+        entities.stream().forEach((e) -> {
+            g.drawImage(e.getTile().getImage(), (int) e.getPosition().getX(), (int) e.getPosition().getY(), w, h, null);
 
-	}
+            // Temporary for collision purposes
+            g.setColor(Color.RED);
+            g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width,
+                    e.getCollisionBox().height);
+        });
+    }
 
-	/**
-	 * @return this panel
-	 */
-	public JPanel getPanel() {
-		return this;
-	}
+    private void drawHero(final Graphics g, final int w, final int h) {
+        final Hero bomber = this.controller.getBomber();
+        g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
+        // Temporary for collision purposes
+        g.setColor(Color.RED);
+        g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
+                bomber.getCollisionBox().height);
 
-	/**
-	 * @return gamefield canvas
-	 */
-	public Canvas getGameFieldCanvas() {
-		return gameFieldCanvas;
-	}
+    }
+
+    /**
+     * @return this panel
+     */
+    public JPanel getPanel() {
+        return this;
+    }
+
+    /**
+     * @return gamefield canvas
+     */
+    public Canvas getGameFieldCanvas() {
+        return gameFieldCanvas;
+    }
 
 }

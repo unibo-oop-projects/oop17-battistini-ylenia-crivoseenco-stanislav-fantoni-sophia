@@ -18,7 +18,7 @@ import bzzbomber.view.GenericView;
  * 
  */
 public class InformationMenuView implements GenericView {
-    private final MenuFactory menu;
+    private final GUIFactory menu;
     private final JFrame frame;
     private final TextArea informationArea;
     private final File file;
@@ -27,7 +27,7 @@ public class InformationMenuView implements GenericView {
      * 
      */
     public InformationMenuView() {
-        this.menu = new MenuFactoryImpl();
+        this.menu = new GUIFactoryImpl();
         this.frame = menu.createBasicFrame();
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         this.informationArea = new TextArea(" ");

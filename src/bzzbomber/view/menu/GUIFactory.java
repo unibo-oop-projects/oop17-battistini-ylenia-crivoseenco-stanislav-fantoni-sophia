@@ -12,7 +12,7 @@ import javax.swing.JPanel;
  * @author Ylenia Battistini, Enrico Gnagnarella
  *
  */
-public interface MenuFactory {
+public interface GUIFactory {
 
     /**
      * Create a basic frame with our setting.

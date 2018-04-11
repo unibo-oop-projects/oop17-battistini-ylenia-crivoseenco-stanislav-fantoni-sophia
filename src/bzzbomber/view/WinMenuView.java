@@ -14,8 +14,8 @@ import javax.swing.JTextField;
 
 import bzzbomber.model.Score;
 import bzzbomber.model.TopTenScore;
-import bzzbomber.view.menu.MenuFactory;
-import bzzbomber.view.menu.MenuFactoryImpl;
+import bzzbomber.view.menu.GUIFactory;
+import bzzbomber.view.menu.GUIFactoryImpl;
 import bzzbomber.view.menu.StatisticMenuView;
 
 /**
@@ -29,12 +29,12 @@ public class WinMenuView {
 	 */
 	private static final long serialVersionUID = -4736127722981470652L;
 
-	private final MenuFactory menuFactory;
+	private final GUIFactory menuFactory;
 	private final JFrame frame;
 	private TopTenScore topTenScore;
 
 	public WinMenuView() {
-        this.menuFactory = new MenuFactoryImpl();
+        this.menuFactory = new GUIFactoryImpl();
         this.frame = this.menuFactory.createBasicFrame();
     	this.frame.setSize((int)(this.frame.getWidth()*0.3), (int)(this.frame.getHeight()*0.3));
         
