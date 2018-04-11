@@ -59,7 +59,7 @@ public class Looper implements Runnable {
             }
 
             if (timer >= NANOSECS_IN_ONE_SEC) {
-                System.out.println("One sec passed" + ", current FPS:" + ticks);
+                //System.out.println("One sec passed" + ", current FPS:" + ticks);
                 this.controller.secPassed();
                 ticks = 0;
                 timer = 0;

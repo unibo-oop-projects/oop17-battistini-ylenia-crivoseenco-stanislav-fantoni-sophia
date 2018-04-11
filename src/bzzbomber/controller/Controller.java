@@ -6,6 +6,8 @@ import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.model.Timer;
+import bzzbomber.model.TimerEvent;
+import bzzbomber.model.TimerEventListener;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Hero;
 import bzzbomber.model.utilities.Direction;
@@ -100,7 +102,7 @@ public class Controller {
      * 
      */
     public void secPassed() {
-        // Update hud here
+    	this.model.getTimer().dec();
     }
 
     /**
