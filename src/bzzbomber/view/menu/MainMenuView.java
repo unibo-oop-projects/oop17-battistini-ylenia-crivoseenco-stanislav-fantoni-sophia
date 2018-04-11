@@ -5,8 +5,10 @@ import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
+import java.awt.Toolkit;
 import java.awt.event.KeyListener;
 
 import javax.swing.ImageIcon;
@@ -17,6 +19,7 @@ import javax.swing.JPanel;
 
 import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
+import javafx.scene.layout.GridPane;
 
 /**
  * Class for a welcome menu that extends @Menu .
@@ -89,7 +92,7 @@ public final class MainMenuView implements GenericView {
         JPanel panel = new JPanel(new GridBagLayout());
         panel = menufactory.createTitleButton("res/main/BzzBomberman.png", TOP, POSITION, DISTANCE, RIGHT, color);
        
-        final JPanel imagepane= new JPanel();
+        JPanel imagepane= new JPanel(new GridBagLayout());
         final JLabel lbl = new JLabel();
         ImageIcon imageicon= new ImageIcon("res/main/Bomberman.png");
         //perche mi dice di toglierlo ??

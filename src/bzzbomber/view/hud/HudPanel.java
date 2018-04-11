@@ -26,6 +26,7 @@ import bzzbomber.model.Timer;
 import bzzbomber.model.TimerEvent;
 import bzzbomber.model.TimerEventListener;
 import bzzbomber.model.entities.Hero;
+import bzzbomber.view.WinMenuView;
 
 /**
  * @author Sophia Fantoni
@@ -33,27 +34,27 @@ import bzzbomber.model.entities.Hero;
  */
 public class HudPanel extends JPanel implements ActionListener, TimerEventListener {
 
-    /**
-     * 
-     */
-    private static final long serialVersionUID = -4057157155188288825L;
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -4057157155188288825L;
 
-    private final Controller controller;
+	private final Controller controller;
 
-    private final JButton pause;
-    private final JLabel timerSquare;
-    private final JLabel monsterSquare;
-    private final List<JLabel> heartSquare;
-    private JOptionPane option;
-    private JDialog dialog;
+	private final JButton pause;
+	private final JLabel timerSquare;
+	private final JLabel monsterSquare;
+	private final List<JLabel> heartSquare;
+	private JOptionPane option;
+	private JDialog dialog;
 
-    private final Timer timer;
-    private TimerAgent agent;
-
-    public HudPanel(final Timer c, final Controller controller) {
+	private final Timer timer;
+	private TimerAgent agent;
+	
+	public HudPanel(final Timer c, final Controller controller) {
         /* SET IMAGE */
-        this.setBackground(new Color(0, 255, 0));
-        this.controller = controller;
+        this.setBackground(Color.cyan);
+        this.controller = controller; 	
 
         this.timerSquare = new JLabel();
         this.timerSquare.setText(c.getValue() + "s left");
@@ -74,7 +75,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         monsterSquare.setIcon(monsterIcon);
 
         /* NON 3!! leggo da HeroImpl */
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < Controller.NUM_LIFE_TOT; i++) {
             heartSquare.add(new JLabel());
             heartSquare.get(i).setIcon(heartIcon);
         }
@@ -101,113 +102,117 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.add(left, BorderLayout.WEST);
         this.add(center, BorderLayout.CENTER);
         this.add(right, BorderLayout.EAST);
-
+        
         pause.addActionListener(this);
-        timer.addListener(this);
+        timer.addListener(this);      
         this.setVisible(false);
+        
     }
 
-    @Override
-    public void counterChanged(TimerEvent ev) {
-        SwingUtilities.invokeLater(() -> {
-            timerSquare.setText("" + ev.getValue());
-        });
-        if (this.timer.getValue() == 0) {
-            this.timeFinish();
-        }
-    }
+	@Override
+	public void counterChanged(TimerEvent ev) {
+		SwingUtilities.invokeLater(() -> {
+			timerSquare.setText("" + ev.getValue());
+		});
+		if (this.timer.getValue() == 0) {
+			this.timeFinish();
+		}
+	}
 
-    @Override
-    public void lifeChanged(final Hero hero) {
-        SwingUtilities.invokeLater(() -> {
-            this.remove(heartSquare.get(heartSquare.size() - 1));
-            heartSquare.remove(heartSquare.size() - 1);
-            if (hero.getRemainingLives() == 0) {
-                this.agent.interrupt();
-                JOptionPane.showMessageDialog(this, "Il gioco è terminato. HAI PERSO", "LOOSER",
-                        JOptionPane.CANCEL_OPTION);
-                System.out.println("Hai perso...");
-            }
-        });
-    }
+	@Override
+	public void lifeChanged(final Hero hero) {
+		SwingUtilities.invokeLater(() -> {
+			this.remove(heartSquare.get(heartSquare.size() - 1));
+			heartSquare.remove(heartSquare.size() - 1);
+			if (hero.getRemainingLives() == 0) {
+				this.agent.interrupt();
+				JOptionPane.showMessageDialog(this, "Il gioco è terminato. HAI PERSO", "LOOSER",
+						JOptionPane.CANCEL_OPTION);
+				System.out.println("Hai perso...");
+			}
+		});
+	}
 
-    @Override
+	@Override
     public void monsterChanged(final Hero hero) {
         SwingUtilities.invokeLater(() -> {
             monsterSquare
                     .setText("Mostri uccisi: " + Integer.valueOf(hero.getEnemyKilled() + "/" + Integer.valueOf(5)));
             if (hero.getEnemyKilled() == 5) {
                 /* appare la porta */
+            	new WinMenuView(this.controller).show();
             }
         });
     }
 
-    @Override
-    public void actionPerformed(final ActionEvent ev) {
-        int choose;
-        Object src = ev.getSource();
-        if (src.equals(this.pause)) {
-            this.controller.setGamePause(true);
-            agent.interrupt();
-            this.option = new JOptionPane("Il gioco è in pausa. Vuoi continuare a giocare?",
-                    JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
-            this.dialog = option.createDialog(this, "PAUSA");
-            this.dialog.setLocationRelativeTo(null);
-            this.dialog.setVisible(true);
-            choose = (Integer) (option.getValue());
-            if (choose == JOptionPane.NO_OPTION) {
-                System.out.println("Bye bye, partita terminata dopo PAUSA");
-                System.exit(1);
-            } else if (choose == JOptionPane.YES_OPTION) {
-                this.controller.setGamePause(false);
-                this.init();
-            }
-        }
-    }
+	@Override
+	public void actionPerformed(final ActionEvent ev) {
+		int choose;
+		Object src = ev.getSource();
+		if (src.equals(this.pause)) {
+			this.controller.setGamePause(true);
+			agent.interrupt();
+			this.option = new JOptionPane("Il gioco è in pausa. Vuoi continuare a giocare?",
+					JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
+			this.dialog = option.createDialog(this, "PAUSA");
+			this.dialog.setLocationRelativeTo(null);
+			this.dialog.setVisible(true);
+			choose = (Integer) (option.getValue());
+			if (choose == JOptionPane.NO_OPTION) {
+				System.out.println("Bye bye, partita terminata dopo PAUSA");
+				System.exit(1);
+			} else if (choose == JOptionPane.YES_OPTION) {
+				this.controller.setGamePause(false);
+				this.init();
+			}
+		}
+	}
 
-    /**
-     * This methods is called to start the Timer.
-     */
-    public void init() {
-        agent = new TimerAgent(this.timer);
-        agent.start();
-        pause.setEnabled(true);
-    }
+	/**
+	 * This methods is called to start the Timer.
+	 */
+	public void init() {
+		agent = new TimerAgent(this.timer);
+		agent.start();
+		pause.setEnabled(true);
+	}
 
-    /**
-     * This method return the panel to add at main JFrame.
-     * 
-     * @return JPanel
-     */
-    public JPanel getPanel() {
-        return this;
-    }
+	/**
+	 * This method return the panel to add at main JFrame.
+	 * 
+	 * @return JPanel
+	 */
+	public JPanel getPanel() {
+		return this;
+	}
 
-    private void timeFinish() {
-    	new TimerAgent(this.timer).interrupt();
-    	this.controller.setGamePause(true);
-        this.pause.setEnabled(false);
-        this.agent.interrupt();
-        this.option = new JOptionPane("La partita è terminata. Hai perso! \n Vuoi ricominciare una nuova partita?",
-                JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
-        this.dialog = option.createDialog(this, "LOOSER");
-        this.dialog.setLocationRelativeTo(null);
-        this.dialog.setVisible(true);
-        int choose = (Integer) (option.getValue());
-        if (choose == JOptionPane.NO_OPTION) {
-            System.out.println("Bye bye, partita terminata dopo PAUSA");
-            System.exit(1);
-        } else if (choose == JOptionPane.YES_OPTION) {
-        	restart();
-        	this.controller.setGameRelaunch(true);
-        	this.controller.reset();
-        	this.controller.startFromMainView();
-        	this.timer.setSecond(Controller.NUM_SEC_INIT);
-        }
-    }
-    
-    private void restart() {
-    	this.controller.setGamePause(false);
-        this.pause.setEnabled(true);
-    }
+	private void timeFinish() {
+		this.agent.interrupt();
+		this.controller.setGamePause(true);
+		this.pause.setEnabled(false);
+		this.agent.interrupt();
+		this.option = new JOptionPane("La partita è terminata. Hai perso! \n Vuoi ricominciare una nuova partita?",
+				JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
+		this.dialog = option.createDialog(this, "LOOSER");
+		this.dialog.setLocationRelativeTo(null);
+		this.dialog.setVisible(true);
+		int choose = (Integer) (option.getValue());
+		if (choose == JOptionPane.NO_OPTION) {
+			System.out.println("Bye bye, partita terminata dopo PAUSA");
+			System.exit(0);
+		} else if (choose == JOptionPane.YES_OPTION) {
+			restart();
+			this.controller.setGameRelaunch(true);
+			this.controller.reset();
+			this.controller.startFromMainView();
+			this.timer.setSecond(Controller.NUM_SEC_INIT);
+			System.out.println("Timer is" + timer.getValue());
+
+		}
+	}
+
+	private void restart() {
+		this.controller.setGamePause(false);
+		this.pause.setEnabled(true);
+	}
 }

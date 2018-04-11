@@ -40,8 +40,10 @@ public class StatisticMenuView implements GenericView {
         menuFactory = new GUIFactoryImpl();
         frame = menuFactory.createBasicFrame();
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+    	this.frame.setSize((int)(this.frame.getWidth()*0.6), (int)(this.frame.getHeight()*0.6));
+
         List<Score> bestScores = new ArrayList<>();
-        topScore.readFromFile("testReadWrite.txt"); /* DOVRA' ESSERE saveScore.txt */
+        topScore.readFromFile("saveScore.txt"); /* DOVRA' ESSERE saveScore.txt */
         System.out.println(topScore.getScore()); /* da togliere */
         bestScores = topScore.getScore();
 
@@ -88,7 +90,6 @@ public class StatisticMenuView implements GenericView {
 
     @Override
     public void show() {
-    	this.frame.setSize((int)(this.frame.getWidth()*0.6), (int)(this.frame.getHeight()*0.6));
     	this.frame.setLocationRelativeTo(null);
         this.frame.setVisible(true);
     	System.out.println("Show Statistic Menu...");

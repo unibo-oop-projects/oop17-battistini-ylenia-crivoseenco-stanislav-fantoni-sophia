@@ -1,5 +1,6 @@
 package bzzbomber.model;
 
+import java.io.EOFException;
 /**
  * @author Sophia Fantoni
  */
@@ -27,11 +28,11 @@ public class TopTenScore implements TopTenScoreInterface {
     @Override
     public void addScore(final Score score) {
         this.list.add(score);
-        this.list.sort((a, b) -> b.getPoint() - a.getPoint());
     }
 
     @Override
     public List<Score> getScore() {
+        this.list.sort((a, b) -> b.getPoint() - a.getPoint());
         setBestScore();
         return list;
     }
@@ -49,7 +50,7 @@ public class TopTenScore implements TopTenScoreInterface {
         }
     }
 
-    public boolean isClassificEmpty() {
+    protected boolean isClassificEmpty() {
         return list.isEmpty();
     }
 
@@ -68,7 +69,7 @@ public class TopTenScore implements TopTenScoreInterface {
     public void saveOnFile(final String fileName) throws IllegalStateException, IOException {
         setBestScore();
         try (ObjectOutputStream os = new ObjectOutputStream(new FileOutputStream(fileName))) {
-            for (Score s : list) {
+            for (final Score s : list) {
                 os.writeObject(s);
             }
         } catch (InvalidClassException e1) {
@@ -85,11 +86,11 @@ public class TopTenScore implements TopTenScoreInterface {
 
     @Override
     public void readFromFile(final String fileName) {
-        Score s;
         try (ObjectInputStream is = new ObjectInputStream(new FileInputStream(fileName))) {
-            while ((s = new Score((Score) is.readObject())) != null) {
-                list.add(s);
-            }
+    		for (Object obj = is.readObject(); obj != null; obj = is.readObject()) {
+    			final Score s = new Score((Score) obj);
+    			list.add(s);
+    		}
         } catch (ClassNotFoundException e) {
             System.out.println("ClassNotFound");
         } catch (InvalidClassException e1) {
@@ -98,6 +99,8 @@ public class TopTenScore implements TopTenScoreInterface {
             System.out.println("StreamCorruptException");
         } catch (OptionalDataException e3) {
             System.out.println("OptionalDataExcception");
+        } catch (EOFException e4) {
+        	
         } catch (IOException e4) {
             System.out.println("IOException read from file");
         }

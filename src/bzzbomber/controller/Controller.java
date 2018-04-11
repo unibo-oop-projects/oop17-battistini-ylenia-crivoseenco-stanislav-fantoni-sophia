@@ -232,4 +232,8 @@ public class Controller {
     public void changeEnemy() {
         this.view.getHudPanel().monsterChanged(this.model.getBomber());
     }
+    
+    public int getScore() {
+    	return this.model.getBomber().calculateScore();
+    }
 }

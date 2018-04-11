@@ -40,4 +40,34 @@ public class Score implements Serializable {
     public String toString() {
         return this.nickName + " " + this.point + "\n";
     }
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((nickName == null) ? 0 : nickName.hashCode());
+		result = prime * result + point;
+		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Score other = (Score) obj;
+		if (nickName == null) {
+			if (other.nickName != null)
+				return false;
+		} else if (!nickName.equals(other.nickName))
+			return false;
+		if (point != other.point)
+			return false;
+		return true;
+	}
+    
+    
 }

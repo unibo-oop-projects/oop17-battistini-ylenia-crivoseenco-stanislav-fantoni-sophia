@@ -67,7 +67,7 @@ public class Music  {
 	public void musicPlay() {
 		
 		/*try {
-			BGM = new  AudioStream(new FileInputStream("res/REleone.mp3"));
+			BGM = new  AudioStream(new FileInputStream("res/preferences/BombermanSound.mp3"));
 			MD= BGM.getData();
 			loop= new ContinuousAudioDataStream(MD);
 		}catch ( IOException error) {}
