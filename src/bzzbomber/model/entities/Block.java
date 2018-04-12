@@ -18,7 +18,9 @@ public class Block extends EntityImpl {
      * Constructor of Block.
      * 
      * @param pos
-     *            The position
+     *            The position.
+     * @param model
+     *            The model.
      */
     public Block(final Point pos, final Model model) {
         super(pos, new TileImpl(TileImg.WALL), model);

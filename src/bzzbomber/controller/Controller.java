@@ -1,13 +1,14 @@
 package bzzbomber.controller;
 
+import java.awt.Point;
 import java.util.List;
-import java.util.Set;
-
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.model.Timer;
+import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entities.Explosion;
 import bzzbomber.model.entities.Hero;
 import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.Direction;
@@ -19,7 +20,7 @@ import bzzbomber.view.menu.ViewManager;
  */
 public class Controller {
 
-    public static final int NUM_SEC_INIT = 10;
+    public static final int NUM_SEC_INIT = 100;
     public static final int NUM_LIFE_TOT = 3;
     public static final int NUM_INSECT_TOT = 5;
 
@@ -62,8 +63,8 @@ public class Controller {
     public void updateFrame() {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
-            
-            for(Insects i : this.model.getAllInsects()) {
+
+            for (Insects i : this.model.getAllInsects()) {
                 i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
             }
             this.view.draw();
@@ -76,7 +77,6 @@ public class Controller {
         this.gamePlayKeyListener.update();
         for (final Input i : this.gamePlayKeyListener.getInputList()) {
             switch (i) {
-            /// TODO: il move è da usare quello con le collision come parametri
             case UP:
 
                 this.model.getBomber().move(Direction.UP, this.model.getAllBlock(), this.model.getAllBombs(),
@@ -107,6 +107,15 @@ public class Controller {
      */
     public void secPassed() {
         this.model.getTimer().dec();
+        this.model.getAllBombs().forEach(e -> e.decrement());
+        for (final Bomb b : this.model.getAllBombs()) {
+            if (b.isExploded()) {
+                final Point point = b.getPosition();
+                this.model.getCurrentLevel().getEntityManager().removeEntity(b);
+                this.model.getCurrentLevel().getEntityManager().addEntity(new Explosion(point, this.model));
+
+            }
+        }
     }
 
     /**

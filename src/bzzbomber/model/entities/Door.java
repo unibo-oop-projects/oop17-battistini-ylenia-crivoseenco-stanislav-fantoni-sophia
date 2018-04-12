@@ -12,32 +12,34 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public class Door extends EntityImpl {
 
-	private boolean closed;
+    private boolean closed;
 
-	/**
-	 * Constructor of Door.
-	 * 
-	 * @param pos
-	 *            The position
-	 */
-	public Door(final Point pos, final Model model) {
-		super(pos, new TileImpl(TileImg.DOOR), model);
-		this.closed = true;
-	}
+    /**
+     * Constructor of Door.
+     * 
+     * @param pos
+     *            The position.
+     * @param model
+     *            The model.
+     */
+    public Door(final Point pos, final Model model) {
+        super(pos, new TileImpl(TileImg.DOOR), model);
+        this.closed = true;
+    }
 
-	/**
-	 * @return is closed
-	 */
-	public boolean isClosed() {
-		return this.closed;
-	}
+    /**
+     * @return is closed
+     */
+    public boolean isClosed() {
+        return this.closed;
+    }
 
-	/**
-	 * @param closed
-	 *            closed
-	 */
-	public void setClosed(final boolean closed) {
-		this.closed = closed;
-	}
+    /**
+     * @param closed
+     *            closed
+     */
+    public void setClosed(final boolean closed) {
+        this.closed = closed;
+    }
 
 }

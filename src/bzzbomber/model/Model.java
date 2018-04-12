@@ -154,7 +154,7 @@ public class Model {
     public Hero getBomber() {
         return this.hero;
     }
-
+    ///TODO: tutti questi metodi si possono raggruppare con un metodo unico e un predicato che varia fra tutti
     /**
      * @return entities
      */
