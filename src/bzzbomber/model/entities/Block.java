@@ -13,6 +13,7 @@ import bzzbomber.view.gamefield.TileImpl;
 public class Block extends EntityImpl {
 
     private boolean destroyed;
+    private final Model model;
 
     /**
      * Constructor of Block.
@@ -21,10 +22,18 @@ public class Block extends EntityImpl {
      *            The position
      */
     public Block(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.WALL), model);
+        super(pos, new TileImpl(TileImg.BOX), model);
+        this.model=model;
         this.destroyed = false;
     }
 
+    
+    public void destroyed() {
+    	this.model.getCurrentLevel().getEntityManager().removeEntity(this);
+    	setDestroyed(true);
+    }
+    
+    
     /**
      * Getter for destroyed.
      * 

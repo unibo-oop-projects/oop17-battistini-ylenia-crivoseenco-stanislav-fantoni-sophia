@@ -22,7 +22,7 @@ public class EntityImpl implements Entity {
      */
     protected Rectangle collisionBox;
     private final TileImpl tile;
-    private Model model;
+   // private Model model;  //IO LO CAVEREI PERCHE TANTO TUTTI LO ISTANZIAMO NULLA NOSTRA CLASSE 
     /**
      * It creates a EntityImpl, a game element.
      * 
@@ -35,7 +35,7 @@ public class EntityImpl implements Entity {
         this.currentPosition = pos;
         this.collisionBox = new Rectangle(pos.x, pos.y, ENTITY_WIDTH, ENTITY_HEIGHT);
         this.tile = tile;
-        this.model = model;
+        //this.model = model;
     }
 
     @Override

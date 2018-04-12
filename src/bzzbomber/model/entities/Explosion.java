@@ -30,7 +30,12 @@ public class Explosion extends EntityImpl {
         this.timeRange = Explosion.DEFAULT_TIMER;
 
     }
-
+    /*
+    public void checkCollisionWithBox() {
+    	if(this.collisionBox.intersects(this.model.getCurrentLevel().getEntityManager().getBlockEntities().
+    }
+    */
+    
     public void removeExplosion() {
         this.model.getCurrentLevel().getEntityManager().removeEntity(this);
     }

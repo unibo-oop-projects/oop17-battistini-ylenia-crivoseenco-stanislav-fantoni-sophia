@@ -74,7 +74,7 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	 * @param hero
 	 *            is the hero Entity
 	 */
-	private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
+	private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) { // MI SERVE ANCHE L'EXPLOSION 
 
 		Direction dir = this.getRandomDirection();
 		this.insectCollision.updateEntityHitbox(dir);
