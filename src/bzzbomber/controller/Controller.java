@@ -1,14 +1,11 @@
 package bzzbomber.controller;
 
-import java.awt.Point;
 import java.util.List;
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.model.Timer;
-import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.entities.Entity;
-import bzzbomber.model.entities.Explosion;
 import bzzbomber.model.entities.Hero;
 import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.Direction;
@@ -20,8 +17,17 @@ import bzzbomber.view.menu.ViewManager;
  */
 public class Controller {
 
+    /**
+     * Number of second to play game.
+     */
     public static final int NUM_SEC_INIT = 100;
+    /**
+     * Number of total life.
+     */
     public static final int NUM_LIFE_TOT = 3;
+    /**
+     * Number of total insect in this level.
+     */
     public static final int NUM_INSECT_TOT = 5;
 
     private Model model;
@@ -63,8 +69,7 @@ public class Controller {
     public void updateFrame() {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
-
-            for (Insects i : this.model.getAllInsects()) {
+            for (final Insects i : this.model.getAllInsects()) {
                 i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
             }
             this.view.draw();
@@ -107,7 +112,7 @@ public class Controller {
      */
     public void secPassed() {
         this.model.getTimer().dec();
-        //this.model.manageBombExplosion();
+        // this.model.manageBombExplosion();
     }
 
     /**
