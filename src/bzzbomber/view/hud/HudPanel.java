@@ -152,7 +152,8 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 		if (src.equals(this.pause)) {
 			this.controller.setGamePause(true);
 			agent.interrupt();
-			this.option = new JOptionPane("Il gioco è in pausa. Vuoi continuare a giocare?",
+			new WinMenuView(this.controller).show();
+			/*this.option = new JOptionPane("Il gioco è in pausa. Vuoi continuare a giocare?",
 					JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
 			this.dialog = option.createDialog(this, "PAUSA");
 			this.dialog.setLocationRelativeTo(null);
@@ -164,7 +165,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 			} else if (choose == JOptionPane.YES_OPTION) {
 				this.controller.setGamePause(false);
 				this.init();
-			}
+			}*/
 		}
 	}
 

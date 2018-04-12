@@ -107,7 +107,8 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 
 		// }
 
-		effectiveMove();
+		//effectiveMove();
+		super.move(dir);
 	}
 
 	@Override

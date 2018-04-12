@@ -1,6 +1,7 @@
 package bzzbomber.controller;
 
 import java.util.List;
+import java.util.Set;
 
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
@@ -8,6 +9,7 @@ import bzzbomber.model.Model;
 import bzzbomber.model.Timer;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.Input;
 import bzzbomber.view.menu.ViewManager;
@@ -17,7 +19,7 @@ import bzzbomber.view.menu.ViewManager;
  */
 public class Controller {
 
-    public static final int NUM_SEC_INIT = 100;
+    public static final int NUM_SEC_INIT = 10;
     public static final int NUM_LIFE_TOT = 3;
     public static final int NUM_INSECT_TOT = 5;
 
@@ -60,6 +62,10 @@ public class Controller {
     public void updateFrame() {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
+            
+            for(Insects i : this.model.getAllInsects()) {
+                i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
+            }
             this.view.draw();
         } else {
             this.setGameLose(true);
@@ -100,7 +106,7 @@ public class Controller {
      * 
      */
     public void secPassed() {
-        // Update hud here
+        this.model.getTimer().dec();
     }
 
     /**
@@ -232,8 +238,8 @@ public class Controller {
     public void changeEnemy() {
         this.view.getHudPanel().monsterChanged(this.model.getBomber());
     }
-    
+
     public int getScore() {
-    	return this.model.getBomber().calculateScore();
+        return this.model.getBomber().calculateScore();
     }
 }
