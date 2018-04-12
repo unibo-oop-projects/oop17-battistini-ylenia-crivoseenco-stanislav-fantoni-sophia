@@ -67,27 +67,6 @@ public class EntityManager {
         return immutableWorldEntities;
     }
 
-    /// TODO: si potrebbe fare una strategy che crea il predicato giusto oer ogni
-    /// stream
-    /// NON MI RICORDO COME SI FA, Gnagna
-
-    /// TODO: devo selezionare le entità dal mio package e non questo qui vecchio
-   
-    public Set<Bomb> getBombEntities() {
-        return new HashSet<>(this.worldEntities.stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
-                .collect(Collectors.toSet()));
-    }
-
-    public Set<Insects> getInsectEntities() {
-        return new HashSet<>(this.worldEntities.stream().filter((a) -> a instanceof Insects).map(e -> (Insects) e)
-                .collect(Collectors.toSet()));
-    }
-
-    public Set<Block> getBlockEntities() {
-        return new HashSet<>(this.worldEntities.stream().filter((a) -> a instanceof Block).map(e -> (Block) e)
-                .collect(Collectors.toSet()));
-    }
-
     /**
      * @param worldEntities
      *            entities
@@ -102,8 +81,8 @@ public class EntityManager {
     public void removeWorldEntities() {
         this.worldEntities.clear();
     }
-    
+
     public void removeEntity(final Entity entity) {
-    	this.worldEntities.remove(entity);
+        this.worldEntities.remove(entity);
     }
 }

@@ -3,8 +3,10 @@ package bzzbomber.model;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.controller.GameState;
@@ -12,6 +14,7 @@ import bzzbomber.game.Game;
 import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entities.Explosion;
 import bzzbomber.model.entities.Hero;
 import bzzbomber.model.entities.HeroImpl;
 import bzzbomber.model.entities.Insects;
@@ -57,15 +60,15 @@ public class Model {
             this.levels.add(new Level(this, i));
         }
 
-        this.bomberPositions
-                .add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1, Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT, 1,
-                        Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.levels.get(currentLevel).getRows(), this.levels.get(currentLevel).getCols()));
-        this.bomberPositions
-                .add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL2, Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT, 1,
-                        Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.levels.get(currentLevel).getRows(), this.levels.get(currentLevel).getCols()));
-        this.bomberPositions
-                .add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL3, Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT, 1,
-                        Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.levels.get(currentLevel).getRows(), this.levels.get(currentLevel).getCols()));
+        this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1, Game.WINDOW_WIDTH,
+                Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.levels.get(currentLevel).getRows(),
+                this.levels.get(currentLevel).getCols()));
+        this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL2, Game.WINDOW_WIDTH,
+                Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.levels.get(currentLevel).getRows(),
+                this.levels.get(currentLevel).getCols()));
+        this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL3, Game.WINDOW_WIDTH,
+                Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.levels.get(currentLevel).getRows(),
+                this.levels.get(currentLevel).getCols()));
 
         this.reset(GameState.INIT);
     }
@@ -154,7 +157,9 @@ public class Model {
     public Hero getBomber() {
         return this.hero;
     }
-    ///TODO: tutti questi metodi si possono raggruppare con un metodo unico e un predicato che varia fra tutti
+
+    /// TODO: tutti questi metodi si possono raggruppare con un metodo unico e un
+    /// predicato che varia fra tutti
     /**
      * @return entities
      */
@@ -166,21 +171,45 @@ public class Model {
      * @return entities
      */
     public Set<Bomb> getAllBombs() {
-        return this.levels.get(this.currentLevel).getEntityManager().getBombEntities();
+        // return
+        // this.levels.get(this.currentLevel).getEntityManager().getBombEntities();
+        return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
+                .collect(Collectors.toSet()));
     }
 
     /**
      * @return entities
      */
     public Set<Block> getAllBlock() {
-        return this.levels.get(this.currentLevel).getEntityManager().getBlockEntities();
+        return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Block).map(e -> (Block) e)
+                .collect(Collectors.toSet()));
     }
 
     /**
      * @return entities
      */
     public Set<Insects> getAllInsects() {
-        return this.levels.get(this.currentLevel).getEntityManager().getInsectEntities();
+        return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Insects).map(e -> (Insects) e)
+                .collect(Collectors.toSet()));
+    }
+
+    /**
+     * Manage the bomb. Decrement timer for every bomb and it allow to add
+     * explosion.
+     */
+
+    public void manageBombExplosion() {
+        this.getAllBombs().forEach(e -> e.decrement());
+        for (final Bomb b : this.getAllBombs()) {
+            if (b.isExploded()) {
+                final Point point = b.getPosition();
+                this.getCurrentLevel().getEntityManager().removeEntity(b);
+                this.getCurrentLevel().getEntityManager().addEntity(new Explosion(point, this));
+
+            }
+        }
+        /// TODO: manca la parte di codice dell'yle che deve passarmi la classe
+        /// explosion, cosi eliminiamo anche quella
     }
 
     /**

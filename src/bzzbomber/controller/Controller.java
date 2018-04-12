@@ -2,10 +2,6 @@ package bzzbomber.controller;
 
 import java.awt.Point;
 import java.util.List;
-<<<<<<< HEAD
-=======
-
->>>>>>> master
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
@@ -111,15 +107,7 @@ public class Controller {
      */
     public void secPassed() {
         this.model.getTimer().dec();
-        this.model.getAllBombs().forEach(e -> e.decrement());
-        for (final Bomb b : this.model.getAllBombs()) {
-            if (b.isExploded()) {
-                final Point point = b.getPosition();
-                this.model.getCurrentLevel().getEntityManager().removeEntity(b);
-                this.model.getCurrentLevel().getEntityManager().addEntity(new Explosion(point, this.model));
-
-            }
-        }
+        //this.model.manageBombExplosion();
     }
 
     /**
