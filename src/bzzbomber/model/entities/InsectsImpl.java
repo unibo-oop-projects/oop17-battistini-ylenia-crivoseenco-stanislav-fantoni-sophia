@@ -20,9 +20,9 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 
 	public static final int INITIAL_LIFE = 1;
 	private final InsectCollision insectCollision;
-	//private final Controller controller;
+	private final Model model;
 	private boolean check = true;
-	private boolean death= false;
+	private HeroImpl hero;
 
 	/**
 	 * Constructor of InsectsImpl
@@ -33,10 +33,10 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	 *            The dimension of Hit Box.
 	 */
 
-	public InsectsImpl(final Point position, final Model model)  {// mi serve anche il controller 
+	public InsectsImpl(final Point position, final Model model)  { 
 		super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE, model);
+		this.model=model;
 		this.insectCollision = new InsectCollisionImpl(this);
-		//this.controller=controller;
 	}
 
 	@Override
@@ -60,18 +60,9 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 
 	private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
 		return this.insectCollision.blockCollision(blockSet) || this.insectCollision.bombCollision(bombSet)
-				|| this.insectCollision.heroCollision(hero) ? true : false;// DA DIRE AD ENRICO!!!! da vero se collide e
-																			// falso altrimenti cosi ha piu senso logico
+				|| this.insectCollision.heroCollision(hero) ? true : false;
 	}
 
-	/**
-	 * Is the method possibileMove say true this method move the insect's collision
-	 * box effectly.
-	 */
-	private void effectiveMove() {
-
-		this.collisionBox = this.insectCollision.getCollisionBox();
-	}
 
 	/**
 	 * This method control if the insects can move.
@@ -85,29 +76,25 @@ public class InsectsImpl extends LivingCreatureImpl implements Insects {
 	 */
 	private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
 
-        Direction dir = this.getRandomDirection(); 
-        this.insectCollision.updateEntityHitbox(dir);
-            this.check = checkCollision(blockSet, bombSet, hero);
-	while (this.check) {
-	    
-		this.insectCollision.updateEntityHitbox(dir.getOppositeDirection());
-		dir = this.getRandomDirection(); 
-                this.insectCollision.updateEntityHitbox(dir);
+		Direction dir = this.getRandomDirection();
+		this.insectCollision.updateEntityHitbox(dir);
 		this.check = checkCollision(blockSet, bombSet, hero);
+		// this.check= checkWallCollision(); METODO DA IMPLEMENTARE NEL GAME FIELD??
+
+		while (this.check) {
+			this.insectCollision.updateEntityHitbox(dir.getOppositeDirection());
+			dir = this.getRandomDirection();
+			this.insectCollision.updateEntityHitbox(dir);
+			this.check = checkCollision(blockSet, bombSet, hero);
 			// this.check= checkWallCollision(); METODO DA IMPLEMENTARE NEL GAME FIELD??
-			//this.controller.removeTile(this.getPosition());
-			// SENTIRE CON STANISLAV SAREBBE MEGLIO PER ME SE RESTITUISSE TRUE O FALSE
 		}
+ /*
+		if (this.insectCollision.explosionCollision()) {
+			this.hero.addEnemyKilled();
+			this.model.getCurrentLevel().getEntityManager().removeEntity(this);
 
-		// if (checkExlposionCollision()) {
-		// this.death = true;
-		 //HeroImpl.addEnemyKilled();
-		
-		// elimino la tile quindi mi servira un metodo per cancellare l'immagine
-
-		// }
-
-		//effectiveMove();
+		}
+		*/
 		super.move(dir);
 	}
 
