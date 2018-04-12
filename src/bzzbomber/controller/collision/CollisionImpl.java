@@ -55,6 +55,8 @@ public class CollisionImpl implements Collision {
                 this.entity.getCollisionBox().height);
 
     }
+    
+    //manca blocco distr.
 
     @Override
     public final Entity getEntity() {
