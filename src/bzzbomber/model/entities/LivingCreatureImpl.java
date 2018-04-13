@@ -45,7 +45,7 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
     @Override
     public final void move(final Direction dir) {
         this.setPosition(new Point(this.getNextPosition(dir.getTranslation())));
-        this.collisionBox.setLocation(this.getPosition());
+        super.setCollisionBox(this.getPosition());
 
         // this.updateDirection(dir);
     }

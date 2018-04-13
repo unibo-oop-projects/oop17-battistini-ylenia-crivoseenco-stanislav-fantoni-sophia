@@ -34,6 +34,13 @@ public interface Entity {
      * @return the geometric figure of the entity
      */
     Rectangle getCollisionBox();
+    
+    /**
+     * Set the geometric space of the entity, for conflict.
+     * 
+     * @return the geometric figure of the entity
+     */
+    void setCollisionBox(Point point);
 
     /**
      * Get the tile of entity.
