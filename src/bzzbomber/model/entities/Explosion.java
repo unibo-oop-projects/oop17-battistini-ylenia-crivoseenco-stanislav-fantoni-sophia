@@ -13,7 +13,7 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public class Explosion extends EntityImpl {
 
-    private static final int DEFAULT_TIMER = 2;
+    private static final int DEFAULT_TIMER = 1;
 
     private int timeRange;
     private boolean timefinish;
@@ -28,7 +28,7 @@ public class Explosion extends EntityImpl {
         super(pos, new TileImpl(TileImg.EXPLOSION));
         super.getCollisionBox().setSize(Tile.WIDTH * 3, Tile.HEIGHT * 3);
         this.timeRange = Explosion.DEFAULT_TIMER;
-        this.timefinish = false;
+        this.setTimefinish(false);
 
     }
 
@@ -36,8 +36,16 @@ public class Explosion extends EntityImpl {
     public void decrement() {
         this.timeRange--;
         if (this.timeRange == 0) {
-            this.timefinish=true;
+            this.setTimefinish(true);
         }
+    }
+
+    public boolean isTimefinish() {
+        return this.timefinish;
+    }
+
+    public void setTimefinish(boolean timefinish) {
+        this.timefinish = timefinish;
     }
 
 }

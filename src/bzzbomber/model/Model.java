@@ -171,8 +171,6 @@ public class Model {
      * @return entities
      */
     public Set<Bomb> getAllBombs() {
-        // return
-        // this.levels.get(this.currentLevel).getEntityManager().getBombEntities();
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
                 .collect(Collectors.toSet()));
     }
@@ -194,18 +192,34 @@ public class Model {
     }
 
     /**
+     * @return entities
+     */
+    public Set<Explosion> getAllExplosions() {
+        return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Explosion).map(e -> (Explosion) e)
+                .collect(Collectors.toSet()));
+    }
+
+    /**
      * Manage the bomb. Decrement timer for every bomb and it allow to add
      * explosion.
      */
 
     public void manageBombExplosion() {
         this.getAllBombs().forEach(e -> e.decrement());
+        this.getAllExplosions().forEach(e -> e.decrement());
         for (final Bomb b : this.getAllBombs()) {
             if (b.isExploded()) {
-                final Point point = b.getPosition();
-                this.getCurrentLevel().getEntityManager().removeEntity(b);
-                this.getCurrentLevel().getEntityManager().addEntity(new Explosion(point, this));
+                // final Point point = b.getPosition();
 
+                this.getCurrentLevel().getEntityManager()
+                        .addEntity(new Explosion(new Point(b.getPosition().x - (int) (b.getCollisionBox().width * 1.5),
+                                b.getPosition().y - (int) (b.getCollisionBox().height * 1.5)), this));
+                this.getCurrentLevel().getEntityManager().removeEntity(b);
+            }
+        }
+        for (final Explosion e : this.getAllExplosions()) {
+            if (e.isTimefinish()) {
+                this.getCurrentLevel().getEntityManager().removeEntity(e);
             }
         }
         /// TODO: manca la parte di codice dell'yle che deve passarmi la classe

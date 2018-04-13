@@ -71,7 +71,15 @@ public class Controller {
             this.handleGamePlayViewKeyInput();
             for (final Insects i : this.model.getAllInsects()) {
                 i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
+                if (!i.isAlive()) {
+                    this.model.getCurrentLevel().getEntityManager().removeEntity(i);
+                }
             }
+            // this.model.getAllInsects().stream().filter(e->
+            // !e.isAlive()).peek(getCurrentLevel().getEntityManager()::removeEntity());
+            // this.getCurrentLevel().getEntityManager().removeEntity(this.model.getAllInsects().stream().filter(e->
+            // !e->isAlive()));
+
             this.view.draw();
         } else {
             this.setGameLose(true);

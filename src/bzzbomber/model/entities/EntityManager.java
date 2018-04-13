@@ -67,17 +67,11 @@ public class EntityManager {
         return immutableWorldEntities;
     }
 
-    /**
-     * @param worldEntities
-     *            entities
-     */
+
     public void setWorldEntities(final List<Entity> worldEntities) {
         this.worldEntities = worldEntities;
     }
 
-    /**
-     * 
-     */
     public void removeWorldEntities() {
         this.worldEntities.clear();
     }
