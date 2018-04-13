@@ -1,7 +1,6 @@
 package bzzbomber.controller;
 
 import java.util.List;
-import java.util.Set;
 
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
@@ -25,7 +24,8 @@ public class Controller {
 
     private Model model;
     private ViewManager view;
-    private final Looper looper;
+    private Looper looper;
+    private Thread thLooper;
     private final KeyManager gamePlayKeyListener;
     private volatile GameState gameState;
 
@@ -35,7 +35,6 @@ public class Controller {
     public Controller() {
         this.gameState = GameState.PLAY;
         this.gamePlayKeyListener = KeyManager.getKeyManager();
-        this.looper = new Looper(this);
     }
 
     /**
@@ -210,12 +209,16 @@ public class Controller {
 
     private void turnOnLooper() {
         this.gamePlayKeyListener.clearAll();
-        this.looper.start();
+        this.looper = new Looper(this);
+        this.looper.setOn();
+        this.thLooper = new Thread(this.looper);
+        this.thLooper.start();
     }
 
     private void turnOffLooper() {
         this.gamePlayKeyListener.clearAll();
-        this.looper.stop();
+        this.looper.setOff();
+        this.thLooper.interrupt();
     }
 
     public Timer getTimer() {
