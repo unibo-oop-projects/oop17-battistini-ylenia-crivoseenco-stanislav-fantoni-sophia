@@ -59,6 +59,9 @@ public class GameFieldPanel extends JPanel {
         this.tileWidth = this.gameFieldCanvas.getWidth() / this.gameField.getColumns();
         this.tileHeight = this.gameFieldCanvas.getHeight() / this.gameField.getRows();
 
+        this.controller.setTileWidth(this.tileWidth);
+        this.controller.setTileHeight(this.tileHeight);
+
         this.initGameField();
     }
 

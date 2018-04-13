@@ -34,8 +34,10 @@ public class Model {
     private final List<Point> bomberPositions;
     private final List<Level> levels;
     private int currentLevel;
-    // private final BomberMan bomber;
     private Hero hero;
+
+    private int tileWidth;
+    private int tileHeight;
 
     private Timer timer;
     private boolean timeExpired;
@@ -224,6 +226,34 @@ public class Model {
      */
     public List<Point> getInsectsPositions() {
         return this.levels.get(this.currentLevel).getInsectsPositions();
+    }
+
+    /**
+     * @param w 
+     */
+    public void setTileWidth(final int w) {
+        this.tileWidth = w;
+    }
+
+    /**
+     * @param h 
+     */
+    public void setTileHeight(final int h) {
+        this.tileHeight = h;
+    }
+
+    /**
+     * @return tile width
+     */
+    public int getTileWidth() {
+        return tileWidth;
+    }
+
+    /**
+     * @return tile height
+     */
+    public int getTileHeight() {
+        return tileHeight;
     }
 
 }

@@ -18,7 +18,7 @@ import bzzbomber.view.menu.ViewManager;
  */
 public class Controller {
 
-    public static final int NUM_SEC_INIT = 10;
+    public static final int NUM_SEC_INIT = 10000;
     public static final int NUM_LIFE_TOT = 3;
     public static final int NUM_INSECT_TOT = 5;
 
@@ -244,5 +244,19 @@ public class Controller {
 
     public int getScore() {
         return this.model.getBomber().calculateScore();
+    }
+
+    /**
+     * @param w 
+     */
+    public void setTileWidth(final int w) {
+        this.model.setTileWidth(w);
+    }
+
+    /**
+     * @param h 
+     */
+    public void setTileHeight(final int h) {
+        this.model.setTileHeight(h);
     }
 }
