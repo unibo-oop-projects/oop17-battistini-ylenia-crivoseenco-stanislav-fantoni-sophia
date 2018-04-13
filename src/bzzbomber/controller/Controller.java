@@ -112,7 +112,7 @@ public class Controller {
      */
     public void secPassed() {
         this.model.getTimer().dec();
-        // this.model.manageBombExplosion();
+        this.model.manageBombExplosion();
     }
 
     /**

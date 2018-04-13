@@ -22,8 +22,8 @@ public class Door extends EntityImpl {
      * @param model
      *            The model.
      */
-    public Door(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.DOOR), model);
+    public Door(final Point pos) {
+        super(pos, new TileImpl(TileImg.DOOR));
         this.closed = true;
     }
 

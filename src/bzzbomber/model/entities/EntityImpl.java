@@ -18,7 +18,6 @@ public class EntityImpl implements Entity {
     private Point currentPosition;
     private Rectangle collisionBox;
     private final TileImpl tile;
-    private Model model;
 
     /**
      * It creates a EntityImpl, a game element.
@@ -27,14 +26,11 @@ public class EntityImpl implements Entity {
      *            the initial position
      * @param tile
      *            the tile.
-     * @param model
-     *            the model.
      */
-    public EntityImpl(final Point pos, final TileImpl tile, final Model model) {
+    public EntityImpl(final Point pos, final TileImpl tile) {
         this.currentPosition = pos;
         this.collisionBox = new Rectangle(pos.x, pos.y, ENTITY_WIDTH, ENTITY_HEIGHT);
         this.tile = tile;
-        this.model = model;
     }
 
     @Override

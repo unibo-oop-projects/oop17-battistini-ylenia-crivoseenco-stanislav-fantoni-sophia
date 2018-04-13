@@ -1,3 +1,4 @@
+
 package bzzbomber.model.entities;
 
 import java.awt.Point;
@@ -34,9 +35,11 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
      *            The creature's initial position
      * @param tile
      *            The tile
+     * @param life
+     *            The life.
      */
-    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life, final Model model) {
-        super(pos, tile, model);
+    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life) {
+        super(pos, tile);
         this.life = life;
         // this.currentDirection = INITIAL_DIRECTION;
         // this.isMoving = false;
@@ -85,15 +88,14 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
         return this.life > 0;
     }
 
-	@Override
-	public void setLife(int life) {
-		this.life = life;
-	}
+    @Override
+    public final void setLife(final int life) {
+        this.life = life;
+    }
 
     // @Override
     // public final boolean isMoving() {
     // return this.isMoving;
     // }
 
-    
 }

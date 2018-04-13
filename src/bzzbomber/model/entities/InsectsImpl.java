@@ -26,16 +26,16 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
     private boolean death = false;
 
     /**
-     * Constructor of InsectsImpl
+     * Constructor of InsectsImpl.
      * 
      * @param position
      *            The initial position.
-     * @param hitboxdimension
-     *            The dimension of Hit Box.
+     * @param model
+     *            The model.
      */
 
     public InsectsImpl(final Point position, final Model model) {// mi serve anche il controller
-        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE, model);
+        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE);
         this.insectCollision = new InsectCollisionImpl(this);
         // this.controller=controller;
     }

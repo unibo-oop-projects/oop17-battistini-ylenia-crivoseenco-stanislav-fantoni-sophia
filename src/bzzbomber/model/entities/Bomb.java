@@ -22,11 +22,9 @@ public class Bomb extends EntityImpl {
      * 
      * @param pos
      *            The position of bomb.
-     * @param model
-     *            The model.
      */
-    public Bomb(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.BOMB), model);
+    public Bomb(final Point pos) {
+        super(pos, new TileImpl(TileImg.BOMB));
         this.exploded = false;
         this.bombRange = INITIAL_TIMER;
     }
