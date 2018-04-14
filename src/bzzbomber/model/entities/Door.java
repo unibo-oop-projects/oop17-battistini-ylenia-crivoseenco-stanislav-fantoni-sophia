@@ -3,7 +3,6 @@ package bzzbomber.model.entities;
 
 import java.awt.Point;
 
-import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
@@ -11,8 +10,6 @@ import bzzbomber.view.gamefield.TileImpl;
  *
  */
 public class Door extends EntityImpl {
-
-    private boolean closed;
 
     /**
      * Constructor of Door.
@@ -24,22 +21,7 @@ public class Door extends EntityImpl {
      */
     public Door(final Point pos) {
         super(pos, new TileImpl(TileImg.DOOR));
-        this.closed = true;
     }
 
-    /**
-     * @return is closed
-     */
-    public boolean isClosed() {
-        return this.closed;
-    }
-
-    /**
-     * @param closed
-     *            closed
-     */
-    public void setClosed(final boolean closed) {
-        this.closed = closed;
-    }
 
 }

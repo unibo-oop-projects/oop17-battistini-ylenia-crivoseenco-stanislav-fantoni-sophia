@@ -43,6 +43,8 @@ public interface ViewManager {
      * 
      */
 	void showPreferencesMenu();
+	
+	void showWinMenu();
 
     /**
      * @param c
