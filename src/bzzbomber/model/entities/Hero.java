@@ -22,6 +22,8 @@ public interface Hero extends LivingCreature {
 
     // void setMoving(boolean bool);
 
+    void contactWithEntity(Set<Insects> insectSet);
+
     void addEnemyKilled();
 
     int getEnemyKilled();

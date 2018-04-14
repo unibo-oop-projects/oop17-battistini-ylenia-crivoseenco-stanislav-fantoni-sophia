@@ -69,20 +69,21 @@ public class Controller {
     public void updateFrame() {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
-            for (final Insects i : this.model.getAllInsects()) {
-                i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
-                if (!i.isAlive()) {
-                    this.model.getCurrentLevel().getEntityManager().removeEntity(i);
-                }
-            }
-            // this.model.getAllInsects().stream().filter(e->
-            // !e.isAlive()).peek(getCurrentLevel().getEntityManager()::removeEntity());
-            // this.getCurrentLevel().getEntityManager().removeEntity(this.model.getAllInsects().stream().filter(e->
-            // !e->isAlive()));
-
+            this.manageInsects();
+            this.model.getBomber().contactWithEntity(this.model.getAllInsects());
             this.view.draw();
         } else {
             this.setGameLose(true);
+        }
+    }
+
+    private void manageInsects() {
+        for (final Insects i : this.model.getAllInsects()) {
+            i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
+            if (!i.isAlive()) {
+                this.model.getBomber().addEnemyKilled();
+                this.model.getCurrentLevel().getEntityManager().removeEntity(i);
+            }
         }
     }
 
@@ -262,14 +263,14 @@ public class Controller {
     }
 
     /**
-     * @param w 
+     * @param w
      */
     public void setTileWidth(final int w) {
         this.model.setTileWidth(w);
     }
 
     /**
-     * @param h 
+     * @param h
      */
     public void setTileHeight(final int h) {
         this.model.setTileHeight(h);

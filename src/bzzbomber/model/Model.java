@@ -211,8 +211,6 @@ public class Model {
         this.getAllExplosions().forEach(e -> e.decrement());
         for (final Bomb b : this.getAllBombs()) {
             if (b.isExploded()) {
-                // final Point point = b.getPosition();
-
                 this.getCurrentLevel().getEntityManager()
                         .addEntity(new Explosion(new Point(b.getPosition().x - (int) (b.getCollisionBox().width * 1.5),
                                 b.getPosition().y - (int) (b.getCollisionBox().height * 1.5)), this));
@@ -224,8 +222,6 @@ public class Model {
                 this.getCurrentLevel().getEntityManager().removeEntity(e);
             }
         }
-        /// TODO: manca la parte di codice dell'yle che deve passarmi la classe
-        /// explosion, cosi eliminiamo anche quella
     }
 
     /**
@@ -272,14 +268,14 @@ public class Model {
     }
 
     /**
-     * @param w 
+     * @param w
      */
     public void setTileWidth(final int w) {
         this.tileWidth = w;
     }
 
     /**
-     * @param h 
+     * @param h
      */
     public void setTileHeight(final int h) {
         this.tileHeight = h;

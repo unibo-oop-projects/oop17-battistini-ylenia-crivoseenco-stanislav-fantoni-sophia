@@ -4,7 +4,6 @@ import java.awt.Point;
 import java.util.Random;
 import java.util.Set;
 
-import bzzbomber.controller.Controller;
 import bzzbomber.controller.collision.InsectCollision;
 import bzzbomber.controller.collision.InsectCollisionImpl;
 import bzzbomber.model.Model;
@@ -66,13 +65,13 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
 
     private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
         return this.insectCollision.blockCollision(blockSet) || this.insectCollision.bombCollision(bombSet)
-                || this.insectCollision.heroCollision(hero) ? true : false;// DA DIRE AD ENRICO!!!! da vero se collide e
-                                                                           // falso altrimenti cosi ha piu senso logico
+                || this.insectCollision.heroCollision(hero)
+                || this.model.getCurrentLevel().intersectsWithWall(super.getCollisionBox()) ? true : false;
     }
 
     /**
      * This method control if the insects can move.
-     * 
+     *
      * @param blockSet
      *            are all block in the map
      * @param bombSet
@@ -88,16 +87,14 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
             this.insectCollision.updateEntityHitbox(this.currentDirection.getOppositeDirection());
             this.currentDirection = this.getRandomDirection();
             this.insectCollision.updateEntityHitbox(this.currentDirection);
+
             this.check = checkCollision(blockSet, bombSet, hero);
-            // this.check= checkWallCollision(); METODO DA IMPLEMENTARE NEL GAME FIELD??
-            // this.controller.removeTile(this.getPosition());
-            // SENTIRE CON STANISLAV SAREBBE MEGLIO PER ME SE RESTITUISSE TRUE O FALSE
+
         }
 
         if (this.insectCollision.explosionCollision(this.model.getAllExplosions())) {
             this.setDeath(true);
             super.removeLife();
-            this.model.getBomber().addEnemyKilled();
             System.out.println("SONO MORTO");
         }
         //super.move(this.currentDirection);
