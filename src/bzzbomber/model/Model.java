@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -202,8 +203,8 @@ public class Model {
                 .collect(Collectors.toSet()));
     }
     
-    public Door getDoor() {
-        return this.getEntities().stream().filter(d -> d instanceof Door).map(d -> (Door) d).findFirst().get();
+    public Optional<Door> getDoor() {
+        return this.getEntities().stream().filter(d -> d instanceof Door).map(d -> (Door) d).findFirst();
     }
 
     /**
@@ -301,6 +302,7 @@ public class Model {
     }
 
     public void heroWin() {
+        this.controller.setGamePause(true);
         this.controller.heroWin();
     }
 }

@@ -1,5 +1,6 @@
 package bzzbomber.controller.collision;
 
+import java.util.Optional;
 import java.util.Set;
 
 import bzzbomber.model.entities.Door;
@@ -33,8 +34,12 @@ public class BomberCollisionImpl extends CollisionImpl implements BomberCollisio
     // funziona con una porta sola, se ci si vuole mettere la seconda è a mettere il
     // set
     @Override
-    public final boolean openDoorCollision(final Door door) {
-        return this.getCollisionBox().intersects(door.getCollisionBox());
+    public final boolean openDoorCollision(final Optional<Door> door) {
+        if (door.isPresent()) {
+            return this.getCollisionBox().intersects(door.get().getCollisionBox());
+        } else {
+            return false;
+        }
     }
 
     // TODO: controllare se vanno bene con la filter di isALive
