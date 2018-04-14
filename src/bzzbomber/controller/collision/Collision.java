@@ -6,6 +6,7 @@ import java.util.Set;
 import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entities.Explosion;
 import bzzbomber.model.utilities.Direction;
 
 /**
@@ -47,7 +48,7 @@ public interface Collision {
      * @return true if there's a collision, false otherwise.
      */
 
-    boolean explosionCollision(Set<Bomb> explosionSet);
+    boolean explosionCollision(Set<Explosion> explosionSet);
 
     /**
      * This method update the position of entity's collisionBox.

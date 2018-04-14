@@ -6,6 +6,7 @@ import java.util.Set;
 import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entities.Explosion;
 import bzzbomber.model.utilities.Direction;
 
 /**
@@ -38,14 +39,12 @@ public class CollisionImpl implements Collision {
     // TODO: si posso migliorare per evitare ripetizione di codice
     @Override
     public final boolean bombCollision(final Set<Bomb> bombSet) {
-        return bombSet.stream().filter(elem -> !elem.isExploded())
-                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
+        return bombSet.stream().anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
     }
 
     @Override
-    public final boolean explosionCollision(final Set<Bomb> bombSet) {
-        return bombSet.stream().filter(elem -> elem.isExploded())
-                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
+    public final boolean explosionCollision(final Set<Explosion> explosionSet) {
+        return explosionSet.stream().anyMatch((expl) -> this.entityCollisionBox.intersects(expl.getCollisionBox()));
     }
 
     @Override
@@ -55,8 +54,8 @@ public class CollisionImpl implements Collision {
                 this.entity.getCollisionBox().height);
 
     }
-    
-    //manca blocco distr.
+
+    // manca blocco distr.
 
     @Override
     public final Entity getEntity() {

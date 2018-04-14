@@ -1,7 +1,6 @@
 package bzzbomber.controller;
 
 import java.util.List;
-
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
@@ -18,8 +17,17 @@ import bzzbomber.view.menu.ViewManager;
  */
 public class Controller {
 
-    public static final int NUM_SEC_INIT = 10;
+    /**
+     * Number of second to play game.
+     */
+    public static final int NUM_SEC_INIT = 100;
+    /**
+     * Number of total life.
+     */
     public static final int NUM_LIFE_TOT = 3;
+    /**
+     * Number of total insect in this level.
+     */
     public static final int NUM_INSECT_TOT = 5;
 
     private Model model;
@@ -61,10 +69,17 @@ public class Controller {
     public void updateFrame() {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
-            
-            for(Insects i : this.model.getAllInsects()) {
+            for (final Insects i : this.model.getAllInsects()) {
                 i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
+                if (!i.isAlive()) {
+                    this.model.getCurrentLevel().getEntityManager().removeEntity(i);
+                }
             }
+            // this.model.getAllInsects().stream().filter(e->
+            // !e.isAlive()).peek(getCurrentLevel().getEntityManager()::removeEntity());
+            // this.getCurrentLevel().getEntityManager().removeEntity(this.model.getAllInsects().stream().filter(e->
+            // !e->isAlive()));
+
             this.view.draw();
         } else {
             this.setGameLose(true);
@@ -75,7 +90,6 @@ public class Controller {
         this.gamePlayKeyListener.update();
         for (final Input i : this.gamePlayKeyListener.getInputList()) {
             switch (i) {
-            /// TODO: il move è da usare quello con le collision come parametri
             case UP:
 
                 this.model.getBomber().move(Direction.UP, this.model.getAllBlock(), this.model.getAllBombs(),
@@ -106,6 +120,7 @@ public class Controller {
      */
     public void secPassed() {
         this.model.getTimer().dec();
+        this.model.manageBombExplosion();
     }
 
     /**
