@@ -119,22 +119,22 @@ public class GameFieldPanel extends JPanel {
     private void drawEntities(final Graphics g, final int w, final int h) {
         final List<Entity> entities = this.controller.getEntities();
         entities.stream().forEach((e) -> {
-            g.drawImage(e.getTile().getImage(), (int) e.getPosition().getX(), (int) e.getPosition().getY(), w, h, null);
+            g.drawImage(e.getTile().getImage(), (int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width, e.getCollisionBox().height, null);
 
             // Temporary for collision purposes
-            g.setColor(Color.RED);
-            g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width,
-                    e.getCollisionBox().height);
+            //g.setColor(Color.RED);
+            //g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width,
+                   // e.getCollisionBox().height);
         });
     }
 
     private void drawHero(final Graphics g, final int w, final int h) {
         final Hero bomber = this.controller.getBomber();
-        g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
+        g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width, bomber.getCollisionBox().height, null);
         // Temporary for collision purposes
-        g.setColor(Color.RED);
-        g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
-                bomber.getCollisionBox().height);
+        //g.setColor(Color.RED);
+        //g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
+               // bomber.getCollisionBox().height);
 
     }
 

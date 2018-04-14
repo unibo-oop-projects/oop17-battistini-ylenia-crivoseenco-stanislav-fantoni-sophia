@@ -30,8 +30,7 @@ public class Avatar {
      * @param name
      *            The name of the @BzzBomber .
      */
-    
-    
+
     public Avatar(final String image, final String name) {
         this.card = new ImageIcon(image);
         final Image scaledImage = this.card.getImage().getScaledInstance(WIDTHIMAGE, HEIGHTIMAGE, Image.SCALE_DEFAULT);
