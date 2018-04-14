@@ -44,7 +44,7 @@ public class WinMenuView {
 		this.frame.setSize((int) (this.frame.getWidth() * 0.3), (int) (this.frame.getHeight() * 0.3));
 
 		this.frame.setTitle("WIN");
-		final JLabel textField = new JLabel("COMPLIMENTI \n Hai VINTO! \r\n Inserisci il nome e salva il punteggo",
+		final JLabel textField = new JLabel("<html>COMPLIMENTI <br/> Hai VINTO! </br> Inserisci il nome e salva il punteggo</html>",
 				SwingConstants.CENTER);
 
 		final JPanel panelNickName = new JPanel();
@@ -98,5 +98,4 @@ public class WinMenuView {
 		this.frame.setVisible(true);
 		System.out.println("Show Win Menu...");
 	}
-
 }

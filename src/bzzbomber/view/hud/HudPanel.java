@@ -135,14 +135,12 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 
 	@Override
     public void monsterChanged(final Hero hero) {
-        SwingUtilities.invokeLater(() -> {
-            monsterSquare
-                    .setText("Mostri uccisi: " + Integer.valueOf(hero.getEnemyKilled() + "/" + Integer.valueOf(5)));
-            if (hero.getEnemyKilled() == 5) {
-                /* appare la porta */
-            	new WinMenuView(this.controller).show();
-            }
-        });
+	    monsterSquare
+	    .setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + 5);
+	    if (hero.getEnemyKilled() == 5) {
+	        /* appare la porta */
+	        new WinMenuView(this.controller).show();
+	    }
     }
 
 	@Override
@@ -152,7 +150,8 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 		if (src.equals(this.pause)) {
 			this.controller.setGamePause(true);
 			agent.interrupt();
-			this.option = new JOptionPane("Il gioco è in pausa. Vuoi continuare a giocare?",
+			new WinMenuView(this.controller).show();
+			/*this.option = new JOptionPane("Il gioco è in pausa. Vuoi continuare a giocare?",
 					JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
 			this.dialog = option.createDialog(this, "PAUSA");
 			this.dialog.setLocationRelativeTo(null);
@@ -164,7 +163,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 			} else if (choose == JOptionPane.YES_OPTION) {
 				this.controller.setGamePause(false);
 				this.init();
-			}
+			}*/
 		}
 	}
 
@@ -190,13 +189,13 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 		this.agent.interrupt();
 		this.controller.setGamePause(true);
 		this.pause.setEnabled(false);
-		this.agent.interrupt();
+//		this.agent.interrupt();
 		this.option = new JOptionPane("La partita è terminata. Hai perso! \n Vuoi ricominciare una nuova partita?",
 				JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
 		this.dialog = option.createDialog(this, "LOOSER");
 		this.dialog.setLocationRelativeTo(null);
 		this.dialog.setVisible(true);
-		int choose = (Integer) (option.getValue());
+		int choose = (int) option.getValue();
 		if (choose == JOptionPane.NO_OPTION) {
 			System.out.println("Bye bye, partita terminata dopo PAUSA");
 			System.exit(0);

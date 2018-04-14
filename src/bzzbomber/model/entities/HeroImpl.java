@@ -14,7 +14,7 @@ import bzzbomber.view.gamefield.TileImpl;
 /**
  * Implementation of {@link Hero}.
  */
-public class HeroImpl extends LivingCreatureImpl implements Hero {
+public final class HeroImpl extends LivingCreatureImpl implements Hero {
     /**
      * Number of initial life.
      */
@@ -27,11 +27,10 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     private static final int MOLTIPLY_LIFE = 10;
     private static final int MOLTIPLY_TIME = 5;
 
-    
     private final BomberCollision heroCollision;
     private final Model model;
+    private final int numberBomb;
     private int enemyKilled;
-    private int numberBomb;
 
     /**
      * Constructor for @Hero .
@@ -42,7 +41,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
      *            The model
      */
     public HeroImpl(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE, model);
+        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE);
         this.heroCollision = new BomberCollisionImpl(this);
         this.enemyKilled = INITIAL_MONSTER;
         this.numberBomb = INITIAL_BOMB;
@@ -50,7 +49,7 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public final void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
+    public void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
             final Set<Insects> insectSet) {
         this.heroCollision.updateEntityHitbox(dir);
         if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.insectsCollision(insectSet)) {
@@ -68,18 +67,18 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     }
 
     @Override
-    public final void plantBomb(final Set<Bomb> bombSet) {
+    public void plantBomb(final Set<Bomb> bombSet) {
         /// TODO: non controllo dove piazzarla perchè in teoria ogni punto dove passa
         // l'omino, va bene! A parte la porta.
         if (!this.heroCollision.bombCollision(bombSet) && this.numberBomb > 0) {
-            //this.numberBomb--;
-            this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition(), this.model));
+            // this.numberBomb--;
+            this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition()));
         }
 
     }
 
     @Override
-    public final BomberCollision getHeroCollision() {
+    public BomberCollision getHeroCollision() {
         return this.heroCollision;
     }
 
@@ -89,25 +88,26 @@ public class HeroImpl extends LivingCreatureImpl implements Hero {
     // }
 
     @Override
-    public final int getEnemyKilled() {
+    public int getEnemyKilled() {
         return this.enemyKilled;
     }
 
     @Override
-    public final void addEnemyKilled() {
+    public void addEnemyKilled() {
         this.enemyKilled++;
         this.model.changeEnemy();
     }
 
     @Override
-    public final void setEnemyKilled(final int enemyKilled) {
+    public void setEnemyKilled(final int enemyKilled) {
         this.enemyKilled = enemyKilled;
         this.model.changeEnemy();
     }
 
-	@Override
-	public int calculateScore() {
-		return this.getRemainingLives()*HeroImpl.MOLTIPLY_LIFE + this.model.getTimer().getValue()*HeroImpl.MOLTIPLY_TIME;
-	}
+    @Override
+    public int calculateScore() {
+        return this.getRemainingLives() * HeroImpl.MOLTIPLY_LIFE
+                + this.model.getTimer().getValue() * HeroImpl.MOLTIPLY_TIME;
+    }
 
 }

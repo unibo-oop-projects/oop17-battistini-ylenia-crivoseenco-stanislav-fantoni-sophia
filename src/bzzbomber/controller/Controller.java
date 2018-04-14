@@ -1,15 +1,13 @@
 package bzzbomber.controller;
 
 import java.util.List;
-
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.model.Timer;
-import bzzbomber.model.TimerEvent;
-import bzzbomber.model.TimerEventListener;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.Input;
 import bzzbomber.view.menu.ViewManager;
@@ -19,13 +17,23 @@ import bzzbomber.view.menu.ViewManager;
  */
 public class Controller {
 
+    /**
+     * Number of second to play game.
+     */
     public static final int NUM_SEC_INIT = 100;
+    /**
+     * Number of total life.
+     */
     public static final int NUM_LIFE_TOT = 3;
+    /**
+     * Number of total insect in this level.
+     */
     public static final int NUM_INSECT_TOT = 5;
 
     private Model model;
     private ViewManager view;
-    private final Looper looper;
+    private Looper looper;
+    private Thread thLooper;
     private final KeyManager gamePlayKeyListener;
     private volatile GameState gameState;
 
@@ -35,7 +43,6 @@ public class Controller {
     public Controller() {
         this.gameState = GameState.PLAY;
         this.gamePlayKeyListener = KeyManager.getKeyManager();
-        this.looper = new Looper(this);
     }
 
     /**
@@ -62,6 +69,17 @@ public class Controller {
     public void updateFrame() {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
+            for (final Insects i : this.model.getAllInsects()) {
+                i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
+                if (!i.isAlive()) {
+                    this.model.getCurrentLevel().getEntityManager().removeEntity(i);
+                }
+            }
+            // this.model.getAllInsects().stream().filter(e->
+            // !e.isAlive()).peek(getCurrentLevel().getEntityManager()::removeEntity());
+            // this.getCurrentLevel().getEntityManager().removeEntity(this.model.getAllInsects().stream().filter(e->
+            // !e->isAlive()));
+
             this.view.draw();
         } else {
             this.setGameLose(true);
@@ -72,7 +90,6 @@ public class Controller {
         this.gamePlayKeyListener.update();
         for (final Input i : this.gamePlayKeyListener.getInputList()) {
             switch (i) {
-            /// TODO: il move è da usare quello con le collision come parametri
             case UP:
 
                 this.model.getBomber().move(Direction.UP, this.model.getAllBlock(), this.model.getAllBombs(),
@@ -102,7 +119,8 @@ public class Controller {
      * 
      */
     public void secPassed() {
-    	this.model.getTimer().dec();
+        this.model.getTimer().dec();
+        this.model.manageBombExplosion();
     }
 
     /**
@@ -206,12 +224,16 @@ public class Controller {
 
     private void turnOnLooper() {
         this.gamePlayKeyListener.clearAll();
-        this.looper.start();
+        this.looper = new Looper(this);
+        this.looper.setOn();
+        this.thLooper = new Thread(this.looper);
+        this.thLooper.start();
     }
 
     private void turnOffLooper() {
         this.gamePlayKeyListener.clearAll();
-        this.looper.stop();
+        this.looper.setOff();
+        this.thLooper.interrupt();
     }
 
     public Timer getTimer() {
@@ -234,8 +256,8 @@ public class Controller {
     public void changeEnemy() {
         this.view.getHudPanel().monsterChanged(this.model.getBomber());
     }
-    
+
     public int getScore() {
-    	return this.model.getBomber().calculateScore();
+        return this.model.getBomber().calculateScore();
     }
 }
