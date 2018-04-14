@@ -2,6 +2,7 @@
 package bzzbomber.model;
 
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -10,6 +11,8 @@ import bzzbomber.game.Game;
 import bzzbomber.model.entities.EntityManager;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
+import bzzbomber.view.TileImg;
+import bzzbomber.view.gamefield.Tile;
 
 /**
  *
@@ -90,6 +93,24 @@ public class Level {
      */
     public List<Point> getInsectsPositions() {
         return Collections.unmodifiableList(insectsPositions);
+    }
+
+    /**
+     * @param hitbox
+     *            hitbox
+     * @return yes/no
+     */
+    public boolean intersectsWithWall(final Rectangle hitbox) {
+        for (int tmpRow = 0; tmpRow < this.getRows(); tmpRow++) {
+            for (int tmpCol = 0; tmpCol < this.getCols(); tmpCol++) {
+                final Rectangle tmpRect = new Rectangle(tmpCol * this.model.getTileWidth(),
+                        tmpRow * this.model.getTileHeight(), this.model.getTileWidth(), this.model.getTileHeight());
+                if (tmpRect.intersects(hitbox) && this.gameMap[tmpRow][tmpCol] == TileImg.WALL.getVal().getFirst()) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
 }

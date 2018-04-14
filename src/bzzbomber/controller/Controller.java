@@ -260,4 +260,18 @@ public class Controller {
     public int getScore() {
         return this.model.getBomber().calculateScore();
     }
+
+    /**
+     * @param w 
+     */
+    public void setTileWidth(final int w) {
+        this.model.setTileWidth(w);
+    }
+
+    /**
+     * @param h 
+     */
+    public void setTileHeight(final int h) {
+        this.model.setTileHeight(h);
+    }
 }
