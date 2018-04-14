@@ -58,16 +58,18 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
             super.move(dir);
         } else {
             // TODO: guardare se si possa fare in un altro modo
-            if (this.heroCollision.insectsCollision(insectSet)) {
-                this.removeLife();
-                this.model.changeLife();
-            }
+            this.insectContact();
             this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
         }
 
     }
-    
-    
+
+    public void insectContact() {
+        if (this.heroCollision.insectsCollision(this.model.getAllInsects())) {
+            this.removeLife();
+            this.model.changeLife();
+        }
+    }
 
     @Override
     public void plantBomb(final Set<Bomb> bombSet) {

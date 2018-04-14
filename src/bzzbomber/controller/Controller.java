@@ -75,7 +75,7 @@ public class Controller {
             this.setGameLose(true);
         }
     }
-    
+
     private void manageInsects() {
         for (final Insects i : this.model.getAllInsects()) {
             i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
@@ -262,14 +262,14 @@ public class Controller {
     }
 
     /**
-     * @param w 
+     * @param w
      */
     public void setTileWidth(final int w) {
         this.model.setTileWidth(w);
     }
 
     /**
-     * @param h 
+     * @param h
      */
     public void setTileHeight(final int h) {
         this.model.setTileHeight(h);
