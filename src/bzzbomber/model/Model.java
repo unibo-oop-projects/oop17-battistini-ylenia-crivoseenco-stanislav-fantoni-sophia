@@ -29,7 +29,7 @@ import bzzbomber.model.utilities.FileLoader;
  */
 public class Model {
 
-    private static final int NUM_OF_LEVELS = 3;
+    private static final int NUM_OF_LEVELS = 1;
     private static final String BOMBER_POSITION_LVL1 = "/Positions/bomber_pos_lvl1.txt";
     private static final String BOMBER_POSITION_LVL2 = "/Positions/bomber_pos_lvl2.txt";
     private static final String BOMBER_POSITION_LVL3 = "/Positions/bomber_pos_lvl3.txt";
