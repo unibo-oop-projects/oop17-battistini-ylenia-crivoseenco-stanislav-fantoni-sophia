@@ -282,7 +282,7 @@ public class Controller {
     }
     
     public void setDoorVisible() {
-        this.model.getCurrentLevel().getEntityManager().addEntity(new Door(this.model.getCurrentLevel().getDoorPosition()));
+        this.model.getCurrentLevel().getEntityManager().addEntity(new Door(this.model.getCurrentLevel().getDoorPositions().get(0)));
     }
     
     public void heroWin() {

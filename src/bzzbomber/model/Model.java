@@ -13,6 +13,7 @@ import bzzbomber.controller.GameState;
 import bzzbomber.game.Game;
 import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.Bomb;
+import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
 import bzzbomber.model.entities.Hero;
@@ -199,6 +200,10 @@ public class Model {
     public Set<Explosion> getAllExplosions() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Explosion).map(e -> (Explosion) e)
                 .collect(Collectors.toSet()));
+    }
+    
+    public Door getDoor() {
+        return this.getEntities().stream().filter(d -> d instanceof Door).map(d -> (Door) d).findFirst().get();
     }
 
     /**
