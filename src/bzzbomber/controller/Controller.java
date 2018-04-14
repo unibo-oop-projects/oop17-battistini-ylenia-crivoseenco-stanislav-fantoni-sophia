@@ -275,4 +275,8 @@ public class Controller {
     public void setTileHeight(final int h) {
         this.model.setTileHeight(h);
     }
+ 
+    public ViewManager getViewManager() {
+        return this.view;
+    }
 }

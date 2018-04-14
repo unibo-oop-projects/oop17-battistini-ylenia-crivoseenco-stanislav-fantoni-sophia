@@ -3,6 +3,7 @@ package bzzbomber.view.menu;
 import java.awt.BorderLayout;
 import java.awt.event.KeyListener;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -94,6 +95,7 @@ public class SelectAvatarMenuView implements GenericView {
         });
 
         this.buttonAvatar.addActionListener(e -> {
+            this.controller.getViewManager().setAvatarIcon(this.avatar.getActualIcon());
             this.frame.setVisible(false);
             this.controller.startPlayingGame();
         });
@@ -131,4 +133,5 @@ public class SelectAvatarMenuView implements GenericView {
         // It's an optional method, can be used if needed
     }
 
+ 
 }
