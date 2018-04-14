@@ -26,76 +26,73 @@ import bzzbomber.view.menu.StatisticMenuView;
  */
 public class WinMenuView {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -4736127722981470652L;
+    private final Controller controller;
+    private final JFrame frame;
+    private final TopTenScore topTenScore;
 
-	private Controller controller;
-	private final GUIFactory menuFactory;
-	private final JFrame frame;
-	private TopTenScore topTenScore;
+    public WinMenuView(final Controller controller) {
+        this.controller = controller;
 
-	public WinMenuView(Controller controller) {
-		this.controller = controller;
+        final GUIFactory menuFactory;
+        menuFactory = new GUIFactoryImpl();
+        frame = menuFactory.createBasicFrame();
+        this.frame.setSize((int) (this.frame.getWidth() * 0.3), (int) (this.frame.getHeight() * 0.3));
 
-		this.menuFactory = new GUIFactoryImpl();
-		this.frame = this.menuFactory.createBasicFrame();
-		this.frame.setSize((int) (this.frame.getWidth() * 0.3), (int) (this.frame.getHeight() * 0.3));
+        this.frame.setTitle("WIN");
+        // final JLabel textField = new JLabel("<html> COMPLIMENTI <br/> Hai VINTO!
+        // </br> Inserisci il nome e salva il punteggo </html>", SwingConstants.CENTER);
+        final JLabel textField = new JLabel("COMPLIMENTI \n Hai VINTO! Inserisci il nome e salva il punteggo ",
+                SwingConstants.CENTER);
 
-		this.frame.setTitle("WIN");
-		final JLabel textField = new JLabel("<html>COMPLIMENTI <br/> Hai VINTO! </br> Inserisci il nome e salva il punteggo</html>",
-				SwingConstants.CENTER);
+        final JPanel panelNickName = new JPanel();
+        final JPanel panelButton = new JPanel();
+        final JPanel panelText = new JPanel(new BorderLayout(10, 50));
 
-		final JPanel panelNickName = new JPanel();
-		final JPanel panelButton = new JPanel();
-		final JPanel panelText = new JPanel(new BorderLayout(10, 50));
+        panelText.add(textField);
 
-		panelText.add(textField);
+        final JTextArea textArea = new JTextArea("NickName");
+        panelNickName.add(textArea, BorderLayout.CENTER);
 
-		JTextArea textArea = new JTextArea("NickName");
-		panelNickName.add(textArea, BorderLayout.CENTER);
+        final JButton save = menuFactory.createImageButton("res/save.png", (int) (this.frame.getWidth() * 0.3),
+                (int) (this.frame.getHeight() * 0.2));
 
-		JButton save = menuFactory.createImageButton("res/save.png", (int) (this.frame.getWidth() * 0.3),
-				(int) (this.frame.getHeight() * 0.2));
+        this.topTenScore = new TopTenScore();
+        this.topTenScore.readFromFile("saveScore.txt");
 
-		this.topTenScore = new TopTenScore();
-		this.topTenScore.readFromFile("saveScore.txt");
+        save.addActionListener(e -> {
+            topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
+            try {
+                this.topTenScore.saveOnFile("saveScore.txt");
+            } catch (IllegalStateException e1) {
+                e1.printStackTrace();
+            } catch (IOException e1) {
+                e1.printStackTrace();
+            }
+            System.out.println(textArea.getText());
+            System.out.println(topTenScore);
+            save.setEnabled(false);
+        });
 
-		save.addActionListener(e -> {
-			topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
-			try {
-				this.topTenScore.saveOnFile("saveScore.txt");
-			} catch (IllegalStateException e1) {
-				e1.printStackTrace();
-			} catch (IOException e1) {
-				e1.printStackTrace();
-			}
-			System.out.println(textArea.getText());
-			System.out.println(topTenScore);
-			save.setEnabled(false);
-		});
+        final JButton back = menuFactory.createImageButton("res/return.png", (int) (this.frame.getWidth() * 0.3),
+                (int) (this.frame.getHeight() * 0.2));
 
-		JButton back = this.menuFactory.createImageButton("res/return.png", (int) (this.frame.getWidth() * 0.3),
-				(int) (this.frame.getHeight() * 0.2));
+        back.addActionListener(e -> {
+            this.frame.setVisible(false);
+            new StatisticMenuView().show();
+        });
 
-		back.addActionListener(e -> {
-			this.frame.setVisible(false);
-			new StatisticMenuView().show();
-		});
+        panelButton.add(back, BorderLayout.EAST);
+        panelButton.add(save, BorderLayout.WEST);
 
-		panelButton.add(back, BorderLayout.EAST);
-		panelButton.add(save, BorderLayout.WEST);
+        this.frame.add(panelText, BorderLayout.NORTH);
+        this.frame.add(panelNickName, BorderLayout.CENTER);
+        this.frame.add(panelButton, BorderLayout.SOUTH);
 
-		this.frame.add(panelText, BorderLayout.NORTH);
-		this.frame.add(panelNickName, BorderLayout.CENTER);
-		this.frame.add(panelButton, BorderLayout.SOUTH);
+    }
 
-	}
-
-	public void show() {
-		this.frame.setLocationRelativeTo(null);
-		this.frame.setVisible(true);
-		System.out.println("Show Win Menu...");
-	}
+    public void show() {
+        this.frame.setLocationRelativeTo(null);
+        this.frame.setVisible(true);
+        System.out.println("Show Win Menu...");
+    }
 }

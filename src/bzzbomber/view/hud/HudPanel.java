@@ -60,9 +60,9 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.timerSquare.setText("        " + c.getValue() + "s left    ");
         this.pause = new JButton();
         this.heartSquare = new ArrayList<>();
-        /* I valori dovrò andarli a prendere da HeroImpl e */
-        this.monsterSquare = new JLabel(
-                "\t   Mostri uccisi: " + this.controller.getBomber().getEnemyKilled() + "/" + Controller.NUM_INSECT_TOT + "\t   ");
+
+        this.monsterSquare = new JLabel("\t   Mostri uccisi: " + this.controller.getBomber().getEnemyKilled() + "/"
+                + Controller.NUM_INSECT_TOT + "\t   ");
 
         final ImageIcon pauseIcon;
         final ImageIcon heartIcon;
@@ -89,17 +89,16 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         center.add(panel);
         for (final JLabel l : heartSquare) {
             center.add(l);
-            
+
         }
         center.add(panel);
         center.add(this.timerSquare, BorderLayout.EAST);
-
 
         right.add(this.monsterSquare, BorderLayout.EAST);
         right.add(panel);
         right.add(this.pause, BorderLayout.WEST);
         right.add(panel);
-        
+
         this.add(center, BorderLayout.CENTER);
         this.add(right, BorderLayout.EAST);
 
@@ -135,7 +134,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     @Override
     public void monsterChanged(final Hero hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + Controller.NUM_INSECT_TOT + "\t   ");
-        if (hero.getEnemyKilled() == Controller.NUM_INSECT_TOT-4) {
+        if (hero.getEnemyKilled() == Controller.NUM_INSECT_TOT - 4) {
             this.controller.setDoorVisible();
         }
     }
@@ -170,7 +169,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     }
 
     private void timeFinish() {
-        this.controller.setGameLose(true);
+        this.controller.setGamePause(true);
         this.pause.setEnabled(false);
         this.option = new JOptionPane("La partita è terminata. Hai perso! \n Vuoi ricominciare una nuova partita?",
                 JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
@@ -180,18 +179,19 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         final int choose = (int) option.getValue();
         if (choose == JOptionPane.NO_OPTION) {
             System.out.println("Bye bye, partita terminata dopo TEMPO FINITO");
-            System.exit(0);    /*DA CONTROLLARE*/
+            System.exit(0); /* DA CONTROLLARE */
         } else if (choose == JOptionPane.YES_OPTION) {
             restart();
-            this.controller.setGameRelaunch(true);
-            this.controller.reset();
-            this.controller.startFromMainView();
-            this.timer.setSecond(Controller.NUM_SEC_INIT);
-            System.out.println("Timer is" + timer.getValue());
         }
+            
     }
 
     private void restart() {
+        this.controller.setGameRelaunch(true);
+        this.controller.reset();
+        this.controller.startFromMainView();
+        this.timer.setSecond(Controller.NUM_SEC_INIT);
+        System.out.println("Timer is" + timer.getValue());
         this.controller.setGamePause(false);
         this.pause.setEnabled(true);
     }
