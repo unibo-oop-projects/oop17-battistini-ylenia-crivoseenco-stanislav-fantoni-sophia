@@ -81,6 +81,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
             this.model.changeLife();
         }
         if(this.heroCollision.openDoorCollision(this.model.getDoor())) {
+       
             this.model.heroWin();
         }
     }
