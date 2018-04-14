@@ -295,4 +295,7 @@ public class Model {
         return tileHeight;
     }
 
+    public void heroWin() {
+        this.controller.heroWin();
+    }
 }

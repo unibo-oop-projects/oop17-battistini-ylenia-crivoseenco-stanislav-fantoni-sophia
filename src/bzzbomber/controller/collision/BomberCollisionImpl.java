@@ -34,12 +34,7 @@ public class BomberCollisionImpl extends CollisionImpl implements BomberCollisio
     // set
     @Override
     public final boolean openDoorCollision(final Door door) {
-        if (!door.isClosed()) {
-            return this.getCollisionBox().intersects(door.getCollisionBox());
-        } else {
-            return false;
-        }
-
+        return this.getCollisionBox().intersects(door.getCollisionBox());
     }
 
     // TODO: controllare se vanno bene con la filter di isALive

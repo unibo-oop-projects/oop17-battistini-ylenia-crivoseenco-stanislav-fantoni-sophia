@@ -80,6 +80,9 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
             this.removeLife();
             this.model.changeLife();
         }
+        if(this.heroCollision.openDoorCollision(/*ci va la porta!*/)) {
+            this.model.
+        }
     }
 
     @Override
