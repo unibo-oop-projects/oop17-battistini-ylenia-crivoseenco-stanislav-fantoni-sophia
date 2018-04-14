@@ -97,7 +97,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
             super.removeLife();
             System.out.println("SONO MORTO");
         }
-        //super.move(this.currentDirection);
+        super.move(this.currentDirection);
     }
 
     @Override
