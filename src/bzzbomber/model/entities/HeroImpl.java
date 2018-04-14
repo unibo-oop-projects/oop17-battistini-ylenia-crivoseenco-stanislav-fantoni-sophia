@@ -41,7 +41,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
      *            The model
      */
     public HeroImpl(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE);
+        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE, model);
         this.heroCollision = new BomberCollisionImpl(this);
         this.enemyKilled = INITIAL_MONSTER;
         this.numberBomb = INITIAL_BOMB;
@@ -70,7 +70,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
 
     @Override
     public void contactWithEntity(final Set<Insects> insectSet) {
-       // System.out.println(this.heroCollision.insectsCollision(insectSet));
+        // System.out.println(this.heroCollision.insectsCollision(insectSet));
 
         if (this.heroCollision.insectsCollision(insectSet)) {
             this.removeLife();
@@ -80,8 +80,8 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
             this.removeLife();
             this.model.changeLife();
         }
-        if(this.heroCollision.openDoorCollision(this.model.getDoor())) {
-       
+        if (this.heroCollision.openDoorCollision(this.model.getDoor())) {
+
             this.model.heroWin();
         }
     }
@@ -90,7 +90,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
     public void plantBomb(final Set<Bomb> bombSet) {
         if (!this.heroCollision.bombCollision(bombSet) && this.numberBomb > 0) {
             // this.numberBomb--;
-            this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition()));
+            this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition(), this.model));
         }
 
     }
