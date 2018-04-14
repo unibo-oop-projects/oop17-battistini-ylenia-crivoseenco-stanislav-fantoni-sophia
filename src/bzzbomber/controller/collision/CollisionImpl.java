@@ -39,13 +39,14 @@ public class CollisionImpl implements Collision {
     // TODO: si posso migliorare per evitare ripetizione di codice
     @Override
     public final boolean bombCollision(final Set<Bomb> bombSet) {
-        return bombSet.stream().filter(elem -> !elem.isExploded())
-                .anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
+        return bombSet.stream().anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
     }
 
     @Override
-    public final boolean explosionCollision(final Explosion explosion) {
-        return this.entityCollisionBox.intersects(explosion.getCollisionBox());
+
+    public final boolean explosionCollision(final Set<Explosion> explosionSet) {
+        return explosionSet.stream().anyMatch((expl) -> this.entityCollisionBox.intersects(expl.getCollisionBox()));
+
     }
 
     @Override
@@ -55,8 +56,14 @@ public class CollisionImpl implements Collision {
                 this.entity.getCollisionBox().height);
 
     }
+<<<<<<< HEAD
     
    
+=======
+
+    // manca blocco distr.
+
+>>>>>>> master
     @Override
     public final Entity getEntity() {
         return this.entity;

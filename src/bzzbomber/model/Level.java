@@ -2,94 +2,142 @@
 package bzzbomber.model;
 
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 import bzzbomber.game.Game;
+import bzzbomber.model.entities.Block;
+import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.EntityManager;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
+import bzzbomber.view.TileImg;
 
 /**
  *
  */
 public class Level {
 
-    public static final String LEVELS_FILE[] = new String[] { "/Map/level1.map", "/Map/level2.map", "/Map/level3.map" };
+	public static final String LEVELS_FILE[] = new String[] { "/Map/level1.map", "/Map/level2.map", "/Map/level3.map" };
 
-    private static final String INSECTS_POSITIONS_LVL1 = "/Positions/insects_pos_lvl1.txt";
+	private static final String INSECTS_POSITIONS[] = new String[] { "/Positions/insects_pos_lvl1.txt" };
+	private static final String BOX_POSITIONS[] = new String[] { "/Positions/box_pos_lvl1.txt" };
+	private static final String DOOR_POSITIONS[] = new String[] {  "/Positions/door_pos_lvl1.txt" };
 
-    private final int[][] gameMap;
-    private final EntityManager entityManager;
-    private final Model model;
+	private final int[][] gameMap;
+	private final EntityManager entityManager;
+	private final Model model;
 
-    private final List<Point> insectsPositions;
+	private final List<Point> insectsPositions;
+	private final List<Point> boxPositions;
+	private final List<Point> doorPositions;
 
-    /**
-     * @param m
-     *            model
-     * @param levelNum
-     *            level number path to level file
-     */
-    public Level(final Model m, final int levelNum) {
-        this.model = m;
-        this.gameMap = FileLoader.loadMap(LEVELS_FILE[levelNum]);
+	/**
+	 * @param m
+	 *            model
+	 * @param levelNum
+	 *            level number path to level file
+	 */
+	public Level(final Model m, final int levelNum) {
+		this.model = m;
+		this.gameMap = FileLoader.loadMap(LEVELS_FILE[levelNum]);
 
-        this.insectsPositions = new ArrayList<>();
-        this.entityManager = new EntityManager(this.model);
-        this.insectsPositions.addAll(FileLoader.loadStartPositionsInsects(INSECTS_POSITIONS_LVL1, Game.WINDOW_WIDTH,
-                Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
+		this.insectsPositions = new ArrayList<>();
+		this.boxPositions = new ArrayList<>();
+		this.doorPositions = new ArrayList<>();
+		this.entityManager = new EntityManager(this.model);
+		this.insectsPositions.addAll(FileLoader.loadStartPositionsEntities(INSECTS_POSITIONS[levelNum], Game.WINDOW_WIDTH,
+				Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
+		this.boxPositions.addAll(FileLoader.loadStartPositionsEntities(BOX_POSITIONS[levelNum], Game.WINDOW_WIDTH,
+				Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
+		this.doorPositions.addAll(FileLoader.loadStartPositionsEntities(DOOR_POSITIONS[levelNum], Game.WINDOW_WIDTH,
+				Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
 
-        for (int i = 0; i < this.insectsPositions.size(); i++) {
-            this.entityManager.addEntity(new InsectsImpl(this.insectsPositions.get(i), this.model));
-        }
-    }
+		for (int i = 0; i < this.insectsPositions.size(); i++) {
+			this.entityManager.addEntity(new InsectsImpl(this.insectsPositions.get(i), this.model));
+		}
 
-    /**
-     * 
-     * 
-     */
-    public void update() {
-        this.entityManager.update();
-    }
+		for (int i = 0; i < this.boxPositions.size(); i++) {
+			this.entityManager.addEntity(new Block(this.boxPositions.get(i), this.model));
+		}
 
-    /**
-     * @return gameMap
-     */
-    public int[][] getGameMap() {
-        return gameMap;
-    }
+	}
 
-    /**
-     * @return entity manager
-     */
-    public EntityManager getEntityManager() {
-        return entityManager;
-    }
+	/**
+	 * 
+	 * 
+	 */
+	public void update() {
+		this.entityManager.update();
+	}
 
-    /**
-     * @return num of rows
-     */
-    public int getRows() {
-        return gameMap.length;
-    }
+	/**
+	 * @return gameMap
+	 */
+	public int[][] getGameMap() {
+		return gameMap;
+	}
 
-    /**
-     * @return num of cols
-     */
-    public int getCols() {
-        if (this.getRows() > 0) {
-            return gameMap[0].length;
-        }
-        return 0;
-    }
+	/**
+	 * @return entity manager
+	 */
+	public EntityManager getEntityManager() {
+		return entityManager;
+	}
 
-    /**
-     * @return insect positions of this level
-     */
-    public List<Point> getInsectsPositions() {
-        return Collections.unmodifiableList(insectsPositions);
-    }
+	/**
+	 * @return num of rows
+	 */
+	public int getRows() {
+		return gameMap.length;
+	}
+
+	/**
+	 * @return num of cols
+	 */
+	public int getCols() {
+		if (this.getRows() > 0) {
+			return gameMap[0].length;
+		}
+		return 0;
+	}
+
+	/**
+	 * @return insect positions of this level
+	 */
+	public List<Point> getInsectsPositions() {
+		return Collections.unmodifiableList(insectsPositions);
+	}
+
+	/**
+	 * @return box positions of this level
+	 */
+	public List<Point> getBoxPositions() {
+		return Collections.unmodifiableList(boxPositions);
+	}
+
+	public List<Point> getDoorPositions() {
+		return doorPositions;
+	}
+
+	/**
+	 * @param hitbox
+	 *            hitbox
+	 * @return yes/no
+	 */
+	public boolean intersectsWithWall(final Rectangle hitbox) {
+		for (int tmpRow = 0; tmpRow < this.getRows(); tmpRow++) {
+			for (int tmpCol = 0; tmpCol < this.getCols(); tmpCol++) {
+				final Rectangle tmpRect = new Rectangle(tmpCol * this.model.getTileWidth(),
+						tmpRow * this.model.getTileHeight(), this.model.getTileWidth(), this.model.getTileHeight());
+				if (tmpRect.intersects(hitbox) && this.gameMap[tmpRow][tmpCol] == TileImg.WALL.getVal().getFirst()) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
 
 }

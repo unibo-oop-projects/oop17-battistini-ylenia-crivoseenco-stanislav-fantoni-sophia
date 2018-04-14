@@ -3,6 +3,7 @@ package bzzbomber.model.entities;
 
 import java.awt.Point;
 
+import bzzbomber.controller.collision.CollisionImpl;
 import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.Tile;
@@ -13,9 +14,10 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public class Explosion extends EntityImpl {
 
-    private static final int DEFAULT_TIMER = 2;
+    private static final int DEFAULT_TIMER = 1;
 
     private int timeRange;
+    private boolean timefinish;
     private Model model;
 
     /**
@@ -28,25 +30,31 @@ public class Explosion extends EntityImpl {
         super(pos, new TileImpl(TileImg.EXPLOSION), model);
         super.getCollisionBox().setSize(Tile.WIDTH * 3, Tile.HEIGHT * 3);
         this.timeRange = Explosion.DEFAULT_TIMER;
+        this.timefinish = false;
+        this.model = model;
 
-    }
-    /*
-    public void checkCollisionWithBox() {
-    	if(this.collisionBox.intersects(this.model.getCurrentLevel().getEntityManager().getBlockEntities().
-    }
-    */
-    
-    public void removeExplosion() {
-        this.model.getCurrentLevel().getEntityManager().removeEntity(this);
     }
 
     // questo metodo fovra essere chiamato dal timer ogni 2 secondi
     public void decrement() {
+        for (Block b : this.model.getAllBlock()) {
+            if (b.getCollisionBox().intersects(super.getCollisionBox())) {
+                b.isDestroyed();
+                this.model.getCurrentLevel().getEntityManager().removeEntity(b);
+            }
+        }
         this.timeRange--;
         if (this.timeRange == 0) {
-            removeExplosion();
+            this.setTimefinish(true);
         }
     }
 
+    public boolean isTimefinish() {
+        return this.timefinish;
+    }
+
+    public void setTimefinish(boolean timefinish) {
+        this.timefinish = timefinish;
+    }
 
 }

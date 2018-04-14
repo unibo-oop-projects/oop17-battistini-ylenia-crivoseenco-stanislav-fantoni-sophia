@@ -10,115 +10,113 @@ import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
+
 /**
  * 
- * @author Battistini Ylenia 
+  @author Battistini Ylenia
  *
  */
-public class InsectsImpl extends LivingCreatureImpl implements Insects {
 
-	public static final int INITIAL_LIFE = 1;
-	private final InsectCollision insectCollision;
-	private final Model model;
-	private boolean check = true;
-	private boolean death;
-	private Direction currentDirection;
+public final class InsectsImpl extends LivingCreatureImpl implements Insects {
 
-	/**
-	 * Constructor of InsectsImpl
-	 * 
-	 * @param position
-	 *            The initial position.
-	 * @param hitboxdimension
-	 *            The dimension of Hit Box.
-	 */
+    public static final int INITIAL_LIFE = 1;
+    private final InsectCollision insectCollision;
+    // private final Controller controller;
+    private boolean check = true;
+    private Direction currentDirection;
+    private boolean death;
+    private final Model model;
 
-	public InsectsImpl(final Point position, final Model model)  { 
-		super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE, model);
-		this.model=model;
-		this.insectCollision = new InsectCollisionImpl(this);
-		this.currentDirection = getRandomDirection();
-		this.setDeath(false);
-	}
+    /**
+     * Constructor of InsectsImpl.
+     * 
+     * @param position
+     *            The initial position.
+     * @param model
+     *            The model.
+     */
 
-	@Override
-	public Direction getRandomDirection() {
-		final Direction[] vet = Direction.values();
-		return vet[new Random().nextInt(vet.length)];
-	}
+    public InsectsImpl(final Point position, final Model model) {// mi serve anche il controller
+        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE, model);
+        this.insectCollision = new InsectCollisionImpl(this);
+        this.currentDirection = getRandomDirection();
+        this.model = model;
+        this.setDeath(false);
+        // this.controller=controller;
+    }
 
-	/**
-	 * This method checks if the insects collides with blocks or with the hero or
-	 * with planted bombs.
-	 * 
-	 * @param blockSet
-	 *            the set of blocks that are in the map
-	 * @param hero
-	 *            the hero's entity
-	 * @param bombSet
-	 *            the set of planted bomb
-	 * @return false if it collides, true otherwise
-	 */
+    @Override
+    public Direction getRandomDirection() {
+        final Direction[] vet = Direction.values();
+        return vet[new Random().nextInt(vet.length)];
+    }
 
-	private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
-		return this.insectCollision.blockCollision(blockSet) || this.insectCollision.bombCollision(bombSet)
-				|| this.insectCollision.heroCollision(hero) ? true : false;
-	}
+    /**
+     * This method checks if the insects collides with blocks or with the hero or
+     * with planted bombs.
+     * 
+     * @param blockSet
+     *            the set of blocks that are in the map
+     * @param hero
+     *            the hero's entity
+     * @param bombSet
+     *            the set of planted bomb
+     * @return false if it collides, true otherwise
+     */
 
+    private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
+        return this.insectCollision.blockCollision(blockSet) || this.insectCollision.bombCollision(bombSet)
+                || this.insectCollision.heroCollision(hero)
+                || this.model.getCurrentLevel().intersectsWithWall(super.getCollisionBox()) ? true : false;
+    }
 
-	/**
-	 * This method control if the insects can move.
-	 * 
-	 * @param blockSet
-	 *            are all block in the map
-	 * @param bombSet
-	 *            are all bomb in the map
-	 * @param hero
-	 *            is the hero Entity
-	 */
-	private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) { // MI SERVE ANCHE L'EXPLOSION 
+    /**
+     * This method control if the insects can move.
+     *
+     * @param blockSet
+     *            are all block in the map
+     * @param bombSet
+     *            are all bomb in the map
+     * @param hero
+     *            is the hero Entity
+     */
+    private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
+        this.insectCollision.updateEntityHitbox(this.currentDirection);
+        this.check = checkCollision(blockSet, bombSet, hero);
+        while (this.check) {
 
-		this.insectCollision.updateEntityHitbox(this.currentDirection);
-		this.check = checkCollision(blockSet, bombSet, hero);
-		// this.check= checkWallCollision(); METODO DA IMPLEMENTARE NEL GAME FIELD??
+            this.insectCollision.updateEntityHitbox(this.currentDirection.getOppositeDirection());
+            this.currentDirection = this.getRandomDirection();
+            this.insectCollision.updateEntityHitbox(this.currentDirection);
 
-		while (this.check) {
-			this.insectCollision.updateEntityHitbox(this.currentDirection.getOppositeDirection());
-			this.currentDirection = this.getRandomDirection();
-			this.insectCollision.updateEntityHitbox(this.currentDirection);
-			this.check = checkCollision(blockSet, bombSet, hero);
-			// this.check= checkWallCollision(); METODO DA IMPLEMENTARE NEL GAME FIELD??
-		}
- 
-		/*if (this.insectCollision.explosionCollision(this.model.getAllExplosions())) {
+            this.check = checkCollision(blockSet, bombSet, hero);
+
+        }
+
+        if (this.insectCollision.explosionCollision(this.model.getAllExplosions())) {
             this.setDeath(true);
             super.removeLife();
-            this.model.getBomber().addEnemyKilled();
             System.out.println("SONO MORTO");
-        }*/
-		
-		
-		super.move(this.currentDirection);
-	}
+        }
+        super.move(this.currentDirection);
+    }
 
-	@Override
-	public InsectCollision getEnemyCollision() {
-		return this.insectCollision;
-	}
+    @Override
+    public InsectCollision getEnemyCollision() {
+        return this.insectCollision;
+    }
 
+    @Override
+    public void move(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
+        this.possibleMove(blockSet, bombSet, hero);
+    }
 
-	@Override
-	public void move(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
-		this.possibleMove(blockSet, bombSet, hero);
-	}
+    public boolean isDeath() {
+        return death;
+    }
 
-
-	public boolean isDeath() {
-		return death;
-	}
-
-	public void setDeath(boolean death) {
-		this.death = death;
-	}
-
+    public void setDeath(boolean death) {
+        this.death = death;
+    }
 }
+

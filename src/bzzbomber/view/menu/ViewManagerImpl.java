@@ -2,9 +2,12 @@ package bzzbomber.view.menu;
 
 import java.awt.event.KeyListener;
 
+import javax.swing.ImageIcon;
+
 import bzzbomber.controller.Controller;
 import bzzbomber.view.GamePlayView;
 import bzzbomber.view.GenericView;
+import bzzbomber.view.WinMenuView;
 import bzzbomber.view.hud.HudPanel;
 
 /**
@@ -21,6 +24,7 @@ public final class ViewManagerImpl implements ViewManager {
     private final StatisticMenuView statisticMenu;
     private SelectAvatarMenuView avatarMenu;
     private GamePlayView gameView;
+    private WinMenuView winMenu;
 
     private GenericView currentView;
 
@@ -32,6 +36,7 @@ public final class ViewManagerImpl implements ViewManager {
         this.statisticMenu = new StatisticMenuView();
         this.informationMenu = new InformationMenuView();
         this.preferencesMenu = new PreferencesMenuView();
+        this.winMenu = new WinMenuView(this.controller);
     }
 
     @Override
@@ -105,6 +110,18 @@ public final class ViewManagerImpl implements ViewManager {
     @Override
     public HudPanel getHudPanel() {
         return this.gameView.getHudPanel();
+    }
+
+
+    @Override
+    public void setAvatarIcon(final ImageIcon avatarIcon) {
+        this.getHudPanel().setAvatarIcon(avatarIcon);
+    }
+
+    @Override
+    public void showWinMenu() {
+        this.winMenu = new WinMenuView(this.controller);
+        this.winMenu.show();
     }
 
 }

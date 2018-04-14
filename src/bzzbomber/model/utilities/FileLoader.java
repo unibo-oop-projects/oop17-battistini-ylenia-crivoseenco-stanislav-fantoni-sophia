@@ -61,7 +61,7 @@ public final class FileLoader {
      * @param totalCols total cols
      * @return point
      */
-    public static List<Point> loadStartPositionsInsects(final String path, final int totalW, final int totalH,
+    public static List<Point> loadStartPositionsEntities(final String path, final int totalW, final int totalH,
             final double partialW, final double partialH, final int totalRows, final int totalCols) {
         final List<Point> positions = new ArrayList<>();
         try {
@@ -97,6 +97,7 @@ public final class FileLoader {
 
         return positions;
     }
+
 
     /**
      * @param path

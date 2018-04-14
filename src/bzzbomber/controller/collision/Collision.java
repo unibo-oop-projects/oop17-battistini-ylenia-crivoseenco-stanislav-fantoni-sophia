@@ -48,7 +48,7 @@ public interface Collision {
      * @return true if there's a collision, false otherwise.
      */
 
-    boolean explosionCollision(Explosion explosion);
+    boolean explosionCollision(Set<Explosion> explosionSet);
 
     /**
      * This method update the position of entity's collisionBox.

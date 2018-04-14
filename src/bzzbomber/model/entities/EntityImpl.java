@@ -1,6 +1,5 @@
 package bzzbomber.model.entities;
 
-import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
 
@@ -17,12 +16,10 @@ public class EntityImpl implements Entity {
     private static final int ENTITY_HEIGHT = 25;
 
     private Point currentPosition;
-    /**
-     * Collision box of entity.
-     */
-    protected Rectangle collisionBox;
+    private Rectangle collisionBox;
     private final TileImpl tile;
-   // private Model model;  //IO LO CAVEREI PERCHE TANTO TUTTI LO ISTANZIAMO NULLA NOSTRA CLASSE 
+    private Model model;
+
     /**
      * It creates a EntityImpl, a game element.
      * 
@@ -35,7 +32,7 @@ public class EntityImpl implements Entity {
         this.currentPosition = pos;
         this.collisionBox = new Rectangle(pos.x, pos.y, ENTITY_WIDTH, ENTITY_HEIGHT);
         this.tile = tile;
-        //this.model = model;
+        this.model = model;
     }
 
     @Override
@@ -56,6 +53,11 @@ public class EntityImpl implements Entity {
     @Override
     public final TileImpl getTile() {
         return this.tile;
+    }
+
+    @Override
+    public final void setCollisionBox(final Point point) {
+        this.collisionBox.setLocation(point);
     }
 
 }
