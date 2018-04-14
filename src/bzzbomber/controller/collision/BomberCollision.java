@@ -1,5 +1,6 @@
 package bzzbomber.controller.collision;
 
+import java.util.Optional;
 import java.util.Set;
 
 import bzzbomber.model.entities.Door;
@@ -21,7 +22,7 @@ public interface BomberCollision extends Collision {
      *            the open door.
      * @return true if there's a collision, false otherwise.
      */
-    boolean openDoorCollision(Door doorOpened);
+    boolean openDoorCollision(Optional<Door> doorOpened);
 
     /**
      * Control the collision with the insects.
