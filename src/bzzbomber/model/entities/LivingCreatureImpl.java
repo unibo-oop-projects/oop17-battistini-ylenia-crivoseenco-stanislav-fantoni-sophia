@@ -38,8 +38,8 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
      * @param life
      *            The life.
      */
-    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life) {
-        super(pos, tile);
+    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life, final Model model) {
+        super(pos, tile, model);
         this.life = life;
         // this.currentDirection = INITIAL_DIRECTION;
         // this.isMoving = false;

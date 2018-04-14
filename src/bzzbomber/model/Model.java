@@ -22,12 +22,7 @@ import bzzbomber.model.entities.Insects;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 
-/**
- *
- */
-/**
- *
- */
+
 public class Model {
 
     private static final int NUM_OF_LEVELS = 1;
@@ -201,7 +196,7 @@ public class Model {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Explosion).map(e -> (Explosion) e)
                 .collect(Collectors.toSet()));
     }
-    
+
     public Optional<Door> getDoor() {
         return this.getEntities().stream().filter(d -> d instanceof Door).map(d -> (Door) d).findFirst();
     }

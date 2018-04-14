@@ -22,8 +22,8 @@ public class Block extends EntityImpl {
      * @param model
      *            The model.
      */
-    public Block(final Point pos) {
-        super(pos, new TileImpl(TileImg.BOX));
+    public Block(final Point pos, final Model model) {
+        super(pos, new TileImpl(TileImg.BOX), model);
         this.destroyed = false;
     }
 
