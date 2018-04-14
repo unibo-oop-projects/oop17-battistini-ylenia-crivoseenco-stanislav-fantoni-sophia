@@ -120,6 +120,7 @@ public final class ViewManagerImpl implements ViewManager {
 
     @Override
     public void showWinMenu() {
+        this.winMenu = new WinMenuView(this.controller);
         this.winMenu.show();
     }
 

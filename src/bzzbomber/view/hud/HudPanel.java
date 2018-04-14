@@ -135,8 +135,8 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     @Override
     public void monsterChanged(final Hero hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + Controller.NUM_INSECT_TOT + "\t   ");
-        if (hero.getEnemyKilled() == Controller.NUM_INSECT_TOT) {
-            /* appare la porta */
+        if (hero.getEnemyKilled() == Controller.NUM_INSECT_TOT-4) {
+            this.controller.setDoorVisible();
         }
     }
 
