@@ -70,7 +70,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
 
     @Override
     public void contactWithEntity(final Set<Insects> insectSet) {
-        System.out.println(this.heroCollision.insectsCollision(insectSet));
+       // System.out.println(this.heroCollision.insectsCollision(insectSet));
 
         if (this.heroCollision.insectsCollision(insectSet)) {
             this.removeLife();
@@ -79,6 +79,9 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
         if (this.heroCollision.explosionCollision(this.model.getAllExplosions())) {
             this.removeLife();
             this.model.changeLife();
+        }
+        if(this.heroCollision.openDoorCollision(this.model.getDoor())) {
+            this.model.heroWin();
         }
     }
 

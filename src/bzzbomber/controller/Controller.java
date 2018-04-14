@@ -5,6 +5,7 @@ import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.model.Timer;
+import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Hero;
 import bzzbomber.model.entities.Insects;
@@ -278,5 +279,13 @@ public class Controller {
  
     public ViewManager getViewManager() {
         return this.view;
+    }
+    
+    public void setDoorVisible() {
+        this.model.getCurrentLevel().getEntityManager().addEntity(new Door(this.model.getCurrentLevel().getDoorPositions().get(0)));
+    }
+    
+    public void heroWin() {
+        this.view.showWinMenu();
     }
 }
