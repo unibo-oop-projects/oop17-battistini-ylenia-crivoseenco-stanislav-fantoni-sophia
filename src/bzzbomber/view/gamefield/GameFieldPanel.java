@@ -129,9 +129,9 @@ public class GameFieldPanel extends JPanel {
                 g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
             }
             // Temporary for collision purposes
-            g.setColor(Color.RED);
-            g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width,
-                    e.getCollisionBox().height);
+//            g.setColor(Color.RED);
+//            g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width,
+//                    e.getCollisionBox().height);
         });
     }
 
@@ -140,8 +140,8 @@ public class GameFieldPanel extends JPanel {
         g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
         // Temporary for collision purposes
         // g.setColor(Color.RED);
-        g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
-                bomber.getCollisionBox().height);
+        //g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
+          //      bomber.getCollisionBox().height);
 
     }
 
