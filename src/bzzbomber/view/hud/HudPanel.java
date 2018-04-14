@@ -44,7 +44,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 	private final JButton pause;
 	private final JLabel timerSquare;
 	private final JLabel monsterSquare;
-	private final List<JLabel> heartSquare;
+	private final List<JLabel> heartSquare ;
 	private JOptionPane option;
 	private JDialog dialog;
 
