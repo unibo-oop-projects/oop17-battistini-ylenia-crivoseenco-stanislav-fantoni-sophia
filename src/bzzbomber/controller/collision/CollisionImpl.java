@@ -56,14 +56,10 @@ public class CollisionImpl implements Collision {
                 this.entity.getCollisionBox().height);
 
     }
-<<<<<<< HEAD
-    
-   
-=======
 
     // manca blocco distr.
 
->>>>>>> master
+
     @Override
     public final Entity getEntity() {
         return this.entity;
