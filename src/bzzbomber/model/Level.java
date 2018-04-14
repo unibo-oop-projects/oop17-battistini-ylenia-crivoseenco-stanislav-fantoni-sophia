@@ -8,11 +8,11 @@ import java.util.Collections;
 import java.util.List;
 
 import bzzbomber.game.Game;
+import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.EntityManager;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 import bzzbomber.view.TileImg;
-import bzzbomber.view.gamefield.Tile;
 
 /**
  *
@@ -22,12 +22,14 @@ public class Level {
     public static final String LEVELS_FILE[] = new String[] { "/Map/level1.map", "/Map/level2.map", "/Map/level3.map" };
 
     private static final String INSECTS_POSITIONS_LVL1 = "/Positions/insects_pos_lvl1.txt";
+    private static final String BOX_POSITIONS_LVL1 = "/Positions/box_pos_lvl1.txt";
 
     private final int[][] gameMap;
     private final EntityManager entityManager;
     private final Model model;
 
     private final List<Point> insectsPositions;
+    private final List<Point> boxPositions;
 
     /**
      * @param m
@@ -40,12 +42,19 @@ public class Level {
         this.gameMap = FileLoader.loadMap(LEVELS_FILE[levelNum]);
 
         this.insectsPositions = new ArrayList<>();
+        this.boxPositions = new ArrayList<>();
         this.entityManager = new EntityManager(this.model);
-        this.insectsPositions.addAll(FileLoader.loadStartPositionsInsects(INSECTS_POSITIONS_LVL1, Game.WINDOW_WIDTH,
+        this.insectsPositions.addAll(FileLoader.loadStartPositionsEntities(INSECTS_POSITIONS_LVL1, Game.WINDOW_WIDTH,
+                Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
+        this.boxPositions.addAll(FileLoader.loadStartPositionsEntities(BOX_POSITIONS_LVL1, Game.WINDOW_WIDTH,
                 Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
 
         for (int i = 0; i < this.insectsPositions.size(); i++) {
             this.entityManager.addEntity(new InsectsImpl(this.insectsPositions.get(i), this.model));
+        }
+        
+        for (int i = 0; i < this.boxPositions.size(); i++) {
+            this.entityManager.addEntity(new Block(this.boxPositions.get(i)));
         }
     }
 
@@ -93,6 +102,13 @@ public class Level {
      */
     public List<Point> getInsectsPositions() {
         return Collections.unmodifiableList(insectsPositions);
+    }
+    
+    /**
+     * @return box positions of this level
+     */
+    public List<Point> getBoxPositions() {
+        return Collections.unmodifiableList(boxPositions);
     }
 
     /**
