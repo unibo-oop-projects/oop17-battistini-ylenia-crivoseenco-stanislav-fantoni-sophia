@@ -3,6 +3,7 @@ package bzzbomber.model.entities;
 
 import java.awt.Point;
 
+import bzzbomber.controller.collision.CollisionImpl;
 import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.Tile;
@@ -17,6 +18,7 @@ public class Explosion extends EntityImpl {
 
     private int timeRange;
     private boolean timefinish;
+    private Model model;
 
     /**
      * Constructor of Explosion.
@@ -28,12 +30,19 @@ public class Explosion extends EntityImpl {
         super(pos, new TileImpl(TileImg.EXPLOSION));
         super.getCollisionBox().setSize(Tile.WIDTH * 3, Tile.HEIGHT * 3);
         this.timeRange = Explosion.DEFAULT_TIMER;
-        this.setTimefinish(false);
+        this.timefinish = false;
+        this.model = model;
 
     }
 
     // questo metodo fovra essere chiamato dal timer ogni 2 secondi
     public void decrement() {
+        for (Block b : this.model.getAllBlock()) {
+            if (b.getCollisionBox().intersects(super.getCollisionBox())) {
+                b.isDestroyed();
+                this.model.getCurrentLevel().getEntityManager().removeEntity(b);
+            }
+        }
         this.timeRange--;
         if (this.timeRange == 0) {
             this.setTimefinish(true);
