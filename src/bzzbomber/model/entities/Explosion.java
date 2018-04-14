@@ -27,7 +27,7 @@ public class Explosion extends EntityImpl {
      *            The position
      */
     public Explosion(final Point pos, final Model model) { // SECONDO ME ALL'ESPLOSIONE NON SERVE IL MODEL
-        super(pos, new TileImpl(TileImg.EXPLOSION));
+        super(pos, new TileImpl(TileImg.EXPLOSION), model);
         super.getCollisionBox().setSize(Tile.WIDTH * 3, Tile.HEIGHT * 3);
         this.timeRange = Explosion.DEFAULT_TIMER;
         this.timefinish = false;

@@ -36,7 +36,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
      */
 
     public InsectsImpl(final Point position, final Model model) {// mi serve anche il controller
-        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE);
+        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE, model);
         this.insectCollision = new InsectCollisionImpl(this);
         this.currentDirection = getRandomDirection();
         this.model = model;
