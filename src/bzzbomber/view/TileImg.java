@@ -14,7 +14,7 @@ public enum TileImg {
     GROUND(new Pair<>(2, new Pair<>("Tiles/Blocks/BackgroundTile.png", TileType.WALKABLE))),
 
     DOOR(new Pair<>(3, new Pair<>("Tiles/Blocks/Portal.png", TileType.WALKABLE))),
-    BOMB(new Pair<>(4, new Pair<>("Tiles/Bomb/Bomb_f01.png", TileType.NONWALKABLE))),
+    BOMB(new Pair<>(4, new Pair<>("Tiles/Bomb/Bomb_f01.png", TileType.WALKABLE))),
     HEALTH(new Pair<>(4, new Pair<>("Tiles/crystals/crystal02.png", TileType.WALKABLE))),
     EXPLOSION(new Pair<>(4, new Pair<>("Tiles/explosion/explosion.png", TileType.WALKABLE))),
 
