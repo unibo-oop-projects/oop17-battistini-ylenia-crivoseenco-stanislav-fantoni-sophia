@@ -2,6 +2,8 @@ package bzzbomber.view.menu;
 
 import java.awt.event.KeyListener;
 
+import javax.swing.ImageIcon;
+
 import bzzbomber.controller.Controller;
 import bzzbomber.view.GamePlayView;
 import bzzbomber.view.GenericView;
@@ -105,6 +107,12 @@ public final class ViewManagerImpl implements ViewManager {
     @Override
     public HudPanel getHudPanel() {
         return this.gameView.getHudPanel();
+    }
+
+
+    @Override
+    public void setAvatarIcon(final ImageIcon avatarIcon) {
+        this.getHudPanel().setAvatarIcon(avatarIcon);
     }
 
 }

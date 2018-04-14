@@ -5,7 +5,7 @@ package bzzbomber.controller;
 
 import bzzbomber.model.Timer;
 
-/**
+/**NON SERVE PIU' (?)
  * 
  * @author Sophia Fantoni
  *
