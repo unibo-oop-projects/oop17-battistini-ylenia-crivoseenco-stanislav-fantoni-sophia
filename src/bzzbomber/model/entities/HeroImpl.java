@@ -52,7 +52,8 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
     public void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
             final Set<Insects> insectSet) {
         this.heroCollision.updateEntityHitbox(dir);
-        if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.insectsCollision(insectSet) && !this.model.getCurrentLevel().intersectsWithWall(super.getCollisionBox())) {
+        if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.insectsCollision(insectSet)
+                && !this.model.getCurrentLevel().intersectsWithWall(super.getCollisionBox())) {
             // this.setMoving(true);
             super.move(dir);
         } else {
@@ -65,11 +66,11 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
         }
 
     }
+    
+    
 
     @Override
     public void plantBomb(final Set<Bomb> bombSet) {
-        /// TODO: non controllo dove piazzarla perchè in teoria ogni punto dove passa
-        // l'omino, va bene! A parte la porta.
         if (!this.heroCollision.bombCollision(bombSet) && this.numberBomb > 0) {
             // this.numberBomb--;
             this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition()));

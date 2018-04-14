@@ -65,7 +65,8 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
 
     private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
         return this.insectCollision.blockCollision(blockSet) || this.insectCollision.bombCollision(bombSet)
-                || this.insectCollision.heroCollision(hero)  || this.model.getCurrentLevel().intersectsWithWall(super.getCollisionBox()) ? true : false;
+                || this.insectCollision.heroCollision(hero)
+                || this.model.getCurrentLevel().intersectsWithWall(super.getCollisionBox()) ? true : false;
     }
 
     /**
@@ -86,15 +87,14 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
             this.insectCollision.updateEntityHitbox(this.currentDirection.getOppositeDirection());
             this.currentDirection = this.getRandomDirection();
             this.insectCollision.updateEntityHitbox(this.currentDirection);
-            
-            this.check=checkCollision(blockSet, bombSet, hero );
-            
+
+            this.check = checkCollision(blockSet, bombSet, hero);
+
         }
 
         if (this.insectCollision.explosionCollision(this.model.getAllExplosions())) {
             this.setDeath(true);
             super.removeLife();
-            this.model.getBomber().addEnemyKilled();
             System.out.println("SONO MORTO");
         }
         super.move(this.currentDirection);
