@@ -52,7 +52,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
     public void move(final Direction dir, final Set<Block> blockSet, final Set<Bomb> bombSet,
             final Set<Insects> insectSet) {
         this.heroCollision.updateEntityHitbox(dir);
-        if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.insectsCollision(insectSet)) {
+        if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.insectsCollision(insectSet) && !this.model.getCurrentLevel().intersectsWithWall(super.getCollisionBox())) {
             // this.setMoving(true);
             super.move(dir);
         } else {
