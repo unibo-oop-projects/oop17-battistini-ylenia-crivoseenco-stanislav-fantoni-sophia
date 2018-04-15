@@ -18,17 +18,12 @@ public final class FileLoader {
     }
 
     /**
-     * @param path to the file
-     * @param totalW total width to make calculations from
-     * @param totalH total height to make calculations from
-     * @param partialW percentage of width of total
-     * @param partialH percentage of height of total
-     * @param totalRows total rows
-     * @param totalCols total cols
-     * @return point
+     * @param path to file
+     * @param tileW tile width
+     * @param tileH tile height
+     * @return position of tile
      */
-    public static Point loadStartPositionBomber(final String path, final int totalW, final int totalH,
-            final double partialW, final double partialH, final int totalRows, final int totalCols) {
+    public static Point loadStartPositionBomber(final String path, final int tileW, final int tileH) {
 
         final Point position = new Point(0, 0);
         try {
@@ -38,8 +33,8 @@ public final class FileLoader {
             Integer startX = Integer.valueOf(br.readLine());
             Integer startY = Integer.valueOf(br.readLine());
 
-            startX = Integer.valueOf((int) (startX * ((totalW * partialW) / totalCols)));
-            startY = Integer.valueOf((int) (startY * ((totalH * partialH) / totalRows)));
+            startX = Integer.valueOf((int) (startX * tileW));
+            startY = Integer.valueOf((int) (startY * tileH));
 
             position.setLocation(new Point(startX.intValue(), startY.intValue()));
             br.close();
@@ -52,17 +47,12 @@ public final class FileLoader {
     }
 
     /**
-     * @param path to the file
-     * @param totalW total width to make calculations from
-     * @param totalH total height to make calculations from
-     * @param partialW percentage of width of total
-     * @param partialH percentage of height of total
-     * @param totalRows total rows
-     * @param totalCols total cols
-     * @return point
+     * @param path to file
+     * @param tileW tile width
+     * @param tileH tile height
+     * @return position of tile
      */
-    public static List<Point> loadStartPositionsEntities(final String path, final int totalW, final int totalH,
-            final double partialW, final double partialH, final int totalRows, final int totalCols) {
+    public static List<Point> loadStartPositionsEntities(final String path, final int tileW, final int tileH) {
         final List<Point> positions = new ArrayList<>();
         try {
             final InputStream in = FileLoader.class.getResourceAsStream(path);
@@ -81,10 +71,11 @@ public final class FileLoader {
                             Integer startX = Integer.valueOf(pairXY[0]);
                             Integer startY = Integer.valueOf(pairXY[1]);
 
-                            startX = Integer.valueOf((int) (startX * ((totalW * partialW) / totalCols)));
-                            startY = Integer.valueOf((int) (startY * ((totalH * partialH) / totalRows)));
+                            startX = Integer.valueOf((int) (startX * tileW));
+                            startY = Integer.valueOf((int) (startY * tileH));
 
-                            positions.add(new Point(startX.intValue(), startY.intValue()));
+                            final Point p = new Point(startX.intValue(), startY.intValue());
+                            positions.add(p);
                         }
                     } 
                     tmpLine = br.readLine();
@@ -133,6 +124,28 @@ public final class FileLoader {
             e.printStackTrace();
         }
         return gameMap;
+    }
+
+    /**
+     * @param path path to file
+     * @return map dimension
+     */
+    public static Pair<Integer, Integer> loadMapDimension(final String path) {
+        Pair<Integer, Integer> mapDimension = null;
+        try {
+            final InputStream in = FileLoader.class.getResourceAsStream(path);
+            final BufferedReader br = new BufferedReader(new InputStreamReader(in));
+
+            final int numRows = Integer.parseInt(br.readLine());
+            final int numCols = Integer.parseInt(br.readLine());
+
+            mapDimension = new Pair<>(Integer.valueOf(numRows), Integer.valueOf(numCols));
+
+            br.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return mapDimension;
     }
 
 }

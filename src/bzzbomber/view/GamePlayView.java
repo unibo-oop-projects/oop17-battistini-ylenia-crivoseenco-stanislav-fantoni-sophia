@@ -1,10 +1,10 @@
 package bzzbomber.view;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.event.KeyListener;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
@@ -36,19 +36,20 @@ public class GamePlayView implements GenericView {
 
         this.guiFactory = new GUIFactoryImpl();
         this.frame = this.guiFactory.createBasicFrame();
-        this.frame.setResizable(false);
-        this.hud = new HudPanel(controller.getTimer(), c);
-        this.gameFieldPanel = new GameFieldPanel(this.controller, this.frame.getWidth(),
-                (int) (this.frame.getHeight() * Game.GAMEFIELD_HEIGHT_PERCENTAGE));
+        this.frame.setPreferredSize(new Dimension(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT));
+        this.hud = new HudPanel(controller.getTimer(), this.controller);
+        this.gameFieldPanel = new GameFieldPanel(this.controller, Game.GAME_FIELD_WIDTH, Game.GAME_FIELD_HEIGHT);
 
         this.initView();
+        this.frame.setResizable(false);
+        this.frame.pack();
     }
 
     private void initView() {
-        this.frame.setResizable(false);
         // HUD
-        //final JPanel panelHud = this.hud.getPanel();
-        //panelHud.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() * Game.HUD_HEIGHT_PERCENTAGE));
+        // final JPanel panelHud = this.hud.getPanel();
+        // panelHud.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() *
+        // Game.HUD_HEIGHT_PERCENTAGE));
         this.frame.add(hud, BorderLayout.NORTH);
 
         // Game Field

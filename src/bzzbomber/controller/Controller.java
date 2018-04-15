@@ -1,6 +1,7 @@
 package bzzbomber.controller;
 
 import java.util.List;
+
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
@@ -264,28 +265,14 @@ public class Controller {
         return this.model.getBomber().calculateScore();
     }
 
-    /**
-     * @param w
-     */
-    public void setTileWidth(final int w) {
-        this.model.setTileWidth(w);
-    }
-
-    /**
-     * @param h
-     */
-    public void setTileHeight(final int h) {
-        this.model.setTileHeight(h);
-    }
- 
     public ViewManager getViewManager() {
         return this.view;
     }
-    
+
     public void setDoorVisible() {
         this.model.getCurrentLevel().getEntityManager().addEntity(new Door(this.model.getCurrentLevel().getDoorPositions().get(0), this.model));
     }
-    
+
     public void heroWin() {
         this.view.showWinMenu();
     }
