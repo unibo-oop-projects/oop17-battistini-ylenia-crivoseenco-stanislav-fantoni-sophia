@@ -14,8 +14,6 @@ public class GameFieldImpl implements GameField {
     private static final long serialVersionUID = 1L;
     private final int rows;
     private final int columns;
-    private final int width;
-    private final int height;
     private final Tile[][] gameMap;
 
     /**
@@ -27,8 +25,6 @@ public class GameFieldImpl implements GameField {
     public GameFieldImpl(final int r, final int c) {
         this.rows = r;
         this.columns = c;
-        this.width = c * Tile.WIDTH;
-        this.height = r * Tile.HEIGHT;
         this.gameMap = new Tile[this.rows][this.columns];
     }
 
@@ -76,16 +72,6 @@ public class GameFieldImpl implements GameField {
     @Override
     public int getColumns() {
         return this.columns;
-    }
-
-    @Override
-    public int getWidth() {
-        return this.width;
-    }
-
-    @Override
-    public int getHeigth() {
-        return this.height;
     }
 
 }
