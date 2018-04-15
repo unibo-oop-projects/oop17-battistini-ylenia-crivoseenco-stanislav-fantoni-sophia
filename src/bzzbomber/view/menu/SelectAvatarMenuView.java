@@ -3,7 +3,6 @@ package bzzbomber.view.menu;
 import java.awt.BorderLayout;
 import java.awt.event.KeyListener;
 
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;

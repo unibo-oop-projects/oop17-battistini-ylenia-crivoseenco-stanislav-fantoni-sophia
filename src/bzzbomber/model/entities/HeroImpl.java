@@ -23,7 +23,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
      * Number of initial monster that hero killed.
      */
     public static final int INITIAL_MONSTER = 0;
-    private static final int INITIAL_BOMB = 1;
+    //private static final int INITIAL_BOMB = 1;
     private static final int INITIAL_TIMEOUT = 0;
     private static final int FINAL_TIMEOUT = 2;
     private static final int MOLTIPLY_LIFE = 10;
@@ -62,14 +62,14 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
             super.move(dir);
         } else {
             // TODO: guardare se si possa fare in un altro modo
-            if (this.timeoutCollision == INITIAL_TIMEOUT) {
-                if (this.heroCollision.insectsCollision(insectSet)) {
-                    this.removeLife();
-                    this.timeoutCollision = FINAL_TIMEOUT;
-                    System.out.println("Rimuovi Vita");
-                    this.model.changeLife();
-                }
-            }
+//            if (this.timeoutCollision == INITIAL_TIMEOUT) {
+//                if (this.heroCollision.insectsCollision(insectSet)) {
+//                    this.removeLife();
+//                    this.timeoutCollision = FINAL_TIMEOUT;
+//                    System.out.println("Rimuovi Vita");
+//                    this.model.changeLife();
+//                }
+//            }
             this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
 
         }
@@ -89,6 +89,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
         /// TODO: continuano a non andare le collisioni in quanto non leggel la
         // collisione con l'insetto
         if (this.heroCollision.insectsCollision(insectSet)) {
+            System.out.println("Strn");
             this.removeLife();
             this.model.changeLife();
         }
@@ -97,7 +98,6 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
             this.model.changeLife();
         }
         if (this.heroCollision.openDoorCollision(this.model.getDoor())) {
-
             this.model.heroWin();
         }
     }
