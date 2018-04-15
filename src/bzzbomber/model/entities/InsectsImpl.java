@@ -13,9 +13,10 @@ import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * 
- * @author Battistini Ylenia
+  @author Battistini Ylenia
  *
  */
+
 public final class InsectsImpl extends LivingCreatureImpl implements Insects {
 
     public static final int INITIAL_LIFE = 1;
@@ -118,3 +119,4 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
         this.death = death;
     }
 }
+

@@ -1,7 +1,6 @@
 package bzzbomber.view.gamefield;
 
 import java.awt.Canvas;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Point;
@@ -10,6 +9,7 @@ import java.util.List;
 import javax.swing.JPanel;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.game.Game;
 import bzzbomber.model.Level;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
@@ -46,9 +46,7 @@ public class GameFieldPanel extends JPanel {
         super();
         this.controller = c;
 
-        this.setSize(width, height);
-        this.gameField = new GameFieldImpl(this.controller.getCurrentLevel().getRows(),
-                this.controller.getCurrentLevel().getCols());
+        this.gameField = new GameFieldImpl(Game.MAP_ROWS, Game.MAP_COLUMNS);
 
         this.gameFieldCanvas = new Canvas();
         this.gameFieldCanvas.setSize(new Dimension(width, height));
@@ -58,11 +56,8 @@ public class GameFieldPanel extends JPanel {
         // Remove focus from canvas in order to handle key input from JFrame
         this.gameFieldCanvas.setFocusable(false);
 
-        this.tileWidth = this.gameFieldCanvas.getWidth() / this.gameField.getColumns();
-        this.tileHeight = this.gameFieldCanvas.getHeight() / this.gameField.getRows();
-
-        this.controller.setTileWidth(this.tileWidth);
-        this.controller.setTileHeight(this.tileHeight);
+        this.tileWidth = Game.TILE_WIDTH;
+        this.tileHeight = Game.TILE_HEIGHT;
 
         this.initGameField();
     }
@@ -85,6 +80,16 @@ public class GameFieldPanel extends JPanel {
                 this.gameField.addTile(p, new TileForGameField(tileToInsert, this.tileWidth, this.tileHeight));
             }
         }
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see javax.swing.JComponent#getPreferredSize()
+     */
+    @Override
+    public Dimension getPreferredSize() {
+        return new Dimension(Game.GAME_FIELD_WIDTH, Game.GAME_FIELD_HEIGHT);
     }
 
     /*
@@ -126,12 +131,14 @@ public class GameFieldPanel extends JPanel {
                         h * TILE_MULTIPLIER, null);
 
             } else {
-                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
+                final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
+                g.drawImage(e.getTile().getImage(), (int) position.getX(), (int) position.getY(), w, h, null);
             }
             // Temporary for collision purposes
-//            g.setColor(Color.RED);
-//            g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width,
-//                    e.getCollisionBox().height);
+            // g.setColor(Color.RED);
+            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
+            // e.getCollisionBox().width,
+            // e.getCollisionBox().height);
         });
     }
 
@@ -140,8 +147,9 @@ public class GameFieldPanel extends JPanel {
         g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
         // Temporary for collision purposes
         // g.setColor(Color.RED);
-        //g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
-          //      bomber.getCollisionBox().height);
+        // g.fillRect(bomber.getPosition().x, bomber.getPosition().y,
+        // bomber.getCollisionBox().width,
+        // bomber.getCollisionBox().height);
 
     }
 

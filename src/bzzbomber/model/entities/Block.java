@@ -13,7 +13,6 @@ import bzzbomber.view.gamefield.TileImpl;
 public class Block extends EntityImpl {
 
     private boolean destroyed;
-
     /**
      * Constructor of Block.
      * 
@@ -26,7 +25,8 @@ public class Block extends EntityImpl {
         super(pos, new TileImpl(TileImg.BOX), model);
         this.destroyed = false;
     }
-
+ 
+    
     /**
      * Getter for destroyed.
      * 

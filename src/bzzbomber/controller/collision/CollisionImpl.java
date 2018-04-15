@@ -43,8 +43,10 @@ public class CollisionImpl implements Collision {
     }
 
     @Override
+
     public final boolean explosionCollision(final Set<Explosion> explosionSet) {
         return explosionSet.stream().anyMatch((expl) -> this.entityCollisionBox.intersects(expl.getCollisionBox()));
+
     }
 
     @Override
@@ -56,6 +58,7 @@ public class CollisionImpl implements Collision {
     }
 
     // manca blocco distr.
+
 
     @Override
     public final Entity getEntity() {
