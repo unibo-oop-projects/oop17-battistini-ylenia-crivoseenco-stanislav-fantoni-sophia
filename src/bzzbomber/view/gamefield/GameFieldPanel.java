@@ -130,6 +130,13 @@ public class GameFieldPanel extends JPanel {
             if (e instanceof Explosion) {
                 g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w * TILE_MULTIPLIER,
                         h * TILE_MULTIPLIER, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)), e.getPosition().y, w, h,
+                        null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h,
+                        null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)),
+                        e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h, null);
 
             } else {
                 final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
