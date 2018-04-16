@@ -16,8 +16,8 @@ import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
-import bzzbomber.model.entities.Hero;
-import bzzbomber.model.entities.HeroImpl;
+import bzzbomber.model.entities.BzzBomber;
+import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Insects;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
@@ -34,7 +34,7 @@ public class Model {
     private final List<Point> bomberPositions;
     private final List<Level> levels;
     private int currentLevel;
-    private Hero hero;
+    private BzzBomber hero;
 
     private Timer timer;
     private boolean timeExpired;
@@ -74,15 +74,15 @@ public class Model {
         this.gameWon = false;
         this.gameLost = false;
 
-        this.hero = new HeroImpl(this.bomberPositions.get(0), this);
+        this.hero = new BzzBomberImpl(this.bomberPositions.get(0), this);
 
         this.currentLevel = 0;
 
         if (gamestate == GameState.RELAUNCH) {
             // this.timer.setSecond(Controller.NUM_SEC_INIT);
             this.timer = new Timer(Controller.NUM_SEC_INIT);
-            this.hero.setEnemyKilled(HeroImpl.INITIAL_MONSTER);
-            this.hero.setLife(HeroImpl.INITIAL_LIFE);
+            this.hero.setEnemyKilled(BzzBomberImpl.INITIAL_MONSTER);
+            this.hero.setLife(BzzBomberImpl.INITIAL_LIFE);
 
             this.getAllInsects().forEach(e -> e.setLife(InsectsImpl.INITIAL_LIFE));
         }
@@ -142,7 +142,7 @@ public class Model {
     /**
      * @return bomberman
      */
-    public Hero getBomber() {
+    public BzzBomber getBomber() {
         return this.hero;
     }
 

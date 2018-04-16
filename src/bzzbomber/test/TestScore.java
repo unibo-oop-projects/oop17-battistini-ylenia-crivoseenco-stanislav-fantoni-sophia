@@ -1,4 +1,4 @@
-package bzzbomber.model;
+package bzzbomber.test;
 
 /**
  * @author Sophia Fantoni
@@ -10,6 +10,9 @@ import java.util.LinkedList;
 import java.util.List;
 
 import org.junit.Test;
+
+import bzzbomber.model.Score;
+import bzzbomber.model.TopTenScore;
 
 public class TestScore {
 

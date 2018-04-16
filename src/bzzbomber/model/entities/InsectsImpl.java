@@ -64,7 +64,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
      * @return false if it collides, true otherwise
      */
 
-    private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
+    private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final BzzBomber hero) {
         return this.insectCollision.blockCollision(blockSet) || this.insectCollision.bombCollision(bombSet)
                 || this.insectCollision.heroCollision(hero)
                 || this.model.getCurrentLevel().intersectsWithWall(super.getCollisionBox()) ? true : false;
@@ -80,7 +80,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
      * @param hero
      *            is the hero Entity
      */
-    private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
+    private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final BzzBomber hero) {
         this.insectCollision.updateEntityHitbox(this.currentDirection);
         this.check = checkCollision(blockSet, bombSet, hero);
         while (this.check) {
@@ -107,7 +107,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
     }
 
     @Override
-    public void move(final Set<Block> blockSet, final Set<Bomb> bombSet, final Hero hero) {
+    public void move(final Set<Block> blockSet, final Set<Bomb> bombSet, final BzzBomber hero) {
         this.possibleMove(blockSet, bombSet, hero);
     }
 

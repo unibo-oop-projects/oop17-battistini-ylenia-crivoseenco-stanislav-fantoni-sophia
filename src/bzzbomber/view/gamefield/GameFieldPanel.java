@@ -14,7 +14,7 @@ import bzzbomber.game.Game;
 import bzzbomber.model.Level;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
-import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.view.TileImg;
 
 /**
@@ -151,7 +151,7 @@ public class GameFieldPanel extends JPanel {
     }
 
     private void drawHero(final Graphics g, final int w, final int h) {
-        final Hero bomber = this.controller.getBomber();
+        final BzzBomber bomber = this.controller.getBomber();
         g.drawImage(bomber.getTile().getImage(),
                 (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * 0.1),
                 (int) (bomber.getPosition().getY() - bomber.getCollisionBox().height * 0.1), w, h, null);

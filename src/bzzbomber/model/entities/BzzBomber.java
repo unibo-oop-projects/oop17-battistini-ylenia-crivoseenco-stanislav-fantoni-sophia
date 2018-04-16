@@ -9,7 +9,7 @@ import bzzbomber.model.utilities.Direction;
 /**
  * The interface of the Hero.
  */
-public interface Hero extends LivingCreature {
+public interface BzzBomber extends LivingCreature {
 
     void move(Direction dir, Set<Block> blockSet, Set<Bomb> bombSet, Set<Insects> insectSet);
 

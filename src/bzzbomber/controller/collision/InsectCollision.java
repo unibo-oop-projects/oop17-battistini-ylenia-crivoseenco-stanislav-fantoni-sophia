@@ -1,6 +1,6 @@
 package bzzbomber.controller.collision;
 
-import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.BzzBomber;
 
 /**
  * Interface for the specific monster collisions.
@@ -16,6 +16,6 @@ public interface InsectCollision extends Collision {
      *            The @Hero .
      * @return true if there's a collision, false otherwise.
      */
-    boolean heroCollision(Hero hero);
+    boolean heroCollision(BzzBomber hero);
 
 }

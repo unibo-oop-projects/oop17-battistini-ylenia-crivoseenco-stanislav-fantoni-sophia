@@ -50,7 +50,7 @@ public class TopTenScore implements TopTenScoreInterface {
         }
     }
 
-    protected boolean isClassificEmpty() {
+    public boolean isClassificEmpty() {
         return list.isEmpty();
     }
 
@@ -58,7 +58,7 @@ public class TopTenScore implements TopTenScoreInterface {
         return "\n" + list.get(0).getName() + list.get(0).getPoint();
     }
 
-    protected int getMax() {
+    public int getMax() {
         return TopTenScore.MAXNUM;
     }
 
@@ -87,10 +87,10 @@ public class TopTenScore implements TopTenScoreInterface {
     @Override
     public void readFromFile(final String fileName) {
         try (ObjectInputStream is = new ObjectInputStream(new FileInputStream(fileName))) {
-    		for (Object obj = is.readObject(); obj != null; obj = is.readObject()) {
-    			final Score s = new Score((Score) obj);
-    			list.add(s);
-    		}
+            for (Object obj = is.readObject(); obj != null; obj = is.readObject()) {
+                final Score s = new Score((Score) obj);
+                list.add(s);
+            }
         } catch (ClassNotFoundException e) {
             System.out.println("ClassNotFound");
         } catch (InvalidClassException e1) {
@@ -100,7 +100,7 @@ public class TopTenScore implements TopTenScoreInterface {
         } catch (OptionalDataException e3) {
             System.out.println("OptionalDataExcception");
         } catch (EOFException e4) {
-        	
+
         } catch (IOException e4) {
             System.out.println("IOException read from file");
         }

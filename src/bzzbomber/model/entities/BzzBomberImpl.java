@@ -11,9 +11,9 @@ import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
- * Implementation of {@link Hero}.
+ * Implementation of {@link BzzBomber}.
  */
-public final class HeroImpl extends LivingCreatureImpl implements Hero {
+public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber {
     /**
      * Number of initial life.
      */
@@ -42,7 +42,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
      * @param model
      *            The model
      */
-    public HeroImpl(final Point pos, final Model model) {
+    public BzzBomberImpl(final Point pos, final Model model) {
         super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE);
         this.heroCollision = new BomberCollisionImpl(this);
         this.enemyKilled = INITIAL_MONSTER;
@@ -136,8 +136,8 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
 
     @Override
     public int calculateScore() {
-        return this.getRemainingLives() * HeroImpl.MOLTIPLY_LIFE
-                + this.model.getTimer().getValue() * HeroImpl.MOLTIPLY_TIME;
+        return this.getRemainingLives() * BzzBomberImpl.MOLTIPLY_LIFE
+                + this.model.getTimer().getValue() * BzzBomberImpl.MOLTIPLY_TIME;
     }
 
     @Override
