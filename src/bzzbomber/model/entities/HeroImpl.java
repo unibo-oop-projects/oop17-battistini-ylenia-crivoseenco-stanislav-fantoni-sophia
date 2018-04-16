@@ -44,7 +44,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
      *            The model
      */
     public HeroImpl(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE, model);
+        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE);
         this.heroCollision = new BomberCollisionImpl(this);
         this.enemyKilled = INITIAL_MONSTER;
         this.timeoutCollision = INITIAL_TIMEOUT;
@@ -106,7 +106,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
     public void plantBomb(final Set<Bomb> bombSet) {
         if (!this.heroCollision.bombCollision(bombSet) /* && this.numberBomb > 0 */) {
             // this.numberBomb--;
-            this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition(), this.model));
+            this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition()));
         }
 
     }

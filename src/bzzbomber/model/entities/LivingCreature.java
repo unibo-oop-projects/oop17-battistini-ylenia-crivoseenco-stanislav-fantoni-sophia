@@ -75,7 +75,13 @@ public interface LivingCreature extends Entity {
     // * @return True if he's in movement, false otherwise
     // */
     // boolean isMoving();
-    
+
+    /**
+     * Setter for the life of creature.
+     * 
+     * @param life
+     *            The life to set.
+     */
     void setLife(int life);
 
 }
