@@ -33,6 +33,6 @@ public interface Insects extends LivingCreature {
 	 * @param bombSet
 	 * @param hero
 	 */
-	void move(Set<Block> blockSet, Set<Bomb> bombSet, Hero hero);
+	void move(Set<Block> blockSet, Set<Bomb> bombSet, BzzBomber hero);
 
 }
