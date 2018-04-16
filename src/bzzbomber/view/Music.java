@@ -30,21 +30,28 @@ import sun.audio.ContinuousAudioDataStream;
 public class Music  {
 
 	private AudioClip music;
-	private final double volume=1;
 	
 	private boolean isOn=false;
 
-    AudioPlayer MGP = AudioPlayer.player;
-	AudioStream BGM;
-	AudioData MD;
-	ContinuousAudioDataStream loop=null;
-	
-
-	
-	
 	public Music() {
 		
+		AudioPlayer MGP = AudioPlayer.player;
+		AudioStream BGM;
+		AudioData MD;
+		ContinuousAudioDataStream loop = null;
+		/*
+		try {
+			BGM=new AudioStream(new FileInputStream("res/sounds/BombermanSound.wav"));
+			MD=BGM.getData();
+			loop=new ContinuousAudioDataStream(MD);
+		}catch (IOException error) {}
 		
+		MGP.start(loop);
+		*/
+		AudioInputStream audio = AudioSystem.getAudioInputStream("res/sounds/BombermanSound.wav");
+				Clip clip = AudioSystem.getClip();
+				clip.open(audio);
+
 	}/*
 		try {
 	        final URL url = this.getClass().getResource("res/sounds/BombermanSound.wav");
