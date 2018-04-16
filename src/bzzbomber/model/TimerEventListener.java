@@ -3,7 +3,7 @@
  */
 package bzzbomber.model;
 
-import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.BzzBomber;
 
 /**
  * @author Sophia Fantoni
@@ -13,8 +13,8 @@ public interface TimerEventListener {
 
     void counterChanged(TimerEvent ev);
 
-    void lifeChanged(Hero hero);
+    void lifeChanged(BzzBomber hero);
 
-    void monsterChanged(Hero hero);
+    void monsterChanged(BzzBomber hero);
 
 }
