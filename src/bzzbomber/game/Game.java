@@ -44,7 +44,6 @@ public class Game {
     public static final int TILE_WIDTH = GAME_FIELD_WIDTH / MAP_COLUMNS;
     public static final int TILE_HEIGHT = GAME_FIELD_HEIGHT / MAP_ROWS;
 
-
     private final Model model;
     private final Controller controller;
     private final ViewManager view;

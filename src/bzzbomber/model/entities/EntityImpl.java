@@ -3,7 +3,7 @@ package bzzbomber.model.entities;
 import java.awt.Point;
 import java.awt.Rectangle;
 
-import bzzbomber.model.Model;
+import bzzbomber.game.Game;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
@@ -12,13 +12,12 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public class EntityImpl implements Entity {
 
-    private static final int ENTITY_WIDTH = 25;
-    private static final int ENTITY_HEIGHT = 25;
+    private static final int ENTITY_WIDTH = (int) (Game.TILE_WIDTH * 0.9);
+    private static final int ENTITY_HEIGHT = (int) (Game.TILE_HEIGHT * 0.9);
 
     private Point currentPosition;
-    private Rectangle collisionBox;
+    private final Rectangle collisionBox;
     private final TileImpl tile;
-    private Model model;
 
     /**
      * It creates a EntityImpl, a game element.
@@ -28,11 +27,10 @@ public class EntityImpl implements Entity {
      * @param tile
      *            the tile.
      */
-    public EntityImpl(final Point pos, final TileImpl tile, final Model model) {
+    public EntityImpl(final Point pos, final TileImpl tile) {
         this.currentPosition = pos;
         this.collisionBox = new Rectangle(pos.x, pos.y, ENTITY_WIDTH, ENTITY_HEIGHT);
         this.tile = tile;
-        this.model = model;
     }
 
     @Override
