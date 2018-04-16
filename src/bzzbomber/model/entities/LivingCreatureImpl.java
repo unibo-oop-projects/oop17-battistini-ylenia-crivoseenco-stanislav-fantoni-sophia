@@ -3,7 +3,6 @@ package bzzbomber.model.entities;
 
 import java.awt.Point;
 
-import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.gamefield.TileImpl;
 
@@ -25,11 +24,10 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
      * @param life
      *            The life.
      */
-    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life, final Model model) {
-        super(pos, tile, model);
+    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life) {
+        super(pos, tile);
         this.life = life;
-       
-        
+
     }
 
     @Override
@@ -49,13 +47,10 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
         this.life -= 1;
     }
 
-    
-
     @Override
     public final Point getNextPosition(final Point pos) {
         return new Point(super.getPosition().x + pos.x, super.getPosition().y + pos.y);
     }
-
 
     @Override
     public final int getRemainingLives() {
@@ -71,6 +66,5 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
     public final void setLife(final int life) {
         this.life = life;
     }
-
 
 }

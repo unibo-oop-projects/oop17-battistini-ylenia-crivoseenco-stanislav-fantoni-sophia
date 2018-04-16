@@ -66,7 +66,7 @@ public class Level {
         }
 
         for (int i = 0; i < this.boxPositions.size(); i++) {
-            this.entityManager.addEntity(new Block(this.boxPositions.get(i), this.model));
+            this.entityManager.addEntity(new Block(this.boxPositions.get(i)));
         }
 
     }

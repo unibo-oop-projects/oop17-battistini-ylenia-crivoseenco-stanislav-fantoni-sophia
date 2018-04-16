@@ -1,6 +1,7 @@
 package bzzbomber.view.gamefield;
 
 import java.awt.Canvas;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Point;
@@ -129,10 +130,17 @@ public class GameFieldPanel extends JPanel {
             if (e instanceof Explosion) {
                 g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w * TILE_MULTIPLIER,
                         h * TILE_MULTIPLIER, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)), e.getPosition().y, w, h,
+                        null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h,
+                        null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)),
+                        e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h, null);
 
             } else {
                 final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
-                g.drawImage(e.getTile().getImage(), (int) position.getX(), (int) position.getY(), w, h, null);
+                g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
             }
             // Temporary for collision purposes
             // g.setColor(Color.RED);
@@ -144,7 +152,9 @@ public class GameFieldPanel extends JPanel {
 
     private void drawHero(final Graphics g, final int w, final int h) {
         final Hero bomber = this.controller.getBomber();
-        g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
+        g.drawImage(bomber.getTile().getImage(),
+                (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * 0.1),
+                (int) (bomber.getPosition().getY() - bomber.getCollisionBox().height * 0.1), w, h, null);
         // Temporary for collision purposes
         // g.setColor(Color.RED);
         // g.fillRect(bomber.getPosition().x, bomber.getPosition().y,

@@ -34,11 +34,12 @@ public interface Entity {
      * @return the geometric figure of the entity
      */
     Rectangle getCollisionBox();
-    
+
     /**
-     * Set the geometric space of the entity, for conflict.
+     * Set the position of the geometric space of the entity, for conflict.
      * 
-     * @return the geometric figure of the entity
+     * @param point
+     *            The point to set the box.
      */
     void setCollisionBox(Point point);
 
