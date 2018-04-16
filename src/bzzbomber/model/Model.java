@@ -210,6 +210,7 @@ public class Model {
         for (final Explosion e : this.getAllExplosions()) {
             if (e.isTimefinish()) {
                 this.getCurrentLevel().getEntityManager().removeEntity(e);
+                this.getBomber().setNumberBomb();
             }
         }
     }

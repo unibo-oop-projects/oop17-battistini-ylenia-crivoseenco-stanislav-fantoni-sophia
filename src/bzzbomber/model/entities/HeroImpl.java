@@ -9,7 +9,6 @@ import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
-//import model.utilities.MapPoint;
 
 /**
  * Implementation of {@link Hero}.
@@ -23,7 +22,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
      * Number of initial monster that hero killed.
      */
     public static final int INITIAL_MONSTER = 0;
-    //private static final int INITIAL_BOMB = 1;
+    private static final int INITIAL_BOMB = 1;
     private static final int INITIAL_TIMEOUT = 0;
     private static final int FINAL_TIMEOUT = 2;
     private static final int MOLTIPLY_LIFE = 10;
@@ -32,7 +31,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
     private final BomberCollision heroCollision;
     private final Model model;
     private int timeoutCollision;
-    // private final int numberBomb;
+    private int numberBomb;
     private int enemyKilled;
 
     /**
@@ -48,7 +47,7 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
         this.heroCollision = new BomberCollisionImpl(this);
         this.enemyKilled = INITIAL_MONSTER;
         this.timeoutCollision = INITIAL_TIMEOUT;
-        // this.numberBomb = INITIAL_BOMB;
+        this.numberBomb = INITIAL_BOMB;
         this.model = model;
     }
 
@@ -62,18 +61,16 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
             super.move(dir);
         } else {
             // TODO: guardare se si possa fare in un altro modo
-//            if (this.timeoutCollision == INITIAL_TIMEOUT) {
-//                if (this.heroCollision.insectsCollision(insectSet)) {
-//                    this.removeLife();
-//                    this.timeoutCollision = FINAL_TIMEOUT;
-//                    System.out.println("Rimuovi Vita");
-//                    this.model.changeLife();
-//                }
-//            }
+            if (this.timeoutCollision == INITIAL_TIMEOUT) {
+                if (this.heroCollision.insectsCollision(insectSet)) {
+                    this.removeLife();
+                    this.timeoutCollision = FINAL_TIMEOUT;
+                    System.out.println("Rimuovi Vita");
+                    this.model.changeLife();
+                }
+            }
             this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
-
         }
-
     }
 
     @Override
@@ -85,7 +82,6 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
 
     @Override
     public void contactWithEntity(final Set<Insects> insectSet) {
-        // System.out.println(this.heroCollision.insectsCollision(insectSet));
         /// TODO: continuano a non andare le collisioni in quanto non leggel la
         // collisione con l'insetto
         if (this.heroCollision.insectsCollision(insectSet)) {
@@ -104,8 +100,8 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
 
     @Override
     public void plantBomb(final Set<Bomb> bombSet) {
-        if (!this.heroCollision.bombCollision(bombSet) /* && this.numberBomb > 0 */) {
-            // this.numberBomb--;
+        if (!this.heroCollision.bombCollision(bombSet)  && this.numberBomb > 0) {
+            this.numberBomb--;
             this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition()));
         }
 
@@ -142,6 +138,11 @@ public final class HeroImpl extends LivingCreatureImpl implements Hero {
     public int calculateScore() {
         return this.getRemainingLives() * HeroImpl.MOLTIPLY_LIFE
                 + this.model.getTimer().getValue() * HeroImpl.MOLTIPLY_TIME;
+    }
+
+    @Override
+    public void setNumberBomb() {
+        this.numberBomb = INITIAL_BOMB;
     }
 
 }
