@@ -133,13 +133,13 @@ public class GameFieldPanel extends JPanel {
 
             } else {
                 final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
-                g.drawImage(e.getTile().getImage(), (int) (position.getX() - e.getCollisionBox().width * 0.1),
-                        (int) (position.getY() - e.getCollisionBox().height * 0.1), w, h, null);
+                g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
             }
             // Temporary for collision purposes
-//            g.setColor(Color.RED);
-//            g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width,
-//                    e.getCollisionBox().height);
+            // g.setColor(Color.RED);
+            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
+            // e.getCollisionBox().width,
+            // e.getCollisionBox().height);
         });
     }
 
@@ -149,9 +149,10 @@ public class GameFieldPanel extends JPanel {
                 (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * 0.1),
                 (int) (bomber.getPosition().getY() - bomber.getCollisionBox().height * 0.1), w, h, null);
         // Temporary for collision purposes
-//        g.setColor(Color.RED);
-//        g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
-//                bomber.getCollisionBox().height);
+        // g.setColor(Color.RED);
+        // g.fillRect(bomber.getPosition().x, bomber.getPosition().y,
+        // bomber.getCollisionBox().width,
+        // bomber.getCollisionBox().height);
 
     }
 
