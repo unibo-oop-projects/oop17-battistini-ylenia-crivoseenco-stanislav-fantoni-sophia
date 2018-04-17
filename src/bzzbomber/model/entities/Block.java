@@ -9,7 +9,7 @@ import bzzbomber.view.gamefield.TileImpl;
  * Model a block .
  *
  */
-public class Block extends EntityImpl {
+public final class Block extends EntityImpl {
 
     private boolean destroyed;
 
@@ -20,7 +20,7 @@ public class Block extends EntityImpl {
      *            The position.
      */
     public Block(final Point pos) {
-        super(pos, new TileImpl(TileImg.BOX));
+        super(pos);
         this.destroyed = false;
     }
 
@@ -41,6 +41,11 @@ public class Block extends EntityImpl {
      */
     public void setDestroyed(final boolean destroyed) {
         this.destroyed = destroyed;
+    }
+
+    @Override
+    public TileImpl getTile() {
+        return new TileImpl(TileImg.BOX);
     }
 
 }

@@ -2,7 +2,6 @@ package bzzbomber.model.entities;
 
 import java.awt.Point;
 import java.awt.Rectangle;
-
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
