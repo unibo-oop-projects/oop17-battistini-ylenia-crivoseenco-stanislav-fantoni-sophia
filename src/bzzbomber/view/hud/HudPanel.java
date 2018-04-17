@@ -47,6 +47,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     private JDialog dialog;
 
     private final Timer timer;
+    private final ImageIcon heartIcon;
 
     public HudPanel(final Timer c, final Controller controller) {
         /* SET IMAGE */
@@ -65,7 +66,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
                 + Controller.NUM_INSECT_TOT + "\t   ");
 
         final ImageIcon pauseIcon;
-        final ImageIcon heartIcon;
+        // final ImageIcon heartIcon;
         final ImageIcon monsterIcon;
 
         pauseIcon = new ImageIcon("res/hud/pausa.png");
@@ -89,7 +90,6 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         center.add(panel);
         for (final JLabel l : heartSquare) {
             center.add(l);
-
         }
         center.add(panel);
         center.add(this.timerSquare, BorderLayout.EAST);
@@ -113,20 +113,21 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
             timerSquare.setText("        " + ev.getValue() + "s left    ");
         });
         if (this.timer.getValue() == 0) {
-            this.timeFinish();
+            System.out.println("-->Il tempo è finito per questo hai perso");
+            showDialogLoose();
         }
     }
 
     @Override
     public void lifeChanged(final BzzBomber hero) {
         SwingUtilities.invokeLater(() -> {
-            this.remove(heartSquare.get(heartSquare.size() - 1));
-            heartSquare.remove(heartSquare.size() - 1);
-            if (hero.getRemainingLives() == 0) {
-                this.controller.setGameLose(true);
-                JOptionPane.showMessageDialog(this, "Il gioco è terminato. HAI PERSO", "LOOSER",
-                        JOptionPane.CANCEL_OPTION);
-                System.out.println("Hai perso...");
+            if (hero.getRemainingLives() != 0) {
+                this.remove(heartSquare.get(heartSquare.size() - 1));
+                heartSquare.remove(heartSquare.size() - 1);
+            } else if (hero.getRemainingLives() == 0) {
+                System.out.println("-->Hai finito le vite, per questo hai perso");
+                this.showDialogLoose();
+                this.dialog.setVisible(false);
             }
         });
     }
@@ -168,8 +169,8 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         pause.setEnabled(true);
     }
 
-    private void timeFinish() {
-        this.controller.setGamePause(true);
+    private void showDialogLoose() {
+        this.controller.setGameLose(true);
         this.pause.setEnabled(false);
         this.option = new JOptionPane("La partita è terminata. Hai perso! \n Vuoi ricominciare una nuova partita?",
                 JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
@@ -178,12 +179,12 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.dialog.setVisible(true);
         final int choose = (int) option.getValue();
         if (choose == JOptionPane.NO_OPTION) {
-            System.out.println("Bye bye, partita terminata dopo TEMPO FINITO");
+            System.out.println("Bye bye, partita terminata");
             System.exit(0); /* DA CONTROLLARE */
         } else if (choose == JOptionPane.YES_OPTION) {
+            this.dialog.setVisible(false);
             restart();
         }
-            
     }
 
     private void restart() {
@@ -194,6 +195,10 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         System.out.println("Timer is" + timer.getValue());
         this.controller.setGamePause(false);
         this.pause.setEnabled(true);
+        for (int i = 0; i < Controller.NUM_LIFE_TOT; i++) {
+            heartSquare.add(new JLabel());
+            heartSquare.get(i).setIcon(heartIcon);
+        }
     }
 
     public void setAvatarIcon(final ImageIcon avatarIcon) {

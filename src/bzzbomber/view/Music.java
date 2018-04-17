@@ -48,9 +48,9 @@ public class Music  {
 		
 		MGP.start(loop);
 		*/
-		AudioInputStream audio = AudioSystem.getAudioInputStream("res/sounds/BombermanSound.wav");
+		/*AudioInputStream audio = AudioSystem.getAudioInputStream("res/sounds/BombermanSound.wav");
 				Clip clip = AudioSystem.getClip();
-				clip.open(audio);
+				clip.open(audio);*/
 
 	}/*
 		try {
