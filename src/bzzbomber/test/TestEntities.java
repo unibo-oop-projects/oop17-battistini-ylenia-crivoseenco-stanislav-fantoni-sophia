@@ -4,26 +4,35 @@ import bzzbomber.model.Model;
 import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Explosion;
-import bzzbomber.model.entities.Block;
+import bzzbomber.model.entities.Insects;
+import bzzbomber.model.entities.InsectsImpl;
 
 import bzzbomber.model.utilities.Direction;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.Assert.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 
 import java.awt.Point;
-import java.util.HashSet;
-import java.util.Set;
-
 import org.junit.Test;
+
+/**
+ * Test JUnit for the model entities.
+ * 
+ * @author enricognagnarella
+ */
 
 public class TestEntities {
 
-    private Model model = new Model();
-    Point point = new Point(1, 1);
-    private BzzBomber bomberman;
+    private static final int LIFE_BOMBER = 2;
+    private final Model model = new Model();
+    private final Point point = new Point(1, 1);
+    private BzzBomber bomberman = new BzzBomberImpl(this.point, this.model);
 
+    /**
+     * Test for control that method plantBomb() was executed correctly.
+     */
     @Test
     public void testPlantBomb() {
         this.bomberman = new BzzBomberImpl(this.point, this.model);
@@ -36,16 +45,36 @@ public class TestEntities {
         assertTrue(this.model.getAllBombs().stream().findFirst().get().getPosition().equals(this.point));
     }
 
+    /**
+     * Test for control that timer of the explosion was decremented correctly.
+     */
     @Test
     public void testExplosion() {
-        Explosion expl = new Explosion(this.point, this.model);
-        int size = this.model.getAllBlock().size();
-        this.model.getAllBlock().add(new Block(this.point));
-
+        final Explosion expl = new Explosion(this.point, this.model);
+        final int size = this.model.getAllExplosions().size();
+        this.model.getCurrentLevel().getEntityManager().addEntity(expl);
+        assertNotEquals(this.model.getAllExplosions().size(), size);
         expl.decrement();
-        assertEquals
-        
-        (this.model.getAllBlock().size(), size);
+        if (expl.isTimefinish()) {
+            this.model.getCurrentLevel().getEntityManager().removeEntity(expl);
+        }
+        assertEquals(this.model.getAllExplosions().size(), size);
+    }
+
+    /**
+     * Test life of every @LivingCreature .
+     */
+    @Test
+    public void testLifeLivingCreature() {
+        this.bomberman.removeLife();
+        assertEquals(this.bomberman.getRemainingLives(), LIFE_BOMBER);
+        this.bomberman.removeLife();
+        this.bomberman.removeLife();
+        assertFalse(this.bomberman.isAlive());
+
+        final Insects insect = new InsectsImpl(new Point(2, 3), this.model);
+        insect.removeLife();
+        assertFalse(insect.isAlive());
     }
 
 }
