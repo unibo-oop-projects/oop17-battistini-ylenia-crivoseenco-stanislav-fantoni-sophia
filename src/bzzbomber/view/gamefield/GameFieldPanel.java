@@ -10,10 +10,11 @@ import java.util.List;
 import javax.swing.JPanel;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.game.Game;
 import bzzbomber.model.Level;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
-import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.view.TileImg;
 
 /**
@@ -46,9 +47,7 @@ public class GameFieldPanel extends JPanel {
         super();
         this.controller = c;
 
-        this.setSize(width, height);
-        this.gameField = new GameFieldImpl(this.controller.getCurrentLevel().getRows(),
-                this.controller.getCurrentLevel().getCols());
+        this.gameField = new GameFieldImpl(Game.MAP_ROWS, Game.MAP_COLUMNS);
 
         this.gameFieldCanvas = new Canvas();
         this.gameFieldCanvas.setSize(new Dimension(width, height));
@@ -58,11 +57,8 @@ public class GameFieldPanel extends JPanel {
         // Remove focus from canvas in order to handle key input from JFrame
         this.gameFieldCanvas.setFocusable(false);
 
-        this.tileWidth = this.gameFieldCanvas.getWidth() / this.gameField.getColumns();
-        this.tileHeight = this.gameFieldCanvas.getHeight() / this.gameField.getRows();
-
-        this.controller.setTileWidth(this.tileWidth);
-        this.controller.setTileHeight(this.tileHeight);
+        this.tileWidth = Game.TILE_WIDTH;
+        this.tileHeight = Game.TILE_HEIGHT;
 
         this.initGameField();
     }
@@ -85,6 +81,16 @@ public class GameFieldPanel extends JPanel {
                 this.gameField.addTile(p, new TileForGameField(tileToInsert, this.tileWidth, this.tileHeight));
             }
         }
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see javax.swing.JComponent#getPreferredSize()
+     */
+    @Override
+    public Dimension getPreferredSize() {
+        return new Dimension(Game.GAME_FIELD_WIDTH, Game.GAME_FIELD_HEIGHT);
     }
 
     /*
@@ -124,24 +130,36 @@ public class GameFieldPanel extends JPanel {
             if (e instanceof Explosion) {
                 g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w * TILE_MULTIPLIER,
                         h * TILE_MULTIPLIER, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)), e.getPosition().y, w, h,
+                        null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h,
+                        null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)),
+                        e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h, null);
 
             } else {
-                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
+                final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
+                g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
             }
             // Temporary for collision purposes
-//            g.setColor(Color.RED);
-//            g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(), e.getCollisionBox().width,
-//                    e.getCollisionBox().height);
+            // g.setColor(Color.RED);
+            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
+            // e.getCollisionBox().width,
+            // e.getCollisionBox().height);
         });
     }
 
     private void drawHero(final Graphics g, final int w, final int h) {
-        final Hero bomber = this.controller.getBomber();
-        g.drawImage(bomber.getTile().getImage(), bomber.getPosition().x, bomber.getPosition().y, w, h, null);
+        final BzzBomber bomber = this.controller.getBomber();
+        g.drawImage(bomber.getTile().getImage(),
+                (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * 0.1),
+                (int) (bomber.getPosition().getY() - bomber.getCollisionBox().height * 0.1), w, h, null);
         // Temporary for collision purposes
         // g.setColor(Color.RED);
-        //g.fillRect(bomber.getPosition().x, bomber.getPosition().y, bomber.getCollisionBox().width,
-          //      bomber.getCollisionBox().height);
+        // g.fillRect(bomber.getPosition().x, bomber.getPosition().y,
+        // bomber.getCollisionBox().width,
+        // bomber.getCollisionBox().height);
 
     }
 

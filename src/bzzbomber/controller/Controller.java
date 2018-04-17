@@ -1,13 +1,14 @@
 package bzzbomber.controller;
 
 import java.util.List;
+
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.model.Timer;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
-import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.Input;
@@ -70,7 +71,7 @@ public class Controller {
     public void updateFrame() {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
-            //this.manageInsects();
+            this.manageInsects();
             this.model.getBomber().contactWithEntity(this.model.getAllInsects());
             this.view.draw();
         } else {
@@ -157,7 +158,7 @@ public class Controller {
     /**
      * @return defensive copy of bomber
      */
-    public Hero getBomber() {
+    public BzzBomber getBomber() {
         return this.model.getBomber();
     }
 
@@ -264,28 +265,15 @@ public class Controller {
         return this.model.getBomber().calculateScore();
     }
 
-    /**
-     * @param w
-     */
-    public void setTileWidth(final int w) {
-        this.model.setTileWidth(w);
-    }
-
-    /**
-     * @param h
-     */
-    public void setTileHeight(final int h) {
-        this.model.setTileHeight(h);
-    }
- 
     public ViewManager getViewManager() {
         return this.view;
     }
-    
+
     public void setDoorVisible() {
-        this.model.getCurrentLevel().getEntityManager().addEntity(new Door(this.model.getCurrentLevel().getDoorPositions().get(0), this.model));
+        this.model.getCurrentLevel().getEntityManager()
+                .addEntity(new Door(this.model.getCurrentLevel().getDoorPositions().get(0)));
     }
-    
+
     public void heroWin() {
         this.view.showWinMenu();
     }

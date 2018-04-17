@@ -16,27 +16,25 @@ import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
-import bzzbomber.model.entities.Hero;
-import bzzbomber.model.entities.HeroImpl;
+import bzzbomber.model.entities.BzzBomber;
+import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Insects;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 
-
+/**
+ *
+ */
 public class Model {
 
-    private static final int NUM_OF_LEVELS = 1;
-    private static final String BOMBER_POSITION_LVL1 = "/Positions/bomber_pos_lvl1.txt";
-    private static final String BOMBER_POSITION_LVL2 = "/Positions/bomber_pos_lvl2.txt";
-    private static final String BOMBER_POSITION_LVL3 = "/Positions/bomber_pos_lvl3.txt";
+    private static final int NUM_OF_LEVELS = 3;
+    private static final String[] BOMBER_POSITIONS = new String[] { "/Positions/bomber_pos_lvl1.txt",
+            "/Positions/bomber_pos_lvl2.txt", "/Positions/bomber_pos_lvl3.txt" };
 
     private final List<Point> bomberPositions;
     private final List<Level> levels;
     private int currentLevel;
-    private Hero hero;
-
-    private int tileWidth;
-    private int tileHeight;
+    private BzzBomber hero;
 
     private Timer timer;
     private boolean timeExpired;
@@ -56,17 +54,9 @@ public class Model {
 
         for (int i = 0; i < NUM_OF_LEVELS; i++) {
             this.levels.add(new Level(this, i));
+            this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITIONS[i], Game.TILE_WIDTH,
+                    Game.TILE_HEIGHT));
         }
-
-        this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL1, Game.WINDOW_WIDTH,
-                Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.levels.get(currentLevel).getRows(),
-                this.levels.get(currentLevel).getCols()));
-        this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL2, Game.WINDOW_WIDTH,
-                Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.levels.get(currentLevel).getRows(),
-                this.levels.get(currentLevel).getCols()));
-        this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITION_LVL3, Game.WINDOW_WIDTH,
-                Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.levels.get(currentLevel).getRows(),
-                this.levels.get(currentLevel).getCols()));
 
         this.reset(GameState.INIT);
     }
@@ -84,15 +74,15 @@ public class Model {
         this.gameWon = false;
         this.gameLost = false;
 
-        this.hero = new HeroImpl(this.bomberPositions.get(0), this);
+        this.hero = new BzzBomberImpl(this.bomberPositions.get(0), this);
 
         this.currentLevel = 0;
 
         if (gamestate == GameState.RELAUNCH) {
             // this.timer.setSecond(Controller.NUM_SEC_INIT);
             this.timer = new Timer(Controller.NUM_SEC_INIT);
-            this.hero.setEnemyKilled(HeroImpl.INITIAL_MONSTER);
-            this.hero.setLife(HeroImpl.INITIAL_LIFE);
+            this.hero.setEnemyKilled(BzzBomberImpl.INITIAL_MONSTER);
+            this.hero.setLife(BzzBomberImpl.INITIAL_LIFE);
 
             this.getAllInsects().forEach(e -> e.setLife(InsectsImpl.INITIAL_LIFE));
         }
@@ -152,7 +142,7 @@ public class Model {
     /**
      * @return bomberman
      */
-    public Hero getBomber() {
+    public BzzBomber getBomber() {
         return this.hero;
     }
 
@@ -220,6 +210,7 @@ public class Model {
         for (final Explosion e : this.getAllExplosions()) {
             if (e.isTimefinish()) {
                 this.getCurrentLevel().getEntityManager().removeEntity(e);
+                this.getBomber().setNumberBomb();
             }
         }
     }
@@ -268,33 +259,8 @@ public class Model {
     }
 
     /**
-     * @param w
+     * 
      */
-    public void setTileWidth(final int w) {
-        this.tileWidth = w;
-    }
-
-    /**
-     * @param h
-     */
-    public void setTileHeight(final int h) {
-        this.tileHeight = h;
-    }
-
-    /**
-     * @return tile width
-     */
-    public int getTileWidth() {
-        return tileWidth;
-    }
-
-    /**
-     * @return tile height
-     */
-    public int getTileHeight() {
-        return tileHeight;
-    }
-
     public void heroWin() {
         this.controller.setGamePause(true);
         this.controller.heroWin();

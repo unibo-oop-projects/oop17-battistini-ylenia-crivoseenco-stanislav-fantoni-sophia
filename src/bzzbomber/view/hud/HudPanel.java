@@ -24,7 +24,7 @@ import bzzbomber.controller.Controller;
 import bzzbomber.model.Timer;
 import bzzbomber.model.TimerEvent;
 import bzzbomber.model.TimerEventListener;
-import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.BzzBomber;
 
 /**
  * @author Sophia Fantoni
@@ -118,7 +118,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     }
 
     @Override
-    public void lifeChanged(final Hero hero) {
+    public void lifeChanged(final BzzBomber hero) {
         SwingUtilities.invokeLater(() -> {
             this.remove(heartSquare.get(heartSquare.size() - 1));
             heartSquare.remove(heartSquare.size() - 1);
@@ -132,7 +132,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     }
 
     @Override
-    public void monsterChanged(final Hero hero) {
+    public void monsterChanged(final BzzBomber hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + Controller.NUM_INSECT_TOT + "\t   ");
         if (hero.getEnemyKilled() == Controller.NUM_INSECT_TOT - 4) {
             this.controller.setDoorVisible();

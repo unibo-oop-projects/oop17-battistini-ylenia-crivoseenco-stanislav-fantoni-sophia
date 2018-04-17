@@ -23,7 +23,7 @@ import bzzbomber.view.menu.GUIFactoryImpl;
 
 public class PreferencesMenuView extends Music implements GenericView {
 
-	private final Music music;
+	private Music music ;
 	private final GUIFactory menu;
 	private final JFrame frame;
 	private final JLabel label;
@@ -42,7 +42,7 @@ public class PreferencesMenuView extends Music implements GenericView {
 	 */
 	public PreferencesMenuView() {
 		//super();
-		this.music=new Music();
+		//this.music=new Music();
 		this.menu = new GUIFactoryImpl();
 		this.label = new JLabel("MUSIC:");
 		this.label.setFont(GUIFactoryImpl.BUTTON_FONT);
@@ -75,7 +75,7 @@ public class PreferencesMenuView extends Music implements GenericView {
 		imagepane.add(buttonpanel, BorderLayout.WEST);
 
 		musicOn.addActionListener(e -> {
-			this.music.musicPlay();
+			this.music=new Music();
 		});
 
 		musicOff.addActionListener(e -> {

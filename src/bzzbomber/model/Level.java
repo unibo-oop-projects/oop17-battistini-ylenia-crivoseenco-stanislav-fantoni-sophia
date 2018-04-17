@@ -9,7 +9,6 @@ import java.util.List;
 
 import bzzbomber.game.Game;
 import bzzbomber.model.entities.Block;
-import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.EntityManager;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
@@ -20,124 +19,138 @@ import bzzbomber.view.TileImg;
  */
 public class Level {
 
-	public static final String LEVELS_FILE[] = new String[] { "/Map/level1.map", "/Map/level2.map", "/Map/level3.map" };
+    /**
+     * 
+     */
+    public static final String[] LEVELS_FILE = new String[] { "/Map/level1.map", "/Map/level2.map", "/Map/level3.map" };
 
-	private static final String INSECTS_POSITIONS[] = new String[] { "/Positions/insects_pos_lvl1.txt" };
-	private static final String BOX_POSITIONS[] = new String[] { "/Positions/box_pos_lvl1.txt" };
-	private static final String DOOR_POSITIONS[] = new String[] {  "/Positions/door_pos_lvl1.txt" };
+    private static final String[] INSECTS_POSITIONS = new String[] { "/Positions/insects_pos_lvl1.txt",
+            "/Positions/insects_pos_lvl2.txt", "/Positions/insects_pos_lvl3.txt" };
+    private static final String[] BOX_POSITIONS = new String[] { "/Positions/box_pos_lvl1.txt",
+            "/Positions/box_pos_lvl2.txt", "/Positions/box_pos_lvl3.txt" };
+    private static final String[] DOOR_POSITIONS = new String[] { "/Positions/door_pos_lvl1.txt",
+            "/Positions/door_pos_lvl2.txt", "/Positions/door_pos_lvl3.txt" };
 
-	private final int[][] gameMap;
-	private final EntityManager entityManager;
-	private final Model model;
+    private final int[][] gameMap;
+    private final EntityManager entityManager;
+    private final Model model;
 
-	private final List<Point> insectsPositions;
-	private final List<Point> boxPositions;
-	private final List<Point> doorPositions;
+    private final List<Point> insectsPositions;
+    private final List<Point> boxPositions;
+    private final List<Point> doorPositions;
 
-	/**
-	 * @param m
-	 *            model
-	 * @param levelNum
-	 *            level number path to level file
-	 */
-	public Level(final Model m, final int levelNum) {
-		this.model = m;
-		this.gameMap = FileLoader.loadMap(LEVELS_FILE[levelNum]);
+    /**
+     * @param m
+     *            model
+     * @param levelNum
+     *            level number path to level file
+     */
+    public Level(final Model m, final int levelNum) {
+        this.model = m;
+        this.gameMap = FileLoader.loadMap(LEVELS_FILE[levelNum]);
 
-		this.insectsPositions = new ArrayList<>();
-		this.boxPositions = new ArrayList<>();
-		this.doorPositions = new ArrayList<>();
-		this.entityManager = new EntityManager(this.model);
-		this.insectsPositions.addAll(FileLoader.loadStartPositionsEntities(INSECTS_POSITIONS[levelNum], Game.WINDOW_WIDTH,
-				Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
-		this.boxPositions.addAll(FileLoader.loadStartPositionsEntities(BOX_POSITIONS[levelNum], Game.WINDOW_WIDTH,
-				Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
-		this.doorPositions.addAll(FileLoader.loadStartPositionsEntities(DOOR_POSITIONS[levelNum], Game.WINDOW_WIDTH,
-				Game.WINDOW_HEIGHT, 1, Game.GAMEFIELD_HEIGHT_PERCENTAGE, this.getRows(), this.getCols()));
+        this.insectsPositions = new ArrayList<>();
+        this.boxPositions = new ArrayList<>();
+        this.doorPositions = new ArrayList<>();
+        this.entityManager = new EntityManager(this.model);
 
-		for (int i = 0; i < this.insectsPositions.size(); i++) {
-			this.entityManager.addEntity(new InsectsImpl(this.insectsPositions.get(i), this.model));
-		}
+        this.insectsPositions.addAll(FileLoader.loadStartPositionsEntities(INSECTS_POSITIONS[levelNum],
+                Game.TILE_WIDTH, Game.TILE_HEIGHT));
+        this.boxPositions.addAll(
+                FileLoader.loadStartPositionsEntities(BOX_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
+        this.doorPositions.addAll(
+                FileLoader.loadStartPositionsEntities(DOOR_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
 
-		for (int i = 0; i < this.boxPositions.size(); i++) {
-			this.entityManager.addEntity(new Block(this.boxPositions.get(i), this.model));
-		}
+        for (int i = 0; i < this.insectsPositions.size(); i++) {
+            this.entityManager.addEntity(new InsectsImpl(this.insectsPositions.get(i), this.model));
+        }
 
-	}
+        for (int i = 0; i < this.boxPositions.size(); i++) {
+            this.entityManager.addEntity(new Block(this.boxPositions.get(i)));
+        }
 
-	/**
-	 * 
-	 * 
-	 */
-	public void update() {
-		this.entityManager.update();
-	}
+    }
 
-	/**
-	 * @return gameMap
-	 */
-	public int[][] getGameMap() {
-		return gameMap;
-	}
+    /**
+     * 
+     * 
+     */
+    public void update() {
+        this.entityManager.update();
+    }
 
-	/**
-	 * @return entity manager
-	 */
-	public EntityManager getEntityManager() {
-		return entityManager;
-	}
+    /**
+     * @return gameMap
+     */
+    public int[][] getGameMap() {
+        final int[][] defensiveCopy = new int[this.gameMap.length][this.gameMap[0].length];
+        for (int i = 0; i < this.gameMap.length; i++) {
+            defensiveCopy[i] = this.gameMap[i].clone();
+        }
+        return defensiveCopy;
+    }
 
-	/**
-	 * @return num of rows
-	 */
-	public int getRows() {
-		return gameMap.length;
-	}
+    /**
+     * @return entity manager
+     */
+    public EntityManager getEntityManager() {
+        return entityManager;
+    }
 
-	/**
-	 * @return num of cols
-	 */
-	public int getCols() {
-		if (this.getRows() > 0) {
-			return gameMap[0].length;
-		}
-		return 0;
-	}
+    /**
+     * @return num of rows
+     */
+    public int getRows() {
+        return gameMap.length;
+    }
 
-	/**
-	 * @return insect positions of this level
-	 */
-	public List<Point> getInsectsPositions() {
-		return Collections.unmodifiableList(insectsPositions);
-	}
+    /**
+     * @return num of cols
+     */
+    public int getCols() {
+        if (this.getRows() > 0) {
+            return gameMap[0].length;
+        }
+        return 0;
+    }
 
-	/**
-	 * @return box positions of this level
-	 */
-	public List<Point> getBoxPositions() {
-		return Collections.unmodifiableList(boxPositions);
-	}
+    /**
+     * @return insect positions of this level
+     */
+    public List<Point> getInsectsPositions() {
+        return Collections.unmodifiableList(insectsPositions);
+    }
 
-	public List<Point> getDoorPositions() {
-		return doorPositions;
-	}
+    /**
+     * @return box positions of this level
+     */
+    public List<Point> getBoxPositions() {
+        return Collections.unmodifiableList(boxPositions);
+    }
 
-	/**
-	 * @param hitbox
-	 *            hitbox
-	 * @return yes/no
-	 */
-	public boolean intersectsWithWall(final Rectangle hitbox) {
-		for (int tmpRow = 0; tmpRow < this.getRows(); tmpRow++) {
-			for (int tmpCol = 0; tmpCol < this.getCols(); tmpCol++) {
-				final Rectangle tmpRect = new Rectangle(tmpCol * this.model.getTileWidth(),
-						tmpRow * this.model.getTileHeight(), this.model.getTileWidth(), this.model.getTileHeight());
-				if (tmpRect.intersects(hitbox) && this.gameMap[tmpRow][tmpCol] == TileImg.WALL.getVal().getFirst()) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
+    /**
+     * @return door position
+     */
+    public List<Point> getDoorPositions() {
+        return doorPositions;
+    }
+
+    /**
+     * @param hitbox
+     *            hitbox
+     * @return yes/no
+     */
+    public boolean intersectsWithWall(final Rectangle hitbox) {
+        for (int tmpRow = 0; tmpRow < this.getRows(); tmpRow++) {
+            for (int tmpCol = 0; tmpCol < this.getCols(); tmpCol++) {
+                final Rectangle tmpRect = new Rectangle(tmpCol * Game.TILE_WIDTH, tmpRow * Game.TILE_HEIGHT,
+                        Game.TILE_WIDTH, Game.TILE_HEIGHT);
+                if (tmpRect.intersects(hitbox) && this.gameMap[tmpRow][tmpCol] == TileImg.WALL.getVal().getFirst()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
 }

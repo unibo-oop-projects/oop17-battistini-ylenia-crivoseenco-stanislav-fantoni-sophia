@@ -1,7 +1,7 @@
 package bzzbomber.controller.collision;
 
 import bzzbomber.model.entities.Entity;
-import bzzbomber.model.entities.Hero;
+import bzzbomber.model.entities.BzzBomber;
 
 /**
  * Implementation of @InsectCollision .
@@ -19,7 +19,7 @@ public class InsectCollisionImpl extends CollisionImpl implements InsectCollisio
     }
 
     @Override
-    public final boolean heroCollision(final Hero hero) {
+    public final boolean heroCollision(final BzzBomber hero) {
         return this.getCollisionBox().intersects(hero.getCollisionBox());
     }
 

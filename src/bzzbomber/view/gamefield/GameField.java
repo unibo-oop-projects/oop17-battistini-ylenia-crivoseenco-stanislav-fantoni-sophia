@@ -50,14 +50,4 @@ public interface GameField extends Serializable {
      */
     int getColumns();
 
-    /**
-     * @return width of the map in pixels
-     */
-    int getWidth();
-
-    /**
-     * @return height of the map in pixels
-     */
-    int getHeigth();
-
 }

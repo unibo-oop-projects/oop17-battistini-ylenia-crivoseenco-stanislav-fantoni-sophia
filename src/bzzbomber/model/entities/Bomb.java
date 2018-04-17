@@ -3,7 +3,6 @@ package bzzbomber.model.entities;
 
 import java.awt.Point;
 
-import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
@@ -23,8 +22,8 @@ public class Bomb extends EntityImpl {
      * @param pos
      *            The position of bomb.
      */
-    public Bomb(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.BOMB), model);
+    public Bomb(final Point pos) {
+        super(pos, new TileImpl(TileImg.BOMB));
         this.exploded = false;
         this.bombRange = INITIAL_TIMER;
     }
@@ -39,7 +38,6 @@ public class Bomb extends EntityImpl {
                 this.exploded = true;
             }
         }
-
     }
 
     /**
