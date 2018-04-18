@@ -33,6 +33,7 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
     private int timeoutCollision;
     private int numberBomb;
     private int enemyKilled;
+    private TileImpl tile;
 
     /**
      * Constructor for @Hero .
@@ -49,6 +50,7 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
         this.enemyKilled = INITIAL_MONSTER;
         this.timeoutCollision = INITIAL_TIMEOUT;
         this.numberBomb = INITIAL_BOMB;
+        this.tile = new TileImpl(TileImg.BOMBER_DOWN);
     }
 
     @Override
@@ -138,7 +140,7 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
 
     @Override
     public TileImpl getTile() {
-        return new TileImpl(TileImg.BOMBER_DOWN);
+        return this.tile;
     }
 
 }
