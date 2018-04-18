@@ -7,7 +7,7 @@ import bzzbomber.view.gamefield.TileImpl;
 /**
  * Model of a game entity.
  * 
- * @author ylenia battistini, enrico gnagnarella
+ * @author Ylenia Battistini, Enrico Gnagnarella
  * 
  */
 public interface Entity {
@@ -28,14 +28,14 @@ public interface Entity {
     void setPosition(Point position);
 
     /**
-     * Get the geometric space of the entity, for conflict.
+     * Get rectangle for collision.
      * 
-     * @return the geometric figure of the entity
+     * @return the collision box for each entity.
      */
     Rectangle getCollisionBox();
 
     /**
-     * Set the position of the geometric space of the entity, for conflict.
+     * Set the position of collision box.
      * 
      * @param point
      *            The point to set the box.
