@@ -11,7 +11,7 @@ import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
- * Implementation of {@link BzzBomber}.
+ * Implementation of @BzzBomber .
  */
 public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber {
     /**
@@ -43,12 +43,12 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
      *            The model
      */
     public BzzBomberImpl(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.BOMBER), INITIAL_LIFE);
+        super(pos, INITIAL_LIFE);
+        this.model = model;
         this.heroCollision = new BomberCollisionImpl(this);
         this.enemyKilled = INITIAL_MONSTER;
         this.timeoutCollision = INITIAL_TIMEOUT;
         this.numberBomb = INITIAL_BOMB;
-        this.model = model;
     }
 
     @Override
@@ -57,17 +57,13 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
         this.heroCollision.updateEntityHitbox(dir);
         if (!this.heroCollision.blockCollision(blockSet) && !this.heroCollision.insectsCollision(insectSet)
                 && !this.model.getCurrentLevel().intersectsWithWall(super.getCollisionBox())) {
-            // this.setMoving(true);
             super.move(dir);
         } else {
-            // TODO: guardare se si possa fare in un altro modo
-            if (this.timeoutCollision == INITIAL_TIMEOUT) {
-                if (this.heroCollision.insectsCollision(insectSet)) {
-                    this.removeLife();
-                    this.timeoutCollision = FINAL_TIMEOUT;
-                    System.out.println("Rimuovi Vita");
-                    this.model.changeLife();
-                }
+            if (this.timeoutCollision == INITIAL_TIMEOUT && this.heroCollision.insectsCollision(insectSet)) {
+                this.removeLife();
+                this.timeoutCollision = FINAL_TIMEOUT;
+                System.out.println("Rimuovi Vita");
+                this.model.changeLife();
             }
             this.heroCollision.updateEntityHitbox(dir.getOppositeDirection());
         }
@@ -81,10 +77,10 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
     }
 
     @Override
-    public void contactWithEntity(final Set<Insects> insectSet) {
+    public void contactWithEntity() {
         /// TODO: continuano a non andare le collisioni in quanto non leggel la
         // collisione con l'insetto
-        if (this.heroCollision.insectsCollision(insectSet)) {
+        if (this.heroCollision.insectsCollision(this.model.getAllInsects())) {
             System.out.println("Strn");
             this.removeLife();
             this.model.changeLife();
@@ -100,7 +96,7 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
 
     @Override
     public void plantBomb(final Set<Bomb> bombSet) {
-        if (!this.heroCollision.bombCollision(bombSet)  && this.numberBomb > 0) {
+        if (!this.heroCollision.bombCollision(bombSet) && this.numberBomb > 0) {
             this.numberBomb--;
             this.model.getCurrentLevel().getEntityManager().addEntity(new Bomb(this.getPosition()));
         }
@@ -111,11 +107,6 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
     public BomberCollision getHeroCollision() {
         return this.heroCollision;
     }
-
-    // @Override
-    // public final void setMoving(final boolean bool) {
-    // super.isMoving = bool;
-    // }
 
     @Override
     public int getEnemyKilled() {
@@ -143,6 +134,11 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
     @Override
     public void setNumberBomb() {
         this.numberBomb = INITIAL_BOMB;
+    }
+
+    @Override
+    public TileImpl getTile() {
+        return new TileImpl(TileImg.BOMBER_DOWN);
     }
 
 }

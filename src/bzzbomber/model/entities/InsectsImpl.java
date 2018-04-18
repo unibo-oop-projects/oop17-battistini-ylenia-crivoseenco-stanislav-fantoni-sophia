@@ -13,7 +13,7 @@ import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * 
-  @author Battistini Ylenia
+ * @author Battistini Ylenia
  *
  */
 
@@ -37,7 +37,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
      */
 
     public InsectsImpl(final Point position, final Model model) {// mi serve anche il controller
-        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE);
+        super(position, INITIAL_LIFE);
         this.insectCollision = new InsectCollisionImpl(this);
         this.currentDirection = getRandomDirection();
         this.model = model;
@@ -118,5 +118,29 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
     public void setDeath(boolean death) {
         this.death = death;
     }
-}
 
+    @Override
+    public TileImpl getTile() {
+        TileImpl tile;
+        switch (this.currentDirection) {
+
+        case DOWN:
+            tile = new TileImpl(TileImg.INSECT_DOWN);
+
+            break;
+
+        case LEFT:
+            tile = new TileImpl(TileImg.INSECT_LEFT);
+
+            break;
+
+        case RIGHT:
+            tile = new TileImpl(TileImg.INSECT_RIGHT);
+
+            break;
+        default:
+            tile = new TileImpl(TileImg.INSECT_UP);
+        }
+        return tile;
+    }
+}

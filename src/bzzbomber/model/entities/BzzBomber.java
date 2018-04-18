@@ -10,29 +10,74 @@ import bzzbomber.model.utilities.Direction;
  * The interface of the Hero.
  */
 public interface BzzBomber extends LivingCreature {
-
+    /**
+     * Method to move BzzBomber in the @GameField .
+     * 
+     * @param dir
+     *            the direction where the hero should go.
+     * @param blockSet
+     *            the set of block in map.
+     * @param bombSet
+     *            the set of bomb in map.
+     * @param insectSet
+     *            the set of insect in map.
+     */
     void move(Direction dir, Set<Block> blockSet, Set<Bomb> bombSet, Set<Insects> insectSet);
 
-    // boolean canPlantBomb(int nTiles); PIANTI LA BOMBA NEL POSTO IN CUI SEI E
-    // QUINDI GLIELA PUOI PIANTARE SEMPRE
-
+    /**
+     * Method to plant a bomb in @GameField .
+     * 
+     * @param bombSet
+     *            the set of bomb in map.
+     */
     void plantBomb(Set<Bomb> bombSet);
 
+    /**
+     * Getter for @BomberCollision .
+     * 
+     * @return the bomberCollision's instance.
+     */
     BomberCollision getHeroCollision();
 
-    // void setMoving(boolean bool);
+    /**
+     * Control the contact with other entity in a @GameField .
+     */
+    void contactWithEntity();
 
-    void contactWithEntity(Set<Insects> insectSet);
-
+    /**
+     * Add number of enemy killed by bomberman.
+     */
     void addEnemyKilled();
 
+    /**
+     * Decrement immunity after the hero collide with an @Insect .
+     */
     void decrementImmunity();
 
+    /**
+     * Getter of enemy killed.
+     * 
+     * @return the number of enemy killed.
+     */
     int getEnemyKilled();
 
+    /**
+     * Setter of enemy killed.
+     * 
+     * @param enemyKilled
+     *            the number of enemy killed.
+     */
     void setEnemyKilled(int enemyKilled);
 
+    /**
+     * Calculate score.
+     * 
+     * @return the score that a player has done.
+     */
     int calculateScore();
 
+    /**
+     * Setter of initial number of @Bomb .
+     */
     void setNumberBomb();
 }
