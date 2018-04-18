@@ -18,7 +18,7 @@ public final class Explosion extends EntityImpl {
     private int timeRange;
     private boolean timefinish;
     private final Model model;
-    private TileImpl tile;
+    private final TileImpl tile;
 
     /**
      * Constructor of Explosion.
@@ -30,6 +30,7 @@ public final class Explosion extends EntityImpl {
      */
     public Explosion(final Point pos, final Model model) {
         super(pos);
+        
         super.getCollisionBox().setSize(Tile.WIDTH * 3, Tile.HEIGHT * 3);
         this.timeRange = Explosion.DEFAULT_TIMER;
         this.timefinish = false;

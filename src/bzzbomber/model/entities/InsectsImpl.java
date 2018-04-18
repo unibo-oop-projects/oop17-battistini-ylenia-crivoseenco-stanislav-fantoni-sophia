@@ -132,12 +132,12 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
 
         switch (this.currentDirection) {
 
-        case UP:
-            this.positionTile = new TileImpl(TileImg.INSECT_UP);
+        case LEFT:
+            this.positionTile = new TileImpl(TileImg.INSECT_LEFT);
             break;
 
-        case DOWN:
-            this.positionTile = new TileImpl(TileImg.INSECT_DOWN);
+        case UP:
+            this.positionTile = new TileImpl(TileImg.INSECT_UP);
             break;
 
         case RIGHT:
@@ -145,7 +145,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
             break;
 
         default:
-            this.positionTile = new TileImpl(TileImg.INSECT_UP);
+            this.positionTile = new TileImpl(TileImg.INSECT_DOWN);
             break;
         }
 

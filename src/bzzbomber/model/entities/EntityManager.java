@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -38,7 +39,8 @@ public class EntityManager {
      */
     public EntityManager(final Model m) {
         this.model = m;
-        this.worldEntities = new ArrayList<>();
+        this.worldEntities = new LinkedList<>();
+        //facendo cosi non crei solo la copia iniziale...come si aggiorna tutte le volte
         this.immutableWorldEntities = Collections.unmodifiableList(this.worldEntities);
     }
 
@@ -56,27 +58,27 @@ public class EntityManager {
      * @param e
      *            entity
      */
-    public void addEntity(final Entity e) {
+    public synchronized void addEntity(final Entity e) {
         this.worldEntities.add(e);
     }
 
     /**
      * @return list of entities
      */
-    public List<Entity> getWorldEntities() {
+    public synchronized List<Entity> getWorldEntities() {
         return immutableWorldEntities;
     }
 
 
-    public void setWorldEntities(final List<Entity> worldEntities) {
+    public synchronized void setWorldEntities(final List<Entity> worldEntities) {
         this.worldEntities = worldEntities;
     }
 
-    public void removeWorldEntities() {
+    public synchronized void removeWorldEntities() {
         this.worldEntities.clear();
     }
 
-    public void removeEntity(final Entity entity) {
+    public synchronized void removeEntity(final Entity entity) {
         this.worldEntities.remove(entity);
     }
 }
