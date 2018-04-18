@@ -53,7 +53,6 @@ public class Controller {
     public void startPlayingGame() {
         this.view.showGame();
         this.view.setKeyListenerOnCurrentView(this.gamePlayKeyListener);
-        
 
         this.setGamePause(false);
     }
