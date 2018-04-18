@@ -71,21 +71,11 @@ public class Controller {
     public void updateFrame() {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
-            this.manageInsects();
+            this.model.manageInsects();
             this.model.getBomber().contactWithEntity();
             this.view.draw();
         } else {
             this.setGameLose(true);
-        }
-    }
-
-    private void manageInsects() {
-        for (final Insects i : this.model.getAllInsects()) {
-            i.move(this.model.getAllBlock(), this.model.getAllBombs(), this.getBomber());
-            if (!i.isAlive()) {
-                this.model.getBomber().addEnemyKilled();
-                this.model.getCurrentLevel().getEntityManager().removeEntity(i);
-            }
         }
     }
 

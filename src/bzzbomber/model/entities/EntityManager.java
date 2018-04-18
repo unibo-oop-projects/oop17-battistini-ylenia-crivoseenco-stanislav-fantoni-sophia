@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -17,7 +18,6 @@ import bzzbomber.model.Model;
 public class EntityManager {
 
     private List<Entity> worldEntities;
-    private List<Entity> immutableWorldEntities;
     private final Model model;
     // This Comparator shoud be created and used as an inner class i think
     private final Comparator<Entity> entitySorter = new Comparator<Entity>() {
@@ -38,14 +38,14 @@ public class EntityManager {
      */
     public EntityManager(final Model m) {
         this.model = m;
-        this.worldEntities = new ArrayList<>();
-        this.immutableWorldEntities = Collections.unmodifiableList(this.worldEntities);
+        this.worldEntities = new LinkedList<>();
+        //facendo cosi non crei solo la copia iniziale...come si aggiorna tutte le volte
     }
 
     /**
      * 
      */
-    public void update() {
+    public synchronized void update() {
         this.worldEntities.stream().forEach(e -> {
             // e.update();
         });
@@ -56,27 +56,27 @@ public class EntityManager {
      * @param e
      *            entity
      */
-    public void addEntity(final Entity e) {
+    public synchronized void addEntity(final Entity e) {
         this.worldEntities.add(e);
     }
 
     /**
      * @return list of entities
      */
-    public List<Entity> getWorldEntities() {
-        return immutableWorldEntities;
+    public synchronized List<Entity> getWorldEntities() {
+        return Collections.unmodifiableList(worldEntities);
     }
 
 
-    public void setWorldEntities(final List<Entity> worldEntities) {
+    public synchronized void setWorldEntities(final List<Entity> worldEntities) {
         this.worldEntities = worldEntities;
     }
 
-    public void removeWorldEntities() {
+    public synchronized void removeWorldEntities() {
         this.worldEntities.clear();
     }
 
-    public void removeEntity(final Entity entity) {
+    public synchronized void removeEntity(final Entity entity) {
         this.worldEntities.remove(entity);
     }
 }

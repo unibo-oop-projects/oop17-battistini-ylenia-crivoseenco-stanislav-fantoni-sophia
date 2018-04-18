@@ -8,6 +8,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import com.sun.swing.internal.plaf.synth.resources.synth;
+
 import bzzbomber.controller.Controller;
 import bzzbomber.controller.GameState;
 import bzzbomber.game.Game;
@@ -54,8 +56,8 @@ public class Model {
 
         for (int i = 0; i < NUM_OF_LEVELS; i++) {
             this.levels.add(new Level(this, i));
-            this.bomberPositions.add(FileLoader.loadStartPositionBomber(BOMBER_POSITIONS[i], Game.TILE_WIDTH,
-                    Game.TILE_HEIGHT));
+            this.bomberPositions
+                    .add(FileLoader.loadStartPositionBomber(BOMBER_POSITIONS[i], Game.TILE_WIDTH, Game.TILE_HEIGHT));
         }
 
         this.reset(GameState.INIT);
@@ -151,14 +153,14 @@ public class Model {
     /**
      * @return entities
      */
-    public List<Entity> getEntities() {
+    public synchronized List<Entity> getEntities() {
         return this.levels.get(this.currentLevel).getEntityManager().getWorldEntities();
     }
 
     /**
      * @return entities
      */
-    public Set<Bomb> getAllBombs() {
+    public synchronized Set<Bomb> getAllBombs() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
                 .collect(Collectors.toSet()));
     }
@@ -166,7 +168,7 @@ public class Model {
     /**
      * @return entities
      */
-    public Set<Block> getAllBlock() {
+    public synchronized Set<Block> getAllBlock() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Block).map(e -> (Block) e)
                 .collect(Collectors.toSet()));
     }
@@ -174,7 +176,7 @@ public class Model {
     /**
      * @return entities
      */
-    public Set<Insects> getAllInsects() {
+    public synchronized Set<Insects> getAllInsects() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Insects).map(e -> (Insects) e)
                 .collect(Collectors.toSet()));
     }
@@ -182,12 +184,12 @@ public class Model {
     /**
      * @return entities
      */
-    public Set<Explosion> getAllExplosions() {
+    public synchronized Set<Explosion> getAllExplosions() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Explosion).map(e -> (Explosion) e)
                 .collect(Collectors.toSet()));
     }
 
-    public Optional<Door> getDoor() {
+    public synchronized Optional<Door> getDoor() {
         return this.getEntities().stream().filter(d -> d instanceof Door).map(d -> (Door) d).findFirst();
     }
 
@@ -196,7 +198,7 @@ public class Model {
      * explosion.
      */
 
-    public void manageBombExplosion() {
+    public synchronized void manageBombExplosion() {
         this.getAllBombs().forEach(e -> e.decrement());
         this.getAllExplosions().forEach(e -> e.decrement());
         for (final Bomb b : this.getAllBombs()) {
@@ -211,6 +213,19 @@ public class Model {
             if (e.isTimefinish()) {
                 this.getCurrentLevel().getEntityManager().removeEntity(e);
                 this.getBomber().setNumberBomb();
+            }
+        }
+    }
+
+    /**
+     * Manage the insect in game field.
+     */
+    public synchronized void manageInsects() {
+        for (final Insects i : this.getAllInsects()) {
+            i.move(this.getAllBlock(), this.getAllBombs(), this.getBomber());
+            if (!i.isAlive()) {
+                this.getBomber().addEnemyKilled();
+                this.getCurrentLevel().getEntityManager().removeEntity(i);
             }
         }
     }
