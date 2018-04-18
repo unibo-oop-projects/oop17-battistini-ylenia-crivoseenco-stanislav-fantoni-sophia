@@ -25,7 +25,8 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
     private Direction currentDirection;
     private boolean death;
     private final Model model;
-    private TileImpl positionTile;
+    private TileImg positionTile;
+    private TileImpl tileInsect;
 
     /**
      * Constructor of InsectsImpl.
@@ -43,7 +44,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
         this.model = model;
         this.check = true;
         this.death = false;
-        this.positionTile = new TileImpl(TileImg.INSECT_UP);
+        this.tileInsect = new TileImpl(TileImg.INSECT_UP);
     }
 
     /**
@@ -127,28 +128,29 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
         this.possibleMove(blockSet, bombSet, hero);
     }
 
+    
+    private TileImg setPositionTile() {
+    	
+		if (this.currentDirection == Direction.UP) {
+			this.positionTile = TileImg.INSECT_UP;
+		}
+		if (this.currentDirection == Direction.DOWN) {
+			this.positionTile = TileImg.INSECT_DOWN;
+		}
+		if (this.currentDirection == Direction.RIGHT) {
+			this.positionTile = TileImg.INSECT_RIGHT;
+		}
+		if (this.currentDirection == Direction.LEFT) {
+			this.positionTile = TileImg.INSECT_LEFT;
+		}
+
+		return this.positionTile;
+	}
+    
     @Override
     public TileImpl getTile() {
-
-        switch (this.currentDirection) {
-
-        case UP:
-            this.positionTile = new TileImpl(TileImg.INSECT_UP);
-            break;
-
-        case DOWN:
-            this.positionTile = new TileImpl(TileImg.INSECT_DOWN);
-            break;
-
-        case RIGHT:
-            this.positionTile = new TileImpl(TileImg.INSECT_RIGHT);
-            break;
-
-        default:
-            this.positionTile = new TileImpl(TileImg.INSECT_UP);
-            break;
-        }
-
-        return this.positionTile;
+    	
+    	return this.tileInsect= new TileImpl(this.setPositionTile());
+		
     }
 }
