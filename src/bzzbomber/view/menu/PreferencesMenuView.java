@@ -21,9 +21,9 @@ import bzzbomber.view.Music;
 import bzzbomber.view.menu.GUIFactory;
 import bzzbomber.view.menu.GUIFactoryImpl;
 
-public class PreferencesMenuView extends Music implements GenericView {
+public class PreferencesMenuView implements GenericView {
 
-	private Music music ;
+	private final Music music ;
 	private final GUIFactory menu;
 	private final JFrame frame;
 	private final JLabel label;
@@ -33,16 +33,18 @@ public class PreferencesMenuView extends Music implements GenericView {
 	private static final int RIGHTPANE = 6;
 
 	/***
+	 * This class create a music's menu.
+	 * The constructor using @GenericView class and @GUIFactory class to create JButton JFrame and so one.
 	 * 
-	 * 
-	 * 
-	 * 
-	 * 
-	 * 
+	 * The musicOn button and musicOff button have listener.
+	 * When the musicOn button 'll pressed 'll called musicPlay method in @Music class.
+	 *  
+	 * When the musicOff button 'll pressed 'll called stopclip method in @Music class.
 	 */
+	
 	public PreferencesMenuView() {
-		//super();
-		//this.music=new Music();
+		
+		this.music=new Music();
 		this.menu = new GUIFactoryImpl();
 		this.label = new JLabel("MUSIC:");
 		this.label.setFont(GUIFactoryImpl.BUTTON_FONT);
@@ -75,7 +77,7 @@ public class PreferencesMenuView extends Music implements GenericView {
 		imagepane.add(buttonpanel, BorderLayout.WEST);
 
 		musicOn.addActionListener(e -> {
-			this.music=new Music();
+			this.music.musicPlay();
 		});
 
 		musicOff.addActionListener(e -> {
@@ -102,7 +104,7 @@ public class PreferencesMenuView extends Music implements GenericView {
 	}
 
 	@Override
-	public void addKeyListener(KeyListener l) {
+	public void addKeyListener(final KeyListener l) {
 		// TODO Auto-generated method stub
 
 	}
