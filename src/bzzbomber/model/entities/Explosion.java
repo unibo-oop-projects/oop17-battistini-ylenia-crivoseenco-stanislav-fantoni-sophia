@@ -1,6 +1,7 @@
 
 package bzzbomber.model.entities;
 
+import java.awt.Dimension;
 import java.awt.Point;
 
 import bzzbomber.model.Model;
@@ -30,8 +31,8 @@ public final class Explosion extends EntityImpl {
      */
     public Explosion(final Point pos, final Model model) {
         super(pos);
-        
-        super.getCollisionBox().setSize(Tile.WIDTH * 3, Tile.HEIGHT * 3);
+        final Dimension dim = new Dimension(super.getCollisionBox().width, super.getCollisionBox().height);
+        super.getCollisionBox().setSize(dim.width * 3, dim.height * 3);
         this.timeRange = Explosion.DEFAULT_TIMER;
         this.timefinish = false;
         this.model = model;

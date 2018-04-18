@@ -127,7 +127,7 @@ public class GameFieldPanel extends JPanel {
 
     // CI VOGLIONO I SYNCROHNIZED?
 
-    private void drawEntities(final Graphics g, final int w, final int h) {
+    private synchronized void drawEntities(final Graphics g, final int w, final int h) {
         final List<Entity> entities = this.controller.getEntities();
         entities.stream().forEach((e) -> {
             if (e instanceof Explosion) {
@@ -147,10 +147,10 @@ public class GameFieldPanel extends JPanel {
             }
 
             // Temporary for collision purposes
-            // g.setColor(Color.RED);
-            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
-            // e.getCollisionBox().width,
-            // e.getCollisionBox().height);
+             g.setColor(Color.RED);
+             g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
+             e.getCollisionBox().width,
+             e.getCollisionBox().height);
         });
 
     }

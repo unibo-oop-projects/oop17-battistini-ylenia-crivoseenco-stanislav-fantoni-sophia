@@ -18,7 +18,6 @@ import bzzbomber.model.Model;
 public class EntityManager {
 
     private List<Entity> worldEntities;
-    private List<Entity> immutableWorldEntities;
     private final Model model;
     // This Comparator shoud be created and used as an inner class i think
     private final Comparator<Entity> entitySorter = new Comparator<Entity>() {
@@ -41,13 +40,12 @@ public class EntityManager {
         this.model = m;
         this.worldEntities = new LinkedList<>();
         //facendo cosi non crei solo la copia iniziale...come si aggiorna tutte le volte
-        this.immutableWorldEntities = Collections.unmodifiableList(this.worldEntities);
     }
 
     /**
      * 
      */
-    public void update() {
+    public synchronized void update() {
         this.worldEntities.stream().forEach(e -> {
             // e.update();
         });
@@ -66,7 +64,7 @@ public class EntityManager {
      * @return list of entities
      */
     public synchronized List<Entity> getWorldEntities() {
-        return immutableWorldEntities;
+        return Collections.unmodifiableList(worldEntities);
     }
 
 
