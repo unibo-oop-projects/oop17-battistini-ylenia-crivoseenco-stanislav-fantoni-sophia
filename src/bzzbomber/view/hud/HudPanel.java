@@ -127,7 +127,6 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
             } else if (hero.getRemainingLives() == 0) {
                 System.out.println("-->Hai finito le vite, per questo hai perso");
                 this.showDialogLoose();
-                this.dialog.setVisible(false);
             }
         });
     }
