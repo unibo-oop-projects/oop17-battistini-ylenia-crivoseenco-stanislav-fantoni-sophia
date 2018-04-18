@@ -50,7 +50,7 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
         this.enemyKilled = INITIAL_MONSTER;
         this.timeoutCollision = INITIAL_TIMEOUT;
         this.numberBomb = INITIAL_BOMB;
-        this.tile = new TileImpl(TileImg.BOMBER_DOWN);
+        this.tile = new TileImpl(TileImg.BOMBER);
     }
 
     @Override

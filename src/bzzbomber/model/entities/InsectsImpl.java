@@ -123,7 +123,6 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
     public TileImpl getTile() {
         TileImpl tile;
         switch (this.currentDirection) {
-
         case DOWN:
             tile = new TileImpl(TileImg.INSECT_DOWN);
 
