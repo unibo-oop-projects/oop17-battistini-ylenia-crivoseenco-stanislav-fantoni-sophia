@@ -12,6 +12,8 @@ import bzzbomber.view.gamefield.TileImpl;
 public final class Block extends EntityImpl {
 
     private boolean destroyed;
+    private final TileImpl tile;
+
 
     /**
      * Constructor of Block.
@@ -22,6 +24,7 @@ public final class Block extends EntityImpl {
     public Block(final Point pos) {
         super(pos);
         this.destroyed = false;
+        this.tile = new TileImpl(TileImg.BOX);
     }
 
     /**
@@ -45,7 +48,7 @@ public final class Block extends EntityImpl {
 
     @Override
     public TileImpl getTile() {
-        return new TileImpl(TileImg.BOX);
+        return this.tile;
     }
 
 }
