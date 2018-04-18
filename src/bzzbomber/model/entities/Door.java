@@ -12,6 +12,7 @@ import bzzbomber.view.gamefield.TileImpl;
 public final class Door extends EntityImpl {
 
     private final TileImpl tile;
+
     /**
      * Constructor of Door.
      * 

@@ -3,8 +3,6 @@ package bzzbomber.model.entities;
 import java.awt.Point;
 import java.util.Set;
 
-
-
 import bzzbomber.controller.collision.BomberCollision;
 import bzzbomber.controller.collision.BomberCollisionImpl;
 import bzzbomber.model.Model;
