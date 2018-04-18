@@ -9,6 +9,7 @@ import bzzbomber.controller.collision.InsectCollisionImpl;
 import bzzbomber.model.Model;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.TileImg;
+import bzzbomber.view.gamefield.Tile;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
@@ -26,6 +27,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
     private Direction currentDirection;
     private boolean death;
     private final Model model;
+    private TileImpl positionTile;
 
     /**
      * Constructor of InsectsImpl.
@@ -120,27 +122,27 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
     }
 
     @Override
-    public TileImpl getTile() {
-        TileImpl tile;
-        switch (this.currentDirection) {
+	public TileImpl getTile() {
+		switch (this.currentDirection) {
 
-        case DOWN:
-            tile = new TileImpl(TileImg.INSECT_DOWN);
+		case UP:
+			this.positionTile = new TileImpl(TileImg.INSECT_UP);
 
-            break;
+			break;
 
-        case LEFT:
-            tile = new TileImpl(TileImg.INSECT_LEFT);
+		case DOWN:
+			this.positionTile = new TileImpl(TileImg.INSECT_DOWN);
 
-            break;
+			break;
 
-        case RIGHT:
-            tile = new TileImpl(TileImg.INSECT_RIGHT);
+		case RIGHT:
+			this.positionTile = new TileImpl(TileImg.INSECT_RIGHT);
 
-            break;
-        default:
-            tile = new TileImpl(TileImg.INSECT_UP);
-        }
-        return tile;
-    }
+			break;
+		case LEFT:
+			this.positionTile = new TileImpl(TileImg.INSECT_UP);
+		}
+
+		return this.positionTile;
+	}
 }
