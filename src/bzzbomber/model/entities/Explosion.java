@@ -11,13 +11,13 @@ import bzzbomber.view.gamefield.TileImpl;
 /**
  * Model an explosion.
  */
-public class Explosion extends EntityImpl {
+public final class Explosion extends EntityImpl {
 
     private static final int DEFAULT_TIMER = 1;
 
     private int timeRange;
     private boolean timefinish;
-    private Model model;
+    private final Model model;
 
     /**
      * Constructor of Explosion.
@@ -28,7 +28,7 @@ public class Explosion extends EntityImpl {
      *            The model
      */
     public Explosion(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.EXPLOSION));
+        super(pos);
         super.getCollisionBox().setSize(Tile.WIDTH * 3, Tile.HEIGHT * 3);
         this.timeRange = Explosion.DEFAULT_TIMER;
         this.timefinish = false;
@@ -59,6 +59,11 @@ public class Explosion extends EntityImpl {
      */
     public boolean isTimefinish() {
         return this.timefinish;
+    }
+
+    @Override
+    public TileImpl getTile() {
+        return new TileImpl(TileImg.EXPLOSION);
     }
 
 }
