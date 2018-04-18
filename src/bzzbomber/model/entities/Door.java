@@ -11,6 +11,8 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public final class Door extends EntityImpl {
 
+    private final TileImpl tile;
+
     /**
      * Constructor of Door.
      * 
@@ -19,11 +21,12 @@ public final class Door extends EntityImpl {
      */
     public Door(final Point pos) {
         super(pos);
+        this.tile = new TileImpl(TileImg.DOOR);
     }
 
     @Override
     public TileImpl getTile() {
-        return new TileImpl(TileImg.DOOR);
+        return this.tile;
     }
 
 }

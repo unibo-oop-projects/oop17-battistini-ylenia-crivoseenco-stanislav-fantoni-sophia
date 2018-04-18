@@ -18,15 +18,12 @@ public enum TileImg {
     HEALTH(new Pair<>(4, new Pair<>("Tiles/crystals/crystal02.png", TileType.WALKABLE))),
     EXPLOSION(new Pair<>(4, new Pair<>("Tiles/explosion/explosion.png", TileType.WALKABLE))),
 
-    BOMBER_UP(new Pair<>(5, new Pair<>("Tiles/Bomberman/Back/Bman_B_f00.png", TileType.BOMBER))),
-    BOMBER_DOWN(new Pair<>(5, new Pair<>("Tiles/Bomberman/Front/Bman_F_f00.png", TileType.BOMBER))),
-    BOMBER_LEFT(new Pair<>(5, new Pair<>("Tiles/Bomberman/Side/Bman_S_f00.png", TileType.BOMBER))),
-    BOMBER_RIGHT(new Pair<>(5, new Pair<>("Tiles/Bomberman/Side/Bman_S_f00.png", TileType.BOMBER))),
-
-    INSECT_UP(new Pair<>(5, new Pair<>("Tiles/Creep/Back/Creep_B_f00.png", TileType.MONSTER))),
-    INSECT_DOWN(new Pair<>(5, new Pair<>("Tiles/Creep/Front/Creep_F_f00.png", TileType.MONSTER))),
-    INSECT_LEFT(new Pair<>(5, new Pair<>("Tiles/Creep/Side/Creep_S_f00.png", TileType.MONSTER))),
-    INSECT_RIGHT(new Pair<>(5, new Pair<>("Tiles/Creep/Side/Creep_S_f00.png", TileType.MONSTER)));
+    BOMBER(new Pair<>(5, new Pair<>("Tiles/Bomberman/Front/Bman_F_f00.png", TileType.BOMBER))),
+   
+    INSECT_UP(new Pair<>(5, new Pair<>("Tiles/Creep/Back/Insect.png", TileType.MONSTER))),
+    INSECT_DOWN(new Pair<>(5, new Pair<>("Tiles/Creep/Front/Insect.png", TileType.MONSTER))),
+    INSECT_LEFT(new Pair<>(5, new Pair<>("Tiles/Creep/Left/Insect.png", TileType.MONSTER))),
+    INSECT_RIGHT(new Pair<>(5, new Pair<>("Tiles/Creep/Right/Insect.png", TileType.MONSTER)));
 
 
     private Pair<Integer, Pair<String, TileType>> val;

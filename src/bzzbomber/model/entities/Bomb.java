@@ -15,6 +15,7 @@ public final class Bomb extends EntityImpl {
 
     private int bombRange;
     private boolean exploded;
+    private final TileImpl tile;
 
     /**
      * Constructor of @Bomb .
@@ -26,6 +27,7 @@ public final class Bomb extends EntityImpl {
         super(pos);
         this.exploded = false;
         this.bombRange = INITIAL_TIMER;
+        this.tile = new TileImpl(TileImg.BOMB);
     }
 
     /**
@@ -51,7 +53,7 @@ public final class Bomb extends EntityImpl {
 
     @Override
     public TileImpl getTile() {
-        return new TileImpl(TileImg.BOMB);
+        return this.tile;
     }
 
 }

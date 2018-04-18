@@ -18,6 +18,7 @@ public final class Explosion extends EntityImpl {
     private int timeRange;
     private boolean timefinish;
     private final Model model;
+    private TileImpl tile;
 
     /**
      * Constructor of Explosion.
@@ -33,6 +34,7 @@ public final class Explosion extends EntityImpl {
         this.timeRange = Explosion.DEFAULT_TIMER;
         this.timefinish = false;
         this.model = model;
+        this.tile = new TileImpl(TileImg.EXPLOSION);
 
     }
 
@@ -63,7 +65,7 @@ public final class Explosion extends EntityImpl {
 
     @Override
     public TileImpl getTile() {
-        return new TileImpl(TileImg.EXPLOSION);
+        return this.tile;
     }
 
 }

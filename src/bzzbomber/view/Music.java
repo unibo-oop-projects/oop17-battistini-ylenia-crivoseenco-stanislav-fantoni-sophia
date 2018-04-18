@@ -1,7 +1,6 @@
 package bzzbomber.view;
 
 import java.io.File;
-
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 
@@ -13,25 +12,26 @@ import javax.sound.sampled.Clip;
 public class Music  {
 
 	private Clip clip;
-	private boolean isOn=false;
+	private boolean isOn;
+	private final File musicFile;
 
 	public Music() {
 
-		File music = new File("BombermanSound.wav");
-		this.musicPlay(music);
+		this.musicFile = new File("BombermanSound.wav");
 	}
 	
-	public void musicPlay(File musicalFile) {
+	public void musicPlay() {
 
 		try {
 			this.clip = AudioSystem.getClip();
-			this.clip.open(AudioSystem.getAudioInputStream(musicalFile));
+			this.clip.open(AudioSystem.getAudioInputStream(this.musicFile));
 			this.isOn = true;
 			this.clip.start();
 
 			Thread.sleep(this.clip.getMicrosecondLength() / 1000);
 
 		} catch (Exception e) {
+			
 		}
 
 	}

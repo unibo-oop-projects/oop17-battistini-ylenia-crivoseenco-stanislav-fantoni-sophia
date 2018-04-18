@@ -72,7 +72,7 @@ public class Controller {
         if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
             this.handleGamePlayViewKeyInput();
             this.manageInsects();
-            this.model.getBomber().contactWithEntity(this.model.getAllInsects());
+            this.model.getBomber().contactWithEntity();
             this.view.draw();
         } else {
             this.setGameLose(true);
