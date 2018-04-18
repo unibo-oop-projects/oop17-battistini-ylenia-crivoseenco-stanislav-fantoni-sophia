@@ -30,7 +30,9 @@ public class Music  {
 
 			Thread.sleep(this.clip.getMicrosecondLength() / 1000);
 
-		} catch (Exception e) {}
+		} catch (Exception e) {
+			
+		}
 
 	}
 
