@@ -2,15 +2,14 @@
 package bzzbomber.model.entities;
 
 import java.awt.Point;
-
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
- * Implementation of interface @LivingCreature and extend @MovementEntity.
+ * Implementation of interface @LivingCreature and extend @EntityImpl
  *
  */
-public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
+public abstract class LivingCreatureImpl extends EntityImpl implements LivingCreature {
 
     private int life;
 
@@ -19,15 +18,12 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
      * 
      * @param pos
      *            The creature's initial position
-     * @param tile
-     *            The tile
      * @param life
      *            The life.
      */
-    public LivingCreatureImpl(final Point pos, final TileImpl tile, final int life) {
-        super(pos, tile);
+    public LivingCreatureImpl(final Point pos, final int life) {
+        super(pos);
         this.life = life;
-
     }
 
     @Override
@@ -66,5 +62,8 @@ public class LivingCreatureImpl extends EntityImpl implements LivingCreature {
     public final void setLife(final int life) {
         this.life = life;
     }
+
+    @Override
+    public abstract TileImpl getTile();
 
 }

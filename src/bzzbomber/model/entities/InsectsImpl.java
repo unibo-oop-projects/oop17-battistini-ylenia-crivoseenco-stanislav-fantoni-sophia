@@ -13,7 +13,7 @@ import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * 
-  @author Battistini Ylenia
+ * @author Battistini Ylenia
  *
  */
 
@@ -21,11 +21,12 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
 
     public static final int INITIAL_LIFE = 1;
     private final InsectCollision insectCollision;
-    // private final Controller controller;
-    private boolean check = true;
+    private boolean check;
     private Direction currentDirection;
     private boolean death;
     private final Model model;
+    private TileImg positionTile;
+    private TileImpl tileInsect;
 
     /**
      * Constructor of InsectsImpl.
@@ -36,13 +37,24 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
      *            The model.
      */
 
-    public InsectsImpl(final Point position, final Model model) {// mi serve anche il controller
-        super(position, new TileImpl(TileImg.INSECT), INITIAL_LIFE);
+    public InsectsImpl(final Point position, final Model model) {
+        super(position, INITIAL_LIFE);
         this.insectCollision = new InsectCollisionImpl(this);
         this.currentDirection = getRandomDirection();
         this.model = model;
-        this.setDeath(false);
-        // this.controller=controller;
+        this.check = true;
+        this.death = false;
+        this.tileInsect = new TileImpl(TileImg.INSECT_UP);
+    }
+
+    /**
+     * This method set death's variable true or false
+     * 
+     * @param death
+     *            it's true or false.
+     */
+    private void setDeath(final boolean death) {
+        this.death = death;
     }
 
     @Override
@@ -61,7 +73,8 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
      *            the hero's entity
      * @param bombSet
      *            the set of planted bomb
-     * @return false if it collides, true otherwise
+     * 
+     * @return TRUE if it collides, FALSE otherwise
      */
 
     private boolean checkCollision(final Set<Block> blockSet, final Set<Bomb> bombSet, final BzzBomber hero) {
@@ -71,8 +84,11 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
     }
 
     /**
-     * This method control if the insects can move.
-     *
+     * This method control if the insects can move. When the insects collided with
+     * something this method search another direction. This method also control
+     * WallCollision and ExplosionCollision. If the insects doesn't collided 'll
+     * called method move.
+     * 
      * @param blockSet
      *            are all block in the map
      * @param bombSet
@@ -80,6 +96,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
      * @param hero
      *            is the hero Entity
      */
+
     private void possibleMove(final Set<Block> blockSet, final Set<Bomb> bombSet, final BzzBomber hero) {
         this.insectCollision.updateEntityHitbox(this.currentDirection);
         this.check = checkCollision(blockSet, bombSet, hero);
@@ -111,12 +128,29 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
         this.possibleMove(blockSet, bombSet, hero);
     }
 
-    public boolean isDeath() {
-        return death;
-    }
+    
+    private TileImg setPositionTile() {
+    	
+		if (this.currentDirection == Direction.UP) {
+			this.positionTile = TileImg.INSECT_UP;
+		}
+		if (this.currentDirection == Direction.DOWN) {
+			this.positionTile = TileImg.INSECT_DOWN;
+		}
+		if (this.currentDirection == Direction.RIGHT) {
+			this.positionTile = TileImg.INSECT_RIGHT;
+		}
+		if (this.currentDirection == Direction.LEFT) {
+			this.positionTile = TileImg.INSECT_LEFT;
+		}
 
-    public void setDeath(boolean death) {
-        this.death = death;
+		return this.positionTile;
+	}
+    
+    @Override
+    public TileImpl getTile() {
+    	
+    	return this.tileInsect= new TileImpl(this.setPositionTile());
+		
     }
 }
-

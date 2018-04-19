@@ -7,9 +7,11 @@ import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
- *
+ * Model the door to transport in the next level.
  */
-public class Door extends EntityImpl {
+public final class Door extends EntityImpl {
+
+    private final TileImpl tile;
 
     /**
      * Constructor of Door.
@@ -18,7 +20,13 @@ public class Door extends EntityImpl {
      *            The position.
      */
     public Door(final Point pos) {
-        super(pos, new TileImpl(TileImg.DOOR));
+        super(pos);
+        this.tile = new TileImpl(TileImg.DOOR);
+    }
+
+    @Override
+    public TileImpl getTile() {
+        return this.tile;
     }
 
 }

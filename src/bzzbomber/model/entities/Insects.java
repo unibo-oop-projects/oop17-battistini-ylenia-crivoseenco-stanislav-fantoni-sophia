@@ -11,9 +11,9 @@ import bzzbomber.model.utilities.Direction;
 public interface Insects extends LivingCreature {
 
 	/**
-	 * This method chooses a random direction.
+	 * This method choose a random direction.
 	 * 
-	 * @return the random direction
+	 * @return random direction
 	 */
 	Direction getRandomDirection();
 
@@ -26,8 +26,8 @@ public interface Insects extends LivingCreature {
 	InsectCollision getEnemyCollision();
 
 	/**
-	 * This method move the insects every sixth of a second: this method 'll called
-	 * when the game started.
+	 * This method move the insects. 
+	 * This method 'll called when the game started.
 	 * 
 	 * @param blockSet
 	 * @param bombSet

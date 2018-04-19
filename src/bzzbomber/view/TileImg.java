@@ -19,7 +19,12 @@ public enum TileImg {
     EXPLOSION(new Pair<>(4, new Pair<>("Tiles/explosion/explosion.png", TileType.WALKABLE))),
 
     BOMBER(new Pair<>(5, new Pair<>("Tiles/Bomberman/Front/Bman_F_f00.png", TileType.BOMBER))),
-    INSECT(new Pair<>(5, new Pair<>("Tiles/Creep/Front/Creep_F_f00.png", TileType.MONSTER)));
+   
+    INSECT_UP(new Pair<>(5, new Pair<>("Tiles/Creep/Back/Insect.png", TileType.MONSTER))),
+    INSECT_DOWN(new Pair<>(5, new Pair<>("Tiles/Creep/Front/Insect.png", TileType.MONSTER))),
+    INSECT_LEFT(new Pair<>(5, new Pair<>("Tiles/Creep/Left/Insect.png", TileType.MONSTER))),
+    INSECT_RIGHT(new Pair<>(5, new Pair<>("Tiles/Creep/Right/Insect.png", TileType.MONSTER)));
+
 
     private Pair<Integer, Pair<String, TileType>> val;
 

@@ -1,6 +1,7 @@
 
 package bzzbomber.model.entities;
 
+import java.awt.Dimension;
 import java.awt.Point;
 
 import bzzbomber.model.Model;
@@ -11,13 +12,14 @@ import bzzbomber.view.gamefield.TileImpl;
 /**
  * Model an explosion.
  */
-public class Explosion extends EntityImpl {
+public final class Explosion extends EntityImpl {
 
     private static final int DEFAULT_TIMER = 1;
 
     private int timeRange;
     private boolean timefinish;
-    private Model model;
+    private final Model model;
+    private final TileImpl tile;
 
     /**
      * Constructor of Explosion.
@@ -28,11 +30,13 @@ public class Explosion extends EntityImpl {
      *            The model
      */
     public Explosion(final Point pos, final Model model) {
-        super(pos, new TileImpl(TileImg.EXPLOSION));
-        super.getCollisionBox().setSize(Tile.WIDTH * 3, Tile.HEIGHT * 3);
+        super(pos);
+        final Dimension dim = new Dimension(super.getCollisionBox().width, super.getCollisionBox().height);
+        super.getCollisionBox().setSize(dim.width * 3, dim.height * 3);
         this.timeRange = Explosion.DEFAULT_TIMER;
         this.timefinish = false;
         this.model = model;
+        this.tile = new TileImpl(TileImg.EXPLOSION);
 
     }
 
@@ -59,6 +63,11 @@ public class Explosion extends EntityImpl {
      */
     public boolean isTimefinish() {
         return this.timefinish;
+    }
+
+    @Override
+    public TileImpl getTile() {
+        return this.tile;
     }
 
 }

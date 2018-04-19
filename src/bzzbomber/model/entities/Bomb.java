@@ -9,12 +9,13 @@ import bzzbomber.view.gamefield.TileImpl;
 /**
  * Model Bomb's entity.
  */
-public class Bomb extends EntityImpl {
+public final class Bomb extends EntityImpl {
 
     private static final int INITIAL_TIMER = 3;
 
     private int bombRange;
     private boolean exploded;
+    private final TileImpl tile;
 
     /**
      * Constructor of @Bomb .
@@ -23,9 +24,10 @@ public class Bomb extends EntityImpl {
      *            The position of bomb.
      */
     public Bomb(final Point pos) {
-        super(pos, new TileImpl(TileImg.BOMB));
+        super(pos);
         this.exploded = false;
         this.bombRange = INITIAL_TIMER;
+        this.tile = new TileImpl(TileImg.BOMB);
     }
 
     /**
@@ -47,6 +49,11 @@ public class Bomb extends EntityImpl {
      */
     public boolean isExploded() {
         return this.exploded;
+    }
+
+    @Override
+    public TileImpl getTile() {
+        return this.tile;
     }
 
 }
