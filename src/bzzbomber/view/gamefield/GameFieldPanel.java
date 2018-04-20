@@ -27,6 +27,7 @@ public class GameFieldPanel extends JPanel {
      */
     private static final long serialVersionUID = 1L;
     private static final int TILE_MULTIPLIER = 3;
+    private static final double BOMBER_MULTIPLIER = 0.1;
 
     private final Controller controller;
     private final Canvas gameFieldCanvas;
@@ -124,17 +125,19 @@ public class GameFieldPanel extends JPanel {
         }
     }
 
-    private void drawEntities(final Graphics g, final int w, final int h) {
+    // CI VOGLIONO I SYNCROHNIZED?
+
+    private synchronized void drawEntities(final Graphics g, final int w, final int h) {
         final List<Entity> entities = this.controller.getEntities();
         entities.stream().forEach((e) -> {
             if (e instanceof Explosion) {
                 g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w * TILE_MULTIPLIER,
                         h * TILE_MULTIPLIER, null);
                 g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
-                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)), e.getPosition().y, w, h,
-                        null);
-                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h,
-                        null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)), e.getPosition().y,
+                        w, h, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y + (h * (TILE_MULTIPLIER - 1)),
+                        w, h, null);
                 g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)),
                         e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h, null);
 
@@ -142,24 +145,21 @@ public class GameFieldPanel extends JPanel {
                 final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
                 g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
             }
+
             // Temporary for collision purposes
-            // g.setColor(Color.RED);
-            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
-            // e.getCollisionBox().width,
-            // e.getCollisionBox().height);
+//             g.setColor(Color.RED);
+//             g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
+//             e.getCollisionBox().width,
+//             e.getCollisionBox().height);
         });
+
     }
 
     private void drawHero(final Graphics g, final int w, final int h) {
         final BzzBomber bomber = this.controller.getBomber();
         g.drawImage(bomber.getTile().getImage(),
-                (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * 0.1),
-                (int) (bomber.getPosition().getY() - bomber.getCollisionBox().height * 0.1), w, h, null);
-        // Temporary for collision purposes
-        // g.setColor(Color.RED);
-        // g.fillRect(bomber.getPosition().x, bomber.getPosition().y,
-        // bomber.getCollisionBox().width,
-        // bomber.getCollisionBox().height);
+                (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * BOMBER_MULTIPLIER),
+                (int) (bomber.getPosition().getY() - bomber.getCollisionBox().height * BOMBER_MULTIPLIER), w, h, null);
 
     }
 
