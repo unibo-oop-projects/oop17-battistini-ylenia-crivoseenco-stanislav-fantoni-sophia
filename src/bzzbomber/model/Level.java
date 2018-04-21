@@ -1,4 +1,3 @@
-
 package bzzbomber.model;
 
 import java.awt.Point;
@@ -52,10 +51,10 @@ public class Level {
         this.insectsPositions = new ArrayList<>();
         this.boxPositions = new ArrayList<>();
         this.doorPositions = new ArrayList<>();
-        this.entityManager = new EntityManager(this.model);
+        this.entityManager = new EntityManager();
 
-        this.insectsPositions.addAll(FileLoader.loadStartPositionsEntities(INSECTS_POSITIONS[levelNum],
-                Game.TILE_WIDTH, Game.TILE_HEIGHT));
+        this.insectsPositions.addAll(
+                FileLoader.loadStartPositionsEntities(INSECTS_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
         this.boxPositions.addAll(
                 FileLoader.loadStartPositionsEntities(BOX_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
         this.doorPositions.addAll(

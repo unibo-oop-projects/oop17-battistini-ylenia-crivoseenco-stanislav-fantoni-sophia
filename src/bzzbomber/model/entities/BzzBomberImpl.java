@@ -12,6 +12,8 @@ import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * Implementation of @BzzBomber .
+ * 
+ * @author Enrico Gnagnarella
  */
 public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber {
     /**
@@ -33,7 +35,7 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
     private int timeoutCollision;
     private int numberBomb;
     private int enemyKilled;
-    private TileImpl tile;
+    private final TileImpl tile;
 
     /**
      * Constructor for @Hero .
@@ -80,8 +82,6 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
 
     @Override
     public void contactWithEntity() {
-        /// TODO: continuano a non andare le collisioni in quanto non leggel la
-        // collisione con l'insetto
         if (this.heroCollision.insectsCollision(this.model.getAllInsects())) {
             System.out.println("Strn");
             this.removeLife();
@@ -92,7 +92,7 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
             this.model.changeLife();
         }
         if (this.heroCollision.openDoorCollision(this.model.getDoor())) {
-                this.model.heroWin();
+            this.model.heroWin();
         }
     }
 

@@ -1,45 +1,35 @@
-
 package bzzbomber.model.entities;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
-
-import bzzbomber.model.Model;
 
 /**
+ * This class model a manager of all entity.
  *
  */
 public class EntityManager {
 
     private List<Entity> worldEntities;
-    private final Model model;
-    // This Comparator shoud be created and used as an inner class i think
-    private final Comparator<Entity> entitySorter = new Comparator<Entity>() {
-        @Override
-        public int compare(final Entity o1, final Entity o2) {
-            if (o1.getPosition().getY() + o1.getCollisionBox().getHeight() < o2.getPosition().getY()
-                    + o2.getCollisionBox().getHeight()) {
-                return -1;
-            } else {
-                return 1;
-            }
-        }
-    };
+    private final Comparator<Entity> entitySorter;
 
     /**
-     * @param m
-     *            model
+     * Constructor of Entity Manager.
      */
-    public EntityManager(final Model m) {
-        this.model = m;
+    public EntityManager() {
         this.worldEntities = new LinkedList<>();
-        //facendo cosi non crei solo la copia iniziale...come si aggiorna tutte le volte
+        this.entitySorter = new Comparator<Entity>() {
+            @Override
+            public int compare(final Entity o1, final Entity o2) {
+                if (o1.getPosition().getY() + o1.getCollisionBox().getHeight() < o2.getPosition().getY()
+                        + o2.getCollisionBox().getHeight()) {
+                    return -1;
+                } else {
+                    return 1;
+                }
+            }
+        };
     }
 
     /**
@@ -67,15 +57,27 @@ public class EntityManager {
         return Collections.unmodifiableList(worldEntities);
     }
 
-
+    /**
+     * 
+     * @param worldEntities
+     *            the world entity
+     */
     public synchronized void setWorldEntities(final List<Entity> worldEntities) {
         this.worldEntities = worldEntities;
     }
 
+    /**
+     * 
+     */
     public synchronized void removeWorldEntities() {
         this.worldEntities.clear();
     }
 
+    /**
+     * 
+     * @param entity
+     *            the entity
+     */
     public synchronized void removeEntity(final Entity entity) {
         this.worldEntities.remove(entity);
     }
