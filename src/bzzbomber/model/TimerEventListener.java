@@ -13,8 +13,8 @@ public interface TimerEventListener {
 
     void counterChanged(TimerEvent ev);
 
-    void lifeChanged(BzzBomber hero);
-
     void monsterChanged(BzzBomber hero);
+
+    void lifeChanged(int numLife);
 
 }

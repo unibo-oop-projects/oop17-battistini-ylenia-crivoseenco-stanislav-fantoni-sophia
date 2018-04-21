@@ -187,6 +187,13 @@ public class Controller {
         }
         this.handleGameState();
     }
+    
+    public void setGameWin(final boolean gameWin) {
+        if (gameWin) {
+            this.gameState = GameState.WON;
+        }
+        this.handleGameState();
+    }
 
     private void handleGameState() {
         switch (this.gameState) {
@@ -201,15 +208,16 @@ public class Controller {
         case LOST:
             this.turnOffLooper();
             System.out.println("GAME FINISHED");
+            this.view.getHudPanel().showDialogLoose();
             break;
         case WON:
             this.turnOffLooper();
             System.out.println("YOU WON THE GAME");
+            this.view.showWinMenu();
             break;
         case RELAUNCH:
             this.turnOffLooper();
             this.view.reset();
-
             System.out.println("RESTART GAME");
         default:
             break;
@@ -244,7 +252,7 @@ public class Controller {
     }
 
     public void changeLife() {
-        this.view.getHudPanel().lifeChanged(this.model.getBomber());
+        this.view.getHudPanel().lifeChanged(this.model.getBomber().getRemainingLives());
     }
 
     public void changeEnemy() {
@@ -266,5 +274,9 @@ public class Controller {
 
     public void heroWin() {
         this.view.showWinMenu();
+    }
+    
+    public void showStatistic() {
+        this.view.showStatisticMenu();
     }
 }
