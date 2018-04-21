@@ -85,8 +85,9 @@ public class Model {
             this.timer = new Timer(Controller.NUM_SEC_INIT);
             this.hero.setEnemyKilled(BzzBomberImpl.INITIAL_MONSTER);
             this.hero.setLife(BzzBomberImpl.INITIAL_LIFE);
-
+            /*bisogna settare anche la posizione dei mostri*/
             this.getAllInsects().forEach(e -> e.setLife(InsectsImpl.INITIAL_LIFE));
+            //this.bomberPositions.clear();
         }
     }
 

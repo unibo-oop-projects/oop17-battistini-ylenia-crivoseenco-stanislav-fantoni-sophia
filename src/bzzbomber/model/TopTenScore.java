@@ -100,7 +100,7 @@ public class TopTenScore implements TopTenScoreInterface {
         } catch (OptionalDataException e3) {
             System.out.println("OptionalDataExcception");
         } catch (EOFException e4) {
-
+            System.out.println();
         } catch (IOException e4) {
             System.out.println("IOException read from file");
         }

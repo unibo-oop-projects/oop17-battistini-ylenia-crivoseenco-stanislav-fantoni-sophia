@@ -16,6 +16,12 @@ import bzzbomber.model.TopTenScore;
 
 public class TestScore {
 
+    private final static int SCORE1 = 100;
+    private final static int SCORE2 = -5;
+    private final static int SCORE3 = 1;
+    private final static int SCORE4 = 2;
+    private final static int SCORE5 = 5;
+
     private Score s;
     private final TopTenScore list = new TopTenScore();
 
@@ -23,14 +29,14 @@ public class TestScore {
     public void testException() {
         System.out.println("Try to create Score with wrong argument");
         try {
-            s = new Score("", 100);
-            assertTrue("The name is empty!", false);
+            s = new Score("", TestScore.SCORE1);
+            System.out.println("The name is empty!");
         } catch (final Exception e) {
             System.out.println("First failed, OK!");
         }
         try {
-            s = new Score("Win", -5);
-            assertTrue("The score is negative!", false);
+            s = new Score("Win", TestScore.SCORE2);
+            System.out.println("The score is negative!");
         } catch (final Exception e) {
             System.out.println("Second failed, OK!");
         }
@@ -38,14 +44,14 @@ public class TestScore {
 
     @Test
     public void testAdd() throws IllegalStateException, IOException {
-        list.addScore(new Score("Giovanni", 5));
-        s = new Score("Marco", 2);
+        list.addScore(new Score("Giovanni", TestScore.SCORE3));
+        s = new Score("Marco", TestScore.SCORE4);
         list.addScore(s);
-        list.addScore(new Score("Luca", 1));
+        list.addScore(new Score("Luca", TestScore.SCORE5));
         final List<Score> list2 = new LinkedList<>();
-        list2.add(new Score("Giovanni", 5));
-        list2.add(new Score("Marco", 2));
-        list2.add(new Score("Luca", 1));
+        list2.add(new Score("Luca", TestScore.SCORE5));
+        list2.add(new Score("Marco", TestScore.SCORE4));
+        list2.add(new Score("Giovanni", TestScore.SCORE3));
         System.out.println(list);
         System.out.println(list2);
         assertEquals(list2, list.getScore());
@@ -66,7 +72,7 @@ public class TestScore {
         list.addScore(new Score("Andrea", 80));
         list.saveOnFile("testReadWrite.txt");
         System.out.println(list.getScore());
-        assertSame(list.getScore().size(), list.getMax());
+        assertEquals(list.getScore().size(), list.getMax());
     }
 
     @Test
