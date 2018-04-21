@@ -34,10 +34,8 @@ public final class ViewManagerImpl implements ViewManager {
     public ViewManagerImpl() {
         this.controller = null;
         this.mainMenu = new MainMenuView(this);
-        this.statisticMenu = new StatisticMenuView(this.controller);
         this.informationMenu = new InformationMenuView();
         this.preferencesMenu = new PreferencesMenuView();
-    //    this.winMenu = new WinMenuView(this.controller);
     }
 
     @Override

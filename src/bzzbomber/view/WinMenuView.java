@@ -18,9 +18,9 @@ import bzzbomber.model.Score;
 import bzzbomber.model.TopTenScore;
 import bzzbomber.view.menu.GUIFactory;
 import bzzbomber.view.menu.GUIFactoryImpl;
-import bzzbomber.view.menu.StatisticMenuView;
 
 /**
+ * 
  * @author Sophia Fantoni
  *
  */
@@ -30,6 +30,10 @@ public class WinMenuView {
     private final JFrame frame;
     private final TopTenScore topTenScore;
 
+    /**
+     * 
+     * @param controller
+     */
     public WinMenuView(final Controller controller) {
         this.controller = controller;
 
@@ -39,7 +43,7 @@ public class WinMenuView {
         this.frame.setSize((int) (this.frame.getWidth() * 0.3), (int) (this.frame.getHeight() * 0.3));
 
         this.frame.setTitle("WIN");
-   
+
         final JLabel textField = new JLabel("COMPLIMENTI \n Hai VINTO! Inserisci il nome e salva il punteggo ",
                 SwingConstants.CENTER);
 
@@ -90,6 +94,9 @@ public class WinMenuView {
 
     }
 
+    /**
+     * shows the WinMenu at the center of the display
+     */
     public void show() {
         this.frame.setLocationRelativeTo(null);
         this.frame.setVisible(true);
