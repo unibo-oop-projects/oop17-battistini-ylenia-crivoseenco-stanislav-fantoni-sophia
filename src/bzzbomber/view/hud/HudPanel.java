@@ -16,7 +16,6 @@ import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -92,12 +91,12 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         panel.setBackground(Color.cyan);
 
         this.center = new Box(BoxLayout.X_AXIS);
+        this.center.add(this.timerSquare, BorderLayout.EAST);
         this.center.add(panel);
         for (final JLabel l : heartSquare) {
             center.add(l);
         }
         this.center.add(panel);
-        this.center.add(this.timerSquare, BorderLayout.EAST);
 
         right.add(this.monsterSquare, BorderLayout.EAST);
         right.add(panel);
@@ -135,9 +134,9 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
             while (heartSquare.size() < numLife) {
                 final JLabel t = new JLabel();
                 t.setIcon(heartIcon);
+                this.center.add(t);
                 heartSquare.add(t);
                 this.repaint();
-
             }
 
             if (heartSquare.size() > numLife) {
