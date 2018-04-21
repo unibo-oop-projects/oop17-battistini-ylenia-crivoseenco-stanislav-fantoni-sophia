@@ -6,19 +6,27 @@ import java.util.Random;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
+/**
+ * 
+ * @author enricognagnarella
+ *
+ */
 public final class HealthPoint extends EntityImpl {
 
-    private final static int TIME_MIN = 1;
-    private final static int TIME_MAX = 70;
-    
+    private static final int TIME_MIN = 1;
+    private static final int TIME_MAX = 70;
+
     private TileImpl tile;
     private int timeToHide;
-    
-    
-    public HealthPoint(Point pos) {
+
+    /**
+     * 
+     * @param pos
+     */
+    public HealthPoint(final Point pos) {
         super(pos);
         this.tile = new TileImpl(TileImg.HEALTH);
-        this.timeToHide = new Random().nextInt(TIME_MAX)+TIME_MIN;
+        this.timeToHide = new Random().nextInt(TIME_MAX) + TIME_MIN;
     }
 
     @Override
