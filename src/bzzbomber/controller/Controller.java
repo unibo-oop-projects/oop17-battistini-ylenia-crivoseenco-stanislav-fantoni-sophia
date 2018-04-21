@@ -278,7 +278,6 @@ public class Controller {
     }
     
     public void showStatistic() {
-//        this.view.getStatisticMenu().updateTopScore();
         this.view.showStatisticMenu();
     }
 }

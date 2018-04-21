@@ -21,7 +21,7 @@ public final class ViewManagerImpl implements ViewManager {
     private final InformationMenuView informationMenu;
     private final PreferencesMenuView preferencesMenu;
     private final MainMenuView mainMenu;
-    private final StatisticMenuView statisticMenu;
+    private StatisticMenuView statisticMenu;
     private SelectAvatarMenuView avatarMenu;
     private GamePlayView gameView;
     private WinMenuView winMenu;
@@ -55,6 +55,8 @@ public final class ViewManagerImpl implements ViewManager {
     @Override
     public void showStatisticMenu() {
         this.currentView = this.statisticMenu;
+        this.statisticMenu.updateTopScore();
+        this.statisticMenu = new StatisticMenuView(this.controller);
         this.statisticMenu.show();
     }
 
@@ -125,10 +127,6 @@ public final class ViewManagerImpl implements ViewManager {
         this.winMenu.show();
     }
 
-    @Override
-    public StatisticMenuView getStatisticMenu() {
-        return this.statisticMenu;
-    }
     
     
 
