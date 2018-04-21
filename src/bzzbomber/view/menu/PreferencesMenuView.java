@@ -7,7 +7,6 @@ import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.event.KeyListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -76,7 +75,7 @@ public final class PreferencesMenuView implements GenericView {
         imagepane.setBackground(Color.WHITE);
         final JLabel lbl = new JLabel();
         lbl.setBackground(Color.WHITE);
-        final ImageIcon imageicon = new ImageIcon("/preferences/BombermanMusic.jpg");
+        final ImageIcon imageicon = new ImageIcon(this.menu.createPathImage("/preferences/BombermanMusic.jpg"));
         lbl.setIcon(imageicon);
         imagepane.add(label, BorderLayout.BEFORE_FIRST_LINE);
         imagepane.add(lbl, BorderLayout.EAST);
@@ -100,8 +99,6 @@ public final class PreferencesMenuView implements GenericView {
     @Override
     public void show() {
         this.frame.setVisible(true);
-
     }
-
 
 }

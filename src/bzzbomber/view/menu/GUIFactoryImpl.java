@@ -31,14 +31,17 @@ import bzzbomber.game.Game;
 
 public class GUIFactoryImpl implements GUIFactory {
     /**
-     * 
+     * Color for foreground.
      */
     public static final Color COLOR_FOREGROUND = Color.BLUE;
     /**
-     * 
+     * Font for button.
      */
     public static final Font BUTTON_FONT = new Font("Candy Round BTN Lt", Font.BOLD, (int) (Game.WINDOW_WIDTH * 0.04));
-    private static final Color COLOR_BUTTON = Color.WHITE;
+    /**
+     * Color for button.
+     */
+    public static final Color COLOR_BUTTON = Color.WHITE;
 
     @Override
     public final JFrame createBasicFrame() {

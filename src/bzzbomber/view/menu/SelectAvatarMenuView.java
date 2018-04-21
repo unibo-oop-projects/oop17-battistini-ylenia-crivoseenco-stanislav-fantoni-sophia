@@ -1,7 +1,8 @@
 package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
-import java.awt.event.KeyListener;
+import java.awt.Color;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -45,13 +46,13 @@ public class SelectAvatarMenuView implements GenericView {
         this.frame = factory.createBasicFrame();
 
         final JPanel panelLeftRow = new JPanel(new BorderLayout());
-        final JButton jbLeft = factory.createImageButton("/avatar/frecciasx.png", WIDTHIMAGEBOTTOM,
-                HEIGHTIMAGEBOTTOM);
+        final JButton jbLeft = factory.createImageButton("/avatar/frecciasx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
+        jbLeft.setBackground(Color.white);
         panelLeftRow.add(jbLeft, BorderLayout.CENTER);
 
         final JPanel panelRightRow = new JPanel(new BorderLayout());
-        final JButton jbRight = factory.createImageButton("/avatar/frecciadx.png", WIDTHIMAGEBOTTOM,
-                HEIGHTIMAGEBOTTOM);
+        final JButton jbRight = factory.createImageButton("/avatar/frecciadx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
+        jbRight.setBackground(GUIFactoryImpl.COLOR_BUTTON);
         panelRightRow.add(jbRight, BorderLayout.CENTER);
 
         final JPanel panelTitle = new JPanel();
@@ -59,16 +60,21 @@ public class SelectAvatarMenuView implements GenericView {
         panelTitle.add(labelTitle, BorderLayout.CENTER);
         labelTitle.setFont(GUIFactoryImpl.BUTTON_FONT);
         labelTitle.setForeground(GUIFactoryImpl.COLOR_FOREGROUND);
+        panelTitle.setBackground(GUIFactoryImpl.COLOR_BUTTON);
 
         final JPanel panelAvatar = new JPanel();
         panelAvatar.setLayout(new BorderLayout());
         this.buttonAvatar = new JButton();
+        this.buttonAvatar.setBackground(GUIFactoryImpl.COLOR_BUTTON);
         panelAvatar.add(this.buttonAvatar, BorderLayout.CENTER);
+        panelAvatar.setBackground(GUIFactoryImpl.COLOR_BUTTON);
+
 
         final JPanel panelLabel = new JPanel();
         panelLabel.setLayout(new BorderLayout());
         this.labelAvatar = new JLabel();
         panelLabel.add(labelAvatar);
+        panelLabel.setBackground(GUIFactoryImpl.COLOR_BUTTON);
 
         this.frame.add(panelLeftRow, BorderLayout.WEST);
         this.frame.add(panelTitle, BorderLayout.NORTH);
@@ -103,8 +109,6 @@ public class SelectAvatarMenuView implements GenericView {
     private void updateGraphic() {
         this.buttonAvatar.setIcon(this.avatar.getActualIcon());
         this.buttonAvatar.setBorderPainted(false);
-        this.buttonAvatar.setOpaque(true);
-        this.buttonAvatar.setContentAreaFilled(false);
         this.labelAvatar.setText(this.avatar.getActualText());
         this.labelAvatar.setFont(GUIFactoryImpl.BUTTON_FONT);
         this.labelAvatar.setForeground(GUIFactoryImpl.COLOR_FOREGROUND);
@@ -118,5 +122,4 @@ public class SelectAvatarMenuView implements GenericView {
         this.frame.setVisible(true);
         System.out.println("Show SelectAvatarMenu...");
     }
- 
 }
