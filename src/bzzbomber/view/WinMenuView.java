@@ -59,6 +59,7 @@ public class WinMenuView {
         this.topTenScore.readFromFile("saveScore.txt");
 
         save.addActionListener(e -> {
+            System.out.println("-------------The name is" + textArea.getText());
             topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
             try {
                 this.topTenScore.saveOnFile("saveScore.txt");
@@ -68,7 +69,6 @@ public class WinMenuView {
                 e1.printStackTrace();
             }
             System.out.println(textArea.getText());
-            System.out.println(topTenScore);
             save.setEnabled(false);
         });
 
@@ -77,7 +77,7 @@ public class WinMenuView {
 
         back.addActionListener(e -> {
             this.frame.setVisible(false);
-            new StatisticMenuView().show();
+            this.controller.showStatistic();
         });
 
         panelButton.add(back, BorderLayout.EAST);

@@ -91,4 +91,8 @@ public class GamePlayView implements GenericView {
     public HudPanel getHudPanel() {
         return this.hud;
     }
+    
+    public void hide() {
+        this.frame.setVisible(false);
+    }
 }

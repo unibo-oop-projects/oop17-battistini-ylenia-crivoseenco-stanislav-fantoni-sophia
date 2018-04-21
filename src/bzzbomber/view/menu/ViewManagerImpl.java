@@ -33,7 +33,7 @@ public final class ViewManagerImpl implements ViewManager {
      */
     public ViewManagerImpl() {
         this.mainMenu = new MainMenuView(this);
-        this.statisticMenu = new StatisticMenuView();
+        this.statisticMenu = new StatisticMenuView(this.controller);
         this.informationMenu = new InformationMenuView();
         this.preferencesMenu = new PreferencesMenuView();
     //    this.winMenu = new WinMenuView(this.controller);
@@ -120,6 +120,7 @@ public final class ViewManagerImpl implements ViewManager {
 
     @Override
     public void showWinMenu() {
+        this.gameView.hide();
         this.winMenu = new WinMenuView(this.controller);
         this.winMenu.show();
     }
