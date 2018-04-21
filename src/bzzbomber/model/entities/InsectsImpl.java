@@ -44,7 +44,7 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
         this.model = model;
         this.check = true;
         this.death = false;
-        this.tileInsect = new TileImpl(TileImg.INSECT_UP);
+        this.tileInsect = new TileImpl(TileImg.INSECT_DOWN);
     }
 
     /**
@@ -125,12 +125,11 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
 
     @Override
     public void move(final Set<Block> blockSet, final Set<Bomb> bombSet, final BzzBomber hero) {
-        this.possibleMove(blockSet, bombSet, hero);
-    }
+		this.possibleMove(blockSet, bombSet, hero);
+	}
 
-    
-    private TileImg setPositionTile() {
-    	
+	private TileImg setPositionTile() {
+
 		if (this.currentDirection == Direction.UP) {
 			this.positionTile = TileImg.INSECT_UP;
 		}
@@ -146,11 +145,12 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
 
 		return this.positionTile;
 	}
-    
-    @Override
-    public TileImpl getTile() {
-    	
-    	return this.tileInsect= new TileImpl(this.setPositionTile());
-		
-    }
+
+	@Override
+	public TileImpl getTile() {
+
+		return this.tileInsect;
+		// return this.tileInsect= new TileImpl(this.setPositionTile());
+	}
+
 }
