@@ -21,9 +21,7 @@ public class GamePlayView implements GenericView {
     /**
      * 
      */
-    private final Controller controller;
     private final JFrame frame;
-    private final GUIFactory guiFactory;
     private final HudPanel hud;
     private final GameFieldPanel gameFieldPanel;
 
@@ -32,13 +30,13 @@ public class GamePlayView implements GenericView {
      *            controller
      */
     public GamePlayView(final Controller c) {
-        this.controller = c;
+        final Controller controller = c;
 
-        this.guiFactory = new GUIFactoryImpl();
-        this.frame = this.guiFactory.createBasicFrame();
+        final GUIFactory guiFactory = new GUIFactoryImpl();
+        this.frame = guiFactory.createBasicFrame();
         this.frame.setPreferredSize(new Dimension(Game.WINDOW_WIDTH, Game.WINDOW_HEIGHT));
-        this.hud = new HudPanel(controller.getTimer(), this.controller);
-        this.gameFieldPanel = new GameFieldPanel(this.controller, Game.GAME_FIELD_WIDTH, Game.GAME_FIELD_HEIGHT);
+        this.hud = new HudPanel(controller.getTimer(), controller);
+        this.gameFieldPanel = new GameFieldPanel(controller, Game.GAME_FIELD_WIDTH, Game.GAME_FIELD_HEIGHT);
 
         this.initView();
         this.frame.setResizable(false);
@@ -56,6 +54,9 @@ public class GamePlayView implements GenericView {
         this.frame.add(this.gameFieldPanel, BorderLayout.CENTER);
     }
 
+    /* (non-Javadoc)
+     * @see bzzbomber.view.GenericView#show()
+     */
     @Override
     public void show() {
         this.hud.setVisible(true);
@@ -63,6 +64,9 @@ public class GamePlayView implements GenericView {
         this.frame.setVisible(true);
     }
 
+    /* (non-Javadoc)
+     * @see bzzbomber.view.GenericView#draw()
+     */
     @Override
     public void draw() {
         this.frame.requestFocus(); // This line is very important in order to resume focus on jframe
@@ -73,6 +77,9 @@ public class GamePlayView implements GenericView {
         }
     }
 
+    /* (non-Javadoc)
+     * @see bzzbomber.view.GenericView#addKeyListener(java.awt.event.KeyListener)
+     */
     @Override
     public void addKeyListener(final KeyListener l) {
         this.frame.addKeyListener(l);
@@ -91,7 +98,10 @@ public class GamePlayView implements GenericView {
     public HudPanel getHudPanel() {
         return this.hud;
     }
-    
+
+    /**
+     * 
+     */
     public void hide() {
         this.frame.setVisible(false);
     }
