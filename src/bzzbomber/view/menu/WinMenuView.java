@@ -1,7 +1,7 @@
 /**
  * 
  */
-package bzzbomber.view;
+package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
 import java.io.IOException;
@@ -16,8 +16,6 @@ import javax.swing.SwingConstants;
 import bzzbomber.controller.Controller;
 import bzzbomber.model.Score;
 import bzzbomber.model.TopTenScore;
-import bzzbomber.view.menu.GUIFactory;
-import bzzbomber.view.menu.GUIFactoryImpl;
 
 /**
  * 
@@ -81,8 +79,9 @@ public class WinMenuView {
                 (int) (this.frame.getHeight() * 0.2));
 
         back.addActionListener(e -> {
-            this.frame.setVisible(false);
-            this.controller.showStatistic();
+//            this.frame.setVisible(false);
+//            this.controller.showStatistic();
+            System.exit(0);
         });
 
         panelButton.add(back, BorderLayout.EAST);

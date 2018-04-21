@@ -62,14 +62,6 @@ public interface BzzBomber extends LivingCreature {
     int getEnemyKilled();
 
     /**
-     * Setter of enemy killed.
-     * 
-     * @param enemyKilled
-     *            the number of enemy killed.
-     */
-    void setEnemyKilled(int enemyKilled);
-
-    /**
      * Calculate score.
      * 
      * @return the score that a player has done.
@@ -80,4 +72,6 @@ public interface BzzBomber extends LivingCreature {
      * Setter of initial number of @Bomb .
      */
     void setNumberBomb();
+
+    void reset();
 }

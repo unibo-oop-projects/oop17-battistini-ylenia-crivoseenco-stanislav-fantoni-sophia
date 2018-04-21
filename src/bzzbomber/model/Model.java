@@ -60,35 +60,26 @@ public class Model {
                     .add(FileLoader.loadStartPositionBomber(BOMBER_POSITIONS[i], Game.TILE_WIDTH, Game.TILE_HEIGHT));
         }
 
-        this.reset(GameState.INIT);
-    }
-
-    /**
-     * @param gamestate
-     *            reset model to a new gameState
-     */
-    public void pubReset(final GameState gamestate) {
-        this.reset(gamestate);
-    }
-
-    private void reset(final GameState gamestate) {
         this.timeExpired = false;
         this.gameWon = false;
         this.gameLost = false;
 
         this.hero = new BzzBomberImpl(this.bomberPositions.get(0), this);
 
+        /* FDIAOFHAUDKFUHASILHFILASJFIASKIHFLASJHFLDSJFHLSKJAFHLSAJFHASJHFJASHFJSKA */
         this.currentLevel = 0;
 
-        if (gamestate == GameState.RELAUNCH) {
-            // this.timer.setSecond(Controller.NUM_SEC_INIT);
-            this.timer = new Timer(Controller.NUM_SEC_INIT);
-            this.hero.setEnemyKilled(BzzBomberImpl.INITIAL_MONSTER);
-            this.hero.setLife(BzzBomberImpl.INITIAL_LIFE);
-            /*bisogna settare anche la posizione dei mostri*/
-            this.getAllInsects().forEach(e -> e.setLife(InsectsImpl.INITIAL_LIFE));
-            //this.bomberPositions.clear();
-        }
+    }
+
+    public void reset() {
+        this.hero.reset();
+        this.hero.setPosition(this.bomberPositions.get(0));
+        this.levels.forEach(e -> e.getEntityManager().removeWorldEntities());
+        this.levels.forEach(e -> {
+            e.createInsect();
+            e.createBox();
+        });
+        this.timer.setSecond(Controller.NUM_SEC_INIT);
     }
 
     /**
@@ -99,9 +90,11 @@ public class Model {
     }
 
     /**
-     * 
+     * VEDIAMO!!
      */
     public void nextLevel() {
+        this.timer.setSecond(Controller.NUM_SEC_INIT);
+
         if (this.currentLevel < this.levels.size()) {
             this.currentLevel++;
             final Point point = this.bomberPositions.get(this.currentLevel);
@@ -280,4 +273,5 @@ public class Model {
     public void heroWin() {
         this.controller.setGameWin(true);
     }
+
 }
