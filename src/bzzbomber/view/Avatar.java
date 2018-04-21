@@ -5,6 +5,9 @@ import java.awt.Toolkit;
 
 import javax.swing.ImageIcon;
 
+import bzzbomber.view.menu.GUIFactory;
+import bzzbomber.view.menu.GUIFactoryImpl;
+
 /**
  * This class implements an model of object Avatar.
  * 
@@ -21,6 +24,7 @@ public class Avatar {
 
     private final ImageIcon card;
     private final String name;
+    private final GUIFactory factory;
 
     /**
      * This is the constructor of the class @Avatar .
@@ -31,7 +35,8 @@ public class Avatar {
      *            The name of the @BzzBomber .
      */
     public Avatar(final String image, final String name) {
-        this.card = new ImageIcon(image);
+        this.factory = new GUIFactoryImpl();
+        this.card = new ImageIcon(this.factory.createPathImage(image));
         Image scaledImage = this.card.getImage().getScaledInstance(WIDTHIMAGE, HEIGHTIMAGE, Image.SCALE_DEFAULT);
         this.card.setImage(scaledImage);
         this.name = name;

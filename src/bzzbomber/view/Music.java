@@ -9,46 +9,50 @@ import javax.sound.sampled.Clip;
  * @author Battistini Ylenia
  *
  */
-public class Music  {
+public class Music {
 
-	private Clip clip;
-	private boolean isOn;
-	private final File musicFile;
+    private Clip clip;
+    private boolean isOn;
+    private final File musicFile;
 
-	public Music() {
+    /**
+     * The constructor set a musicFile.
+     * 
+     */
+    public Music() {
 
-		this.musicFile = new File("BombermanSound.wav");
-	}
-	
-	public void musicPlay() {
+        this.musicFile = new File("BombermanSound.wav");
+    }
 
-		try {
-			this.clip = AudioSystem.getClip();
-			this.clip.open(AudioSystem.getAudioInputStream(this.musicFile));
-			this.isOn = true;
-			this.clip.start();
+    /**
+     * This method 'll played song.
+     */
+    public void musicPlay() {
 
-			Thread.sleep(this.clip.getMicrosecondLength() / 1000);
+        try {
+            this.clip = AudioSystem.getClip();
+            this.clip.open(AudioSystem.getAudioInputStream(this.musicFile));
+            this.isOn = true;
+            this.clip.start();
 
-		} catch (Exception e) {
-			
-		}
+            Thread.sleep(this.clip.getMicrosecondLength() / 1000);
 
-	}
+        } catch (Exception e) {
 
-	public void stopclip() {
+        }
 
-		if (this.isOn) {
-			this.clip.stop();
-			this.isOn = false;
-		}
+    }
 
-	}
+    /**
+     * This method 'll be stop song.
+     */
+    public void stopclip() {
+
+        if (this.isOn) {
+            this.clip.stop();
+            this.isOn = false;
+        }
+
+    }
 
 }
-
- 
-
-
-
-
