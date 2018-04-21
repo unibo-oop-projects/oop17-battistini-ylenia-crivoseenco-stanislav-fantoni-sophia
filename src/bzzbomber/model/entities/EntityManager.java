@@ -67,7 +67,7 @@ public class EntityManager {
     }
 
     /**
-     * delete all entity
+     * Delete all entity.
      */
     public synchronized void removeWorldEntities() {
         this.worldEntities.clear();

@@ -5,6 +5,7 @@ import java.util.Set;
 
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entities.HealthPoint;
 import bzzbomber.model.entities.Insects;
 
 /**
@@ -40,4 +41,8 @@ public class BomberCollisionImpl extends CollisionImpl implements BomberCollisio
                 .anyMatch(rec -> super.getCollisionBox().intersects(rec.getCollisionBox()));
     }
 
+    @Override
+    public final boolean healthCollision(final Set<HealthPoint> health) {
+        return health.stream().anyMatch(rec -> super.getCollisionBox().intersects(rec.getCollisionBox()));
+    }
 }

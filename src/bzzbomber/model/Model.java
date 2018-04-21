@@ -18,6 +18,7 @@ import bzzbomber.model.entities.Bomb;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
+import bzzbomber.model.entities.HealthPoint;
 import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Insects;
@@ -158,6 +159,14 @@ public class Model {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
                 .collect(Collectors.toSet()));
     }
+    
+    /**
+     * @return entities
+     */
+    public synchronized Set<HealthPoint> getAllHeart() {
+        return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof HealthPoint).map(e -> (HealthPoint) e)
+                .collect(Collectors.toSet()));
+    }
 
     /**
      * @return entities
@@ -225,6 +234,13 @@ public class Model {
     }
 
     /**
+     * Manage the health in game field.
+     */
+    public synchronized void manageHealth() {
+        
+    }
+    
+    /**
      * @return time expired
      */
     public boolean isTimeExpired() {
@@ -272,6 +288,12 @@ public class Model {
      */
     public void heroWin() {
         this.controller.setGameWin(true);
+    }
+    
+    private void setHealthVisible() {
+        if(this.getTimer().getValue() ==  )
+        this.getCurrentLevel().getEntityManager()
+                .addEntity(new HealthPoint(this.getCurrentLevel().getHealthPositions().get(0), this));
     }
 
 }

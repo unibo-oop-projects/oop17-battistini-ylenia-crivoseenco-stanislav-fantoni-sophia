@@ -11,6 +11,7 @@ import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.EntityManager;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
+import bzzbomber.model.utilities.Input;
 import bzzbomber.view.TileImg;
 
 /**
@@ -29,6 +30,8 @@ public class Level {
             "/Positions/box_pos_lvl2.txt", "/Positions/box_pos_lvl3.txt" };
     private static final String[] DOOR_POSITIONS = new String[] { "/Positions/door_pos_lvl1.txt",
             "/Positions/door_pos_lvl2.txt", "/Positions/door_pos_lvl3.txt" };
+    private static final String[] HEALTH_POSITIONS = new String[] { "/Positions/door_pos_lvl1.txt",
+            "/Positions/door_pos_lvl2.txt", "/Positions/door_pos_lvl3.txt" };
 
     private final int[][] gameMap;
     private final EntityManager entityManager;
@@ -36,6 +39,8 @@ public class Level {
     private final List<Point> insectsPositions;
     private final List<Point> boxPositions;
     private final List<Point> doorPositions;
+    private final List<Point> healthPositions;
+
     private final Model model;
 
     /**
@@ -51,6 +56,7 @@ public class Level {
         this.insectsPositions = new ArrayList<>();
         this.boxPositions = new ArrayList<>();
         this.doorPositions = new ArrayList<>();
+        this.healthPositions = new ArrayList<>();
         this.entityManager = new EntityManager();
 
         this.insectsPositions.addAll(
@@ -59,6 +65,8 @@ public class Level {
                 FileLoader.loadStartPositionsEntities(BOX_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
         this.doorPositions.addAll(
                 FileLoader.loadStartPositionsEntities(DOOR_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
+        this.healthPositions.addAll(
+                FileLoader.loadStartPositionsEntities(HEALTH_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
 
         this.createInsect();
         this.createBox();
@@ -138,7 +146,7 @@ public class Level {
      * @return door position
      */
     public List<Point> getDoorPositions() {
-        return doorPositions;
+        return this.doorPositions;
     }
 
     /**
@@ -157,6 +165,10 @@ public class Level {
             }
         }
         return false;
+    }
+
+    public List<Point> getHealthPositions() {
+        return this.healthPositions;
     }
 
 }
