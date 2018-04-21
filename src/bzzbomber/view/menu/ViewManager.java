@@ -5,7 +5,6 @@ import java.awt.event.KeyListener;
 import javax.swing.ImageIcon;
 
 import bzzbomber.controller.Controller;
-import bzzbomber.view.WinMenuView;
 import bzzbomber.view.hud.HudPanel;
 
 /**
@@ -34,18 +33,21 @@ public interface ViewManager {
      * 
      */
     void showAvatarMenu();
-    
+
     /**
      * 
      */
     void showInformationMenu();
-    
+
     /**
      * 
      */
-	void showPreferencesMenu();
-	
-	void showWinMenu();
+    void showPreferencesMenu();
+
+    /**
+     * 
+     */
+    void showWinMenu();
 
     /**
      * @param c
@@ -54,7 +56,8 @@ public interface ViewManager {
     void setController(Controller c);
 
     /**
-     * @param l key listener
+     * @param l
+     *            key listener
      */
     void setKeyListenerOnCurrentView(KeyListener l);
 
@@ -63,11 +66,21 @@ public interface ViewManager {
      */
     void draw();
 
-	void reset();
-	
-	HudPanel getHudPanel();
-		
-	void setAvatarIcon(ImageIcon avatarIcon);
-	
-	public StatisticMenuView getStatisticMenu();
+    /**
+     * 
+     */
+    void reset();
+
+    /**
+     * 
+     * @return @HudPanel .
+     */
+    HudPanel getHudPanel();
+
+    /**
+     * 
+     * @param avatarIcon
+     *  The icon of avatar .
+     */
+    void setAvatarIcon(ImageIcon avatarIcon);
 }

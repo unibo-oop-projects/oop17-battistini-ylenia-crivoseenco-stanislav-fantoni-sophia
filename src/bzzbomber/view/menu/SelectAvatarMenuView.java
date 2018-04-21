@@ -2,7 +2,6 @@ package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.event.KeyListener;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -38,7 +37,6 @@ public class SelectAvatarMenuView implements GenericView {
      * @param controller
      *            The controller of game.
      */
-    /// TODO: capire se come vanno gestite le dimensioni
     public SelectAvatarMenuView(final Controller controller) {
 
         this.controller = controller;
@@ -47,12 +45,12 @@ public class SelectAvatarMenuView implements GenericView {
         this.frame = factory.createBasicFrame();
 
         final JPanel panelLeftRow = new JPanel(new BorderLayout());
-        final JButton jbLeft = factory.createImageButton("res/avatar/frecciasx.png", WIDTHIMAGEBOTTOM,
+        final JButton jbLeft = factory.createImageButton("/avatar/frecciasx.png", WIDTHIMAGEBOTTOM,
                 HEIGHTIMAGEBOTTOM);
         panelLeftRow.add(jbLeft, BorderLayout.CENTER);
 
         final JPanel panelRightRow = new JPanel(new BorderLayout());
-        final JButton jbRight = factory.createImageButton("res/avatar/frecciadx.png", WIDTHIMAGEBOTTOM,
+        final JButton jbRight = factory.createImageButton("/avatar/frecciadx.png", WIDTHIMAGEBOTTOM,
                 HEIGHTIMAGEBOTTOM);
         panelRightRow.add(jbRight, BorderLayout.CENTER);
 
@@ -101,7 +99,6 @@ public class SelectAvatarMenuView implements GenericView {
 
     }
 
-    // TODO: forse la dimensione dinamica va controllata qui e non in
     // collectionAvatar
     private void updateGraphic() {
         this.buttonAvatar.setIcon(this.avatar.getActualIcon());
