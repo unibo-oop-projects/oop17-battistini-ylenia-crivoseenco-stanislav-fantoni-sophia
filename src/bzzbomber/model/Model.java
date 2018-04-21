@@ -139,7 +139,7 @@ public class Model {
     /**
      * @return bomberman
      */
-    public synchronized BzzBomber getBomber() {
+    public BzzBomber getBomber() {
         return this.hero;
     }
 
@@ -148,30 +148,30 @@ public class Model {
     /**
      * @return entities
      */
-    public synchronized List<Entity> getEntities() {
+    public List<Entity> getEntities() {
         return this.levels.get(this.currentLevel).getEntityManager().getWorldEntities();
     }
 
     /**
      * @return entities
      */
-    public synchronized Set<Bomb> getAllBombs() {
+    public Set<Bomb> getAllBombs() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
-                .collect(Collectors.toSet()));
-    }
-    
-    /**
-     * @return entities
-     */
-    public synchronized Set<HealthPoint> getAllHeart() {
-        return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof HealthPoint).map(e -> (HealthPoint) e)
                 .collect(Collectors.toSet()));
     }
 
     /**
      * @return entities
      */
-    public synchronized Set<Block> getAllBlock() {
+    public Set<HealthPoint> getAllHeart() {
+        return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof HealthPoint)
+                .map(e -> (HealthPoint) e).collect(Collectors.toSet()));
+    }
+
+    /**
+     * @return entities
+     */
+    public Set<Block> getAllBlock() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Block).map(e -> (Block) e)
                 .collect(Collectors.toSet()));
     }
@@ -179,7 +179,7 @@ public class Model {
     /**
      * @return entities
      */
-    public synchronized Set<Insects> getAllInsects() {
+    public Set<Insects> getAllInsects() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Insects).map(e -> (Insects) e)
                 .collect(Collectors.toSet()));
     }
@@ -187,12 +187,12 @@ public class Model {
     /**
      * @return entities
      */
-    public synchronized Set<Explosion> getAllExplosions() {
+    public Set<Explosion> getAllExplosions() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Explosion).map(e -> (Explosion) e)
                 .collect(Collectors.toSet()));
     }
 
-    public synchronized Optional<Door> getDoor() {
+    public Optional<Door> getDoor() {
         return this.getEntities().stream().filter(d -> d instanceof Door).map(d -> (Door) d).findFirst();
     }
 
@@ -201,7 +201,7 @@ public class Model {
      * explosion.
      */
 
-    public synchronized void manageBombExplosion() {
+    public void manageBombExplosion() {
         this.getAllBombs().forEach(e -> e.decrement());
         this.getAllExplosions().forEach(e -> e.decrement());
         for (final Bomb b : this.getAllBombs()) {
@@ -223,7 +223,7 @@ public class Model {
     /**
      * Manage the insect in game field.
      */
-    public synchronized void manageInsects() {
+    public void manageInsects() {
         for (final Insects i : this.getAllInsects()) {
             i.move(this.getAllBlock(), this.getAllBombs(), this.getBomber());
             if (!i.isAlive()) {
@@ -236,10 +236,10 @@ public class Model {
     /**
      * Manage the health in game field.
      */
-    public synchronized void manageHealth() {
-        
+    public void manageHealth() {
+
     }
-    
+
     /**
      * @return time expired
      */
@@ -289,11 +289,11 @@ public class Model {
     public void heroWin() {
         this.controller.setGameWin(true);
     }
-    
-    private void setHealthVisible() {
-        if(this.getTimer().getValue() ==  )
-        this.getCurrentLevel().getEntityManager()
-                .addEntity(new HealthPoint(this.getCurrentLevel().getHealthPositions().get(0), this));
-    }
+
+//    private void setHealthVisible() {
+//        if(this.getTimer().getValue() ==  )
+//        this.getCurrentLevel().getEntityManager()
+//                .addEntity(new HealthPoint(this.getCurrentLevel().getHealthPositions().get(0), this));
+//    }
 
 }
