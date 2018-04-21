@@ -74,7 +74,7 @@ public class StatisticMenuView implements GenericView {
         final JPanel panelButtons = new JPanel();
         /* creo i bottoni */
         returnMenu = menuFactory.createBackButton();
-        final JButton exit = menuFactory.createButton("Exit", "res/exit.png");
+        final JButton exit = menuFactory.createButton("Exit", "/exit.png");
         panelButtons.add(returnMenu, BorderLayout.CENTER);
         panelButtons.add(exit, BorderLayout.CENTER);
 
@@ -109,13 +109,4 @@ public class StatisticMenuView implements GenericView {
         this.topScore.getScore();
     }
 
-    @Override
-    public void draw() {
-        // It's an optional method, can be used if needed
-    }
-
-    @Override
-    public void addKeyListener(final KeyListener l) {
-        // It's an optional method, can be used if needed
-    }
 }

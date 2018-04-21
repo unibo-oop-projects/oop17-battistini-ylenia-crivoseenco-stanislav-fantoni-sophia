@@ -32,7 +32,6 @@ public class Level {
 
     private final int[][] gameMap;
     private final EntityManager entityManager;
-    private final Model model;
 
     private final List<Point> insectsPositions;
     private final List<Point> boxPositions;
@@ -45,13 +44,13 @@ public class Level {
      *            level number path to level file
      */
     public Level(final Model m, final int levelNum) {
-        this.model = m;
+        final Model model = m;
         this.gameMap = FileLoader.loadMap(LEVELS_FILE[levelNum]);
 
         this.insectsPositions = new ArrayList<>();
         this.boxPositions = new ArrayList<>();
         this.doorPositions = new ArrayList<>();
-        this.entityManager = new EntityManager();
+        this.entityManager = new EntityManager(model);
 
         this.insectsPositions.addAll(
                 FileLoader.loadStartPositionsEntities(INSECTS_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
@@ -61,7 +60,7 @@ public class Level {
                 FileLoader.loadStartPositionsEntities(DOOR_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
 
         for (int i = 0; i < this.insectsPositions.size(); i++) {
-            this.entityManager.addEntity(new InsectsImpl(this.insectsPositions.get(i), this.model));
+            this.entityManager.addEntity(new InsectsImpl(this.insectsPositions.get(i), model));
         }
 
         for (int i = 0; i < this.boxPositions.size(); i++) {

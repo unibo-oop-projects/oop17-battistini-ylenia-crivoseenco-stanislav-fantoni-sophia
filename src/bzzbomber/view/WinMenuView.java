@@ -52,7 +52,7 @@ public class WinMenuView {
         final JTextArea textArea = new JTextArea("NickName");
         panelNickName.add(textArea, BorderLayout.CENTER);
 
-        final JButton save = menuFactory.createImageButton("res/save.png", (int) (this.frame.getWidth() * 0.3),
+        final JButton save = menuFactory.createImageButton("/save.png", (int) (this.frame.getWidth() * 0.3),
                 (int) (this.frame.getHeight() * 0.2));
 
         this.topTenScore = new TopTenScore();
@@ -61,6 +61,7 @@ public class WinMenuView {
         save.addActionListener(e -> {
             System.out.println("-------------The name is" + textArea.getText());
             topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
+            topTenScore.getScore();
             try {
                 this.topTenScore.saveOnFile("saveScore.txt");
             } catch (IllegalStateException e1) {
@@ -72,7 +73,7 @@ public class WinMenuView {
             save.setEnabled(false);
         });
 
-        final JButton back = menuFactory.createImageButton("res/return.png", (int) (this.frame.getWidth() * 0.3),
+        final JButton back = menuFactory.createImageButton("/return.png", (int) (this.frame.getWidth() * 0.3),
                 (int) (this.frame.getHeight() * 0.2));
 
         back.addActionListener(e -> {
