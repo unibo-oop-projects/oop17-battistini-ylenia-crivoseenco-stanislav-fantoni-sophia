@@ -1,6 +1,7 @@
 package bzzbomber.view.menu;
 
 import java.awt.Color;
+import java.awt.Image;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -64,11 +65,22 @@ public interface GUIFactory {
     JButton createBackButton();
 
     /**
-     * 
-     * @param name
+     * Create a @JButton with scaled image.
+     * @param name 
+     *            Is the name of button
      * @param pathImage
-     * @return
+     *          Is the name of image 
+     * @return JButton
      */
     JButton createButton(String name, String pathImage);
+
+    /**
+     * This method create a Load Image from path.
+     * 
+     * @param nameImage
+     *            Is the name of image
+     * @return an Image
+     */
+    Image createPathImage(String nameImage);
 
 }

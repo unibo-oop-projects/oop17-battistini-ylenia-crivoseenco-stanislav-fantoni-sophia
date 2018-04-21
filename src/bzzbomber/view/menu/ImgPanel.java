@@ -1,11 +1,14 @@
 package bzzbomber.view.menu;
 
-import java.awt.*;
+import java.awt.Graphics;
+import java.awt.Image;
+import java.awt.MediaTracker;
+import java.awt.Toolkit;
 
-import javax.swing.*;
+import javax.swing.JPanel;
 
 /**
- * this class set the frame background
+ * This class set the frame background.
  * 
  * @author Ylenia Battistini
  */
@@ -15,10 +18,10 @@ public class ImgPanel extends JPanel {
     private static final long serialVersionUID = 10020831;
     private static final int DRAWIMAGEX = -3;
     private static final int DRAWIMAGEY = 45;
-    final private Image img1;
+    private final Image img1;
 
     /**
-     * The constructor set an image on JPanel
+     * The constructor set an image on JPanel.
      * 
      * @param urlimage
      *            This param is the image url to upload.

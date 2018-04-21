@@ -9,6 +9,8 @@ import bzzbomber.model.entities.Insects;
 
 /**
  * Implementation of @HeroCollision .
+ * 
+ * @author Enrico Gnagnarella
  */
 
 public class BomberCollisionImpl extends CollisionImpl implements BomberCollision {
@@ -23,16 +25,6 @@ public class BomberCollisionImpl extends CollisionImpl implements BomberCollisio
         super(entity);
     }
 
-    /*
-     * @Override public boolean powerUpCollision(final Set<Tile> powerUpSet) {
-     * return super.elementCollision(powerUpSet, (tile) -> { if
-     * (entityRec.intersects(tile.getHitbox())) {
-     * tile.getPowerup().get().apply((Hero) entity); tile.removePowerUp();
-     * tile.setType(TileType.WALKABLE); } return false; }); }
-     */
-
-    // funziona con una porta sola, se ci si vuole mettere la seconda è a mettere il
-    // set
     @Override
     public final boolean openDoorCollision(final Optional<Door> door) {
         if (door.isPresent()) {
@@ -42,7 +34,6 @@ public class BomberCollisionImpl extends CollisionImpl implements BomberCollisio
         }
     }
 
-    // TODO: controllare se vanno bene con la filter di isALive
     @Override
     public final boolean insectsCollision(final Set<Insects> insects) {
         return insects.stream().filter(elem -> elem.isAlive())
