@@ -125,4 +125,11 @@ public final class ViewManagerImpl implements ViewManager {
         this.winMenu.show();
     }
 
+    @Override
+    public StatisticMenuView getStatisticMenu() {
+        return this.statisticMenu;
+    }
+    
+    
+
 }

@@ -5,6 +5,7 @@ import java.awt.event.KeyListener;
 import javax.swing.ImageIcon;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.view.WinMenuView;
 import bzzbomber.view.hud.HudPanel;
 
 /**
@@ -67,4 +68,6 @@ public interface ViewManager {
 	HudPanel getHudPanel();
 		
 	void setAvatarIcon(ImageIcon avatarIcon);
+	
+	public StatisticMenuView getStatisticMenu();
 }
