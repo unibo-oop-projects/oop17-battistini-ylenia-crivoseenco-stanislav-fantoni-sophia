@@ -278,7 +278,6 @@ public class Model {
      * 
      */
     public void heroWin() {
-        this.controller.setGamePause(true);
-        this.controller.heroWin();
+        this.controller.setGameWin(true);
     }
 }
