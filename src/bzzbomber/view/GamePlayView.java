@@ -64,10 +64,9 @@ public class GamePlayView implements GenericView {
         this.frame.setVisible(true);
     }
 
-    /* (non-Javadoc)
-     * @see bzzbomber.view.GenericView#draw()
+    /**
+     * 
      */
-    @Override
     public void draw() {
         this.frame.requestFocus(); // This line is very important in order to resume focus on jframe
         if (this.gameFieldPanel != null) {
@@ -77,10 +76,9 @@ public class GamePlayView implements GenericView {
         }
     }
 
-    /* (non-Javadoc)
-     * @see bzzbomber.view.GenericView#addKeyListener(java.awt.event.KeyListener)
+    /**
+     * @param l key listener
      */
-    @Override
     public void addKeyListener(final KeyListener l) {
         this.frame.addKeyListener(l);
     }
