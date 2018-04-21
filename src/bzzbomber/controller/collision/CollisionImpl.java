@@ -36,7 +36,6 @@ public class CollisionImpl implements Collision {
         return blockSet.stream().anyMatch((block) -> this.entityCollisionBox.intersects(block.getCollisionBox()));
     }
 
-    // TODO: si posso migliorare per evitare ripetizione di codice
     @Override
     public final boolean bombCollision(final Set<Bomb> bombSet) {
         return bombSet.stream().anyMatch((bomb) -> this.entityCollisionBox.intersects(bomb.getCollisionBox()));
@@ -56,9 +55,6 @@ public class CollisionImpl implements Collision {
                 this.entity.getCollisionBox().height);
 
     }
-
-    // manca blocco distr.
-
 
     @Override
     public final Entity getEntity() {

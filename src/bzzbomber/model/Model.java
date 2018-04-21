@@ -145,7 +145,7 @@ public class Model {
     /**
      * @return bomberman
      */
-    public BzzBomber getBomber() {
+    public synchronized BzzBomber getBomber() {
         return this.hero;
     }
 
