@@ -45,6 +45,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     private final JButton pause;
     private final JLabel timerSquare;
     private final JLabel monsterSquare;
+    private final JLabel iconAvatar;
     private final List<JLabel> heartSquare;
     private JOptionPane option;
     private JDialog dialog;
@@ -106,6 +107,11 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.add(center, BorderLayout.CENTER);
         this.add(right, BorderLayout.EAST);
 
+        this.iconAvatar = new JLabel();
+        final JPanel panelAvatar = new JPanel();
+        panelAvatar.add(iconAvatar);
+        this.add(panelAvatar, BorderLayout.WEST);
+
         pause.addActionListener(this);
         timer.addListener(this);
         this.setVisible(false);
@@ -125,15 +131,26 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     @Override
     public void lifeChanged(final int numLife) {
         SwingUtilities.invokeLater(() -> {
-            if (numLife != 0) {
+
+            while (heartSquare.size() < numLife) {
+                final JLabel t = new JLabel();
+                t.setIcon(heartIcon);
+                heartSquare.add(t);
+                this.repaint();
+
+            }
+
+            if (heartSquare.size() > numLife) {
                 this.center.remove(heartSquare.get(heartSquare.size() - 1));
                 heartSquare.remove(heartSquare.size() - 1);
                 this.repaint();
-            } else if (numLife == 0) {
+            }
+            if (numLife == 0) {
                 this.controller.setGameLose(true);
                 System.out.println("-->Hai finito le vite, per questo hai perso");
             }
         });
+
     }
 
     @Override
@@ -146,7 +163,6 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 
     @Override
     public void actionPerformed(final ActionEvent ev) {
-        int choose;
         final Object src = ev.getSource();
         if (src.equals(this.pause)) {
             this.controller.setGamePause(true);
@@ -155,14 +171,16 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
             this.dialog = option.createDialog(this, "PAUSA");
             this.dialog.setLocationRelativeTo(null);
             this.dialog.setVisible(true);
-            choose = (Integer) (option.getValue());
-            if (choose == JOptionPane.NO_OPTION) {
+            if (option.getValue() == null) {
+                System.exit(-1);
+            } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
                 System.out.println("Bye bye, partita terminata dopo PAUSA");
                 System.exit(-1);
-            } else if (choose == JOptionPane.YES_OPTION) {
+            } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
                 this.controller.setGamePause(false);
                 this.init();
             }
+
         }
     }
 
@@ -188,33 +206,18 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
             System.exit(-1); /* DA CONTROLLARE */
         } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
             this.dialog.setVisible(false);
-            restart();
-        }
-    }
+            this.controller.setGameRelaunch(true);
 
-    private void restart() {
-        this.controller.setGameRelaunch(true);
-        this.controller.reset();
-        this.controller.startFromMainView();
-        this.timer.setSecond(Controller.NUM_SEC_INIT);
-        System.out.println("Timer is" + timer.getValue());
-        this.controller.setGamePause(false);
-        this.pause.setEnabled(true);
-        for (int i = 0; i < Controller.NUM_LIFE_TOT; i++) {
-            heartSquare.add(new JLabel());
-            heartSquare.get(i).setIcon(heartIcon);
         }
     }
 
     public void setAvatarIcon(final ImageIcon avatarIcon) {
-        final JLabel iconAvatar = new JLabel();
+
         final Image imageScaled = avatarIcon.getImage().getScaledInstance((int) (avatarIcon.getIconWidth() * 0.2),
                 (int) (avatarIcon.getIconHeight() * 0.2), Image.SCALE_DEFAULT);
         final ImageIcon imageIconScaled = new ImageIcon(imageScaled);
         iconAvatar.setIcon(imageIconScaled);
         iconAvatar.setBackground(Color.WHITE);
-        final JPanel panel = new JPanel();
-        panel.add(iconAvatar);
-        this.add(panel, BorderLayout.WEST);
+
     }
 }

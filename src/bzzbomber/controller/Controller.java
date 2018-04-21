@@ -185,8 +185,9 @@ public class Controller {
     public void setGameRelaunch(final boolean gameRelaunch) {
         if (gameRelaunch) {
             this.gameState = GameState.RELAUNCH;
+            this.handleGameState();
         }
-        this.handleGameState();
+        
     }
     
     public void setGameWin(final boolean gameWin) {
@@ -218,7 +219,9 @@ public class Controller {
             break;
         case RELAUNCH:
             this.turnOffLooper();
+            this.gamePlayKeyListener.clearAll();
             this.view.reset();
+            this.model.reset();
             System.out.println("RESTART GAME");
         default:
             break;
@@ -241,11 +244,6 @@ public class Controller {
 
     public Timer getTimer() {
         return this.model.getTimer();
-    }
-
-    public void reset() {
-        this.gamePlayKeyListener.clearAll();
-        this.model.pubReset(this.gameState);
     }
 
     public GameState getGameState() {

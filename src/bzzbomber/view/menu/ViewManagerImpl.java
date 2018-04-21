@@ -7,7 +7,6 @@ import javax.swing.ImageIcon;
 import bzzbomber.controller.Controller;
 import bzzbomber.view.GamePlayView;
 import bzzbomber.view.GenericView;
-import bzzbomber.view.WinMenuView;
 import bzzbomber.view.hud.HudPanel;
 
 /**
@@ -105,6 +104,7 @@ public final class ViewManagerImpl implements ViewManager {
     @Override
     public void reset() {
         this.gameView.reset();
+        this.currentView = mainMenu;
         this.showMainMenu();
     }
 

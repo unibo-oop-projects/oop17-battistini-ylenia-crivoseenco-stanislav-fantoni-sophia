@@ -92,6 +92,8 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
             this.model.changeLife();
         }
         if (this.heroCollision.openDoorCollision(this.model.getDoor())) {
+            /*controllo a che livello sono, se sono all'1 -> apro livello 2, solo se sono al liv. 3 (ultimo) faccio apparire la WInMenu */
+            
             this.model.heroWin();
         }
     }
@@ -122,12 +124,6 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
     }
 
     @Override
-    public void setEnemyKilled(final int enemyKilled) {
-        this.enemyKilled = enemyKilled;
-        this.model.changeEnemy();
-    }
-
-    @Override
     public int calculateScore() {
         return this.getRemainingLives() * BzzBomberImpl.MOLTIPLY_LIFE
                 + this.model.getTimer().getValue() * BzzBomberImpl.MOLTIPLY_TIME;
@@ -141,6 +137,15 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
     @Override
     public TileImpl getTile() {
         return this.tile;
+    }
+
+    @Override
+    public void reset() {
+        super.setLife(BzzBomberImpl.INITIAL_LIFE);
+        this.enemyKilled = BzzBomberImpl.INITIAL_MONSTER;
+        this.model.changeEnemy();
+        this.model.changeLife();
+        this.numberBomb = BzzBomberImpl.INITIAL_BOMB;
     }
 
 }

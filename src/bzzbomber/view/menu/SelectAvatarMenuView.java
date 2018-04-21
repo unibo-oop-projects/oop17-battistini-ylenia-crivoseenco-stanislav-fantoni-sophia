@@ -99,6 +99,7 @@ public class SelectAvatarMenuView implements GenericView {
 
         this.buttonAvatar.addActionListener(e -> {
             this.controller.getViewManager().setAvatarIcon(this.avatar.getActualIcon());
+           // System.out.println(this.avatar.getActualText());
             this.frame.setVisible(false);
             this.controller.startPlayingGame();
         });
