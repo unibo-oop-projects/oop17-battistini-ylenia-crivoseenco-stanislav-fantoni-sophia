@@ -50,7 +50,7 @@ public class Level {
         this.insectsPositions = new ArrayList<>();
         this.boxPositions = new ArrayList<>();
         this.doorPositions = new ArrayList<>();
-        this.entityManager = new EntityManager(model);
+        this.entityManager = new EntityManager();
 
         this.insectsPositions.addAll(
                 FileLoader.loadStartPositionsEntities(INSECTS_POSITIONS[levelNum], Game.TILE_WIDTH, Game.TILE_HEIGHT));
