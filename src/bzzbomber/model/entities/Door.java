@@ -8,6 +8,8 @@ import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * Model the door to transport in the next level.
+ * 
+ * @author Ylenia Battistini
  */
 public final class Door extends EntityImpl {
 

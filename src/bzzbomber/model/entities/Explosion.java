@@ -6,11 +6,12 @@ import java.awt.Point;
 
 import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
-import bzzbomber.view.gamefield.Tile;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * Model an explosion.
+ * 
+ * @author Enrico Gnagnarella
  */
 public final class Explosion extends EntityImpl {
 

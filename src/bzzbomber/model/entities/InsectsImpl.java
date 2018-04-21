@@ -18,15 +18,19 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 
 public final class InsectsImpl extends LivingCreatureImpl implements Insects {
-
+    /**
+     * 
+     */
     public static final int INITIAL_LIFE = 1;
     private final InsectCollision insectCollision;
     private boolean check;
     private Direction currentDirection;
     private boolean death;
     private final Model model;
-    private TileImg positionTile;
-    private TileImpl tileInsect;
+    private final TileImpl tileInsectDOWN = new TileImpl(TileImg.INSECT_DOWN);
+    private final TileImpl tileInsectUP = new TileImpl(TileImg.INSECT_UP);
+    private final TileImpl tileInsectLEFT = new TileImpl(TileImg.INSECT_LEFT);
+    private final TileImpl tileInsectRIGHT = new TileImpl(TileImg.INSECT_RIGHT);
 
     /**
      * Constructor of InsectsImpl.
@@ -44,11 +48,10 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
         this.model = model;
         this.check = true;
         this.death = false;
-        this.tileInsect = new TileImpl(TileImg.INSECT_DOWN);
     }
 
     /**
-     * This method set death's variable true or false
+     * This method set death's variable true or false.
      * 
      * @param death
      *            it's true or false.
@@ -125,32 +128,25 @@ public final class InsectsImpl extends LivingCreatureImpl implements Insects {
 
     @Override
     public void move(final Set<Block> blockSet, final Set<Bomb> bombSet, final BzzBomber hero) {
-		this.possibleMove(blockSet, bombSet, hero);
-	}
+        this.possibleMove(blockSet, bombSet, hero);
+    }
 
-	private TileImg setPositionTile() {
+    @Override
+    public TileImpl getTile() {
 
-		if (this.currentDirection == Direction.UP) {
-			this.positionTile = TileImg.INSECT_UP;
-		}
-		if (this.currentDirection == Direction.DOWN) {
-			this.positionTile = TileImg.INSECT_DOWN;
-		}
-		if (this.currentDirection == Direction.RIGHT) {
-			this.positionTile = TileImg.INSECT_RIGHT;
-		}
-		if (this.currentDirection == Direction.LEFT) {
-			this.positionTile = TileImg.INSECT_LEFT;
-		}
-
-		return this.positionTile;
-	}
-
-	@Override
-	public TileImpl getTile() {
-
-		return this.tileInsect;
-		// return this.tileInsect= new TileImpl(this.setPositionTile());
-	}
+        if (this.currentDirection == Direction.UP) {
+            return this.tileInsectUP;
+        } else {
+            if (this.currentDirection == Direction.DOWN) {
+                return this.tileInsectDOWN;
+            } else {
+                if (this.currentDirection == Direction.RIGHT) {
+                    return this.tileInsectRIGHT;
+                } else {
+                    return this.tileInsectLEFT;
+                }
+            }
+        }
+    }
 
 }
