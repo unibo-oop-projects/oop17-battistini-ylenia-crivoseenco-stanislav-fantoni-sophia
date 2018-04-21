@@ -16,10 +16,13 @@ import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
+
 import bzzbomber.controller.Controller;
 import bzzbomber.model.Timer;
 import bzzbomber.model.TimerEvent;
@@ -136,7 +139,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     @Override
     public void monsterChanged(final BzzBomber hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + Controller.NUM_INSECT_TOT + "\t   ");
-        if (hero.getEnemyKilled() == Controller.NUM_INSECT_TOT - 4) { /*sara' da togliere il -4*/
+        if (hero.getEnemyKilled() == Controller.NUM_INSECT_TOT - 4) { /* sara' da togliere il -4 */
             this.controller.setDoorVisible();
         }
     }
@@ -177,11 +180,13 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.dialog = option.createDialog(this, "LOOSER");
         this.dialog.setLocationRelativeTo(null);
         this.dialog.setVisible(true);
-        final int choose = (int) option.getValue();
-        if (choose == JOptionPane.NO_OPTION) {
+        this.dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        if (option.getValue() == null) {
+            System.exit(-1);
+        } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
             System.out.println("Bye bye, partita terminata");
             System.exit(-1); /* DA CONTROLLARE */
-        } else if (choose == JOptionPane.YES_OPTION) {
+        } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
             this.dialog.setVisible(false);
             restart();
         }
