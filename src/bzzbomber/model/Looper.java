@@ -1,4 +1,3 @@
-
 package bzzbomber.model;
 
 import bzzbomber.controller.Controller;
@@ -17,7 +16,8 @@ public class Looper implements Runnable {
     private final Controller controller;
 
     /**
-     * @param c controller
+     * @param c
+     *            controller
      */
     public Looper(final Controller c) {
         this.controller = c;
@@ -32,7 +32,9 @@ public class Looper implements Runnable {
         }
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see java.lang.Runnable#run()
      */
     @Override
@@ -42,7 +44,6 @@ public class Looper implements Runnable {
         long now;
         long lastTime = System.nanoTime();
         long timer = 0;
-        int ticks = 0;
 
         // This is our APPLICATION LOOP(or Game in our case)
         while (this.isRunning()) {
@@ -53,14 +54,11 @@ public class Looper implements Runnable {
 
             if (delta >= 1) {
                 update();
-                ticks++;
                 delta--;
             }
 
             if (timer >= NANOSECS_IN_ONE_SEC) {
-                //System.out.println("One sec passed" + ", current FPS:" + ticks);
                 this.controller.secPassed();
-                ticks = 0;
                 timer = 0;
             }
         }

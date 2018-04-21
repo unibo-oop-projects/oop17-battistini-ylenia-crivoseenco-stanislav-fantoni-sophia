@@ -103,16 +103,5 @@ public final class PreferencesMenuView implements GenericView {
 
     }
 
-    @Override
-    public void draw() {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public void addKeyListener(final KeyListener l) {
-        // TODO Auto-generated method stub
-
-    }
 
 }
