@@ -12,6 +12,7 @@ import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.Input;
+import bzzbomber.view.menu.StatisticMenuView;
 import bzzbomber.view.menu.ViewManager;
 
 /**

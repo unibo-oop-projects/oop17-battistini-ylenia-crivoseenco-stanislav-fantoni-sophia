@@ -74,7 +74,7 @@ public class StatisticMenuView implements GenericView {
         final JPanel panelButtons = new JPanel();
         /* creo i bottoni */
         returnMenu = menuFactory.createBackButton();
-        final JButton exit = menuFactory.createButton("Exit", "res/exit.png");
+        final JButton exit = menuFactory.createButton("Exit", "/exit.png");
         panelButtons.add(returnMenu, BorderLayout.CENTER);
         panelButtons.add(exit, BorderLayout.CENTER);
 
