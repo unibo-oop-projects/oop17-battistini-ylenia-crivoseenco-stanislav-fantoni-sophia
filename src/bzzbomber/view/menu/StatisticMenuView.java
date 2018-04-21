@@ -109,13 +109,4 @@ public class StatisticMenuView implements GenericView {
         this.topScore.getScore();
     }
 
-    @Override
-    public void draw() {
-        // It's an optional method, can be used if needed
-    }
-
-    @Override
-    public void addKeyListener(final KeyListener l) {
-        // It's an optional method, can be used if needed
-    }
 }

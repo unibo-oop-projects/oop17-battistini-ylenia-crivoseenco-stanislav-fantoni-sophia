@@ -32,6 +32,7 @@ public final class ViewManagerImpl implements ViewManager {
      * 
      */
     public ViewManagerImpl() {
+        this.controller = null;
         this.mainMenu = new MainMenuView(this);
         this.informationMenu = new InformationMenuView();
         this.preferencesMenu = new PreferencesMenuView();
@@ -86,7 +87,7 @@ public final class ViewManagerImpl implements ViewManager {
 
     @Override
     public void draw() {
-        this.currentView.draw();
+        this.gameView.draw();
     }
 
     /**
@@ -98,7 +99,7 @@ public final class ViewManagerImpl implements ViewManager {
 
     @Override
     public void setKeyListenerOnCurrentView(final KeyListener l) {
-        this.currentView.addKeyListener(l);
+        this.gameView.addKeyListener(l);
     }
 
     @Override
@@ -124,8 +125,5 @@ public final class ViewManagerImpl implements ViewManager {
         this.winMenu = new WinMenuView(this.controller);
         this.winMenu.show();
     }
-
-    
-    
 
 }

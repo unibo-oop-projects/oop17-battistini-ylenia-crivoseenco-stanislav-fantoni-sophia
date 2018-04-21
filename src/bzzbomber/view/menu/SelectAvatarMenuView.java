@@ -118,16 +118,5 @@ public class SelectAvatarMenuView implements GenericView {
         this.frame.setVisible(true);
         System.out.println("Show SelectAvatarMenu...");
     }
-
-    @Override
-    public void draw() {
-        // It's an optional method, can be used if needed
-    }
-
-    @Override
-    public void addKeyListener(final KeyListener l) {
-        // It's an optional method, can be used if needed
-    }
-
  
 }
