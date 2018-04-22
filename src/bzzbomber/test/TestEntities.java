@@ -13,6 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertSame;
 
 import java.awt.Point;
 import org.junit.Test;
@@ -20,7 +22,7 @@ import org.junit.Test;
 /**
  * Test JUnit for the model entities.
  * 
- * @author enricognagnarella
+ * @author Enrico Gnagnarella
  */
 
 public class TestEntities {
@@ -37,11 +39,11 @@ public class TestEntities {
     public void testPlantBomb() {
         this.bomberman = new BzzBomberImpl(this.point, this.model);
         this.bomberman.plantBomb(this.model.getAllBombs());
-        assertTrue(this.model.getAllBombs().size() == 1);
+        assertSame(this.model.getAllBombs().size(), 1);
         this.bomberman.move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(),
                 this.model.getAllInsects());
         this.bomberman.plantBomb(this.model.getAllBombs());
-        assertTrue(this.model.getAllBombs().size() != 2);
+        assertNotSame(this.model.getAllBombs().size(), 2);
         assertTrue(this.model.getAllBombs().stream().findFirst().get().getPosition().equals(this.point));
     }
 

@@ -104,13 +104,16 @@ public final class KeyManager implements KeyListener {
             this.space = action;
         }
     }
-    
+
+    /**
+     * Method to clear each variable and the input list.
+     */
     public void clearAll() {
-    	this.down = false;
-    	this.left = false;
-    	this.right = false;
-    	this.up = false;
-    	this.space = false;
-    	this.inputList.clear();
+        this.down = false;
+        this.left = false;
+        this.right = false;
+        this.up = false;
+        this.space = false;
+        this.inputList.clear();
     }
 }

@@ -125,8 +125,6 @@ public class GameFieldPanel extends JPanel {
         }
     }
 
-    // CI VOGLIONO I SYNCROHNIZED?
-
     private void drawEntities(final Graphics g, final int w, final int h) {
         final List<Entity> entities = this.controller.getEntities();
         entities.stream().forEach((e) -> {

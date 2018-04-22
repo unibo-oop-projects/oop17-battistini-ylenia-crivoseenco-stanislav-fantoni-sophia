@@ -79,6 +79,7 @@ public class Model {
         this.levels.forEach(e -> {
             e.createInsect();
             e.createBox();
+            //e.createHealth();
         });
         this.timer.setSecond(Controller.NUM_SEC_INIT);
     }
@@ -289,11 +290,4 @@ public class Model {
     public void heroWin() {
         this.controller.setGameWin(true);
     }
-
-//    private void setHealthVisible() {
-//        if(this.getTimer().getValue() ==  )
-//        this.getCurrentLevel().getEntityManager()
-//                .addEntity(new HealthPoint(this.getCurrentLevel().getHealthPositions().get(0), this));
-//    }
-
 }

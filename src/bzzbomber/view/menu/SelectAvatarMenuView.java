@@ -1,7 +1,6 @@
 package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -47,7 +46,7 @@ public class SelectAvatarMenuView implements GenericView {
 
         final JPanel panelLeftRow = new JPanel(new BorderLayout());
         final JButton jbLeft = factory.createImageButton("/avatar/frecciasx.png", WIDTHIMAGEBOTTOM, HEIGHTIMAGEBOTTOM);
-        jbLeft.setBackground(Color.white);
+        jbLeft.setBackground(GUIFactoryImpl.COLOR_BUTTON);
         panelLeftRow.add(jbLeft, BorderLayout.CENTER);
 
         final JPanel panelRightRow = new JPanel(new BorderLayout());
@@ -69,7 +68,6 @@ public class SelectAvatarMenuView implements GenericView {
         panelAvatar.add(this.buttonAvatar, BorderLayout.CENTER);
         panelAvatar.setBackground(GUIFactoryImpl.COLOR_BUTTON);
 
-
         final JPanel panelLabel = new JPanel();
         panelLabel.setLayout(new BorderLayout());
         this.labelAvatar = new JLabel();
@@ -84,7 +82,6 @@ public class SelectAvatarMenuView implements GenericView {
 
         this.updateGraphic();
 
-        // qui ci sono gli action listener
         jbRight.addActionListener(e -> {
             this.avatar.slideRight();
             System.out.println(this.avatar.getIndex());
@@ -99,14 +96,12 @@ public class SelectAvatarMenuView implements GenericView {
 
         this.buttonAvatar.addActionListener(e -> {
             this.controller.getViewManager().setAvatarIcon(this.avatar.getActualIcon());
-           // System.out.println(this.avatar.getActualText());
             this.frame.setVisible(false);
             this.controller.startPlayingGame();
         });
 
     }
 
-    // collectionAvatar
     private void updateGraphic() {
         this.buttonAvatar.setIcon(this.avatar.getActualIcon());
         this.buttonAvatar.setBorderPainted(false);
