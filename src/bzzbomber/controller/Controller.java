@@ -7,9 +7,11 @@ import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.model.ResetType;
 import bzzbomber.model.Timer;
-import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entities.HealthPoint;
+import bzzbomber.model.entities.BzzBomber;
+import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.Input;
 import bzzbomber.view.menu.ViewManager;
@@ -110,6 +112,7 @@ public class Controller {
         this.model.getTimer().dec();
         this.model.manageBombExplosion();
         this.model.getBomber().decrementImmunity();
+        //TODO: aggiunger qui il health appear
     }
 
     /**

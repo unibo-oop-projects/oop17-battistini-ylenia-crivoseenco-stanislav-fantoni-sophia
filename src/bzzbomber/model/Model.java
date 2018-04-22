@@ -13,12 +13,14 @@ import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
 import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.Bomb;
-import bzzbomber.model.entities.BzzBomber;
-import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
+import bzzbomber.model.entities.HealthPoint;
+import bzzbomber.model.entities.BzzBomber;
+import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Insects;
+import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 
 /**
@@ -82,6 +84,7 @@ public class Model {
         this.levels.forEach(e -> {
             e.createInsect();
             e.createBox();
+            //e.createHealth();
         });
         this.timer.setSecond(Controller.NUM_SEC_INIT);
 
@@ -151,7 +154,7 @@ public class Model {
     /**
      * @return bomberman
      */
-    public synchronized BzzBomber getBomber() {
+    public BzzBomber getBomber() {
         return this.hero;
     }
 
@@ -160,14 +163,14 @@ public class Model {
     /**
      * @return entities
      */
-    public synchronized List<Entity> getEntities() {
+    public List<Entity> getEntities() {
         return this.levels.get(this.currentLevel).getEntityManager().getWorldEntities();
     }
 
     /**
      * @return entities
      */
-    public synchronized Set<Bomb> getAllBombs() {
+    public Set<Bomb> getAllBombs() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
                 .collect(Collectors.toSet()));
     }
@@ -175,7 +178,15 @@ public class Model {
     /**
      * @return entities
      */
-    public synchronized Set<Block> getAllBlock() {
+    public Set<HealthPoint> getAllHeart() {
+        return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof HealthPoint)
+                .map(e -> (HealthPoint) e).collect(Collectors.toSet()));
+    }
+
+    /**
+     * @return entities
+     */
+    public Set<Block> getAllBlock() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Block).map(e -> (Block) e)
                 .collect(Collectors.toSet()));
     }
@@ -183,7 +194,7 @@ public class Model {
     /**
      * @return entities
      */
-    public synchronized Set<Insects> getAllInsects() {
+    public Set<Insects> getAllInsects() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Insects).map(e -> (Insects) e)
                 .collect(Collectors.toSet()));
     }
@@ -191,12 +202,12 @@ public class Model {
     /**
      * @return entities
      */
-    public synchronized Set<Explosion> getAllExplosions() {
+    public Set<Explosion> getAllExplosions() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Explosion).map(e -> (Explosion) e)
                 .collect(Collectors.toSet()));
     }
 
-    public synchronized Optional<Door> getDoor() {
+    public Optional<Door> getDoor() {
         return this.getEntities().stream().filter(d -> d instanceof Door).map(d -> (Door) d).findFirst();
     }
 
@@ -205,7 +216,7 @@ public class Model {
      * explosion.
      */
 
-    public synchronized void manageBombExplosion() {
+    public void manageBombExplosion() {
         this.getAllBombs().forEach(e -> e.decrement());
         this.getAllExplosions().forEach(e -> e.decrement());
         for (final Bomb b : this.getAllBombs()) {
@@ -227,7 +238,7 @@ public class Model {
     /**
      * Manage the insect in game field.
      */
-    public synchronized void manageInsects() {
+    public void manageInsects() {
         for (final Insects i : this.getAllInsects()) {
             i.move(this.getAllBlock(), this.getAllBombs(), this.getBomber());
             if (!i.isAlive()) {
@@ -235,6 +246,13 @@ public class Model {
                 this.getCurrentLevel().getEntityManager().removeEntity(i);
             }
         }
+    }
+
+    /**
+     * Manage the health in game field.
+     */
+    public void manageHealth() {
+
     }
 
     /**
@@ -279,5 +297,4 @@ public class Model {
     public void heroWin() {
         this.controller.setGameWin(true);
     }
-
 }

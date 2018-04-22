@@ -1,7 +1,7 @@
 package bzzbomber.view;
 
 /**
- *
+ * Interface for every menu .
  */
 public interface GenericView {
 

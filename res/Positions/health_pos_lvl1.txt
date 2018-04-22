@@ -1,0 +1,7 @@
+[
+3,1
+10,9
+28,13
+]
+
+// Array of copy of coordinates [ x,y ... x,y ]
