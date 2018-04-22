@@ -8,6 +8,7 @@ import bzzbomber.model.Model;
 import bzzbomber.model.Timer;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
+import bzzbomber.model.entities.HealthPoint;
 import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.Direction;
@@ -116,6 +117,7 @@ public class Controller {
         this.model.getTimer().dec();
         this.model.manageBombExplosion();
         this.model.getBomber().decrementImmunity();
+        //TODO: aggiunger qui il health appear
     }
 
     /**
@@ -187,9 +189,9 @@ public class Controller {
             this.gameState = GameState.RELAUNCH;
             this.handleGameState();
         }
-        
+
     }
-    
+
     public void setGameWin(final boolean gameWin) {
         if (gameWin) {
             this.gameState = GameState.WON;
@@ -274,8 +276,9 @@ public class Controller {
     public void heroWin() {
         this.view.showWinMenu();
     }
-    
+
     public void showStatistic() {
         this.view.showStatisticMenu();
     }
+
 }

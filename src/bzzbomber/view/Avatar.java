@@ -9,22 +9,18 @@ import bzzbomber.view.menu.GUIFactory;
 import bzzbomber.view.menu.GUIFactoryImpl;
 
 /**
- * This class implements an model of object Avatar.
+ * This class implements an model of object @Avatar .
  * 
- * @author enricognagnarella
+ * @author Enrico Gnagnarella
  *
  */
 public class Avatar {
-
-    /// TODO: controllare che una assegnamento del genere ad una costante si possa
-    /// fare, cioè usando toolkit.gettoolkit per adattarsi alle immagini di schermo
 
     private static final int HEIGHTIMAGE = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.33);
     private static final int WIDTHIMAGE = (int) (Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.18);
 
     private final ImageIcon card;
     private final String name;
-    private final GUIFactory factory;
 
     /**
      * This is the constructor of the class @Avatar .
@@ -35,15 +31,15 @@ public class Avatar {
      *            The name of the @BzzBomber .
      */
     public Avatar(final String image, final String name) {
-        this.factory = new GUIFactoryImpl();
-        this.card = new ImageIcon(this.factory.createPathImage(image));
-        Image scaledImage = this.card.getImage().getScaledInstance(WIDTHIMAGE, HEIGHTIMAGE, Image.SCALE_DEFAULT);
+        final GUIFactory factory = new GUIFactoryImpl();
+        this.card = new ImageIcon(factory.createPathImage(image));
+        final Image scaledImage = this.card.getImage().getScaledInstance(WIDTHIMAGE, HEIGHTIMAGE, Image.SCALE_DEFAULT);
         this.card.setImage(scaledImage);
         this.name = name;
     }
 
     /**
-     * The getter of Avatar's Card.
+     * Getter of Avatar's Card.
      * 
      * @return The @ImageIcon of the @Avatar .
      */
@@ -53,7 +49,7 @@ public class Avatar {
     }
 
     /**
-     * The getter of Avatar's name.
+     * Getter of Avatar's name.
      * 
      * @return The @String of name of the @Avatar .
      */

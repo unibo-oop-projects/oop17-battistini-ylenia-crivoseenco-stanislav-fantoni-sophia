@@ -3,28 +3,29 @@ package bzzbomber.model.utilities;
 import java.awt.Point;
 
 /**
- * Possible movement directions and their opposites. Each direction is
- * associated to a point that is used to calculate the new position.
+ * Enumeration for Direction.
+ * 
+ * @author Enrico Gnagnarella
  */
 public enum Direction {
 
     /**
-     * Upward movement.
+     * Up movement.
      */
     UP(new Point(0, -1)),
 
     /**
-     * Downward movement.
+     * Down movement.
      */
     DOWN(new Point(0, 1)),
 
     /**
-     * Shifting left.
+     * Left movement.
      */
     LEFT(new Point(-1, 0)),
 
     /**
-     * Shifting right.
+     * Right movement.
      */
     RIGHT(new Point(1, 0));
 
@@ -43,7 +44,7 @@ public enum Direction {
     }
 
     /**
-     * This method returns the point associated to the Direction.
+     * Getter for point associated to the Direction.
      * 
      * @return the relative Point
      */
@@ -52,7 +53,7 @@ public enum Direction {
     }
 
     /**
-     * This method returns the opposite direction.
+     * Getter for the opposite direction.
      * 
      * @return the opposite direction
      */
