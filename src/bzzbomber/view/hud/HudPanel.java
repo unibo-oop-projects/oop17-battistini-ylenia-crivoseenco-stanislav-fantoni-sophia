@@ -174,7 +174,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
                 System.exit(-1);
             } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
                 System.out.println("Bye bye, partita terminata dopo PAUSA");
-                System.exit(-1);
+                System.exit(0);
             } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
                 this.controller.setGamePause(false);
                 this.init();
@@ -199,10 +199,10 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.dialog.setVisible(true);
         this.dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         if (option.getValue() == null) {
-            System.exit(-1);
+            System.exit(0);
         } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
             System.out.println("Bye bye, partita terminata");
-            System.exit(-1); /* DA CONTROLLARE */
+            System.exit(0); /* DA CONTROLLARE */
         } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
             this.dialog.setVisible(false);
             this.controller.setGameRelaunch(true);

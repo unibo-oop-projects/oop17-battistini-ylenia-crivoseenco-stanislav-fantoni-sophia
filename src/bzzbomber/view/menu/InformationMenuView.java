@@ -1,15 +1,10 @@
 package bzzbomber.view.menu;
 
 import java.awt.TextArea;
-import java.awt.event.KeyListener;
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Objects;
 
 import javax.swing.JFrame;
 import javax.swing.JScrollBar;
@@ -21,7 +16,6 @@ import bzzbomber.view.GenericView;
  * 
  */
 public class InformationMenuView implements GenericView {
-    private final GUIFactory menu;
     private final JFrame frame;
     private final TextArea informationArea;
 
@@ -29,7 +23,8 @@ public class InformationMenuView implements GenericView {
      * 
      */
     public InformationMenuView() {
-        this.menu = new GUIFactoryImpl();
+        final GUIFactory menu;
+        menu = new GUIFactoryImpl();
         this.frame = menu.createBasicFrame();
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         this.informationArea = new TextArea(" ");
@@ -42,23 +37,25 @@ public class InformationMenuView implements GenericView {
         readRules();
     }
 
+    /**
+     * it reads from file the game's rules.
+     */
     private void readRules() {
         String s;
-        /* legge  da file le regole di gioco */
-        try (
-                final InputStream in = getClass().getResourceAsStream("/GamesRules.txt");
+        /* legge da file le regole di gioco */
+        try (final InputStream in = getClass().getResourceAsStream("/GamesRules.txt");
                 BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
             while ((s = reader.readLine()) != null) {
                 informationArea.setText(informationArea.getText() + "\n" + s);
             }
         } catch (IOException e) {
-        	System.out.println("IOException readRules");
+            System.out.println("IOException readRules");
             e.printStackTrace();
         }
     }
 
     /***
-     * 
+     * show information Menu.
      */
     @Override
     public final void show() {

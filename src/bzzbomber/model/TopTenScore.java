@@ -45,9 +45,7 @@ public class TopTenScore implements TopTenScoreInterface {
 
     @Override
     public void resetClassific() {
-        while (!list.isEmpty()) {
-            list.remove(0);
-        }
+        list.clear();
     }
 
     public boolean isClassificEmpty() {

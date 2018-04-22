@@ -58,14 +58,14 @@ public class WinMenuView {
                 (int) (this.frame.getHeight() * 0.2));
 
         this.topTenScore = new TopTenScore();
-        this.topTenScore.readFromFile("saveScore.txt");
+        this.topTenScore.readFromFile("/saveScore.txt");
 
         save.addActionListener(e -> {
             System.out.println("-------------The name is" + textArea.getText());
             topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
             topTenScore.getScore();
             try {
-                this.topTenScore.saveOnFile("saveScore.txt");
+                this.topTenScore.saveOnFile("/saveScore.txt");
             } catch (IllegalStateException e1) {
                 e1.printStackTrace();
             } catch (IOException e1) {

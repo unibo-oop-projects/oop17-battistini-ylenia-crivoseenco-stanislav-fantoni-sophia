@@ -1,21 +1,21 @@
 package bzzbomber.model;
 
-/**
- * @author Sophia Fantoni
- */
 import java.io.IOException;
 import java.util.List;
 
 public interface TopTenScoreInterface {
     /**
+     * Add at the list a new Score(name, point).
      * 
      * @param score
      */
     void addScore(final Score score);
 
     /**
+     * It orderes the list from hight to lower points and returns only the best
+     * score
      * 
-     * @return
+     * @return 
      */
     List<Score> getScore();
 

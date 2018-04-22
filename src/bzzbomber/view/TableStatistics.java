@@ -8,11 +8,6 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
-/**
- * @author Sophia Fantoni
- *
- */
-
 public class TableStatistics extends AbstractTableModel {
 
     /**

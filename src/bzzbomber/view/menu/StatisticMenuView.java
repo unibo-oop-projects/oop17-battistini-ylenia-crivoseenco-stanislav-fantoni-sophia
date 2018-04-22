@@ -5,7 +5,6 @@ package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
-import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,6 +37,7 @@ public class StatisticMenuView implements GenericView {
 
     /**
      * 
+     * @param controller
      */
     public StatisticMenuView(final Controller controller) {
         this.controller = controller;
@@ -91,9 +91,8 @@ public class StatisticMenuView implements GenericView {
     }
 
     /**
-     * Ã¨ meglio perchÃ¨ cosÃ¬ non sei obbligato a rendere visibile.
+     * show StatisticMenu
      */
-
     @Override
     public void show() {
         this.frame.setLocationRelativeTo(null);
@@ -103,9 +102,13 @@ public class StatisticMenuView implements GenericView {
             this.returnMenu.setEnabled(false);
         }
     }
-    
+
+    /**
+     * update the best 10 score. It reads from file all the Score and it sets the
+     * top ten score
+     */
     public void updateTopScore() {
-        this.topScore.readFromFile("saveScore.txt");
+        this.topScore.readFromFile("/saveScore.txt");
         this.topScore.getScore();
     }
 
