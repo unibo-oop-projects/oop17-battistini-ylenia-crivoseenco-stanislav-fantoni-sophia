@@ -99,6 +99,11 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
 
             this.model.heroWin();
         }
+        if (this.heroCollision.healthCollision(this.model.getAllHeart())) {
+            this.addLife();
+            
+            this.model.changeLife();
+        }
     }
 
     @Override

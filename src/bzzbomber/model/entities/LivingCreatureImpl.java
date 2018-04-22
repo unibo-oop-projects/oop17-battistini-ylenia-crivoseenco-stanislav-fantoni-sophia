@@ -34,8 +34,8 @@ public abstract class LivingCreatureImpl extends EntityImpl implements LivingCre
     }
 
     @Override
-    public final void addLife(final int change) {
-        this.life += change;
+    public final void addLife() {
+        this.life += 1;
     }
 
     @Override

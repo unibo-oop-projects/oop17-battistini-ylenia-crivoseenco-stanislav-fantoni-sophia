@@ -79,7 +79,7 @@ public class Model {
         this.levels.forEach(e -> {
             e.createInsect();
             e.createBox();
-            //e.createHealth();
+            // e.createHealth();
         });
         this.timer.setSecond(Controller.NUM_SEC_INIT);
     }
@@ -238,7 +238,7 @@ public class Model {
      * Manage the health in game field.
      */
     public void manageHealth() {
-
+        this.getAllHeart().forEach(e -> e.appear());
     }
 
     /**

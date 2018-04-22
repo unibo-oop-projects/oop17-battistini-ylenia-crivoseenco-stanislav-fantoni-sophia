@@ -70,6 +70,7 @@ public final class Level {
 
         this.createInsect();
         this.createBox();
+        this.createHealth();
 
     }
 
@@ -86,8 +87,9 @@ public final class Level {
     }
 
     public void createHealth() {
+        
         for (int i = 0; i < this.healthPositions.size(); i++) {
-            this.entityManager.addEntity(new HealthPoint(this.healthPositions.get(i)));
+            this.entityManager.addEntity(new HealthPoint(this.healthPositions.get(i), this.model));
         }
     }
 

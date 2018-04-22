@@ -117,7 +117,7 @@ public class Controller {
         this.model.getTimer().dec();
         this.model.manageBombExplosion();
         this.model.getBomber().decrementImmunity();
-        //TODO: aggiunger qui il health appear
+        this.model.manageHealth();
     }
 
     /**

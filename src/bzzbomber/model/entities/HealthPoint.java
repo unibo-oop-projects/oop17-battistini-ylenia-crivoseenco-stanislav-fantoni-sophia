@@ -3,12 +3,13 @@ package bzzbomber.model.entities;
 import java.awt.Point;
 import java.util.Random;
 
+import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * 
- * @author enricognagnarella
+ * @author Enrico Gnagnarella
  *
  */
 public final class HealthPoint extends EntityImpl {
@@ -17,16 +18,31 @@ public final class HealthPoint extends EntityImpl {
     private static final int TIME_MAX = 40;
 
     private TileImpl tile;
+    private final Model model;
+    private final int timeToHide;
 
     /**
      * Constructor of HealthPoint.
      * 
      * @param pos
      *            The position.
+     * @param model
+     *            The model.
      */
-    public HealthPoint(final Point pos) {
+    public HealthPoint(final Point pos, final Model model) {
         super(pos);
-        this.tile = new TileImpl(TileImg.HEALTH);
+        this.model = model;
+        this.timeToHide = /*new Random().nextInt(TIME_MAX) + TIME_MIN;*/ 96;
+        this.tile = new TileImpl(TileImg.GROUND);
+    }
+
+    /**
+     * Method to set visible the health point.
+     */
+    public void appear() {
+        if (this.model.getTimer().getValue() == this.timeToHide) {
+            this.tile = new TileImpl(TileImg.HEALTH);
+        }
     }
 
     @Override

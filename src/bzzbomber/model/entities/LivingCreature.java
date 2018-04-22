@@ -23,7 +23,7 @@ public interface LivingCreature extends Entity {
      * @param change
      *            The life to be added
      */
-    void addLife(int change);
+    void addLife();
 
     /**
      * Remove lives from LivingCreature.
@@ -31,14 +31,6 @@ public interface LivingCreature extends Entity {
      */
     void removeLife();
 
-    // /**
-    // * Updates the entity's direction.
-    // *
-    // * @param dir
-    // * The new direction
-    // */
-    // void updateDirection(Direction dir);
-    //
     /**
      * Get the new position where the hero would be.
      *
@@ -47,13 +39,6 @@ public interface LivingCreature extends Entity {
      * @return The position where the hero would move
      */
     Point getNextPosition(Point pos);
-
-    // /**
-    // * Get the actual direction of the entity.
-    // *
-    // * @return The entity's direction
-    // */
-    // Direction getDirection();
 
     /**
      * Get remaining lives.
