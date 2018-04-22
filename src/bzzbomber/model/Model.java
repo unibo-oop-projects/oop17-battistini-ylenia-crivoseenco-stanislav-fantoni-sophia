@@ -13,14 +13,13 @@ import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
 import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.Bomb;
+import bzzbomber.model.entities.BzzBomber;
+import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
 import bzzbomber.model.entities.HealthPoint;
-import bzzbomber.model.entities.BzzBomber;
-import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Insects;
-import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 
 /**
@@ -35,11 +34,9 @@ public class Model {
     private final List<Point> bomberPositions;
     private final List<Level> levels;
     private int currentLevel;
-    private BzzBomber hero;
+    private final BzzBomber hero;
 
-    private Timer timer;
-    private boolean gameWon;
-    private boolean gameLost;
+    private final Timer timer;
 
     private Controller controller;
 
@@ -57,9 +54,6 @@ public class Model {
             this.bomberPositions
                     .add(FileLoader.loadStartPositionBomber(BOMBER_POSITIONS[i], Game.TILE_WIDTH, Game.TILE_HEIGHT));
         }
-
-        this.gameWon = false;
-        this.gameLost = false;
 
         this.hero = new BzzBomberImpl(this.bomberPositions.get(0), this);
 
@@ -108,7 +102,6 @@ public class Model {
             this.goToLevel(this.currentLevel);
         } else {
             this.heroWin();
-//            this.gameWon = true;
         }
     }
 
@@ -253,20 +246,6 @@ public class Model {
      */
     public void manageHealth() {
 
-    }
-
-    /**
-     * @return game won
-     */
-    public boolean isGameWon() {
-        return gameWon;
-    }
-
-    /**
-     * @return game lost
-     */
-    public boolean isGameLost() {
-        return gameLost;
     }
 
     /**
