@@ -3,7 +3,7 @@ package bzzbomber.model.entities;
 import java.util.Set;
 
 import bzzbomber.controller.collision.BomberCollision;
-
+import bzzbomber.model.ResetType;
 import bzzbomber.model.utilities.Direction;
 
 /**
@@ -73,5 +73,5 @@ public interface BzzBomber extends LivingCreature {
      */
     void setNumberBomb();
 
-    void reset();
+    void reset(ResetType rt);
 }

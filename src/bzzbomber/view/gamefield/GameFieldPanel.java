@@ -84,6 +84,13 @@ public class GameFieldPanel extends JPanel {
         }
     }
 
+    /**
+     * 
+     */
+    public void levelChanged() {
+        this.initGameField();
+    }
+
     /*
      * (non-Javadoc)
      * 

@@ -5,6 +5,7 @@ import java.awt.event.KeyListener;
 import javax.swing.ImageIcon;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.model.ResetType;
 import bzzbomber.view.GamePlayView;
 import bzzbomber.view.GenericView;
 import bzzbomber.view.hud.HudPanel;
@@ -102,10 +103,12 @@ public final class ViewManagerImpl implements ViewManager {
     }
 
     @Override
-    public void reset() {
-        this.gameView.reset();
-        this.currentView = mainMenu;
-        this.showMainMenu();
+    public void reset(final ResetType rt) {
+        if (rt.equals(ResetType.TOTAL)) {
+            this.currentView = mainMenu;
+            this.showMainMenu();
+        }
+        this.gameView.reset(rt);
     }
 
     @Override
