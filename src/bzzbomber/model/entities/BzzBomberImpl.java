@@ -92,8 +92,11 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
             this.model.changeLife();
         }
         if (this.heroCollision.openDoorCollision(this.model.getDoor())) {
-            /*controllo a che livello sono, se sono all'1 -> apro livello 2, solo se sono al liv. 3 (ultimo) faccio apparire la WInMenu */
-            
+            /*
+             * controllo a che livello sono, se sono all'1 -> apro livello 2, solo se sono
+             * al liv. 3 (ultimo) faccio apparire la WInMenu
+             */
+
             this.model.heroWin();
         }
     }

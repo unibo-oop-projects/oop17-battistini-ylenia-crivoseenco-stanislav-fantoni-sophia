@@ -54,5 +54,4 @@ public class Pair<A, B> {
     public String toString() {
         return "<" + this.a + "," + this.b + ">";
     }
-
 }

@@ -1,10 +1,7 @@
 package bzzbomber.test;
 
-/**
- * @author Sophia Fantoni
- */
-import static org.junit.Assert.*;
-
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
@@ -14,17 +11,25 @@ import org.junit.Test;
 import bzzbomber.model.Score;
 import bzzbomber.model.TopTenScore;
 
+/**
+ * Test JUnit for the score.
+ * 
+ * @author Sophia Fantoni
+ */
 public class TestScore {
 
-    private final static int SCORE1 = 100;
-    private final static int SCORE2 = -5;
-    private final static int SCORE3 = 1;
-    private final static int SCORE4 = 2;
-    private final static int SCORE5 = 5;
+    private static final int SCORE1 = 100;
+    private static final int SCORE2 = -5;
+    private static final int SCORE3 = 1;
+    private static final int SCORE4 = 2;
+    private static final int SCORE5 = 5;
 
     private Score s;
     private final TopTenScore list = new TopTenScore();
 
+    /**
+     * Test for exception.
+     */
     @Test
     public void testException() {
         System.out.println("Try to create Score with wrong argument");
@@ -42,6 +47,15 @@ public class TestScore {
         }
     }
 
+    /**
+     * Test for add score.
+     * 
+     * @throws IllegalStateException
+     *             Exception of illegal state.
+     * @throws IOException
+     *             Exception of I/O operation..
+     * 
+     */
     @Test
     public void testAdd() throws IllegalStateException, IOException {
         list.addScore(new Score("Giovanni", TestScore.SCORE3));
@@ -57,6 +71,15 @@ public class TestScore {
         assertEquals(list2, list.getScore());
     }
 
+    /**
+     * Test for limit ten score.
+     * 
+     * @throws IllegalStateException
+     *             Exception of illegal state.
+     * @throws IOException
+     *             Exception of I/O operation..
+     * 
+     */
     @Test
     public void testLimit() throws IllegalStateException, IOException {
         list.addScore(new Score("Giova", 50));
@@ -75,6 +98,9 @@ public class TestScore {
         assertEquals(list.getScore().size(), list.getMax());
     }
 
+    /**
+     * Test for read and write in file.
+     */
     @Test
     public void testReadWriteFile() {
         list.readFromFile("/testReadWrite.txt");
@@ -82,6 +108,9 @@ public class TestScore {
 
     }
 
+    /**
+     * Test for remove score.
+     */
     @Test
     public void testRemove() {
         this.list.resetClassific();

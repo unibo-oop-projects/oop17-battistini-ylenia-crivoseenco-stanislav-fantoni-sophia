@@ -73,5 +73,8 @@ public interface BzzBomber extends LivingCreature {
      */
     void setNumberBomb();
 
+    /**
+     * Method to reset all field of Hero, so that we can restart a match.
+     */
     void reset();
 }

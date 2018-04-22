@@ -4,6 +4,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import bzzbomber.model.entities.Door;
+import bzzbomber.model.entities.HealthPoint;
 import bzzbomber.model.entities.Insects;
 
 /**
@@ -32,5 +33,14 @@ public interface BomberCollision extends Collision {
      * @return true if there's a collision, false otherwise.
      */
     boolean insectsCollision(Set<Insects> insects);
+
+    /**
+     * Control the collision with the heart.
+     * 
+     * @param health
+     *            The set of healthpoint.
+     * @return true if there's a collision, false otherwise.
+     */
+    boolean healthCollision(Set<HealthPoint> health);
 
 }
