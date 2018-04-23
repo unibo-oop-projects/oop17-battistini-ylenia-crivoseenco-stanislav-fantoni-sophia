@@ -152,10 +152,10 @@ public class GameFieldPanel extends JPanel {
             }
 
             // Temporary for collision purposes
-//             g.setColor(Color.RED);
-//             g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
-//             e.getCollisionBox().width,
-//             e.getCollisionBox().height);
+            // g.setColor(Color.RED);
+            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
+            // e.getCollisionBox().width,
+            // e.getCollisionBox().height);
         });
 
     }

@@ -46,7 +46,7 @@ public class Model {
     public Model() {
         this.bomberPositions = new ArrayList<>();
         this.levels = new ArrayList<>();
-        this.timer = new Timer(Controller.NUM_SEC_INIT_1);
+        this.timer = new Timer(Controller.NUM_SEC_INIT);
         this.currentLevel = 0;
 
         for (int i = 0; i < NUM_OF_LEVELS; i++) {
@@ -78,8 +78,10 @@ public class Model {
         this.levels.forEach(e -> {
             e.createInsect();
             e.createBox();
-            // e.createHealth();
+            e.createHealth();
         });
+        this.timer.setSecond(Controller.NUM_SEC_INIT);
+
         this.currentLevel = 0;
         this.goToLevel(this.currentLevel);
     }
@@ -95,7 +97,7 @@ public class Model {
      * VEDIAMO!!
      */
     public void nextLevel() {
-        if (this.currentLevel < this.levels.size()) {
+        if (this.currentLevel < this.levels.size() - 1) {
             this.currentLevel++;
             this.goToLevel(this.currentLevel);
         } else {
@@ -107,19 +109,8 @@ public class Model {
         final Point point = this.bomberPositions.get(level);
         this.hero.setPosition(point);
         this.hero.reset(ResetType.LEVEL_CHANGED);
-        int numSeconds;
-        switch (controller.getLevelInt()) {
-        case 1:
-            numSeconds = Controller.NUM_SEC_INIT_2;
-            break;
-        case 2:
-            numSeconds = Controller.NUM_SEC_INIT_3;
-            break;
-        default:
-            numSeconds = Controller.NUM_SEC_INIT_1;
-        }
-        this.timer.setSecond(numSeconds);
 
+        this.timer.setSecond(Controller.NUM_SEC_INIT);
         this.controller.levelChanged();
     }
 
@@ -144,10 +135,6 @@ public class Model {
      */
     public Level getCurrentLevel() {
         return this.levels.get(this.currentLevel);
-    }
-
-    public int getLevelInt() {
-        return this.currentLevel;
     }
 
     /**
@@ -258,7 +245,12 @@ public class Model {
      * Manage the health in game field.
      */
     public void manageHealth() {
-
+        this.getAllHeart().forEach(e -> e.appear());
+        for (final HealthPoint heart : this.getAllHeart()) {
+            if (heart.isTaken()) {
+                this.getCurrentLevel().getEntityManager().removeEntity(heart);
+            }
+        }
     }
 
     /**
