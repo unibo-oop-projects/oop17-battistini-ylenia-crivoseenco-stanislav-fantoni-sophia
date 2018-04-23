@@ -20,7 +20,6 @@ public class TestCollision {
     private final Model model = new Model();
     private Insects insect;
     private BzzBomber hero;
-   
 
     @Test
     public void testBombCollision() {
@@ -36,7 +35,7 @@ public class TestCollision {
     @Test
     public void testBlockCollision() {
         final Block block;
-        block= new Block(new Point(1, 6));
+        block = new Block(new Point(1, 6));
         this.hero = new BzzBomberImpl(new Point(1, 6), this.model);
         Assert.assertTrue(this.hero.getCollisionBox().intersects(block.getCollisionBox()));
         this.insect = new InsectsImpl(new Point(1, 5), this.model);
@@ -46,7 +45,7 @@ public class TestCollision {
 
     @Test
     public void testWallCollision() {
-        FileLoader.loadMap( "/Map/level1.map");
+        FileLoader.loadMap("/Map/level1.map");
         this.hero = new BzzBomberImpl(new Point(1, 1), this.model);
         this.hero.move(Direction.LEFT);
         Assert.assertTrue(this.model.getCurrentLevel().intersectsWithWall(this.hero.getCollisionBox()));
@@ -68,7 +67,7 @@ public class TestCollision {
 
     @Test
     public void testDoorCollision() {
-        final Door door= new Door(new Point(2,4));
+        final Door door = new Door(new Point(2, 4));
         this.hero = new BzzBomberImpl(new Point(1, 4), this.model);
         this.hero.move(Direction.DOWN);
         Assert.assertTrue(this.hero.getCollisionBox().intersects(door.getCollisionBox()));
