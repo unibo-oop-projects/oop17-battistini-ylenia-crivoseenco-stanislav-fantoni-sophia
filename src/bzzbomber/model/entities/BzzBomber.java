@@ -3,7 +3,7 @@ package bzzbomber.model.entities;
 import java.util.Set;
 
 import bzzbomber.controller.collision.BomberCollision;
-
+import bzzbomber.model.ResetType;
 import bzzbomber.model.utilities.Direction;
 
 /**
@@ -76,5 +76,5 @@ public interface BzzBomber extends LivingCreature {
     /**
      * Method to reset all field of Hero, so that we can restart a match.
      */
-    void reset();
+    void reset(ResetType rt);
 }

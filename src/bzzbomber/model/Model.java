@@ -3,26 +3,23 @@ package bzzbomber.model;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import com.sun.swing.internal.plaf.synth.resources.synth;
-
 import bzzbomber.controller.Controller;
-import bzzbomber.controller.GameState;
 import bzzbomber.game.Game;
 import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.Bomb;
+import bzzbomber.model.entities.BzzBomber;
+import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
 import bzzbomber.model.entities.HealthPoint;
-import bzzbomber.model.entities.BzzBomber;
-import bzzbomber.model.entities.BzzBomberImpl;
 import bzzbomber.model.entities.Insects;
-import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 
 /**
@@ -37,12 +34,9 @@ public class Model {
     private final List<Point> bomberPositions;
     private final List<Level> levels;
     private int currentLevel;
-    private BzzBomber hero;
+    private final BzzBomber hero;
 
-    private Timer timer;
-    private boolean timeExpired;
-    private boolean gameWon;
-    private boolean gameLost;
+    private final Timer timer;
 
     private Controller controller;
 
@@ -61,10 +55,6 @@ public class Model {
                     .add(FileLoader.loadStartPositionBomber(BOMBER_POSITIONS[i], Game.TILE_WIDTH, Game.TILE_HEIGHT));
         }
 
-        this.timeExpired = false;
-        this.gameWon = false;
-        this.gameLost = false;
-
         this.hero = new BzzBomberImpl(this.bomberPositions.get(0), this);
 
         /* FDIAOFHAUDKFUHASILHFILASJFIASKIHFLASJHFLDSJFHLSKJAFHLSAJFHASJHFJASHFJSKA */
@@ -72,9 +62,18 @@ public class Model {
 
     }
 
-    public void reset() {
-        this.hero.reset();
-        this.hero.setPosition(this.bomberPositions.get(0));
+    /**
+     * @param rt 
+     */
+    public void reset(final ResetType rt) {
+        this.hero.reset(rt);
+        if (!this.bomberPositions.isEmpty()) {
+            final Iterator<Point> it = this.bomberPositions.iterator();
+            if (it.hasNext()) {
+                final Point p = it.next();
+                this.hero.setPosition(p);
+            }
+        }
         this.levels.forEach(e -> e.getEntityManager().removeWorldEntities());
         this.levels.forEach(e -> {
             e.createInsect();
@@ -82,6 +81,9 @@ public class Model {
             // e.createHealth();
         });
         this.timer.setSecond(Controller.NUM_SEC_INIT);
+
+        this.currentLevel = 0;
+        this.goToLevel(this.currentLevel);
     }
 
     /**
@@ -95,16 +97,21 @@ public class Model {
      * VEDIAMO!!
      */
     public void nextLevel() {
-        this.timer.setSecond(Controller.NUM_SEC_INIT);
-
         if (this.currentLevel < this.levels.size()) {
             this.currentLevel++;
-            final Point point = this.bomberPositions.get(this.currentLevel);
-            this.hero.setPosition(point);
-            // this.bomber.setPosition(this.bomberPositions.get(this.currentLevel));
+            this.goToLevel(this.currentLevel);
         } else {
-            this.gameWon = true;
+            this.heroWin();
         }
+    }
+
+    private void goToLevel(final int level) {
+        final Point point = this.bomberPositions.get(level);
+        this.hero.setPosition(point);
+        this.hero.reset(ResetType.LEVEL_CHANGED);
+
+        this.timer.setSecond(Controller.NUM_SEC_INIT);
+        this.controller.levelChanged();
     }
 
     /**
@@ -244,27 +251,6 @@ public class Model {
                 this.getCurrentLevel().getEntityManager().removeEntity(heart);
             }
         }
-    }
-
-    /**
-     * @return time expired
-     */
-    public boolean isTimeExpired() {
-        return timeExpired;
-    }
-
-    /**
-     * @return game won
-     */
-    public boolean isGameWon() {
-        return gameWon;
-    }
-
-    /**
-     * @return game lost
-     */
-    public boolean isGameLost() {
-        return gameLost;
     }
 
     /**

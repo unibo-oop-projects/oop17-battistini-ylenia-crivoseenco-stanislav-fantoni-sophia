@@ -6,6 +6,7 @@ import java.util.Set;
 import bzzbomber.controller.collision.BomberCollision;
 import bzzbomber.controller.collision.BomberCollisionImpl;
 import bzzbomber.model.Model;
+import bzzbomber.model.ResetType;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
@@ -92,16 +93,7 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
             this.model.changeLife();
         }
         if (this.heroCollision.openDoorCollision(this.model.getDoor())) {
-            /*
-             * controllo a che livello sono, se sono all'1 -> apro livello 2, solo se sono
-             * al liv. 3 (ultimo) faccio apparire la WInMenu
-             */
-
             this.model.nextLevel();
-        }
-        if (this.heroCollision.healthCollision(this.model.getAllHeart())) {
-            this.addLife();
-            this.model.changeLife();
         }
     }
 
@@ -147,11 +139,13 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
     }
 
     @Override
-    public void reset() {
-        super.setLife(BzzBomberImpl.INITIAL_LIFE);
+    public void reset(final ResetType rt) {
+        if (rt.equals(ResetType.TOTAL)) {
+            super.setLife(BzzBomberImpl.INITIAL_LIFE);
+            this.model.changeLife();
+        }
         this.enemyKilled = BzzBomberImpl.INITIAL_MONSTER;
         this.model.changeEnemy();
-        this.model.changeLife();
         this.numberBomb = BzzBomberImpl.INITIAL_BOMB;
     }
 

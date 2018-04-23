@@ -8,6 +8,7 @@ import javax.swing.JFrame;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
+import bzzbomber.model.ResetType;
 import bzzbomber.view.gamefield.GameFieldPanel;
 import bzzbomber.view.hud.HudPanel;
 import bzzbomber.view.menu.GUIFactory;
@@ -84,10 +85,14 @@ public class GamePlayView implements GenericView {
     }
 
     /**
-     * 
+     * @param rt 
      */
-    public void reset() {
-        this.frame.setVisible(false);
+    public void reset(final ResetType rt) {
+        if (rt.equals(ResetType.TOTAL)) {
+            this.frame.setVisible(false);
+        } else if (rt.equals(ResetType.LEVEL_CHANGED)) {
+            this.gameFieldPanel.levelChanged();
+        }
     }
 
     /**

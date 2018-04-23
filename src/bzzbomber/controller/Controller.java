@@ -5,10 +5,11 @@ import java.util.List;
 import bzzbomber.model.Level;
 import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
+import bzzbomber.model.ResetType;
 import bzzbomber.model.Timer;
+import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
-import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.Input;
 import bzzbomber.view.menu.ViewManager;
@@ -68,15 +69,10 @@ public class Controller {
      * 
      */
     public void updateFrame() {
-        if (!this.model.isTimeExpired() && this.model.getBomber().isAlive()) {
-            this.handleGamePlayViewKeyInput();
-            this.model.manageInsects();
-            this.model.getBomber().contactWithEntity();
-            this.model.manageHealth();
-            this.view.draw();
-        } else {
-            this.setGameLose(true);
-        }
+        this.handleGamePlayViewKeyInput();
+        this.model.manageInsects();
+        this.model.getBomber().contactWithEntity();
+        this.view.draw();
     }
 
     private void handleGamePlayViewKeyInput() {
@@ -84,7 +80,6 @@ public class Controller {
         for (final Input i : this.gamePlayKeyListener.getInputList()) {
             switch (i) {
             case UP:
-
                 this.model.getBomber().move(Direction.UP, this.model.getAllBlock(), this.model.getAllBombs(),
                         this.model.getAllInsects());
                 break;
@@ -115,6 +110,7 @@ public class Controller {
         this.model.getTimer().dec();
         this.model.manageBombExplosion();
         this.model.getBomber().decrementImmunity();
+        //TODO: aggiunger qui il health appear
     }
 
     /**
@@ -177,23 +173,35 @@ public class Controller {
     public void setGameLose(final boolean gameLose) {
         if (gameLose) {
             this.gameState = GameState.LOST;
+            this.handleGameState();
         }
-        this.handleGameState();
     }
 
+    /**
+     * @param gameRelaunch
+     */
     public void setGameRelaunch(final boolean gameRelaunch) {
         if (gameRelaunch) {
             this.gameState = GameState.RELAUNCH;
             this.handleGameState();
         }
-
     }
 
+    /**
+     * @param gameWin
+     */
     public void setGameWin(final boolean gameWin) {
         if (gameWin) {
             this.gameState = GameState.WON;
+            this.handleGameState();
         }
-        this.handleGameState();
+    }
+
+    /**
+     * 
+     */
+    public void levelChanged() {
+        this.view.reset(ResetType.LEVEL_CHANGED);
     }
 
     private void handleGameState() {
@@ -218,9 +226,8 @@ public class Controller {
             break;
         case RELAUNCH:
             this.turnOffLooper();
-            this.gamePlayKeyListener.clearAll();
-            this.view.reset();
-            this.model.reset();
+            this.model.reset(ResetType.TOTAL);
+            this.view.reset(ResetType.TOTAL);
             System.out.println("RESTART GAME");
         default:
             break;
@@ -229,6 +236,13 @@ public class Controller {
 
     private void turnOnLooper() {
         this.gamePlayKeyListener.clearAll();
+        if (this.thLooper != null && this.thLooper.isAlive()) {
+            try {
+                this.thLooper.join();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
         this.looper = new Looper(this);
         this.looper.setOn();
         this.thLooper = new Thread(this.looper);
@@ -238,7 +252,6 @@ public class Controller {
     private void turnOffLooper() {
         this.gamePlayKeyListener.clearAll();
         this.looper.setOff();
-        this.thLooper.interrupt();
     }
 
     public Timer getTimer() {
@@ -277,5 +290,4 @@ public class Controller {
     public void showStatistic() {
         this.view.showStatisticMenu();
     }
-
 }
