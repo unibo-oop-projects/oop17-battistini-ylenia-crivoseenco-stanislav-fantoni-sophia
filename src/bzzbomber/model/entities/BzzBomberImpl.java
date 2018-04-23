@@ -83,17 +83,18 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
 
     @Override
     public void contactWithEntity() {
-        if (this.heroCollision.insectsCollision(this.model.getAllInsects())) {
-            System.out.println("Strn");
-            this.removeLife();
-            this.model.changeLife();
-        }
         if (this.heroCollision.explosionCollision(this.model.getAllExplosions())) {
             this.removeLife();
             this.model.changeLife();
         }
         if (this.heroCollision.openDoorCollision(this.model.getDoor())) {
             this.model.nextLevel();
+        }
+        if (this.heroCollision.healthCollision(this.model.getAllHeart())) {
+            if (super.getRemainingLives() < INITIAL_LIFE) {
+                super.addLife();
+                this.model.changeLife();
+            }
         }
     }
 

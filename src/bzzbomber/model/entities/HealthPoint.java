@@ -8,6 +8,7 @@ import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
+ * Class to model a HealthPoint.
  * 
  * @author Enrico Gnagnarella
  *
@@ -20,8 +21,8 @@ public final class HealthPoint extends EntityImpl {
     private TileImpl tile;
     private final Model model;
     private final int timeToHide;
-    private boolean isTaken;
-    private boolean isAppear;
+    private boolean taken;
+    private boolean appear;
 
     /**
      * Constructor of HealthPoint.
@@ -34,9 +35,9 @@ public final class HealthPoint extends EntityImpl {
     public HealthPoint(final Point pos, final Model model) {
         super(pos);
         this.model = model;
-        this.isTaken = false;
-        this.isAppear = false;
-        this.timeToHide = /* new Random().nextInt(TIME_MAX) + TIME_MIN; */ 96;
+        this.taken = false;
+        this.appear = false;
+        this.timeToHide = new Random().nextInt(TIME_MAX) + TIME_MIN;
         this.tile = new TileImpl(TileImg.GROUND);
     }
 
@@ -46,7 +47,7 @@ public final class HealthPoint extends EntityImpl {
     public void appear() {
         if (this.model.getTimer().getValue() == this.timeToHide) {
             this.tile = new TileImpl(TileImg.HEALTH);
-            this.isAppear = true;
+            this.appear = true;
         }
     }
 
@@ -55,16 +56,32 @@ public final class HealthPoint extends EntityImpl {
         return this.tile;
     }
 
+    /**
+     * Getter for know if the heart is appeared.
+     * 
+     * @return true if was appeared, false otherwise.
+     */
     public boolean isAppear() {
-        return this.isAppear;
+        return this.appear;
     }
 
+    /**
+     * Getter for know if heart was taken.
+     * 
+     * @return true if was taken, false otherwise.
+     */
     public boolean isTaken() {
-        return this.isTaken;
+        return this.taken;
     }
 
-    public void setTaken(boolean isTaken) {
-        this.isTaken = isTaken;
+    /**
+     * Setter for is taken.
+     * 
+     * @param taken
+     *            A boolean state.
+     */
+    public void setTaken(final boolean taken) {
+        this.taken = taken;
     }
 
 }

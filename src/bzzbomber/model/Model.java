@@ -63,7 +63,7 @@ public class Model {
     }
 
     /**
-     * @param rt 
+     * @param rt
      */
     public void reset(final ResetType rt) {
         this.hero.reset(rt);
@@ -78,7 +78,7 @@ public class Model {
         this.levels.forEach(e -> {
             e.createInsect();
             e.createBox();
-            // e.createHealth();
+            e.createHealth();
         });
         this.timer.setSecond(Controller.NUM_SEC_INIT);
 
@@ -97,7 +97,7 @@ public class Model {
      * VEDIAMO!!
      */
     public void nextLevel() {
-        if (this.currentLevel < this.levels.size()) {
+        if (this.currentLevel < this.levels.size() - 1) {
             this.currentLevel++;
             this.goToLevel(this.currentLevel);
         } else {
