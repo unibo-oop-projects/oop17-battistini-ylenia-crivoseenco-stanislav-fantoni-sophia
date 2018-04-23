@@ -46,7 +46,7 @@ public class Model {
     public Model() {
         this.bomberPositions = new ArrayList<>();
         this.levels = new ArrayList<>();
-        this.timer = new Timer(Controller.NUM_SEC_INIT);
+        this.timer = new Timer(Controller.NUM_SEC_INIT_1);
         this.currentLevel = 0;
 
         for (int i = 0; i < NUM_OF_LEVELS; i++) {
@@ -80,7 +80,7 @@ public class Model {
             e.createBox();
             e.createHealth();
         });
-        this.timer.setSecond(Controller.NUM_SEC_INIT);
+        this.timer.setSecond(Controller.NUM_SEC_INIT_1);
 
         this.currentLevel = 0;
         this.goToLevel(this.currentLevel);
@@ -109,8 +109,20 @@ public class Model {
         final Point point = this.bomberPositions.get(level);
         this.hero.setPosition(point);
         this.hero.reset(ResetType.LEVEL_CHANGED);
+        int numSeconds;
+        switch (controller.getLevelInt()) {
+        case 1:
+            numSeconds = Controller.NUM_SEC_INIT_2;
+            break;
+        case 2:
+            numSeconds = Controller.NUM_SEC_INIT_3;
+            break;
+        default:
+            numSeconds = Controller.NUM_SEC_INIT_1;
+        }
+        this.timer.setSecond(numSeconds);
 
-        this.timer.setSecond(Controller.NUM_SEC_INIT);
+
         this.controller.levelChanged();
     }
 
@@ -280,5 +292,9 @@ public class Model {
      */
     public void heroWin() {
         this.controller.setGameWin(true);
+    }
+
+    public int getLevelInt() {
+        return this.currentLevel;
     }
 }
