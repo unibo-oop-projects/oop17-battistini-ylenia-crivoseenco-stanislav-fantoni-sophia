@@ -22,7 +22,7 @@ public class CollectionAvatar {
     private static final int INITLIST = 0;
 
     private final List<Avatar> avatarList = new LinkedList<>();
-    private int index = 0;
+    private int index;
 
     /**
      * The constructor of the class @CollectionAvatar .
@@ -32,6 +32,7 @@ public class CollectionAvatar {
         this.avatarList.add(new Avatar("/avatar/beekeeper.png", "Bee Killer"));
         this.avatarList.add(new Avatar("/avatar/insectsman.png", "Bug Killer"));
         this.avatarList.add(new Avatar("/avatar/insetticidaMan.png", "Uomo Spruzzino"));
+        this.index = 0;
     }
 
     /**

@@ -90,11 +90,9 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
         if (this.heroCollision.openDoorCollision(this.model.getDoor())) {
             this.model.nextLevel();
         }
-        if (this.heroCollision.healthCollision(this.model.getAllHeart())) {
-            if (super.getRemainingLives() < INITIAL_LIFE) {
-                super.addLife();
-                this.model.changeLife();
-            }
+        if (this.heroCollision.healthCollision(this.model.getAllHeart()) && super.getRemainingLives() < INITIAL_LIFE) {
+            super.addLife();
+            this.model.changeLife();
         }
     }
 

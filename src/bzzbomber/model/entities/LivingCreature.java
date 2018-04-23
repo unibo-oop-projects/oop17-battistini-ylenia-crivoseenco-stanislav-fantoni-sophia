@@ -20,8 +20,6 @@ public interface LivingCreature extends Entity {
     /**
      * Modifies the current value of lives.
      * 
-     * @param change
-     *            The life to be added
      */
     void addLife();
 

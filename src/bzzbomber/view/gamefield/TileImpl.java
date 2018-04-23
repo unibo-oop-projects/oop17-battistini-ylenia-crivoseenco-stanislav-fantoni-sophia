@@ -11,20 +11,19 @@ import bzzbomber.view.TileImg;
 import bzzbomber.view.TileType;
 
 /**
- *
+ * Implementation of @Tile interface.
  */
 public class TileImpl implements Tile {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
     private BufferedImage image;
     private final TileType type;
 
     /**
+     * Constructor of TileImpl.
+     * 
      * @param tileImage
-     *            image
+     *            The image.
      */
     public TileImpl(final TileImg tileImage) {
         loadImage(tileImage.getVal().getSecond().getFirst());
@@ -41,11 +40,17 @@ public class TileImpl implements Tile {
         }
     }
 
+    /**
+     * Getter for a buffered image.
+     */
     @Override
     public BufferedImage getImage() {
         return this.image;
     }
 
+    /**
+     * Getter for the type of tile.
+     */
     @Override
     public TileType getTileType() {
         return this.type;
