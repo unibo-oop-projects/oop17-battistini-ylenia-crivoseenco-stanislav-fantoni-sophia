@@ -20,6 +20,8 @@ public final class HealthPoint extends EntityImpl {
     private TileImpl tile;
     private final Model model;
     private final int timeToHide;
+    private boolean isTaken;
+    private boolean isAppear;
 
     /**
      * Constructor of HealthPoint.
@@ -32,7 +34,9 @@ public final class HealthPoint extends EntityImpl {
     public HealthPoint(final Point pos, final Model model) {
         super(pos);
         this.model = model;
-        this.timeToHide = /*new Random().nextInt(TIME_MAX) + TIME_MIN;*/ 96;
+        this.isTaken = false;
+        this.isAppear = false;
+        this.timeToHide = /* new Random().nextInt(TIME_MAX) + TIME_MIN; */ 96;
         this.tile = new TileImpl(TileImg.GROUND);
     }
 
@@ -42,12 +46,25 @@ public final class HealthPoint extends EntityImpl {
     public void appear() {
         if (this.model.getTimer().getValue() == this.timeToHide) {
             this.tile = new TileImpl(TileImg.HEALTH);
+            this.isAppear = true;
         }
     }
 
     @Override
     public TileImpl getTile() {
         return this.tile;
+    }
+
+    public boolean isAppear() {
+        return this.isAppear;
+    }
+
+    public boolean isTaken() {
+        return this.isTaken;
+    }
+
+    public void setTaken(boolean isTaken) {
+        this.isTaken = isTaken;
     }
 
 }

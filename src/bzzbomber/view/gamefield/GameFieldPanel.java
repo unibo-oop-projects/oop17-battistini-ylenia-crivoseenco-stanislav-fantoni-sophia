@@ -1,7 +1,6 @@
 package bzzbomber.view.gamefield;
 
 import java.awt.Canvas;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Point;
@@ -145,10 +144,10 @@ public class GameFieldPanel extends JPanel {
             }
 
             // Temporary for collision purposes
-//             g.setColor(Color.RED);
-//             g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
-//             e.getCollisionBox().width,
-//             e.getCollisionBox().height);
+            // g.setColor(Color.RED);
+            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
+            // e.getCollisionBox().width,
+            // e.getCollisionBox().height);
         });
 
     }

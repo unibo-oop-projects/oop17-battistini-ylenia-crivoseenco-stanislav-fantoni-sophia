@@ -97,11 +97,10 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
              * al liv. 3 (ultimo) faccio apparire la WInMenu
              */
 
-            this.model.heroWin();
+            this.model.nextLevel();
         }
         if (this.heroCollision.healthCollision(this.model.getAllHeart())) {
             this.addLife();
-            
             this.model.changeLife();
         }
     }

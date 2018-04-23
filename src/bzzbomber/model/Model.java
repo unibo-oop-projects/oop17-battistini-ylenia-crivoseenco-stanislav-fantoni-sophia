@@ -239,6 +239,11 @@ public class Model {
      */
     public void manageHealth() {
         this.getAllHeart().forEach(e -> e.appear());
+        for (final HealthPoint heart : this.getAllHeart()) {
+            if (heart.isTaken()) {
+                this.getCurrentLevel().getEntityManager().removeEntity(heart);
+            }
+        }
     }
 
     /**

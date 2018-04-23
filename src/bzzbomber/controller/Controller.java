@@ -8,12 +8,9 @@ import bzzbomber.model.Model;
 import bzzbomber.model.Timer;
 import bzzbomber.model.entities.Door;
 import bzzbomber.model.entities.Entity;
-import bzzbomber.model.entities.HealthPoint;
 import bzzbomber.model.entities.BzzBomber;
-import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.Direction;
 import bzzbomber.model.utilities.Input;
-import bzzbomber.view.menu.StatisticMenuView;
 import bzzbomber.view.menu.ViewManager;
 
 /**
@@ -75,6 +72,7 @@ public class Controller {
             this.handleGamePlayViewKeyInput();
             this.model.manageInsects();
             this.model.getBomber().contactWithEntity();
+            this.model.manageHealth();
             this.view.draw();
         } else {
             this.setGameLose(true);
@@ -117,7 +115,6 @@ public class Controller {
         this.model.getTimer().dec();
         this.model.manageBombExplosion();
         this.model.getBomber().decrementImmunity();
-        this.model.manageHealth();
     }
 
     /**
