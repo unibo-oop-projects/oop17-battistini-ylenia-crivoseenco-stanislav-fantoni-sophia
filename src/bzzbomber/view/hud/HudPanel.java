@@ -72,7 +72,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.monsterSquare = new JLabel("\t   Mostri uccisi: " + this.controller.getBomber().getEnemyKilled() + "/"
                 + this.numMonster + "\t   ");
 
-        GUIFactory menu = new GUIFactoryImpl();
+        final GUIFactory menu = new GUIFactoryImpl();
 
         final Image pauseIm = menu.createPathImage("/hud/pausa.png");
         final ImageIcon pauseIcon = new ImageIcon(pauseIm);
@@ -161,7 +161,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     @Override
     public void monsterChanged(final BzzBomber hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + this.numMonster + "\t   ");
-        if (hero.getEnemyKilled() == this.numMonster - 4) { /* sara' da togliere il -4 */
+        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster-1)) { /* sara' da togliere il -4 */
             this.controller.setDoorVisible();
         }
     }
