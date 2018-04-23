@@ -5,6 +5,7 @@ import java.awt.event.KeyListener;
 import javax.swing.ImageIcon;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.model.ResetType;
 import bzzbomber.view.hud.HudPanel;
 
 /**
@@ -67,9 +68,9 @@ public interface ViewManager {
     void draw();
 
     /**
-     * 
+     * @param rt
      */
-    void reset();
+    void reset(ResetType rt);
 
     /**
      * 

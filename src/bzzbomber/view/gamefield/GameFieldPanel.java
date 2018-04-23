@@ -1,7 +1,6 @@
 package bzzbomber.view.gamefield;
 
 import java.awt.Canvas;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Point;
@@ -12,9 +11,9 @@ import javax.swing.JPanel;
 import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
 import bzzbomber.model.Level;
+import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.model.entities.Entity;
 import bzzbomber.model.entities.Explosion;
-import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.view.TileImg;
 
 /**
@@ -82,6 +81,13 @@ public class GameFieldPanel extends JPanel {
                 this.gameField.addTile(p, new TileForGameField(tileToInsert, this.tileWidth, this.tileHeight));
             }
         }
+    }
+
+    /**
+     * 
+     */
+    public void levelChanged() {
+        this.initGameField();
     }
 
     /*
