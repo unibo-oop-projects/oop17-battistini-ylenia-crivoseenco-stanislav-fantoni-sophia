@@ -27,11 +27,9 @@ import bzzbomber.model.Timer;
 import bzzbomber.model.TimerEvent;
 import bzzbomber.model.TimerEventListener;
 import bzzbomber.model.entities.BzzBomber;
+import bzzbomber.view.menu.GUIFactory;
+import bzzbomber.view.menu.GUIFactoryImpl;
 
-/**
- * @author Sophia Fantoni
- *
- */
 public class HudPanel extends JPanel implements ActionListener, TimerEventListener {
 
     /**
@@ -53,13 +51,18 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     private final ImageIcon heartIcon;
     private final Box center;
 
+    private int numMonster;
+
+    // private final Level level;
+
     public HudPanel(final Timer c, final Controller controller) {
-        /* SET IMAGE */
         super();
+
         this.setLayout(new BorderLayout());
         this.setBackground(Color.cyan);
         this.controller = controller;
         this.timer = c;
+        this.numMonster = controller.NUM_INSECT_TOT_1;
 
         this.timerSquare = new JLabel();
         this.timerSquare.setText("        " + c.getValue() + "s left    ");
@@ -67,24 +70,27 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.heartSquare = new ArrayList<>();
 
         this.monsterSquare = new JLabel("\t   Mostri uccisi: " + this.controller.getBomber().getEnemyKilled() + "/"
-                + Controller.NUM_INSECT_TOT + "\t   ");
+                + this.numMonster + "\t   ");
 
-        final ImageIcon pauseIcon;
-        // final ImageIcon heartIcon;
-        final ImageIcon monsterIcon;
+        GUIFactory menu = new GUIFactoryImpl();
 
-        pauseIcon = new ImageIcon("res/hud/pausa.png");
-        heartIcon = new ImageIcon("res/hud/heart.png");
-        monsterIcon = new ImageIcon("res/hud/insect-icon.png");
+        final Image pauseIm = menu.createPathImage("/hud/pausa.png");
+        final ImageIcon pauseIcon = new ImageIcon(pauseIm);
+        this.pause.setIcon(pauseIcon);
+        
+        final Image monster = menu.createPathImage("/hud/insect-icon.png");
+        final ImageIcon monsterIcon = new ImageIcon(monster);
 
-        pause.setIcon(pauseIcon);
-        monsterSquare.setIcon(monsterIcon);
+        final Image heart = menu.createPathImage("/hud/heart.png");
+        this.heartIcon = new ImageIcon(heart);
+
+        this.monsterSquare.setIcon(monsterIcon);
 
         for (int i = 0; i < Controller.NUM_LIFE_TOT; i++) {
             heartSquare.add(new JLabel());
             heartSquare.get(i).setIcon(heartIcon);
         }
-        pause.setEnabled(true);
+        this.pause.setEnabled(true);
 
         final Box right = new Box(BoxLayout.X_AXIS);
         final JPanel panel = new JPanel();
@@ -93,8 +99,8 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.center = new Box(BoxLayout.X_AXIS);
         this.center.add(this.timerSquare, BorderLayout.EAST);
         this.center.add(panel);
-        for (final JLabel l : heartSquare) {
-            center.add(l);
+        for (final JLabel e : heartSquare) {
+            center.add(e);
         }
         this.center.add(panel);
 
@@ -154,8 +160,8 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 
     @Override
     public void monsterChanged(final BzzBomber hero) {
-        monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + Controller.NUM_INSECT_TOT + "\t   ");
-        if (hero.getEnemyKilled() == Controller.NUM_INSECT_TOT - 4) { /* sara' da togliere il -4 */
+        monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + this.numMonster + "\t   ");
+        if (hero.getEnemyKilled() == this.numMonster - 4) { /* sara' da togliere il -4 */
             this.controller.setDoorVisible();
         }
     }
@@ -218,5 +224,9 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         iconAvatar.setIcon(imageIconScaled);
         iconAvatar.setBackground(Color.WHITE);
 
+    }
+    
+    public void setNumMonster(int monster) {
+        this.numMonster = monster;
     }
 }

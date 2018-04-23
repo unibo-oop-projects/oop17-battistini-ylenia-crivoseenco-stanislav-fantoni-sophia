@@ -25,13 +25,14 @@ public class GamePlayView implements GenericView {
     private final JFrame frame;
     private final HudPanel hud;
     private final GameFieldPanel gameFieldPanel;
+    private final Controller controller;
 
     /**
      * @param c
      *            controller
      */
     public GamePlayView(final Controller c) {
-        final Controller controller = c;
+        this.controller = c;
 
         final GUIFactory guiFactory = new GUIFactoryImpl();
         this.frame = guiFactory.createBasicFrame();
@@ -46,16 +47,16 @@ public class GamePlayView implements GenericView {
 
     private void initView() {
         // HUD
-        // final JPanel panelHud = this.hud.getPanel();
-        // panelHud.setSize(this.frame.getWidth(), (int) (this.frame.getHeight() *
-        // Game.HUD_HEIGHT_PERCENTAGE));
+
         this.frame.add(hud, BorderLayout.NORTH);
 
         // Game Field
         this.frame.add(this.gameFieldPanel, BorderLayout.CENTER);
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see bzzbomber.view.GenericView#show()
      */
     @Override
@@ -78,20 +79,35 @@ public class GamePlayView implements GenericView {
     }
 
     /**
-     * @param l key listener
+     * @param l
+     *            key listener
      */
     public void addKeyListener(final KeyListener l) {
         this.frame.addKeyListener(l);
     }
 
     /**
-     * @param rt 
+     * @param rt
      */
     public void reset(final ResetType rt) {
         if (rt.equals(ResetType.TOTAL)) {
             this.frame.setVisible(false);
         } else if (rt.equals(ResetType.LEVEL_CHANGED)) {
             this.gameFieldPanel.levelChanged();
+            int numMonster;
+            switch (this.controller.getLevelInt()) {
+            case 0: /*forse inutile*/
+                numMonster = Controller.NUM_INSECT_TOT_1;
+                break;
+            case 1:
+                numMonster = Controller.NUM_INSECT_TOT_2;
+                break;
+            default:
+                numMonster = Controller.NUM_INSECT_TOT_3;
+                break;
+
+            }
+            this.hud.setNumMonster(numMonster);
         }
     }
 

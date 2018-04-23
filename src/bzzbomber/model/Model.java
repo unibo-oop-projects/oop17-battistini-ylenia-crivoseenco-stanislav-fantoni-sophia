@@ -46,7 +46,7 @@ public class Model {
     public Model() {
         this.bomberPositions = new ArrayList<>();
         this.levels = new ArrayList<>();
-        this.timer = new Timer(Controller.NUM_SEC_INIT);
+        this.timer = new Timer(Controller.NUM_SEC_INIT_1);
         this.currentLevel = 0;
 
         for (int i = 0; i < NUM_OF_LEVELS; i++) {
@@ -63,7 +63,7 @@ public class Model {
     }
 
     /**
-     * @param rt 
+     * @param rt
      */
     public void reset(final ResetType rt) {
         this.hero.reset(rt);
@@ -78,10 +78,8 @@ public class Model {
         this.levels.forEach(e -> {
             e.createInsect();
             e.createBox();
-            //e.createHealth();
+            // e.createHealth();
         });
-        this.timer.setSecond(Controller.NUM_SEC_INIT);
-
         this.currentLevel = 0;
         this.goToLevel(this.currentLevel);
     }
@@ -109,8 +107,19 @@ public class Model {
         final Point point = this.bomberPositions.get(level);
         this.hero.setPosition(point);
         this.hero.reset(ResetType.LEVEL_CHANGED);
+        int numSeconds;
+        switch (controller.getLevelInt()) {
+        case 1:
+            numSeconds = Controller.NUM_SEC_INIT_2;
+            break;
+        case 2:
+            numSeconds = Controller.NUM_SEC_INIT_3;
+            break;
+        default:
+            numSeconds = Controller.NUM_SEC_INIT_1;
+        }
+        this.timer.setSecond(numSeconds);
 
-        this.timer.setSecond(Controller.NUM_SEC_INIT);
         this.controller.levelChanged();
     }
 
@@ -135,6 +144,10 @@ public class Model {
      */
     public Level getCurrentLevel() {
         return this.levels.get(this.currentLevel);
+    }
+
+    public int getLevelInt() {
+        return this.currentLevel;
     }
 
     /**
