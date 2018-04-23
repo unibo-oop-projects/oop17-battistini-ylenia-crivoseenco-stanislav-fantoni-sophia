@@ -25,7 +25,7 @@ public enum TileImg {
     /**
      * Tile of Door.
      */
-    DOOR(new Pair<>(3, new Pair<>("Tiles/Blocks/Portal.png", TileType.WALKABLE))),
+    DOOR(new Pair<>(3, new Pair<>("Tiles/Blocks/door.png", TileType.WALKABLE))),
     /**
      * Tile of Bomb.
      */
@@ -60,7 +60,12 @@ public enum TileImg {
     /**
      * Tile of Insect turn to right.
      */
-    INSECT_RIGHT(new Pair<>(5, new Pair<>("Tiles/Creep/Right/Insect.png", TileType.MONSTER)));
+    INSECT_RIGHT(new Pair<>(5, new Pair<>("Tiles/Creep/Right/Insect.png", TileType.MONSTER))),
+	/**
+	 * Tile for Hero Immunity.
+	 */
+	IMMUNITY(new Pair<>(5, new Pair<>("Tiles/Bomberman/HeroImmunity.png", TileType.BOMBER)));
+	
 
     private Pair<Integer, Pair<String, TileType>> val;
 
