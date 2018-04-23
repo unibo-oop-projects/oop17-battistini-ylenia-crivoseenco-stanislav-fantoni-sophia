@@ -75,6 +75,9 @@ public interface BzzBomber extends LivingCreature {
 
     /**
      * Method to reset all field of Hero, so that we can restart a match.
+     * 
+     * @param rt
+     *            The reset type.
      */
     void reset(ResetType rt);
 }
