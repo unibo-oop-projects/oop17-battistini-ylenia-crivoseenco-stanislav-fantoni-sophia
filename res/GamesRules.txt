@@ -1,23 +1,32 @@
-THE GAME'S RULES:
-1. YOU MUST CHOOSE A PLAYER
-2. YOU CAN START TO PLAY.
 
-THE SCOPE OF THE GAME 
+INDICAZIONI MENU':
+	- premendo il bottone "START GAME" e' possibile scegliere il personaggio di gioco e poi iniziare a giocare. 
+Potrete scegliere il personaggio tra 3 scelte: 
+
+	- premendo il bottone "PREFERENCE" e' possibile decidere se abilitare o no la musica di sottofondo durante il gioco.
+	
+	- premendo il bottone "BEST SCORE" è possibile vedere la classifica aggiornata dei migliori 10 giocatori.
 
 
 
-Top Rules (てんごく　じごく, Heaven Hell, in Japan) is the fifth stage in the Battle Mode
-of Bomberman 64. 
-The lower floor is flat and open, while four long and narrow passages cross 
-over it on the upper floor. Soft Blocks are on the lower floor. 
-While bombs can be thrown down to enemies below from the upper passages, 
-bombs with large explosions that are placed on the lower floor may catch 
-players who are passing above them. There is no safe place on this map. 
-Bombs may be placed on the lower floor beneath the passages in order to conceal them.
-Very powerful bombs that are concealed in this way may be potentially deadly 
-to both players on the lower and upper floors.
-Bombs can be thrown and stacked against the wall may be able to blast
-enemies on the upper passages as well. Bombs may also be thrown up onto 
-the upper floor to hit opponents who are there. 
-When Sudden Death begins, the left and right walls will start to close in on the stage. 
-If you are hit by these blocks you lose. 
+
+REGOLE DI GIOCO:
+Il giocatore, nei panni di un BzzBomberman, si ritrovera' un’area di gioco labirintica e dovra utilizzare delle bombe a tempo per
+aprirsi dei passaggi fra i vari box e per eliminare gli avversari. 
+Lo scopo del giocatore e' uccidere tutti gli insetti presenti in un livello, e poi raggiungere la porta. 
+
+Una volta che il giocatore ha raggiunto la porta, potra' inserire il proprio nickname e salvare il punteggio effettuato. 
+
+Nel campo di gioco è presente anche un il numero di vite, il tempo a disposizione e il numero di mostri uccisi. 
+
+Una volta che il giocatore perde una vita avra' 3 secondi di immortalità.
+
+
+
+COME MUOVERSI E COME UCCIDERE I MOSTRI:
+E' possibile muoversi nel campo di gioco utilizzando le frecce oppure utilizzando i tasti AWSD. 
+Per rilasciare una bomba bisogna premere spazio.
+
+
+
+BUON DIVERTIMENTO!

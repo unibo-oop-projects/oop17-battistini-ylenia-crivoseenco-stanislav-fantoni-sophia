@@ -7,6 +7,7 @@ import java.io.EOFException;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InvalidClassException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -45,9 +46,7 @@ public class TopTenScore implements TopTenScoreInterface {
 
     @Override
     public void resetClassific() {
-        while (!list.isEmpty()) {
-            list.remove(0);
-        }
+        list.clear();
     }
 
     public boolean isClassificEmpty() {
@@ -86,7 +85,8 @@ public class TopTenScore implements TopTenScoreInterface {
 
     @Override
     public void readFromFile(final String fileName) {
-        try (ObjectInputStream is = new ObjectInputStream(new FileInputStream(fileName))) {
+        try (InputStream in = getClass().getResourceAsStream("/saveScore.txt");
+                ObjectInputStream is = new ObjectInputStream(in)) {
             for (Object obj = is.readObject(); obj != null; obj = is.readObject()) {
                 final Score s = new Score((Score) obj);
                 list.add(s);

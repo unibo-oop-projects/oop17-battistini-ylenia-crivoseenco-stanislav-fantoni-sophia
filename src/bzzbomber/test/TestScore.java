@@ -92,8 +92,8 @@ public class TestScore {
         list.addScore(new Score("Alessio", 500));
         list.addScore(new Score("Michele", 100));
         list.addScore(new Score("Mirco", 20));
-        list.addScore(new Score("Andrea", 80));
-        list.saveOnFile("testReadWrite.txt");
+        list.addScore(new Score("Andrea", 900));
+        list.saveOnFile("/testReadWrite.txt");
         System.out.println(list.getScore());
         assertEquals(list.getScore().size(), list.getMax());
     }
@@ -103,7 +103,7 @@ public class TestScore {
      */
     @Test
     public void testReadWriteFile() {
-        list.readFromFile("testReadWrite.txt");
+        list.readFromFile("/testReadWrite.txt");
         System.out.println("Read" + list + "\n\n");
 
     }

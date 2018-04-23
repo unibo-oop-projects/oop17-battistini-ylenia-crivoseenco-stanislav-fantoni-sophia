@@ -20,17 +20,25 @@ import bzzbomber.view.menu.ViewManager;
 public class Controller {
 
     /**
-     * Number of second to play game.
-     */
-    public static final int NUM_SEC_INIT = 100;
-    /**
      * Number of total life.
      */
     public static final int NUM_LIFE_TOT = 3;
     /**
+     * Number of second to play game.
+     */
+    public static final int NUM_SEC_INIT_1 = 100;
+    public static final int NUM_SEC_INIT_2 = 120;
+    public static final int NUM_SEC_INIT_3 = 150;
+
+  
+    /**
      * Number of total insect in this level.
      */
-    public static final int NUM_INSECT_TOT = 5;
+    public static final int NUM_INSECT_TOT_1 = 5;
+    public static final int NUM_INSECT_TOT_2 = 7;
+    public static final int NUM_INSECT_TOT_3 = 9;
+   
+
 
     private Model model;
     private ViewManager view;
@@ -134,6 +142,10 @@ public class Controller {
     public Level getCurrentLevel() {
         return this.model.getCurrentLevel();
     }
+    
+    public int getLevelInt() {
+        return this.model.getLevelInt();
+    }
 
     /**
      * @return defensive copy of entities
@@ -203,6 +215,8 @@ public class Controller {
      */
     public void levelChanged() {
         this.view.reset(ResetType.LEVEL_CHANGED);
+        this.changeEnemy();
+
     }
 
     private void handleGameState() {

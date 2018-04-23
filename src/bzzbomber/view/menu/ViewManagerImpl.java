@@ -24,7 +24,6 @@ public final class ViewManagerImpl implements ViewManager {
     private StatisticMenuView statisticMenu;
     private SelectAvatarMenuView avatarMenu;
     private GamePlayView gameView;
-    private WinMenuView winMenu;
 
     private GenericView currentView;
 
@@ -77,6 +76,15 @@ public final class ViewManagerImpl implements ViewManager {
         this.currentView = this.informationMenu;
         this.informationMenu.show();
     }
+    
+    @Override
+    public void showWinMenu() {
+        final WinMenuView winMenu;
+        this.gameView.hide();
+        winMenu = new WinMenuView(this.controller);
+        winMenu.show();
+    }
+
 
     @Override
     public void setController(final Controller c) {
@@ -122,11 +130,5 @@ public final class ViewManagerImpl implements ViewManager {
         this.getHudPanel().setAvatarIcon(avatarIcon);
     }
 
-    @Override
-    public void showWinMenu() {
-        this.gameView.hide();
-        this.winMenu = new WinMenuView(this.controller);
-        this.winMenu.show();
-    }
-
+    
 }

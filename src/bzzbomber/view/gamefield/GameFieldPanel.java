@@ -81,6 +81,7 @@ public class GameFieldPanel extends JPanel {
                 this.gameField.addTile(p, new TileForGameField(tileToInsert, this.tileWidth, this.tileHeight));
             }
         }
+        
     }
 
     /**
