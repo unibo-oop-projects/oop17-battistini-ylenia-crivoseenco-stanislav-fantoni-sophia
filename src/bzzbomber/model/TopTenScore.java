@@ -11,6 +11,7 @@ import java.io.InputStream;
 import java.io.InvalidClassException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.OutputStream;
 import java.io.StreamCorruptedException;
 import java.util.LinkedList;
 import java.util.List;
@@ -85,7 +86,7 @@ public class TopTenScore implements TopTenScoreInterface {
 
     @Override
     public void readFromFile(final String fileName) {
-        try (InputStream in = getClass().getResourceAsStream("/saveScore.txt");
+        try (InputStream in = TopTenScore.class.getResourceAsStream("/saveScore.txt");
                 ObjectInputStream is = new ObjectInputStream(in)) {
             for (Object obj = is.readObject(); obj != null; obj = is.readObject()) {
                 final Score s = new Score((Score) obj);
