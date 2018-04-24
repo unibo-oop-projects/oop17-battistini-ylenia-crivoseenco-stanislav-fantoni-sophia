@@ -11,8 +11,6 @@ import bzzbomber.model.utilities.Direction;
 
 /**
  * This class implements the interface @Collision .
- * 
- * @author Enrico Gnagnarella, Ylenia Battistini
  *
  */
 public class CollisionImpl implements Collision {
