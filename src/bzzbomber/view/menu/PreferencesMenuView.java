@@ -2,6 +2,7 @@ package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -10,6 +11,8 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
 import bzzbomber.view.Music;
@@ -22,7 +25,8 @@ import bzzbomber.view.Music;
 public final class PreferencesMenuView implements GenericView {
 
 	private final JFrame frame;
-	private static final int TOPBOTTOM = 10;
+	private final Controller controller;
+	private static final int TOPBOTTOM = 6;
 	private static final int LEFTBOTTOM = 0;
 	private static final int BOTTOM = 6;
 	private static final int RIGHTPANE = 6;
@@ -30,7 +34,7 @@ public final class PreferencesMenuView implements GenericView {
 	private static final double WINDOWSHEIGHT = 0.7;
 
 	/***
-	 * This class create a music's menu. The constructor using @GenericView class
+	 * This class create a music's menu and set Key settings. The constructor using @GenericView class
 	 * and @GUIFactory class to create JButton JFrame and so one.
 	 * 
 	 * The musicOn button and musicOff button have listener. When the musicOn button
@@ -38,10 +42,16 @@ public final class PreferencesMenuView implements GenericView {
 	 * 
 	 * When the musicOff button 'll pressed 'll called stopclip method in @Music
 	 * class.
+	 * 
+	 * When the wasdON button 'll pressed 'll played with wasd key.
+	 * When the wasdOFF button 'll pressed 'll played with arrows key.
+	 * Default: arrows key.
+	 * 
 	 */
 
-	public PreferencesMenuView() {
-
+	public PreferencesMenuView(final Controller c) {
+		
+		this.controller=c;
 		final JLabel label;
 		final GUIFactory menu;
 		menu = new GUIFactoryImpl();
@@ -54,9 +64,27 @@ public final class PreferencesMenuView implements GenericView {
 
 		final JPanel buttonpanel = new JPanel(new GridBagLayout());
 		buttonpanel.setBackground(Color.WHITE);
+		final JPanel panelHorizontale = new JPanel(new FlowLayout());
 
+		final JLabel name= new JLabel("KEYINPUT:");
+		name.setFont(GUIFactoryImpl.BUTTON_FONT);
+		name.setForeground(Color.RED);
+		name.setBackground(Color.WHITE);
 		final JButton musicOn = menu.createButton("On", "/preferences/Onmusic.png");
 		final JButton musicOff = menu.createButton("Off", "/preferences/ofMusic.png");
+		final JRadioButton wasdON = new JRadioButton("On");
+		wasdON.setText("On");
+		wasdON.setFont(GUIFactoryImpl.BUTTON_FONT);
+		wasdON.setOpaque(true);
+		wasdON.setForeground(GUIFactoryImpl.COLOR_FOREGROUND);
+		wasdON.setBackground(Color.WHITE);
+		final JRadioButton wasdOFF = new JRadioButton("Off");
+		wasdOFF.setFont(GUIFactoryImpl.BUTTON_FONT);
+		wasdOFF.setOpaque(true);
+		wasdOFF.setSelected(true);
+		wasdOFF.setForeground(GUIFactoryImpl.COLOR_FOREGROUND);
+		wasdOFF.setBackground(Color.WHITE);		
+		panelHorizontale.setOpaque(false);
 		final GridBagConstraints constant = new GridBagConstraints();
 		constant.gridy = 0;
 		constant.insets = new Insets(TOPBOTTOM, LEFTBOTTOM, BOTTOM, RIGHTPANE);
@@ -64,6 +92,17 @@ public final class PreferencesMenuView implements GenericView {
 		buttonpanel.add(musicOn, constant);
 		constant.gridy++;
 		buttonpanel.add(musicOff, constant);
+		
+		final GridBagConstraints constante = new GridBagConstraints();
+		constante.gridy = 0;
+		constante.insets = new Insets(TOPBOTTOM, LEFTBOTTOM, BOTTOM, RIGHTPANE);
+		constante.fill = GridBagConstraints.HORIZONTAL;
+		panelHorizontale.add(name,constante);
+		constante.gridy++;
+		panelHorizontale.add(wasdON, constante);
+		constante.gridy++;
+		panelHorizontale.add(wasdOFF, constante);
+		
 
 		final JPanel imagepane = new JPanel(new BorderLayout());
 		imagepane.setBackground(Color.WHITE);
@@ -74,7 +113,7 @@ public final class PreferencesMenuView implements GenericView {
 		imagepane.add(label, BorderLayout.BEFORE_FIRST_LINE);
 		imagepane.add(lbl, BorderLayout.EAST);
 		imagepane.add(buttonpanel, BorderLayout.WEST);
-
+		imagepane.add(panelHorizontale, BorderLayout.AFTER_LAST_LINE);
 		musicOn.addActionListener(e -> {
 			Music.SOUNDBOMB.musicPlay();
 		});
@@ -83,6 +122,17 @@ public final class PreferencesMenuView implements GenericView {
 			Music.SOUNDBOMB.stopclip();
 		});
 
+		wasdON.addActionListener(e->{
+			wasdOFF.setSelected(false);
+			//this.controller.setWasd(true);
+			
+		});
+		
+		wasdOFF.addActionListener(e->{
+			wasdON.setSelected(false);
+			//this.controller.setWasd(false);
+		});
+		
 		this.frame.getContentPane().add(imagepane);
 		this.frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 		this.frame.setSize((int) (Game.WINDOW_WIDTH * WINDOWSWIDHT), (int) (Game.WINDOW_HEIGHT * WINDOWSHEIGHT));
