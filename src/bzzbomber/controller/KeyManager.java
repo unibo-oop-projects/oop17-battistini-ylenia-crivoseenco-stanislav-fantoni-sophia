@@ -92,13 +92,13 @@ public final class KeyManager implements KeyListener {
      *            The current status of the key
      */
     private void process(final KeyEvent code, final boolean action) {
-        if (code.getKeyCode() == KeyEvent.VK_W || code.getKeyCode() == KeyEvent.VK_UP) {
+        if (code.getKeyCode() == KeyEvent.VK_UP) {
             this.up = action;
-        } else if (code.getKeyCode() == KeyEvent.VK_A || code.getKeyCode() == KeyEvent.VK_LEFT) {
+        } else if (code.getKeyCode() == KeyEvent.VK_LEFT) {
             this.left = action;
-        } else if (code.getKeyCode() == KeyEvent.VK_S || code.getKeyCode() == KeyEvent.VK_DOWN) {
+        } else if (code.getKeyCode() == KeyEvent.VK_DOWN) {
             this.down = action;
-        } else if (code.getKeyCode() == KeyEvent.VK_D || code.getKeyCode() == KeyEvent.VK_RIGHT) {
+        } else if (code.getKeyCode() == KeyEvent.VK_RIGHT) {
             this.right = action;
         } else if (code.getKeyCode() == KeyEvent.VK_SPACE) {
             this.space = action;

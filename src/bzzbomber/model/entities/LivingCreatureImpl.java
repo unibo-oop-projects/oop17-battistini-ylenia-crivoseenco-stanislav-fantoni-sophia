@@ -7,7 +7,6 @@ import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * Implementation of interface @LivingCreature and extend @EntityImpl .
- *
  */
 public abstract class LivingCreatureImpl extends EntityImpl implements LivingCreature {
 
