@@ -62,7 +62,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.setBackground(Color.cyan);
         this.controller = controller;
         this.timer = c;
-        this.numMonster = controller.NUM_INSECT_TOT_1;
+        this.numMonster = this.controller.getCurrentLevel().getNumOfInsects();
 
         this.timerSquare = new JLabel();
         this.timerSquare.setText("        " + c.getValue() + "s left    ");
