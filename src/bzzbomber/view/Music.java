@@ -1,8 +1,18 @@
 package bzzbomber.view;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+
+import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+
+import sun.audio.AudioPlayer;
+import sun.audio.AudioStream;
 
 /**
  * 
@@ -13,7 +23,8 @@ public class Music {
 
     private Clip clip;
     private boolean isOn;
-    private final File musicFile;
+    private AudioStream as;
+    private InputStream  musicFile;
 
     /**
      * The constructor set a musicFile.
@@ -21,7 +32,7 @@ public class Music {
      */
     public Music() {
 
-        this.musicFile = new File("BombermanSound.wav");
+//    	this.musicFile= Music.class.getResourceAsStream("preferences/BombermanSound.mp3");
     }
 
     /**
@@ -29,19 +40,41 @@ public class Music {
      */
     public void musicPlay() {
 
-        try {
-            this.clip = AudioSystem.getClip();
-            this.clip.open(AudioSystem.getAudioInputStream(this.musicFile));
-            this.isOn = true;
-            this.clip.start();
+		// try (BufferedReader r = new BufferedReader(new
+		// InputStreamReader(this.musicFile))){
+		// this.clip = AudioSystem.getClip();
+		// this.clip.open(AudioSystem.getAudioInputStream(this.musicFile));
+		// this.isOn=true;
+		// this.clip.start();
+		// }catch(Exception e) {
+		// }
+		// }
 
-            Thread.sleep(this.clip.getMicrosecondLength() / 1000);
+		// this.musicFile=
+		// Music.class.getResourceAsStream("preferences/BombermanSound.mp3");
+		// try(AudioInputStream audio =
+		// AudioSystem.getAudioInputStream(this.musicFile)){
+		//
+		// this.clip = AudioSystem.getClip();
+		// this.clip.open(audio);
+		// clip.loop(100);
+		// }catch(Exception e) {
+		//
+		// }
+		this.musicFile = Music.class.getResourceAsStream("preferences/BombermanSound.mp3");
 
-        } catch (Exception e) {
+		try (BufferedReader r = new BufferedReader(new InputStreamReader(this.musicFile))) {
+			AudioInputStream audio = AudioSystem.getAudioInputStream(this.musicFile);
 
-        }
+			this.clip = AudioSystem.getClip();
+			this.clip.open(audio);
+			clip.loop(100);
+		} catch (Exception e) {
 
-    }
+		}
+	}
+    
+  
 
     /**
      * This method 'll be stop song.
@@ -49,7 +82,7 @@ public class Music {
     public void stopclip() {
 
         if (this.isOn) {
-            this.clip.stop();
+            this.clip.close();
             this.isOn = false;
         }
 

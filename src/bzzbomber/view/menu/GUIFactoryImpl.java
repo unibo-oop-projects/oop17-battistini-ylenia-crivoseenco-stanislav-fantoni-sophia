@@ -23,9 +23,7 @@ import bzzbomber.game.Game;
 /**
  * This class uses an Abstract Factory pattern to define some common aspects of
  * the GUI and to facilitate their change.
- * 
- * 
- * @author Battistini Ylenia
+ 
  * 
  */
 
