@@ -94,20 +94,7 @@ public class GamePlayView implements GenericView {
             this.frame.setVisible(false);
         } else if (rt.equals(ResetType.LEVEL_CHANGED)) {
             this.gameFieldPanel.levelChanged();
-            int numMonster;
-            switch (this.controller.getLevelInt()) {
-            case 0: /*forse inutile*/
-                numMonster = Controller.NUM_INSECT_TOT_1;
-                break;
-            case 1:
-                numMonster = Controller.NUM_INSECT_TOT_2;
-                break;
-            default:
-                numMonster = Controller.NUM_INSECT_TOT_3;
-                break;
-
-            }
-            this.hud.setNumMonster(numMonster);
+            this.hud.setNumMonster(this.controller.getCurrentLevel().getNumOfInsects());
         }
     }
 

@@ -109,20 +109,6 @@ public class Model {
         final Point point = this.bomberPositions.get(level);
         this.hero.setPosition(point);
         this.hero.reset(ResetType.LEVEL_CHANGED);
-        int numSeconds;
-        switch (controller.getLevelInt()) {
-        case 1:
-            numSeconds = Controller.NUM_SEC_INIT_2;
-            break;
-        case 2:
-            numSeconds = Controller.NUM_SEC_INIT_3;
-            break;
-        default:
-            numSeconds = Controller.NUM_SEC_INIT_1;
-        }
-        this.timer.setSecond(numSeconds);
-
-
         this.controller.levelChanged();
     }
 

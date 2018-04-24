@@ -10,6 +10,7 @@ import bzzbomber.game.Game;
 import bzzbomber.model.entities.Block;
 import bzzbomber.model.entities.EntityManager;
 import bzzbomber.model.entities.HealthPoint;
+import bzzbomber.model.entities.Insects;
 import bzzbomber.model.entities.InsectsImpl;
 import bzzbomber.model.utilities.FileLoader;
 import bzzbomber.view.TileImg;
@@ -155,6 +156,13 @@ public final class Level {
      */
     public List<Point> getDoorPositions() {
         return this.doorPositions;
+    }
+
+    /**
+     * @return number of insects in current level
+     */
+    public int getNumOfInsects() {
+        return (int) this.entityManager.getWorldEntities().stream().filter((e) -> e instanceof Insects).count();
     }
 
     /**
