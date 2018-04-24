@@ -8,9 +8,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 /**
- * Interface of Abstract Factory for the useful element in view part of game.
- * 
- * @author Ylenia Battistini
+ * Interface of @GUIFactoryImpl for view's elements.
  *
  */
 public interface GUIFactory {

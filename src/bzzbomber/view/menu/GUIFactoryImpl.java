@@ -21,15 +21,14 @@ import javax.swing.SwingConstants;
 import bzzbomber.game.Game;
 
 /**
- * This class uses an Abstract Factory pattern to define some common aspects of
- * the GUI and to facilitate their change.
- 
- * 
+ * This class uses a Factory pattern to define some aspects of
+ * the GUI.
+ *
  */
 
 public class GUIFactoryImpl implements GUIFactory {
     /**
-     * Color for foreground.
+     * Foreground's color.
      */
     public static final Color COLOR_FOREGROUND = Color.BLUE;
     /**
