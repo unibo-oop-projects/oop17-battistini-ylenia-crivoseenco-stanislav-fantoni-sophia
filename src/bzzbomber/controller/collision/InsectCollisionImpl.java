@@ -6,7 +6,6 @@ import bzzbomber.model.entities.BzzBomber;
 /**
  * Implementation of @InsectCollision .
  * 
- * @author Ylenia Battistini
  *
  */
 public class InsectCollisionImpl extends CollisionImpl implements InsectCollision {
