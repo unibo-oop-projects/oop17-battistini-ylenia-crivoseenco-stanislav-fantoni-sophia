@@ -1,10 +1,10 @@
-
 package bzzbomber.view.gamefield;
 
 import java.awt.Point;
+import java.util.Arrays;
 
 /**
- *
+ * Represents an implementation of Game field grid 2D of Tiles.
  */
 public class GameFieldImpl implements GameField {
 
@@ -18,9 +18,9 @@ public class GameFieldImpl implements GameField {
 
     /**
      * @param r
-     *            rows
+     *            Number of rows of this grid.
      * @param c
-     *            columns
+     *            Number of columns of this grid.
      */
     public GameFieldImpl(final int r, final int c) {
         this.rows = r;
@@ -28,8 +28,11 @@ public class GameFieldImpl implements GameField {
         this.gameMap = new Tile[this.rows][this.columns];
     }
 
-    /* (non-Javadoc)
-     * @see bzzbomber.view.gamefield.GameField#addTile(java.awt.Point, bzzbomber.view.gamefield.Tile)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see bzzbomber.view.gamefield.GameField#addTile(java.awt.Point,
+     * bzzbomber.view.gamefield.Tile)
      */
     @Override
     public void addTile(final Point p, final Tile t) {
@@ -38,7 +41,9 @@ public class GameFieldImpl implements GameField {
         }
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see bzzbomber.view.gamefield.GameField#removeTile(java.awt.Point)
      */
     @Override
@@ -48,7 +53,9 @@ public class GameFieldImpl implements GameField {
         }
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see bzzbomber.view.gamefield.GameField#cleanMap()
      */
     @Override
@@ -60,7 +67,9 @@ public class GameFieldImpl implements GameField {
         }
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see bzzbomber.view.gamefield.GameField#getTile(java.awt.Point)
      */
     @Override
@@ -71,15 +80,19 @@ public class GameFieldImpl implements GameField {
         return null;
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see bzzbomber.view.gamefield.GameField#getMap()
      */
     @Override
     public Tile[][] getMap() {
-        return this.gameMap;
+        return Arrays.copyOf(this.gameMap, this.gameMap.length);
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see bzzbomber.view.gamefield.GameField#getRows()
      */
     @Override
@@ -87,7 +100,9 @@ public class GameFieldImpl implements GameField {
         return this.rows;
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see bzzbomber.view.gamefield.GameField#getColumns()
      */
     @Override

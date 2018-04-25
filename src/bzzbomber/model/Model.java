@@ -84,13 +84,6 @@ public final class Model {
     }
 
     /**
-    *
-    */
-    public void update() {
-        this.levels.get(this.currentLevel).update();
-    }
-
-    /**
      * VEDIAMO!!
      */
     public void nextLevel() {

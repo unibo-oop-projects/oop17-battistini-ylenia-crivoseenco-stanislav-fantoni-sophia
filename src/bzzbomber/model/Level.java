@@ -16,12 +16,12 @@ import bzzbomber.model.utilities.FileLoader;
 import bzzbomber.view.TileImg;
 
 /**
- *
+ * Represents one of the game levels.
  */
 public final class Level {
 
     /**
-     * 
+     * Array of file paths each representing level structure.
      */
     public static final String[] LEVELS_FILE = new String[] { "/Map/level1.map", "/Map/level2.map", "/Map/level3.map" };
 
@@ -46,9 +46,9 @@ public final class Level {
 
     /**
      * @param m
-     *            model
+     *            Reference of Model
      * @param levelNum
-     *            level number path to level file
+     *            Level number
      */
     public Level(final Model m, final int levelNum) {
         this.model = m;
@@ -75,35 +75,35 @@ public final class Level {
 
     }
 
+    /**
+     * Generates new insects.
+     */
     public void createInsect() {
         for (int i = 0; i < this.insectsPositions.size(); i++) {
             this.entityManager.addEntity(new InsectsImpl(this.insectsPositions.get(i), this.model));
         }
     }
 
+    /**
+     * Generates new boxes.
+     */
     public void createBox() {
         for (int i = 0; i < this.boxPositions.size(); i++) {
             this.entityManager.addEntity(new Block(this.boxPositions.get(i)));
         }
     }
 
+    /**
+     * Generates new health points.
+     */
     public void createHealth() {
-        
         for (int i = 0; i < this.healthPositions.size(); i++) {
             this.entityManager.addEntity(new HealthPoint(this.healthPositions.get(i), this.model));
         }
     }
 
     /**
-     * 
-     * 
-     */
-    public void update() {
-        this.entityManager.update();
-    }
-
-    /**
-     * @return gameMap
+     * @return A 2D matrix of int represeting the gameMap.
      */
     public int[][] getGameMap() {
         final int[][] defensiveCopy = new int[this.gameMap.length][this.gameMap[0].length];
@@ -114,21 +114,21 @@ public final class Level {
     }
 
     /**
-     * @return entity manager
+     * @return EntityManager of this level.
      */
     public EntityManager getEntityManager() {
         return entityManager;
     }
 
     /**
-     * @return num of rows
+     * @return Number of rows of this level.
      */
     public int getRows() {
         return gameMap.length;
     }
 
     /**
-     * @return num of cols
+     * @return Number of columns of this level.
      */
     public int getCols() {
         if (this.getRows() > 0) {
@@ -138,28 +138,35 @@ public final class Level {
     }
 
     /**
-     * @return insect positions of this level
+     * @return Insect positions of this level (defensive copy).
      */
     public List<Point> getInsectsPositions() {
-        return Collections.unmodifiableList(insectsPositions);
+        return Collections.unmodifiableList(this.insectsPositions);
     }
 
     /**
-     * @return box positions of this level
+     * @return Box positions of this level (defensive copy).
      */
     public List<Point> getBoxPositions() {
-        return Collections.unmodifiableList(boxPositions);
+        return Collections.unmodifiableList(this.boxPositions);
     }
 
     /**
-     * @return door position
+     * @return Door positions of this level (defensive copy).
      */
     public List<Point> getDoorPositions() {
-        return this.doorPositions;
+        return Collections.unmodifiableList(this.doorPositions);
     }
 
     /**
-     * @return number of insects in current level
+     * @return Healt point positions of this level (defensive copy).
+     */
+    public List<Point> getHealthPositions() {
+        return Collections.unmodifiableList(this.healthPositions);
+    }
+
+    /**
+     * @return Number of insects in this level.
      */
     public int getNumOfInsects() {
         return (int) this.entityManager.getWorldEntities().stream().filter((e) -> e instanceof Insects).count();
@@ -168,7 +175,7 @@ public final class Level {
     /**
      * @param hitbox
      *            hitbox
-     * @return yes/no
+     * @return Whether hitbox is colliding with wall tiles in this level.
      */
     public boolean intersectsWithWall(final Rectangle hitbox) {
         for (int tmpRow = 0; tmpRow < this.getRows(); tmpRow++) {
@@ -182,9 +189,4 @@ public final class Level {
         }
         return false;
     }
-
-    public List<Point> getHealthPositions() {
-        return this.healthPositions;
-    }
-
 }

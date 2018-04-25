@@ -3,7 +3,8 @@ package bzzbomber.model;
 import bzzbomber.controller.Controller;
 
 /**
- *
+ * Represents an abstract "Engine" which loops the whole game 60 times per
+ * second.
  */
 public class Looper implements Runnable {
 
@@ -12,19 +13,18 @@ public class Looper implements Runnable {
     private static final long NANOSECS_IN_ONE_SEC = 1000000000;
 
     private boolean running;
-
     private final Controller controller;
 
     /**
      * @param c
-     *            controller
+     *            Reference of Controller
      */
     public Looper(final Controller c) {
         this.controller = c;
     }
 
     /**
-     * All the model updating logic.
+     * All the model updating logic starts from here.
      */
     private void update() {
         if (this.controller != null) {
@@ -45,7 +45,6 @@ public class Looper implements Runnable {
         long lastTime = System.nanoTime();
         long timer = 0;
 
-        // This is our APPLICATION LOOP(or Game in our case)
         while (this.isRunning()) {
             now = System.nanoTime();
             delta += (now - lastTime) / TIME_PER_UPDATE;
@@ -65,7 +64,7 @@ public class Looper implements Runnable {
     }
 
     /**
-     * 
+     * Sets this looper to run, if it's not running already.
      */
     public synchronized void setOn() {
         if (this.isRunning()) {
@@ -75,7 +74,7 @@ public class Looper implements Runnable {
     }
 
     /**
-     * 
+     * Sets this looper to stop, if it's not stoped already.
      */
     public synchronized void setOff() {
         if (!this.isRunning()) {
@@ -85,16 +84,12 @@ public class Looper implements Runnable {
     }
 
     /**
-     * @return running state
+     * @return Running state of the looper.
      */
     public boolean isRunning() {
         return running;
     }
 
-    /**
-     * @param running
-     *            switcher
-     */
     private void setRunning(final boolean running) {
         this.running = running;
     }

@@ -7,7 +7,6 @@ import javax.swing.ImageIcon;
 import bzzbomber.controller.Controller;
 import bzzbomber.model.ResetType;
 import bzzbomber.view.GamePlayView;
-import bzzbomber.view.GenericView;
 import bzzbomber.view.hud.HudPanel;
 
 /**

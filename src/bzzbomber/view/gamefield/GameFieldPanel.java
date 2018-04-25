@@ -17,7 +17,7 @@ import bzzbomber.model.entities.Explosion;
 import bzzbomber.view.TileImg;
 
 /**
- *
+ * Represents a graphical representation of Game field grid 2D of Tiles.
  */
 public class GameFieldPanel extends JPanel {
 
@@ -37,11 +37,11 @@ public class GameFieldPanel extends JPanel {
 
     /**
      * @param c
-     *            controller
+     *            Reference of Controller.
      * @param width
-     *            panel width
+     *            Desired width of the panel.
      * @param height
-     *            panel height
+     *            Desired height of the panel.
      */
     public GameFieldPanel(final Controller c, final int width, final int height) {
         super();
@@ -84,7 +84,7 @@ public class GameFieldPanel extends JPanel {
     }
 
     /**
-     * 
+     * When a game level has been changed this method has to be called to reinit game field grid of Tiles.
      */
     public void levelChanged() {
         this.initGameField();
@@ -115,7 +115,7 @@ public class GameFieldPanel extends JPanel {
     }
 
     /**
-     * 
+     * Has to be called to repaint game Model status at the moment.
      */
     public void draw() {
         this.repaint();
@@ -136,25 +136,20 @@ public class GameFieldPanel extends JPanel {
         for (int i = 0; i < entities.size(); i++) {
             final Entity e = entities.get(i);
             if (e instanceof Explosion) {
-              g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w * TILE_MULTIPLIER,
-                      h * TILE_MULTIPLIER, null);
-              g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
-              g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)), e.getPosition().y,
-                      w, h, null);
-              g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y + (h * (TILE_MULTIPLIER - 1)),
-                      w, h, null);
-              g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)),
-                      e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w * TILE_MULTIPLIER,
+                        h * TILE_MULTIPLIER, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)), e.getPosition().y,
+                        w, h, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y + (h * (TILE_MULTIPLIER - 1)),
+                        w, h, null);
+                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)),
+                        e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h, null);
 
-          } else {
-              final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
-              g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
-          }
-            // Temporary for collision purposes
-            // g.setColor(Color.RED);
-            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
-            // e.getCollisionBox().width,
-            // e.getCollisionBox().height);
+            } else {
+                final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
+                g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
+            }
         }
     }
 
@@ -164,20 +159,6 @@ public class GameFieldPanel extends JPanel {
                 (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * BOMBER_MULTIPLIER),
                 (int) (bomber.getPosition().getY() - bomber.getCollisionBox().height * BOMBER_MULTIPLIER), w, h, null);
 
-    }
-
-    /**
-     * @return this panel
-     */
-    public JPanel getPanel() {
-        return this;
-    }
-
-    /**
-     * @return gamefield canvas
-     */
-    public Canvas getGameFieldCanvas() {
-        return gameFieldCanvas;
     }
 
 }
