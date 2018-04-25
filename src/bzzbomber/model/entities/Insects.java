@@ -6,8 +6,7 @@ import bzzbomber.model.utilities.Direction;
 
 /**
  * This interface set method to create Insects and move that.
- * 
- * @author Battistini Ylenia
+ *
  */
 
 public interface Insects extends LivingCreature {
