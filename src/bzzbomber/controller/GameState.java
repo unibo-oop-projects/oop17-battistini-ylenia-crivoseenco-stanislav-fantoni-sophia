@@ -1,7 +1,7 @@
 package bzzbomber.controller;
 
 /**
- *
+ * Represents game states to handle with different logic.
  */
 public enum GameState {
     /**

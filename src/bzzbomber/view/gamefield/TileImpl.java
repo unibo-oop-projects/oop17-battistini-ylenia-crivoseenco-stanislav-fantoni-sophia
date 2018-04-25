@@ -1,4 +1,3 @@
-
 package bzzbomber.view.gamefield;
 
 import java.awt.image.BufferedImage;
@@ -8,7 +7,6 @@ import java.net.URL;
 import javax.imageio.ImageIO;
 
 import bzzbomber.view.TileImg;
-import bzzbomber.view.TileType;
 
 /**
  * Implementation of @Tile interface.
@@ -17,7 +15,6 @@ public class TileImpl implements Tile {
 
     private static final long serialVersionUID = 1L;
     private BufferedImage image;
-    private final TileType type;
 
     /**
      * Constructor of TileImpl.
@@ -26,8 +23,7 @@ public class TileImpl implements Tile {
      *            The image.
      */
     public TileImpl(final TileImg tileImage) {
-        loadImage(tileImage.getVal().getSecond().getFirst());
-        this.type = tileImage.getVal().getSecond().getSecond();
+        loadImage(tileImage.getVal().getSecond());
     }
 
     private void loadImage(final String path) {
@@ -40,20 +36,12 @@ public class TileImpl implements Tile {
         }
     }
 
-    /**
-     * Getter for a buffered image.
+    /* (non-Javadoc)
+     * @see bzzbomber.view.gamefield.Tile#getImage()
      */
     @Override
     public BufferedImage getImage() {
         return this.image;
-    }
-
-    /**
-     * Getter for the type of tile.
-     */
-    @Override
-    public TileType getTileType() {
-        return this.type;
     }
 
 }

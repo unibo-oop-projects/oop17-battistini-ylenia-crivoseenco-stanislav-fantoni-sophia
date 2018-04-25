@@ -3,7 +3,8 @@ package bzzbomber.view.gamefield;
 import bzzbomber.view.TileImg;
 
 /**
- *
+ * Represents an extended version of Tile with the ability to manipulate it's
+ * dimensions.
  */
 public class TileForGameField extends TileImpl {
 
@@ -16,9 +17,12 @@ public class TileForGameField extends TileImpl {
     private int height;
 
     /**
-     * @param tileImage image
-     * @param w width
-     * @param h height
+     * @param tileImage
+     *            Image of this Tile.
+     * @param w
+     *            Width of this Tile.
+     * @param h
+     *            Height of this Tile.
      */
     public TileForGameField(final TileImg tileImage, final int w, final int h) {
         super(tileImage);
@@ -27,28 +31,30 @@ public class TileForGameField extends TileImpl {
     }
 
     /**
-     * @param w width
+     * @param w
+     *            Width of this Tile.
      */
     public void setTileWidth(final int w) {
         this.width = w;
     }
 
     /**
-     * @param h height
+     * @param h
+     *            Height of this Tile.
      */
     public void setTileHeight(final int h) {
         this.height = h;
     }
 
     /**
-     * @return width
+     * @return Width of this Tile.
      */
     public int getWidth() {
         return width;
     }
 
     /**
-     * @return height
+     * @return Height of this Tile.
      */
     public int getHeight() {
         return height;
