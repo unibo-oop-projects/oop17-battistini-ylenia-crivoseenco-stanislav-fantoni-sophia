@@ -12,9 +12,6 @@ import bzzbomber.model.utilities.Direction;
 /**
  * Manage the general aspects of collision for every @LivingCreature, such as
  * collision with the following object: blocks, bombs, explosions.
- * 
- * 
- * @author Enrico Gnagnarella, Ylenia Battistini
  *
  */
 
