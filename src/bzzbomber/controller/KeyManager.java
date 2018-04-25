@@ -12,7 +12,6 @@ import bzzbomber.model.utilities.Input;
  * This class is responsible for manage the inputs of the user. This class use
  * the pattern SINGLETON, for create only one instance of this class.
  * 
- * @author Enrico Gnagnarella
  */
 
 public final class KeyManager implements KeyListener {
@@ -22,7 +21,6 @@ public final class KeyManager implements KeyListener {
     private boolean up, down, left, right;
     private boolean space;
     private final List<Input> inputList;
-   // private boolean wasd;
 
     private KeyManager() {
         this.inputList = new LinkedList<>();
@@ -93,13 +91,13 @@ public final class KeyManager implements KeyListener {
      *            The current status of the key
      */
     private void process(final KeyEvent code, final boolean action) {
-        if (code.getKeyCode() == KeyEvent.VK_W || code.getKeyCode() == KeyEvent.VK_UP) {
+        if (code.getKeyCode() == KeyEvent.VK_UP) {
             this.up = action;
-        } else if (code.getKeyCode() == KeyEvent.VK_A || code.getKeyCode() == KeyEvent.VK_LEFT) {
+        } else if (code.getKeyCode() == KeyEvent.VK_LEFT) {
             this.left = action;
-        } else if (code.getKeyCode() == KeyEvent.VK_S || code.getKeyCode() == KeyEvent.VK_DOWN) {
+        } else if (code.getKeyCode() == KeyEvent.VK_DOWN) {
             this.down = action;
-        } else if (code.getKeyCode() == KeyEvent.VK_D || code.getKeyCode() == KeyEvent.VK_RIGHT) {
+        } else if (code.getKeyCode() == KeyEvent.VK_RIGHT) {
             this.right = action;
         } else if (code.getKeyCode() == KeyEvent.VK_SPACE) {
             this.space = action;
@@ -112,14 +110,9 @@ public final class KeyManager implements KeyListener {
     public void clearAll() {
         this.down = false;
         this.left = false;
-		this.right = false;
-		this.up = false;
-		this.space = false;
-		this.inputList.clear();
-	}
-
-//	public void setWasd(final boolean b) {
-//		this.wasd = b;
-//
-//	}
+        this.right = false;
+        this.up = false;
+        this.space = false;
+        this.inputList.clear();
+    }
 }

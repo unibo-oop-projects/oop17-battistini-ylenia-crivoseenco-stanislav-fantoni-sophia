@@ -10,8 +10,6 @@ import bzzbomber.view.menu.GUIFactoryImpl;
 
 /**
  * This class implements an model of object @Avatar .
- * 
- * @author Enrico Gnagnarella
  *
  */
 public class Avatar {

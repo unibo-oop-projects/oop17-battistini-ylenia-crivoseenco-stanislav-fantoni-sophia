@@ -4,8 +4,6 @@ import java.awt.Point;
 
 /**
  * Enumeration for Direction.
- * 
- * @author Enrico Gnagnarella
  */
 public enum Direction {
 

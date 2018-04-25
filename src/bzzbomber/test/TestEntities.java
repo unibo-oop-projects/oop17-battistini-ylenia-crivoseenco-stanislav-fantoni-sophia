@@ -21,8 +21,6 @@ import org.junit.Test;
 
 /**
  * Test JUnit for the model entities.
- * 
- * @author Enrico Gnagnarella
  */
 
 public class TestEntities {
