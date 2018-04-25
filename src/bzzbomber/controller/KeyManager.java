@@ -12,7 +12,6 @@ import bzzbomber.model.utilities.Input;
  * This class is responsible for manage the inputs of the user. This class use
  * the pattern SINGLETON, for create only one instance of this class.
  * 
- * @author Enrico Gnagnarella
  */
 
 public final class KeyManager implements KeyListener {
@@ -22,7 +21,6 @@ public final class KeyManager implements KeyListener {
     private boolean up, down, left, right;
     private boolean space;
     private final List<Input> inputList;
-   // private boolean wasd;
 
     private KeyManager() {
         this.inputList = new LinkedList<>();
@@ -112,14 +110,9 @@ public final class KeyManager implements KeyListener {
     public void clearAll() {
         this.down = false;
         this.left = false;
-		this.right = false;
-		this.up = false;
-		this.space = false;
-		this.inputList.clear();
-	}
-
-//	public void setWasd(final boolean b) {
-//		this.wasd = b;
-//
-//	}
+        this.right = false;
+        this.up = false;
+        this.space = false;
+        this.inputList.clear();
+    }
 }
