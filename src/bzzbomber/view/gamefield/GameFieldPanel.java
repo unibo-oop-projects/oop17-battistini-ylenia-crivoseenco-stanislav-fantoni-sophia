@@ -17,7 +17,7 @@ import bzzbomber.model.entities.Explosion;
 import bzzbomber.view.TileImg;
 
 /**
- *
+ * Represents a graphical representation of Game field grid 2D of Tiles.
  */
 public class GameFieldPanel extends JPanel {
 
@@ -37,11 +37,11 @@ public class GameFieldPanel extends JPanel {
 
     /**
      * @param c
-     *            controller
+     *            Reference of Controller.
      * @param width
-     *            panel width
+     *            Desired width of the panel.
      * @param height
-     *            panel height
+     *            Desired height of the panel.
      */
     public GameFieldPanel(final Controller c, final int width, final int height) {
         super();
@@ -84,7 +84,7 @@ public class GameFieldPanel extends JPanel {
     }
 
     /**
-     * 
+     * When a game level has been changed this method has to be called to reinit game field grid of Tiles.
      */
     public void levelChanged() {
         this.initGameField();
@@ -115,7 +115,7 @@ public class GameFieldPanel extends JPanel {
     }
 
     /**
-     * 
+     * Has to be called to repaint game Model status at the moment.
      */
     public void draw() {
         this.repaint();
@@ -131,9 +131,10 @@ public class GameFieldPanel extends JPanel {
         }
     }
 
-    private void drawEntities(final Graphics g, final int w, final int h) {
+    private synchronized void drawEntities(final Graphics g, final int w, final int h) {
         final List<Entity> entities = this.controller.getEntities();
-        entities.stream().forEach((e) -> {
+        for (int i = 0; i < entities.size(); i++) {
+            final Entity e = entities.get(i);
             if (e instanceof Explosion) {
                 g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w * TILE_MULTIPLIER,
                         h * TILE_MULTIPLIER, null);
@@ -149,36 +150,15 @@ public class GameFieldPanel extends JPanel {
                 final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
                 g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
             }
-
-            // Temporary for collision purposes
-            // g.setColor(Color.RED);
-            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
-            // e.getCollisionBox().width,
-            // e.getCollisionBox().height);
-        });
-
+        }
     }
 
-    private void drawHero(final Graphics g, final int w, final int h) {
+    private synchronized void drawHero(final Graphics g, final int w, final int h) {
         final BzzBomber bomber = this.controller.getBomber();
         g.drawImage(bomber.getTile().getImage(),
                 (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * BOMBER_MULTIPLIER),
                 (int) (bomber.getPosition().getY() - bomber.getCollisionBox().height * BOMBER_MULTIPLIER), w, h, null);
 
-    }
-
-    /**
-     * @return this panel
-     */
-    public JPanel getPanel() {
-        return this;
-    }
-
-    /**
-     * @return gamefield canvas
-     */
-    public Canvas getGameFieldCanvas() {
-        return gameFieldCanvas;
     }
 
 }

@@ -35,7 +35,7 @@ public final class HealthPoint extends EntityImpl {
         this.model = model;
         this.taken = false;
         this.appeared = false;
-        this.timeToHide = new Random().nextInt(TIME_MAX) + TIME_MIN;
+        this.timeToHide = 99;//new Random().nextInt(TIME_MAX) + TIME_MIN;
         this.tile = new TileImpl(TileImg.GROUND);
     }
 

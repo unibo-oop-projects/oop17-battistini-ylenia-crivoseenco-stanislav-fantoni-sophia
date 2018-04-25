@@ -25,7 +25,7 @@ import bzzbomber.model.utilities.FileLoader;
 /**
  *
  */
-public class Model {
+public final class Model {
 
     private static final int NUM_OF_LEVELS = 3;
     private static final String[] BOMBER_POSITIONS = new String[] { "/Positions/bomber_pos_lvl1.txt",
@@ -57,8 +57,6 @@ public class Model {
 
         this.hero = new BzzBomberImpl(this.bomberPositions.get(0), this);
 
-
-
     }
 
     /**
@@ -83,13 +81,6 @@ public class Model {
 
         this.currentLevel = 0;
         this.goToLevel(this.currentLevel);
-    }
-
-    /**
-    *
-    */
-    public void update() {
-        this.levels.get(this.currentLevel).update();
     }
 
     /**
@@ -121,7 +112,6 @@ public class Model {
         }
         this.timer.setSecond(numSeconds);
 
-
         this.controller.levelChanged();
     }
 
@@ -148,26 +138,18 @@ public class Model {
         return this.levels.get(this.currentLevel);
     }
 
-    /**
-     * @return game map
-     */
-    public Model getGameMap() {
-        return this;
-    }
 
     /**
      * @return bomberman
      */
-    public BzzBomber getBomber() {
+    public synchronized BzzBomber getBomber() {
         return this.hero;
     }
 
-    /// TODO: tutti questi metodi si possono raggruppare con un metodo unico e un
-    /// predicato che varia fra tutti
     /**
      * @return entities
      */
-    public List<Entity> getEntities() {
+    public synchronized List<Entity> getEntities() {
         return this.levels.get(this.currentLevel).getEntityManager().getWorldEntities();
     }
 
@@ -220,7 +202,7 @@ public class Model {
      * explosion.
      */
 
-    public void manageBombExplosion() {
+    public synchronized void manageBombExplosion() {
         this.getAllBombs().forEach(e -> e.decrement());
         this.getAllExplosions().forEach(e -> e.decrement());
         for (final Bomb b : this.getAllBombs()) {
@@ -242,7 +224,7 @@ public class Model {
     /**
      * Manage the insect in game field.
      */
-    public void manageInsects() {
+    public synchronized void manageInsects() {
         for (final Insects i : this.getAllInsects()) {
             i.move(this.getAllBlock(), this.getAllBombs(), this.getBomber());
             if (!i.isAlive()) {
@@ -255,7 +237,7 @@ public class Model {
     /**
      * Manage the health in game field.
      */
-    public void manageHealth() {
+    public synchronized void manageHealth() {
         this.getAllHeart().forEach(e -> e.appear());
         for (final HealthPoint heart : this.getAllHeart()) {
             if (heart.isTaken()) {
@@ -277,13 +259,6 @@ public class Model {
      */
     public Timer getTimer() {
         return this.timer;
-    }
-
-    /**
-     * @return defensive copy of insects positions
-     */
-    public List<Point> getInsectsPositions() {
-        return this.levels.get(this.currentLevel).getInsectsPositions();
     }
 
     /**

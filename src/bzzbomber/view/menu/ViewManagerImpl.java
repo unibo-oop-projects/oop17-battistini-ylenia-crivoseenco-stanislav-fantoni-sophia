@@ -7,7 +7,6 @@ import javax.swing.ImageIcon;
 import bzzbomber.controller.Controller;
 import bzzbomber.model.ResetType;
 import bzzbomber.view.GamePlayView;
-import bzzbomber.view.GenericView;
 import bzzbomber.view.hud.HudPanel;
 
 /**
@@ -25,7 +24,6 @@ public final class ViewManagerImpl implements ViewManager {
     private SelectAvatarMenuView avatarMenu;
     private GamePlayView gameView;
 
-    private GenericView currentView;
 
     /**
      * Constructor of ViewManagerImpl.
@@ -35,46 +33,38 @@ public final class ViewManagerImpl implements ViewManager {
         this.mainMenu = new MainMenuView(this);
         this.informationMenu = new InformationMenuView();
         this.preferencesMenu = new PreferencesMenuView();
-        // this.statisticMenu = new StatisticMenuView(this.controller);
     }
 
     @Override
     public void showMainMenu() {
-        this.currentView = this.mainMenu;
         this.mainMenu.show();
     }
 
     @Override
     public void showGame() {
-        this.currentView = this.gameView;
         this.gameView.show();
 
     }
 
     @Override
     public void showStatisticMenu() {
-        this.currentView = this.statisticMenu;
-        this.statisticMenu = new StatisticMenuView(this.controller);
         this.statisticMenu.updateTopScore();
         this.statisticMenu.show();
     }
 
     @Override
     public void showAvatarMenu() {
-        this.currentView = this.avatarMenu;
         this.avatarMenu.show();
     }
 
     @Override
     public void showPreferencesMenu() {
-        this.currentView = this.preferencesMenu;
         this.preferencesMenu.show();
 
     }
 
     @Override
     public void showInformationMenu() {
-        this.currentView = this.informationMenu;
         this.informationMenu.show();
     }
 
@@ -90,6 +80,7 @@ public final class ViewManagerImpl implements ViewManager {
     public void setController(final Controller c) {
         this.controller = c;
         this.avatarMenu = new SelectAvatarMenuView(this.controller);
+        this.statisticMenu = new StatisticMenuView(this.controller);
         this.gameView = new GamePlayView(this.controller);
     }
 
@@ -98,12 +89,6 @@ public final class ViewManagerImpl implements ViewManager {
         this.gameView.draw();
     }
 
-    /**
-     * @return current view
-     */
-    public GenericView getCurrentView() {
-        return currentView;
-    }
 
     @Override
     public void setKeyListenerOnCurrentView(final KeyListener l) {
@@ -113,7 +98,6 @@ public final class ViewManagerImpl implements ViewManager {
     @Override
     public void reset(final ResetType rt) {
         if (rt.equals(ResetType.TOTAL)) {
-            this.currentView = mainMenu;
             this.showMainMenu();
         }
         this.gameView.reset(rt);

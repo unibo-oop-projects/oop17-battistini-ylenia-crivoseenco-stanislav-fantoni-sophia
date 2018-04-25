@@ -1,4 +1,3 @@
-
 package bzzbomber.view;
 
 import bzzbomber.model.utilities.Pair;
@@ -7,76 +6,73 @@ import bzzbomber.model.utilities.Pair;
  * Enumeration of Tile for @GameFieldPanel .
  */
 public enum TileImg {
-    // There is a small issue with walkable/nonwalkable for the living creatures
-    // We need to think on it
     /**
      * Tile of Wall.
      */
-    WALL(new Pair<>(0, new Pair<>("Tiles/Blocks/SolidBlock.png", TileType.NONWALKABLE))),
+    WALL(new Pair<>(0, "Tiles/Blocks/SolidBlock.png")),
     /**
      * Tile of Box.
      */
-    BOX(new Pair<>(1, new Pair<>("Tiles/Blocks/box.png", TileType.NONWALKABLE))),
+    BOX(new Pair<>(1, "Tiles/Blocks/box.png")),
     /**
      * Tile of Ground.
      */
-    GROUND(new Pair<>(2, new Pair<>("Tiles/Blocks/BackgroundTile.png", TileType.WALKABLE))),
+    GROUND(new Pair<>(2, "Tiles/Blocks/BackgroundTile.png")),
 
     /**
      * Tile of Door.
      */
-    DOOR(new Pair<>(3, new Pair<>("Tiles/Blocks/door.png", TileType.WALKABLE))),
+    DOOR(new Pair<>(3, "Tiles/Blocks/door.png")),
     /**
      * Tile of Bomb.
      */
-    BOMB(new Pair<>(4, new Pair<>("Tiles/Bomb/Bomb_f01.png", TileType.NONWALKABLE))),
+    BOMB(new Pair<>(4, "Tiles/Bomb/Bomb_f01.png")),
     /**
      * Tile of Health.
      */
-    HEALTH(new Pair<>(4, new Pair<>("Tiles/Powerups/HeartPowerup.png", TileType.WALKABLE))),
+    HEALTH(new Pair<>(4, "Tiles/Powerups/HeartPowerup.png")),
 
     /**
      * Tile of Explosion.
      */
-    EXPLOSION(new Pair<>(4, new Pair<>("Tiles/explosion/explosion.png", TileType.WALKABLE))),
+    EXPLOSION(new Pair<>(4, "Tiles/explosion/explosion.png")),
 
     /**
      * Tile of Bomber.
      */
-    BOMBER(new Pair<>(5, new Pair<>("Tiles/Bomberman/Front/Bman_F_f00.png", TileType.BOMBER))),
+    BOMBER(new Pair<>(5, "Tiles/Bomberman/Front/BmanFront.png")),
 
     /**
      * Tile of Insect Back.
      */
-    INSECT_UP(new Pair<>(5, new Pair<>("Tiles/Creep/Back/Insect.png", TileType.MONSTER))),
+    INSECT_UP(new Pair<>(5, "Tiles/Creep/Back/Insect.png")),
     /**
      * Tile of Insect Front.
      */
-    INSECT_DOWN(new Pair<>(5, new Pair<>("Tiles/Creep/Front/Insect.png", TileType.MONSTER))),
+    INSECT_DOWN(new Pair<>(5, "Tiles/Creep/Front/Insect.png")),
     /**
      * Tile of Insect turn to left.
      */
-    INSECT_LEFT(new Pair<>(5, new Pair<>("Tiles/Creep/Left/Insect.png", TileType.MONSTER))),
+    INSECT_LEFT(new Pair<>(5, "Tiles/Creep/Left/Insect.png")),
     /**
      * Tile of Insect turn to right.
      */
-    INSECT_RIGHT(new Pair<>(5, new Pair<>("Tiles/Creep/Right/Insect.png", TileType.MONSTER))),
-	/**
-	 * Tile for Hero Immunity.
-	 */
-	IMMUNITY(new Pair<>(5, new Pair<>("Tiles/Bomberman/HeroImmunity.png", TileType.BOMBER)));
-	
+    INSECT_RIGHT(new Pair<>(5, "Tiles/Creep/Right/Insect.png")),
+    /**
+     * Tile for Hero Immunity.
+     */
+    IMMUNITY(new Pair<>(5, "Tiles/Bomberman/HeroImmunity.png"));
 
-    private Pair<Integer, Pair<String, TileType>> val;
+    private Pair<Integer, String> val;
 
-    TileImg(final Pair<Integer, Pair<String, TileType>> val) {
+    TileImg(final Pair<Integer, String> val) {
         this.val = val;
     }
 
     /**
      * @return value of a tile type
      */
-    public Pair<Integer, Pair<String, TileType>> getVal() {
+    public Pair<Integer, String> getVal() {
         return val;
     }
 }
