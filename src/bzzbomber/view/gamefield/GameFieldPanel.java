@@ -133,30 +133,29 @@ public class GameFieldPanel extends JPanel {
 
     private void drawEntities(final Graphics g, final int w, final int h) {
         final List<Entity> entities = this.controller.getEntities();
-        entities.stream().forEach((e) -> {
+        for (int i = 0; i < entities.size(); i++) {
+            final Entity e = entities.get(i);
             if (e instanceof Explosion) {
-                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w * TILE_MULTIPLIER,
-                        h * TILE_MULTIPLIER, null);
-                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
-                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)), e.getPosition().y,
-                        w, h, null);
-                g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y + (h * (TILE_MULTIPLIER - 1)),
-                        w, h, null);
-                g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)),
-                        e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h, null);
+              g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w * TILE_MULTIPLIER,
+                      h * TILE_MULTIPLIER, null);
+              g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y, w, h, null);
+              g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)), e.getPosition().y,
+                      w, h, null);
+              g.drawImage(e.getTile().getImage(), e.getPosition().x, e.getPosition().y + (h * (TILE_MULTIPLIER - 1)),
+                      w, h, null);
+              g.drawImage(e.getTile().getImage(), e.getPosition().x + (w * (TILE_MULTIPLIER - 1)),
+                      e.getPosition().y + (h * (TILE_MULTIPLIER - 1)), w, h, null);
 
-            } else {
-                final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
-                g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
-            }
-
+          } else {
+              final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
+              g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
+          }
             // Temporary for collision purposes
             // g.setColor(Color.RED);
             // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
             // e.getCollisionBox().width,
             // e.getCollisionBox().height);
-        });
-
+        }
     }
 
     private void drawHero(final Graphics g, final int w, final int h) {
