@@ -1,7 +1,7 @@
-
 package bzzbomber.view.gamefield;
 
 import java.awt.Point;
+import java.util.Arrays;
 
 /**
  *
@@ -76,7 +76,7 @@ public class GameFieldImpl implements GameField {
      */
     @Override
     public Tile[][] getMap() {
-        return this.gameMap;
+        return Arrays.copyOf(this.gameMap, this.gameMap.length);
     }
 
     /* (non-Javadoc)
