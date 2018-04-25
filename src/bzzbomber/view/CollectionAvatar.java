@@ -9,9 +9,6 @@ import javax.swing.ImageIcon;
  * This class implements a Collection of @Avatar . This supplies the method for
  * manage the entity of the BzzBomber.
  *
- *
- * @author enricognagnarella
- *
  */
 public class CollectionAvatar {
 

@@ -10,8 +10,6 @@ import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * Model an explosion.
- * 
- * @author Enrico Gnagnarella
  */
 public final class Explosion extends EntityImpl {
 

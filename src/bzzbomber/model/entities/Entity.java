@@ -7,7 +7,6 @@ import bzzbomber.view.gamefield.TileImpl;
 /**
  * Model of a game entity.
  * 
- * @author Ylenia Battistini, Enrico Gnagnarella
  * 
  */
 public interface Entity {

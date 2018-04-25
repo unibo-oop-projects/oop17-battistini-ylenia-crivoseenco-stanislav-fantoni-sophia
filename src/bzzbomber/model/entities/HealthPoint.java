@@ -9,8 +9,6 @@ import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * Class to model a HealthPoint.
- * 
- * @author Enrico Gnagnarella
  *
  */
 public final class HealthPoint extends EntityImpl {
