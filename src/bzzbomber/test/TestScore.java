@@ -11,11 +11,7 @@ import org.junit.Test;
 import bzzbomber.model.Score;
 import bzzbomber.model.TopTenScore;
 
-/**
- * Test JUnit for the score.
- * 
- * @author Sophia Fantoni
- */
+
 public class TestScore {
 
     private static final int SCORE1 = 100;
@@ -26,6 +22,10 @@ public class TestScore {
 
     private Score s;
     private final TopTenScore list = new TopTenScore();
+
+    private static final String path = System.getProperty("user.home")
+            + System.getProperty("file.separator")
+            + "testReadWrite.txt";
 
     /**
      * Test for exception.
@@ -93,7 +93,7 @@ public class TestScore {
         list.addScore(new Score("Michele", 100));
         list.addScore(new Score("Mirco", 20));
         list.addScore(new Score("Andrea", 900));
-        list.saveOnFile("/testReadWrite.txt");
+        list.saveOnFile(path);
         System.out.println(list.getScore());
         assertEquals(list.getScore().size(), list.getMax());
     }
@@ -103,7 +103,7 @@ public class TestScore {
      */
     @Test
     public void testReadWriteFile() {
-        list.readFromFile("/testReadWrite.txt");
+        list.readFromFile(path);
         System.out.println("Read" + list + "\n\n");
 
     }

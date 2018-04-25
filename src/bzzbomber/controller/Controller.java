@@ -30,12 +30,6 @@ public class Controller {
     public static final int NUM_SEC_INIT_2 = 120;
     public static final int NUM_SEC_INIT_3 = 150;
 
-    /**
-     * Number of total insect in this level.
-     */
-    public static final int NUM_INSECT_TOT_1 = 5;
-    public static final int NUM_INSECT_TOT_2 = 7;
-    public static final int NUM_INSECT_TOT_3 = 9;
 
     private Model model;
     private ViewManager view;
@@ -116,7 +110,7 @@ public class Controller {
         this.model.getTimer().dec();
         this.model.manageBombExplosion();
         this.model.getBomber().decrementImmunity();
-        // TODO: aggiunger qui il health appear
+        //TODO: aggiunger qui il health appear
     }
 
     /**
@@ -139,7 +133,7 @@ public class Controller {
     public Level getCurrentLevel() {
         return this.model.getCurrentLevel();
     }
-
+    
     public int getLevelInt() {
         return this.model.getLevelInt();
     }
@@ -302,4 +296,9 @@ public class Controller {
     public void showStatistic() {
         this.view.showStatisticMenu();
     }
+
+//	public void setWasd(final boolean b) {
+//		this.gamePlayKeyListener.setWasd(b);
+//
+//	}
 }

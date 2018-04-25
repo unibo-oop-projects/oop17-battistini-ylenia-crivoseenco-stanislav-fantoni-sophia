@@ -57,8 +57,7 @@ public class Model {
 
         this.hero = new BzzBomberImpl(this.bomberPositions.get(0), this);
 
-        /* FDIAOFHAUDKFUHASILHFILASJFIASKIHFLASJHFLDSJFHLSKJAFHLSAJFHASJHFJASHFJSKA */
-        this.currentLevel = 0;
+
 
     }
 

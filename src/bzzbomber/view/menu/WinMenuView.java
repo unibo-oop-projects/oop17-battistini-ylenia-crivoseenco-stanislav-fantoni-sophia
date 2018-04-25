@@ -58,14 +58,14 @@ public class WinMenuView {
                 (int) (this.frame.getHeight() * 0.2));
 
         this.topTenScore = new TopTenScore();
-        this.topTenScore.readFromFile("/saveScore.txt");
+        this.topTenScore.readFromFile(TopTenScore.PATH);
 
         save.addActionListener(e -> {
             System.out.println("-------------The name is" + textArea.getText());
             topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
             topTenScore.getScore();
             try {
-                this.topTenScore.saveOnFile("/saveScore.txt");
+                this.topTenScore.saveOnFile(TopTenScore.PATH);
             } catch (IllegalStateException e1) {
                 e1.printStackTrace();
             } catch (IOException e1) {
@@ -79,9 +79,8 @@ public class WinMenuView {
                 (int) (this.frame.getHeight() * 0.2));
 
         back.addActionListener(e -> {
-//            this.frame.setVisible(false);
-//            this.controller.showStatistic();
-            System.exit(0);
+            this.frame.setVisible(false);
+            this.controller.showStatistic();
         });
 
         panelButton.add(back, BorderLayout.EAST);

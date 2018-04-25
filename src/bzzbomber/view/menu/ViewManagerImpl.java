@@ -12,7 +12,7 @@ import bzzbomber.view.hud.HudPanel;
 
 /**
  * Implementations of the Menu Manager. This class has the reference of all the
- * menus except for the statistic menu that is created every time new to prevent
+ * menus except for the stats menu that is created every time new to prevent
  * bugs.
  */
 public final class ViewManagerImpl implements ViewManager {
@@ -24,16 +24,18 @@ public final class ViewManagerImpl implements ViewManager {
     private StatisticMenuView statisticMenu;
     private SelectAvatarMenuView avatarMenu;
     private GamePlayView gameView;
+
     private GenericView currentView;
 
     /**
-     * This is a constructor of ViewManagerImpl.
+     * 
      */
     public ViewManagerImpl() {
         this.controller = null;
         this.mainMenu = new MainMenuView(this);
         this.informationMenu = new InformationMenuView();
-        this.preferencesMenu = new PreferencesMenuView();
+        this.preferencesMenu = new PreferencesMenuView(this.controller);
+//        this.statisticMenu = new StatisticMenuView(this.controller);
     }
 
     @Override
@@ -52,8 +54,8 @@ public final class ViewManagerImpl implements ViewManager {
     @Override
     public void showStatisticMenu() {
         this.currentView = this.statisticMenu;
-        this.statisticMenu.updateTopScore();
         this.statisticMenu = new StatisticMenuView(this.controller);
+        this.statisticMenu.updateTopScore();
         this.statisticMenu.show();
     }
 
@@ -75,7 +77,7 @@ public final class ViewManagerImpl implements ViewManager {
         this.currentView = this.informationMenu;
         this.informationMenu.show();
     }
-
+    
     @Override
     public void showWinMenu() {
         final WinMenuView winMenu;
@@ -83,6 +85,7 @@ public final class ViewManagerImpl implements ViewManager {
         winMenu = new WinMenuView(this.controller);
         winMenu.show();
     }
+
 
     @Override
     public void setController(final Controller c) {
@@ -97,7 +100,6 @@ public final class ViewManagerImpl implements ViewManager {
     }
 
     /**
-     * This method get current view .
      * @return current view
      */
     public GenericView getCurrentView() {
@@ -123,9 +125,11 @@ public final class ViewManagerImpl implements ViewManager {
         return this.gameView.getHudPanel();
     }
 
+
     @Override
     public void setAvatarIcon(final ImageIcon avatarIcon) {
         this.getHudPanel().setAvatarIcon(avatarIcon);
     }
 
+    
 }

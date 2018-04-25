@@ -1,13 +1,10 @@
 package bzzbomber.model;
 
 import java.io.EOFException;
-/**
- * @author Sophia Fantoni
- */
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InvalidClassException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -21,6 +18,8 @@ public class TopTenScore implements TopTenScoreInterface {
 
     private static final int MAXNUM = 10;
     private final List<Score> list;
+    public static final String PATH = System.getProperty("user.home") + System.getProperty("file.separator")
+            + TopTenScore.class.getSimpleName() + ".txt";
 
     public TopTenScore() {
         this.list = new LinkedList<Score>();
@@ -85,26 +84,39 @@ public class TopTenScore implements TopTenScoreInterface {
 
     @Override
     public void readFromFile(final String fileName) {
-        try (InputStream in = getClass().getResourceAsStream("/saveScore.txt");
-                ObjectInputStream is = new ObjectInputStream(in)) {
+        final File file = new File(fileName);
+        if (!file.exists()) {
+            try {
+                this.saveOnFile(fileName);
+            } catch (IllegalStateException | IOException e) {
+                e.printStackTrace();
+            }
+        }
+        try (ObjectInputStream is = new ObjectInputStream(new FileInputStream(fileName))) {
             for (Object obj = is.readObject(); obj != null; obj = is.readObject()) {
                 final Score s = new Score((Score) obj);
                 list.add(s);
             }
         } catch (ClassNotFoundException e) {
+            e.printStackTrace();
             System.out.println("ClassNotFound");
         } catch (InvalidClassException e1) {
+            e1.printStackTrace();
             System.out.println("InvalidClassException");
         } catch (StreamCorruptedException e2) {
+            e2.printStackTrace();
             System.out.println("StreamCorruptException");
         } catch (OptionalDataException e3) {
+            e3.printStackTrace();
             System.out.println("OptionalDataExcception");
         } catch (EOFException e4) {
             System.out.println();
-        } catch (IOException e4) {
-            System.out.println("IOException read from file");
+        } catch (IOException e5) {
+            e5.printStackTrace();
+            System.out.println("IO EC");
         }
         setBestScore();
+
     }
 
 }

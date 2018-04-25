@@ -49,7 +49,7 @@ public class StatisticMenuView implements GenericView {
         this.frame.setSize((int) (this.frame.getWidth() * 0.6), (int) (this.frame.getHeight() * 0.6));
 
         List<Score> bestScores = new ArrayList<>();
-        topScore.readFromFile("/saveScore.txt"); /* DOVRA' ESSERE saveScore.txt */
+        topScore.readFromFile(TopTenScore.PATH); /* DOVRA' ESSERE saveScore.txt */
         System.out.println(topScore.getScore()); /* da togliere */
         bestScores = topScore.getScore();
 
@@ -108,7 +108,7 @@ public class StatisticMenuView implements GenericView {
      * top ten score
      */
     public void updateTopScore() {
-        this.topScore.readFromFile("/saveScore.txt");
+        this.topScore.readFromFile(TopTenScore.PATH);
         this.topScore.getScore();
     }
 
