@@ -305,4 +305,9 @@ public class Controller {
     public void showStatistic() {
         this.view.showStatisticMenu();
     }
+
+//	public void setWasd(final boolean b) {
+//		this.gamePlayKeyListener.setWasd(b);
+//
+//	}
 }
