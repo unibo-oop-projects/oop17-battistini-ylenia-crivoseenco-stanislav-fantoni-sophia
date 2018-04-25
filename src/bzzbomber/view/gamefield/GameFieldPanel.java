@@ -131,7 +131,7 @@ public class GameFieldPanel extends JPanel {
         }
     }
 
-    private void drawEntities(final Graphics g, final int w, final int h) {
+    private synchronized void drawEntities(final Graphics g, final int w, final int h) {
         final List<Entity> entities = this.controller.getEntities();
         entities.stream().forEach((e) -> {
             if (e instanceof Explosion) {
@@ -159,7 +159,7 @@ public class GameFieldPanel extends JPanel {
 
     }
 
-    private void drawHero(final Graphics g, final int w, final int h) {
+    private synchronized void drawHero(final Graphics g, final int w, final int h) {
         final BzzBomber bomber = this.controller.getBomber();
         g.drawImage(bomber.getTile().getImage(),
                 (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * BOMBER_MULTIPLIER),
