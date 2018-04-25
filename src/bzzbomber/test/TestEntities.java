@@ -58,7 +58,7 @@ public class TestEntities {
         if (expl.isTimefinish()) {
             this.model.getCurrentLevel().getEntityManager().removeEntity(expl);
         }
-        assertEquals(this.model.getAllExplosions().size(), size);
+        assertEquals(size, this.model.getAllExplosions().size());
     }
 
     /**
@@ -67,7 +67,7 @@ public class TestEntities {
     @Test
     public void testLifeLivingCreature() {
         this.bomberman.removeLife();
-        assertEquals(this.bomberman.getRemainingLives(), LIFE_BOMBER);
+        assertEquals(LIFE_BOMBER, this.bomberman.getRemainingLives());
         this.bomberman.removeLife();
         this.bomberman.removeLife();
         assertFalse(this.bomberman.isAlive());
