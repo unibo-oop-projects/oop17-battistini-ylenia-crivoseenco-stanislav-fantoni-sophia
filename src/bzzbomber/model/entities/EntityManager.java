@@ -35,7 +35,7 @@ public class EntityManager {
     /**
      * 
      */
-    public void update() {
+    public synchronized void update() {
         this.worldEntities.stream().forEach(e -> {
             // e.update();
         });
@@ -46,7 +46,7 @@ public class EntityManager {
      * @param e
      *            entity
      */
-    public void addEntity(final Entity e) {
+    public synchronized void addEntity(final Entity e) {
         this.worldEntities.add(e);
     }
 
@@ -69,7 +69,7 @@ public class EntityManager {
     /**
      * Delete all entity.
      */
-    public void removeWorldEntities() {
+    public synchronized void removeWorldEntities() {
         this.worldEntities.clear();
     }
 
@@ -78,7 +78,7 @@ public class EntityManager {
      * @param entity
      *            the entity
      */
-    public void removeEntity(final Entity entity) {
+    public synchronized void removeEntity(final Entity entity) {
         this.worldEntities.remove(entity);
     }
 }

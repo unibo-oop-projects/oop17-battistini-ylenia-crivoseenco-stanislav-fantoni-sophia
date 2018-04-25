@@ -7,8 +7,6 @@ import bzzbomber.model.utilities.Pair;
  * Enumeration of Tile for @GameFieldPanel .
  */
 public enum TileImg {
-    // There is a small issue with walkable/nonwalkable for the living creatures
-    // We need to think on it
     /**
      * Tile of Wall.
      */
@@ -43,7 +41,7 @@ public enum TileImg {
     /**
      * Tile of Bomber.
      */
-    BOMBER(new Pair<>(5, new Pair<>("Tiles/Bomberman/Front/Bman_F_f00.png", TileType.BOMBER))),
+    BOMBER(new Pair<>(5, new Pair<>("Tiles/Bomberman/Front/BmanFront.png", TileType.BOMBER))),
 
     /**
      * Tile of Insect Back.
@@ -61,11 +59,10 @@ public enum TileImg {
      * Tile of Insect turn to right.
      */
     INSECT_RIGHT(new Pair<>(5, new Pair<>("Tiles/Creep/Right/Insect.png", TileType.MONSTER))),
-	/**
-	 * Tile for Hero Immunity.
-	 */
-	IMMUNITY(new Pair<>(5, new Pair<>("Tiles/Bomberman/HeroImmunity.png", TileType.BOMBER)));
-	
+    /**
+     * Tile for Hero Immunity.
+     */
+    IMMUNITY(new Pair<>(5, new Pair<>("Tiles/Bomberman/HeroImmunity.png", TileType.BOMBER)));
 
     private Pair<Integer, Pair<String, TileType>> val;
 

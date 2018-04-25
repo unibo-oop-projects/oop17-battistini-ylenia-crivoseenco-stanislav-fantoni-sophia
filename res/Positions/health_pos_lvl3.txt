@@ -1,8 +1,7 @@
 [
-6,12
-12,1
-17,8
-26,13
+1,3
+9,13
+28,12
 ]
 
 // Array of copy of coordinates [ x,y ... x,y ]
