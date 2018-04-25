@@ -12,7 +12,6 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
-import bzzbomber.controller.Controller;
 import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
 import bzzbomber.view.Music;
@@ -25,7 +24,6 @@ import bzzbomber.view.Music;
 public final class PreferencesMenuView implements GenericView {
 
     private final JFrame frame;
-    private final Controller controller;
     private static final int TOPBOTTOM = 6;
     private static final int LEFTBOTTOM = 0;
     private static final int BOTTOM = 6;
@@ -49,9 +47,8 @@ public final class PreferencesMenuView implements GenericView {
      * 
      */
 
-    public PreferencesMenuView(final Controller c) {
+    public PreferencesMenuView() {
 
-        this.controller = c;
         final JLabel label;
         final GUIFactory menu;
         menu = new GUIFactoryImpl();
