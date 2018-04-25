@@ -30,15 +30,6 @@ public class Controller {
     public static final int NUM_SEC_INIT_2 = 120;
     public static final int NUM_SEC_INIT_3 = 150;
 
-  
-    /**
-     * Number of total insect in this level.
-     */
-    public static final int NUM_INSECT_TOT_1 = 5;
-    public static final int NUM_INSECT_TOT_2 = 7;
-    public static final int NUM_INSECT_TOT_3 = 9;
-   
-
 
     private Model model;
     private ViewManager view;
