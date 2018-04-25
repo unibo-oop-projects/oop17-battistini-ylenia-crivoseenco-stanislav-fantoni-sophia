@@ -121,7 +121,7 @@ public final class PreferencesMenuView implements GenericView {
         musicOn.addActionListener(e -> {
             AudioInputStream audioIn;
             try {
-                audioIn = AudioSystem.getAudioInputStream(this.getClass().getResource("/preferences/BombermanSound.wav"));
+                audioIn = AudioSystem.getAudioInputStream(this.getClass().getResource("/preferences/buono.wav"));
                 Clip clip;
                 try {
                     clip = AudioSystem.getClip();
