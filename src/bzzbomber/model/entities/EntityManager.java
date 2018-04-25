@@ -35,7 +35,7 @@ public class EntityManager {
     /**
      * 
      */
-    public synchronized void update() {
+    public void update() {
         this.worldEntities.stream().forEach(e -> {
             // e.update();
         });

@@ -150,15 +150,10 @@ public class GameFieldPanel extends JPanel {
               final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
               g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
           }
-            // Temporary for collision purposes
-            // g.setColor(Color.RED);
-            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
-            // e.getCollisionBox().width,
-            // e.getCollisionBox().height);
         }
     }
 
-    private synchronized void drawHero(final Graphics g, final int w, final int h) {
+    private void drawHero(final Graphics g, final int w, final int h) {
         final BzzBomber bomber = this.controller.getBomber();
         g.drawImage(bomber.getTile().getImage(),
                 (int) (bomber.getPosition().getX() - bomber.getCollisionBox().width * BOMBER_MULTIPLIER),
