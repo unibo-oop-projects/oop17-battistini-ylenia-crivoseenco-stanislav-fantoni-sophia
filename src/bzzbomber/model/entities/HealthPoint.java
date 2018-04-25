@@ -14,7 +14,7 @@ import bzzbomber.view.gamefield.TileImpl;
 public final class HealthPoint extends EntityImpl {
 
     private static final int TIME_MIN = 20;
-    private static final int TIME_MAX = 40;
+    private static final int TIME_MAX = 60;
 
     private TileImpl tile;
     private final Model model;
