@@ -12,8 +12,8 @@ public class TileForGameField extends TileImpl implements TileAdvanced {
      */
     private static final long serialVersionUID = 1L;
 
-    private int width = Tile.WIDTH;
-    private int height = Tile.HEIGHT;
+    private int width;
+    private int height;
 
     /**
      * @param tileImage image
