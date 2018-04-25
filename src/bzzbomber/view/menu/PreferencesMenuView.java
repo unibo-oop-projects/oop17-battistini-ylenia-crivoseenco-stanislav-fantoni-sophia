@@ -6,12 +6,20 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.io.IOException;
+
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+
 import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
 import bzzbomber.view.Music;
@@ -111,7 +119,23 @@ public final class PreferencesMenuView implements GenericView {
         imagepane.add(buttonpanel, BorderLayout.WEST);
         imagepane.add(panelHorizontale, BorderLayout.AFTER_LAST_LINE);
         musicOn.addActionListener(e -> {
-            Music.SOUNDBOMB.musicPlay();
+            AudioInputStream audioIn;
+            try {
+                audioIn = AudioSystem.getAudioInputStream(this.getClass().getResource("/preferences/BombermanSound.wav"));
+                Clip clip;
+                try {
+                    clip = AudioSystem.getClip();
+                    clip.open(audioIn);
+                    clip.start();
+                } catch (LineUnavailableException e1) {
+                    e1.printStackTrace();
+                }
+            } catch (UnsupportedAudioFileException e1) {
+                e1.printStackTrace();
+            } catch (IOException e1) {
+                e1.printStackTrace();
+            }
+//            Music.SOUNDBOMB.musicPlay();
         });
 
         musicOff.addActionListener(e -> {
