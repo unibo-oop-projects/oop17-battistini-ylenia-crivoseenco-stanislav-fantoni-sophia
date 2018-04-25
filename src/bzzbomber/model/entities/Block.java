@@ -8,7 +8,6 @@ import bzzbomber.view.gamefield.TileImpl;
 /**
  * Model a block .
  *
- * @author Ylenia Battistini
  */
 public final class Block extends EntityImpl {
 

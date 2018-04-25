@@ -9,8 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- *
+ * This class load a bomber's position and entity's position. Also loading map
+ * and set map's columns and rows.
  */
+
 public final class FileLoader {
 
     private FileLoader() {
@@ -18,9 +20,14 @@ public final class FileLoader {
     }
 
     /**
-     * @param path to file
-     * @param tileW tile width
-     * @param tileH tile height
+     * This method set bomber's position'll reading to file.
+     * 
+     * @param path
+     *            file's path.
+     * @param tileW
+     *            tile width
+     * @param tileH
+     *            tile height
      * @return position of tile
      */
     public static Point loadStartPositionBomber(final String path, final int tileW, final int tileH) {
@@ -47,9 +54,14 @@ public final class FileLoader {
     }
 
     /**
-     * @param path to file
-     * @param tileW tile width
-     * @param tileH tile height
+     * This method read an entities's positions and set that.
+     * 
+     * @param path
+     *            is the path of file
+     * @param tileW
+     *            tile width
+     * @param tileH
+     *            tile height
      * @return position of tile
      */
     public static List<Point> loadStartPositionsEntities(final String path, final int tileW, final int tileH) {
@@ -58,7 +70,7 @@ public final class FileLoader {
             final InputStream in = FileLoader.class.getResourceAsStream(path);
             final BufferedReader br = new BufferedReader(new InputStreamReader(in));
 
-            final String firstLine = br.readLine(); 
+            final String firstLine = br.readLine();
             if (firstLine != null && firstLine.equals("[")) {
                 final String delims = "\\,";
                 final int pairLen = 2;
@@ -77,7 +89,7 @@ public final class FileLoader {
                             final Point p = new Point(startX.intValue(), startY.intValue());
                             positions.add(p);
                         }
-                    } 
+                    }
                     tmpLine = br.readLine();
                 }
             }
@@ -89,8 +101,9 @@ public final class FileLoader {
         return positions;
     }
 
-
     /**
+     * This method read a file and create a new map.
+     * 
      * @param path
      *            to the map file
      * @return loaded map
@@ -127,7 +140,10 @@ public final class FileLoader {
     }
 
     /**
-     * @param path path to file
+     * This method read a file and set map's columns and rows.
+     * 
+     * @param path
+     *            path to file
      * @return map dimension
      */
     public static Pair<Integer, Integer> loadMapDimension(final String path) {
@@ -147,6 +163,5 @@ public final class FileLoader {
         }
         return mapDimension;
     }
-
 
 }

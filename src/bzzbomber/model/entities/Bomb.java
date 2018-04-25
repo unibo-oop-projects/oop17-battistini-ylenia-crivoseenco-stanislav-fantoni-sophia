@@ -9,7 +9,6 @@ import bzzbomber.view.gamefield.TileImpl;
 /**
  * Model Bomb's entity.
  * 
- * @author Ylenia Battistini
  */
 public final class Bomb extends EntityImpl {
 
