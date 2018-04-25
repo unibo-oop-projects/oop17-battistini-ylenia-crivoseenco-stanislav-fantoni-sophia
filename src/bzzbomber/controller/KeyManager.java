@@ -58,6 +58,9 @@ public final class KeyManager implements KeyListener {
         }
     }
 
+    /**
+     * Method not used.
+     */
     @Override
     public void keyTyped(final KeyEvent e) {
     }
@@ -91,13 +94,13 @@ public final class KeyManager implements KeyListener {
      *            The current status of the key
      */
     private void process(final KeyEvent code, final boolean action) {
-        if (code.getKeyCode() == KeyEvent.VK_UP) {
+        if (code.getKeyCode() == KeyEvent.VK_UP || code.getKeyCode() == KeyEvent.VK_W) {
             this.up = action;
-        } else if (code.getKeyCode() == KeyEvent.VK_LEFT) {
+        } else if (code.getKeyCode() == KeyEvent.VK_LEFT || code.getKeyCode() == KeyEvent.VK_A) {
             this.left = action;
-        } else if (code.getKeyCode() == KeyEvent.VK_DOWN) {
+        } else if (code.getKeyCode() == KeyEvent.VK_DOWN || code.getKeyCode() == KeyEvent.VK_S) {
             this.down = action;
-        } else if (code.getKeyCode() == KeyEvent.VK_RIGHT) {
+        } else if (code.getKeyCode() == KeyEvent.VK_RIGHT || code.getKeyCode() == KeyEvent.VK_D) {
             this.right = action;
         } else if (code.getKeyCode() == KeyEvent.VK_SPACE) {
             this.space = action;
