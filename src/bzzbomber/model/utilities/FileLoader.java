@@ -1,4 +1,3 @@
-
 package bzzbomber.model.utilities;
 
 import java.awt.Point;
@@ -9,8 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * This class load a bomber's position and entity's position. Also loading map
- * and set map's columns and rows.
+ * Represents an utility which loads content of several external game files for
+ * the correct execution of the game.
  */
 
 public final class FileLoader {
@@ -20,15 +19,13 @@ public final class FileLoader {
     }
 
     /**
-     * This method set bomber's position'll reading to file.
-     * 
      * @param path
      *            file's path.
      * @param tileW
      *            tile width
      * @param tileH
      *            tile height
-     * @return position of tile
+     * @return Correct points for the starting positions of the bomber.
      */
     public static Point loadStartPositionBomber(final String path, final int tileW, final int tileH) {
 
@@ -54,15 +51,13 @@ public final class FileLoader {
     }
 
     /**
-     * This method read an entities's positions and set that.
-     * 
      * @param path
      *            is the path of file
      * @param tileW
      *            tile width
      * @param tileH
      *            tile height
-     * @return position of tile
+     * @return Correct points for the starting positions of the entities.
      */
     public static List<Point> loadStartPositionsEntities(final String path, final int tileW, final int tileH) {
         final List<Point> positions = new ArrayList<>();
@@ -102,11 +97,9 @@ public final class FileLoader {
     }
 
     /**
-     * This method read a file and create a new map.
-     * 
      * @param path
      *            to the map file
-     * @return loaded map
+     * @return Converted matrix 2D of int from file to matrix 2D of int.
      */
     public static int[][] loadMap(final String path) {
         int[][] gameMap = null;
@@ -140,11 +133,9 @@ public final class FileLoader {
     }
 
     /**
-     * This method read a file and set map's columns and rows.
-     * 
      * @param path
      *            path to file
-     * @return map dimension
+     * @return Information about map dimension expressed in rows and columns.
      */
     public static Pair<Integer, Integer> loadMapDimension(final String path) {
         Pair<Integer, Integer> mapDimension = null;

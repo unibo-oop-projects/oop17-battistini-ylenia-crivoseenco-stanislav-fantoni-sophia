@@ -3,7 +3,7 @@ package bzzbomber.model;
 import bzzbomber.controller.Controller;
 
 /**
- * Represents an abstract "Engine" which loops the whole game 60 frames per
+ * Represents an abstract "Engine" which loops the whole game 60 times per
  * second.
  */
 public class Looper implements Runnable {

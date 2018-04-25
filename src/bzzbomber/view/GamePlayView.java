@@ -15,13 +15,10 @@ import bzzbomber.view.menu.GUIFactory;
 import bzzbomber.view.menu.GUIFactoryImpl;
 
 /**
- *
+ * Represents a window which contains gameplay field and HUD.
  */
 public class GamePlayView implements GenericView {
 
-    /**
-     * 
-     */
     private final JFrame frame;
     private final HudPanel hud;
     private final GameFieldPanel gameFieldPanel;
@@ -29,7 +26,7 @@ public class GamePlayView implements GenericView {
 
     /**
      * @param c
-     *            controller
+     *            Reference of controller.
      */
     public GamePlayView(final Controller c) {
         this.controller = c;
@@ -47,7 +44,6 @@ public class GamePlayView implements GenericView {
 
     private void initView() {
         // HUD
-
         this.frame.add(hud, BorderLayout.NORTH);
 
         // Game Field
@@ -67,7 +63,8 @@ public class GamePlayView implements GenericView {
     }
 
     /**
-     * 
+     * This method has to be called every time to simulate frames per second
+     * concept, hence showing the current state of the Model.
      */
     public void draw() {
         this.frame.requestFocus(); // This line is very important in order to resume focus on jframe
@@ -80,7 +77,7 @@ public class GamePlayView implements GenericView {
 
     /**
      * @param l
-     *            key listener
+     *            A key listener to attach to this frame.
      */
     public void addKeyListener(final KeyListener l) {
         this.frame.addKeyListener(l);
@@ -88,6 +85,7 @@ public class GamePlayView implements GenericView {
 
     /**
      * @param rt
+     *            Type of reset logic to apply.
      */
     public void reset(final ResetType rt) {
         if (rt.equals(ResetType.TOTAL)) {
@@ -99,14 +97,14 @@ public class GamePlayView implements GenericView {
     }
 
     /**
-     * @return hud panel
+     * @return Hud panel component of this frame.
      */
     public HudPanel getHudPanel() {
         return this.hud;
     }
 
     /**
-     * 
+     * Hide this frame from the screen.
      */
     public void hide() {
         this.frame.setVisible(false);
