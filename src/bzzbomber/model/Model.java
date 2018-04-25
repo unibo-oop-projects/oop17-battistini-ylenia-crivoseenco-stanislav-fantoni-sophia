@@ -23,11 +23,12 @@ import bzzbomber.model.entities.Insects;
 import bzzbomber.model.utilities.FileLoader;
 
 /**
- *
+ * Model class.
  */
 public final class Model {
 
     private static final int NUM_OF_LEVELS = 3;
+    private static final double EXPLOSION_PERC = 1.5;
     private static final String[] BOMBER_POSITIONS = new String[] { "/Positions/bomber_pos_lvl1.txt",
             "/Positions/bomber_pos_lvl2.txt", "/Positions/bomber_pos_lvl3.txt" };
 
@@ -41,7 +42,7 @@ public final class Model {
     private Controller controller;
 
     /**
-     * 
+     * Constructor of Model.
      */
     public Model() {
         this.bomberPositions = new ArrayList<>();
@@ -60,7 +61,10 @@ public final class Model {
     }
 
     /**
+     * Method to reset the game for a new match.
+     * 
      * @param rt
+     *            The reset type
      */
     public void reset(final ResetType rt) {
         this.hero.reset(rt);
@@ -84,7 +88,7 @@ public final class Model {
     }
 
     /**
-     * VEDIAMO!!
+     * Method to change current level to the next.
      */
     public void nextLevel() {
         if (this.currentLevel < this.levels.size() - 1) {
@@ -116,45 +120,50 @@ public final class Model {
     }
 
     /**
-     * 
+     * Method to notify the change of life.
      */
     public void changeLife() {
         this.controller.changeLife();
     }
 
     /**
-     * 
+     * Method to notify the change of the monsters.
      */
     public void changeEnemy() {
         this.controller.changeEnemy();
     }
 
-    /* GETTERS AND SETTERS */
-
     /**
-     * @return timer
+     * Getter for the current level.
+     * 
+     * @return the level
      */
     public Level getCurrentLevel() {
         return this.levels.get(this.currentLevel);
     }
 
-
     /**
-     * @return bomberman
+     * Getter for BomberMan.
+     * 
+     * @return the bomberman
      */
     public synchronized BzzBomber getBomber() {
         return this.hero;
     }
 
     /**
-     * @return entities
+     * Getter for all entities.
+     * 
+     * @return a list of all entities.
      */
     public synchronized List<Entity> getEntities() {
         return this.levels.get(this.currentLevel).getEntityManager().getWorldEntities();
     }
 
     /**
-     * @return entities
+     * Getter for the bombs.
+     * 
+     * @return a set of bombs
      */
     public Set<Bomb> getAllBombs() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
@@ -162,7 +171,9 @@ public final class Model {
     }
 
     /**
-     * @return entities
+     * Getter for the healthPoint.
+     * 
+     * @return a set of heart
      */
     public Set<HealthPoint> getAllHeart() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof HealthPoint)
@@ -170,7 +181,9 @@ public final class Model {
     }
 
     /**
-     * @return entities
+     * Getter for the blocks.
+     * 
+     * @return a set of blocks
      */
     public Set<Block> getAllBlock() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Block).map(e -> (Block) e)
@@ -178,7 +191,9 @@ public final class Model {
     }
 
     /**
-     * @return entities
+     * Getter for the insects.
+     * 
+     * @return a set of insects
      */
     public Set<Insects> getAllInsects() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Insects).map(e -> (Insects) e)
@@ -186,13 +201,20 @@ public final class Model {
     }
 
     /**
-     * @return entities
+     * Getter for the explosions.
+     * 
+     * @return a set of explosions
      */
     public Set<Explosion> getAllExplosions() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Explosion).map(e -> (Explosion) e)
                 .collect(Collectors.toSet()));
     }
 
+    /**
+     * Getter for the door.
+     * 
+     * @return an @Optional of door
+     */
     public Optional<Door> getDoor() {
         return this.getEntities().stream().filter(d -> d instanceof Door).map(d -> (Door) d).findFirst();
     }
@@ -208,8 +230,8 @@ public final class Model {
         for (final Bomb b : this.getAllBombs()) {
             if (b.isExploded()) {
                 this.getCurrentLevel().getEntityManager()
-                        .addEntity(new Explosion(new Point(b.getPosition().x - (int) (b.getCollisionBox().width * 1.5),
-                                b.getPosition().y - (int) (b.getCollisionBox().height * 1.5)), this));
+                        .addEntity(new Explosion(new Point(b.getPosition().x - (int) (b.getCollisionBox().width * EXPLOSION_PERC),
+                                b.getPosition().y - (int) (b.getCollisionBox().height * EXPLOSION_PERC)), this));
                 this.getCurrentLevel().getEntityManager().removeEntity(b);
             }
         }
@@ -247,27 +269,36 @@ public final class Model {
     }
 
     /**
+     * Setter for controller.
+     * 
      * @param c
-     *            controller
+     *            The controller
      */
     public void setController(final Controller c) {
         this.controller = c;
     }
 
     /**
-     * @return timer
+     * Getter for timer.
+     * 
+     * @return the timer
      */
     public Timer getTimer() {
         return this.timer;
     }
 
     /**
-     * 
+     * Setter for game win.
      */
     public void heroWin() {
         this.controller.setGameWin(true);
     }
 
+    /**
+     * Getter for the number of current level.
+     * 
+     * @return the number of current level
+     */
     public int getLevelInt() {
         return this.currentLevel;
     }
