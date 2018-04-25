@@ -63,7 +63,7 @@ public final class FileLoader {
                 final String delims = "\\,";
                 final int pairLen = 2;
                 String tmpLine = br.readLine();
-                while (!tmpLine.equals("]")) {
+                while (tmpLine != null && !tmpLine.equals("]")) {
                     if (tmpLine != null) {
                         final String[] pairXY = tmpLine.split(delims);
                         if (pairXY != null && pairXY.length == pairLen) {
