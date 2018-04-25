@@ -1,8 +1,6 @@
 package bzzbomber.model.entities;
 
 import java.awt.Point;
-import java.util.Random;
-
 import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
@@ -12,9 +10,6 @@ import bzzbomber.view.gamefield.TileImpl;
  *
  */
 public final class HealthPoint extends EntityImpl {
-
-    private static final int TIME_MIN = 20;
-    private static final int TIME_MAX = 60;
 
     private TileImpl tile;
     private final Model model;
@@ -35,7 +30,7 @@ public final class HealthPoint extends EntityImpl {
         this.model = model;
         this.taken = false;
         this.appeared = false;
-        this.timeToHide = 99;//new Random().nextInt(TIME_MAX) + TIME_MIN;
+        this.timeToHide = 99;// new Random().nextInt(TIME_MAX) + TIME_MIN;
         this.tile = new TileImpl(TileImg.GROUND);
     }
 

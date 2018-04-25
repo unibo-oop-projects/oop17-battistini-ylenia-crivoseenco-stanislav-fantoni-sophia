@@ -30,7 +30,7 @@ public final class PreferencesMenuView implements GenericView {
     private static final int RIGHTPANE = 6;
     private static final double WINDOWSWIDHT = 0.65;
     private static final double WINDOWSHEIGHT = 0.7;
-    private final Music music= new Music();
+    private final Music music = new Music();
 
     /***
      * This class create a music's menu and set Key settings. The constructor
@@ -82,15 +82,14 @@ public final class PreferencesMenuView implements GenericView {
         imagepane.add(label, BorderLayout.BEFORE_FIRST_LINE);
         imagepane.add(lbl, BorderLayout.EAST);
         imagepane.add(buttonpanel, BorderLayout.WEST);
- 
-		musicOn.addActionListener(e -> {
-			this.music.musicPlay();
-		});
 
-        musicOff.addActionListener(e -> {
-           this.music.musicStop();
+        musicOn.addActionListener(e -> {
+            this.music.musicPlay();
         });
 
+        musicOff.addActionListener(e -> {
+            this.music.musicStop();
+        });
 
         this.frame.getContentPane().add(imagepane);
         this.frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
