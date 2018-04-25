@@ -149,12 +149,6 @@ public class GameFieldPanel extends JPanel {
                 final Point position = new Point((int) e.getPosition().getX(), (int) e.getPosition().getY());
                 g.drawImage(e.getTile().getImage(), (int) (position.getX()), (int) (position.getY()), w, h, null);
             }
-
-            // Temporary for collision purposes
-            // g.setColor(Color.RED);
-            // g.fillRect((int) e.getPosition().getX(), (int) e.getPosition().getY(),
-            // e.getCollisionBox().width,
-            // e.getCollisionBox().height);
         });
 
     }

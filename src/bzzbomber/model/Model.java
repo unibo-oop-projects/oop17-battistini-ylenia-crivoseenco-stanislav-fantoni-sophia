@@ -145,12 +145,6 @@ public final class Model {
         return this.levels.get(this.currentLevel);
     }
 
-    /**
-     * @return game map
-     */
-    public Model getGameMap() {
-        return this;
-    }
 
     /**
      * @return bomberman
@@ -272,13 +266,6 @@ public final class Model {
      */
     public Timer getTimer() {
         return this.timer;
-    }
-
-    /**
-     * @return defensive copy of insects positions
-     */
-    public List<Point> getInsectsPositions() {
-        return this.levels.get(this.currentLevel).getInsectsPositions();
     }
 
     /**
