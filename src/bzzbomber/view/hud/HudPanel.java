@@ -209,6 +209,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.dialog.setVisible(true);
         this.dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         if (option.getValue() == null) {
+            this.controller.getViewManager().getMusicClass().musicStop();
             System.exit(0);
         } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
             System.out.println("Bye bye, partita terminata");
