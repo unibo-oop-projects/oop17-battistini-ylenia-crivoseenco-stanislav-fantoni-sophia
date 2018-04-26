@@ -38,9 +38,9 @@ public class Timer {
         for (TimerEventListener l : listeners) {
             l.counterChanged(ev);
         }
-        /*qui?*/
-        if (this.seconds==0) {
-            
+        /* qui? */
+        if (this.seconds == 0) {
+
         }
     }
 

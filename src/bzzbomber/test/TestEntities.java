@@ -37,11 +37,14 @@ public class TestEntities {
     public void testPlantBomb() {
         this.bomberman = new BzzBomberImpl(this.point, this.model);
         this.bomberman.plantBomb(this.model.getAllBombs());
+        // NOPMD: False positive
         assertSame(this.model.getAllBombs().size(), 1);
         this.bomberman.move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(),
                 this.model.getAllInsects());
         this.bomberman.plantBomb(this.model.getAllBombs());
+        // NOPMD: False positive
         assertNotSame(this.model.getAllBombs().size(), 2);
+        // NOPMD: False positive
         assertTrue(this.model.getAllBombs().stream().findFirst().get().getPosition().equals(this.point));
     }
 
@@ -58,22 +61,27 @@ public class TestEntities {
         if (expl.isTimefinish()) {
             this.model.getCurrentLevel().getEntityManager().removeEntity(expl);
         }
-        assertEquals(this.model.getAllExplosions().size(), size);
+        // NOPMD: False positive
+        assertEquals(size, this.model.getAllExplosions().size());
     }
 
     /**
      * Test life of every @LivingCreature .
      */
+
     @Test
     public void testLifeLivingCreature() {
         this.bomberman.removeLife();
-        assertEquals(this.bomberman.getRemainingLives(), LIFE_BOMBER);
+        // NOPMD: False positive
+        assertEquals(LIFE_BOMBER, this.bomberman.getRemainingLives());
         this.bomberman.removeLife();
         this.bomberman.removeLife();
+        // NOPMD: False positive
         assertFalse(this.bomberman.isAlive());
 
         final Insects insect = new InsectsImpl(new Point(2, 3), this.model);
         insect.removeLife();
+        // NOPMD: False positive
         assertFalse(insect.isAlive());
     }
 
