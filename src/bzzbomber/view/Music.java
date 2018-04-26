@@ -26,7 +26,7 @@ public class Music {
 
         try {
             audio = AudioSystem.getAudioInputStream(this.getClass().getResource("/preferences/buono.wav"));
-            audioLose = AudioSystem.getAudioInputStream(this.getClass().getResource("/preferences/WinSound.wav"));
+            audioLose = AudioSystem.getAudioInputStream(this.getClass().getResource("/preferences/LoseSound.wav"));
             audioWin = AudioSystem.getAudioInputStream(this.getClass().getResource("/preferences/WinSound.wav"));
             try {
                 this.clip = AudioSystem.getClip();
