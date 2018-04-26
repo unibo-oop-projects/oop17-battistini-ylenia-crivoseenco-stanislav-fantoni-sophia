@@ -43,6 +43,13 @@ public class BomberCollisionImpl extends CollisionImpl implements BomberCollisio
 
     @Override
     public final boolean healthCollision(final Set<HealthPoint> health) {
-        return health.stream().anyMatch(rec -> super.getCollisionBox().intersects(rec.getCollisionBox()));
+
+        final boolean temp = health.stream().anyMatch(rec -> super.getCollisionBox().intersects(rec.getCollisionBox()));
+        if (temp) {
+            health.stream().filter(rec -> super.getCollisionBox().intersects(rec.getCollisionBox()))
+                    .forEach(e -> e.setTaken(true));
+        }
+        return temp;
+
     }
 }

@@ -15,6 +15,7 @@ import bzzbomber.view.gamefield.TileImpl;
 public final class HealthPoint extends EntityImpl {
 
     private TileImpl tile;
+    private boolean taken;
 
     /**
      * Constructor of HealthPoint.
@@ -26,12 +27,33 @@ public final class HealthPoint extends EntityImpl {
      */
     public HealthPoint(final Point pos) {
         super(pos);
+        this.taken = false;
         this.tile = new TileImpl(TileImg.HEALTH);
     }
+
 
     @Override
     public TileImpl getTile() {
         return this.tile;
+    }
+
+    /**
+     * Getter for know if heart was taken.
+     * 
+     * @return true if was taken, false otherwise.
+     */
+    public boolean isTaken() {
+        return this.taken;
+    }
+
+    /**
+     * Setter for is taken.
+     * 
+     * @param taken
+     *            A boolean state.
+     */
+    public void setTaken(final boolean taken) {
+        this.taken = taken;
     }
 
 }
