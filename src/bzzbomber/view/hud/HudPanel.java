@@ -1,6 +1,4 @@
-/**
- * 
- */
+
 package bzzbomber.view.hud;
 
 import java.awt.BorderLayout;
@@ -30,12 +28,17 @@ import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.view.menu.GUIFactory;
 import bzzbomber.view.menu.GUIFactoryImpl;
 
+/**
+ * 
+ * Create a Panel for keep trace of number life, seconds left, monster killed,
+ * icon of hero.
+ */
 public class HudPanel extends JPanel implements ActionListener, TimerEventListener {
 
     /**
-     * 
+     * Serial UID.
      */
-    private static final long serialVersionUID = -4057157155188288825L;
+    private static final long serialVersionUID = -6252280494158541857L;
 
     private final Controller controller;
 
@@ -53,19 +56,25 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 
     private int numMonster;
 
-    // private final Level level;
-
-    public HudPanel(final Timer c, final Controller controller) {
+    /**
+     * Create all elements of Hud Panel.
+     * 
+     * @param timer
+     *            the timer.
+     * @param controller
+     *            the controller of the game.
+     */
+    public HudPanel(final Timer timer, final Controller controller) {
         super();
 
         this.setLayout(new BorderLayout());
         this.setBackground(Color.cyan);
         this.controller = controller;
-        this.timer = c;
+        this.timer = timer;
         this.numMonster = this.controller.getCurrentLevel().getNumOfInsects();
 
         this.timerSquare = new JLabel();
-        this.timerSquare.setText("        " + c.getValue() + "s left    ");
+        this.timerSquare.setText("        " + timer.getValue() + "s left    ");
         this.pause = new JButton();
         this.heartSquare = new ArrayList<>();
 
@@ -77,7 +86,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         final Image pauseIm = menu.createPathImage("/hud/pausa.png");
         final ImageIcon pauseIcon = new ImageIcon(pauseIm);
         this.pause.setIcon(pauseIcon);
-        
+
         final Image monster = menu.createPathImage("/hud/insect-icon.png");
         final ImageIcon monsterIcon = new ImageIcon(monster);
 
@@ -161,7 +170,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     @Override
     public void monsterChanged(final BzzBomber hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + this.numMonster + "\t   ");
-        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster-1)) { /* sara' da togliere il -4 */
+        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster - 1)) {
             this.controller.setDoorVisible();
         }
     }
@@ -196,6 +205,9 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         pause.setEnabled(true);
     }
 
+    /**
+     * show the dialog if the you are a looser.
+     */
     public void showDialogLoose() {
         this.pause.setEnabled(false);
         this.option = new JOptionPane("La partita è terminata. Hai perso! \n Vuoi ricominciare una nuova partita?",
@@ -216,6 +228,12 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         }
     }
 
+    /**
+     * set the icon that the player has choose.
+     * 
+     * @param avatarIcon
+     *            image of hero.
+     */
     public void setAvatarIcon(final ImageIcon avatarIcon) {
 
         final Image imageScaled = avatarIcon.getImage().getScaledInstance((int) (avatarIcon.getIconWidth() * 0.2),
@@ -225,8 +243,14 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         iconAvatar.setBackground(Color.WHITE);
 
     }
-    
-    public void setNumMonster(int monster) {
+
+    /**
+     * set the number of monster, it's different from different levels.
+     * 
+     * @param monster
+     *            the number of total monster to kill in that level.
+     */
+    public void setNumMonster(final int monster) {
         this.numMonster = monster;
     }
 }

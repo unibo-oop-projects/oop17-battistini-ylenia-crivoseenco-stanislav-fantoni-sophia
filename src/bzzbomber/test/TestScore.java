@@ -9,7 +9,7 @@ import java.util.List;
 import org.junit.Test;
 
 import bzzbomber.model.Score;
-import bzzbomber.model.TopTenScore;
+import bzzbomber.model.TopScore;
 
 
 public class TestScore {
@@ -21,7 +21,7 @@ public class TestScore {
     private static final int SCORE5 = 5;
 
     private Score s;
-    private final TopTenScore list = new TopTenScore();
+    private final TopScore list = new TopScore();
 
     private static final String path = System.getProperty("user.home")
             + System.getProperty("file.separator")
@@ -81,7 +81,7 @@ public class TestScore {
      * 
      */
     @Test
-    public void testLimit() throws IllegalStateException, IOException {
+    public void testLimitSave() throws IllegalStateException, IOException {
         list.addScore(new Score("Giova", 50));
         list.addScore(new Score("Marc", 200));
         list.addScore(new Score("Lucas", 100));
@@ -94,18 +94,17 @@ public class TestScore {
         list.addScore(new Score("Mirco", 20));
         list.addScore(new Score("Andrea", 900));
         list.saveOnFile(path);
-        System.out.println(list.getScore());
-        assertEquals(list.getScore().size(), list.getMax());
+        list.getScore();
+        System.out.println(list.getScore().size());
+        assertEquals(list.getScore().size(), TopScore.MAXNUM);
     }
 
     /**
      * Test for read and write in file.
      */
     @Test
-    public void testReadWriteFile() {
+    public void testReadFile() {
         list.readFromFile(path);
-        System.out.println("Read" + list + "\n\n");
-
     }
 
     /**
@@ -113,13 +112,9 @@ public class TestScore {
      */
     @Test
     public void testRemove() {
-        this.list.resetClassific();
-        assertTrue(list.isClassificEmpty());
+        this.list.getScore().clear();
+        assertTrue(list.getScore().isEmpty());
     }
 
-    @Test
-    public void testReadFromFIle() {
-
-    }
 
 }
