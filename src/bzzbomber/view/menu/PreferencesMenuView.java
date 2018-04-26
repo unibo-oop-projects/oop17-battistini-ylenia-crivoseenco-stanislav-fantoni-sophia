@@ -103,4 +103,8 @@ public final class PreferencesMenuView implements GenericView {
         this.frame.setVisible(true);
     }
 
+    public Music getMusicClass() {
+        return this.music;
+    }
+
 }
