@@ -77,7 +77,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         final Image pauseIm = menu.createPathImage("/hud/pausa.png");
         final ImageIcon pauseIcon = new ImageIcon(pauseIm);
         this.pause.setIcon(pauseIcon);
-        
+
         final Image monster = menu.createPathImage("/hud/insect-icon.png");
         final ImageIcon monsterIcon = new ImageIcon(monster);
 
@@ -161,7 +161,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     @Override
     public void monsterChanged(final BzzBomber hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + this.numMonster + "\t   ");
-        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster-1)) { /* sara' da togliere il -4 */
+        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster - 1)) { /* sara' da togliere il -4 */
             this.controller.setDoorVisible();
         }
     }
@@ -171,6 +171,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         final Object src = ev.getSource();
         if (src.equals(this.pause)) {
             this.controller.setGamePause(true);
+            this.controller.getViewManager().getMusicClass().musicStop();
             this.option = new JOptionPane("Il gioco è in pausa. Vuoi continuare a giocare?",
                     JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
             this.dialog = option.createDialog(this, "PAUSA");
@@ -180,10 +181,12 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
                 System.exit(-1);
             } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
                 System.out.println("Bye bye, partita terminata dopo PAUSA");
+                this.controller.getViewManager().getMusicClass().musicPlay();
                 System.exit(0);
             } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
                 this.controller.setGamePause(false);
                 this.init();
+                this.controller.getViewManager().getMusicClass().musicPlay();
             }
 
         }
@@ -198,6 +201,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 
     public void showDialogLoose() {
         this.pause.setEnabled(false);
+        this.controller.getViewManager().getMusicClass().musicLoose();
         this.option = new JOptionPane("La partita è terminata. Hai perso! \n Vuoi ricominciare una nuova partita?",
                 JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
         this.dialog = option.createDialog(this, "LOOSER");
@@ -225,7 +229,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         iconAvatar.setBackground(Color.WHITE);
 
     }
-    
+
     public void setNumMonster(int monster) {
         this.numMonster = monster;
     }
