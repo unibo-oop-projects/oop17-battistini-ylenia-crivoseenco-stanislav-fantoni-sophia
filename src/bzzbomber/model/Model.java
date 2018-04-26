@@ -259,6 +259,17 @@ public final class Model {
     }
 
     /**
+     * Manage the health in game field.
+     */
+    public synchronized void manageHealth() {
+        for (final HealthPoint heart : this.getAllHeart()) {
+            if (heart.isTaken()) {
+                this.getCurrentLevel().getEntityManager().removeEntity(heart);
+            }
+        }
+    }
+
+    /**
      * Setter for controller.
      * 
      * @param c

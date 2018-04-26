@@ -75,6 +75,7 @@ public class Controller {
         this.handleGamePlayViewKeyInput();
         this.model.manageInsects();
         this.model.getBomber().contactWithEntity();
+        this.model.manageHealth();
         this.view.draw();
     }
 
