@@ -3,38 +3,40 @@ package bzzbomber.model;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ *
+ */
 public interface TopTenScoreInterface {
     /**
      * Add at the list a new Score(name, point).
      * 
      * @param score
+     *            the Score that the player has done.
      */
-    void addScore(final Score score);
+    void addScore(Score score);
 
     /**
-     * It orderes the list from hight to lower points and returns only the best
-     * score
+     * sort the list from high to lower points .
      * 
-     * @return 
+     * @return list of top Score.
      */
     List<Score> getScore();
 
     /**
      * 
      * @param fileName
+     *            the name of the file to save the top Score.
      * @throws IllegalStateException
+     * 
      * @throws IOException
+     * 
      */
     void saveOnFile(String fileName) throws IllegalStateException, IOException;
 
     /**
      * 
-     */
-    void resetClassific();
-
-    /**
-     * 
      * @param fileName
+     *            the name of the file to save the top Score.
      */
     void readFromFile(String fileName);
 }

@@ -1,6 +1,3 @@
-/**
- * 
- */
 package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
@@ -15,22 +12,25 @@ import javax.swing.SwingConstants;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.model.Score;
-import bzzbomber.model.TopTenScore;
+import bzzbomber.model.TopScore;
 
 /**
  * 
- * @author Sophia Fantoni
- *
+ * Win Menu.
  */
 public class WinMenuView {
 
+    private static final double PROPORTION = 0.3;
     private final Controller controller;
     private final JFrame frame;
-    private final TopTenScore topTenScore;
+    private final TopScore topTenScore;
 
     /**
+     * constructor, it build the message of compliments and the possibility to save
+     * the score.
      * 
      * @param controller
+     *            the controller of the game.
      */
     public WinMenuView(final Controller controller) {
         this.controller = controller;
@@ -38,45 +38,47 @@ public class WinMenuView {
         final GUIFactory menuFactory;
         menuFactory = new GUIFactoryImpl();
         frame = menuFactory.createBasicFrame();
-        this.frame.setSize((int) (this.frame.getWidth() * 0.3), (int) (this.frame.getHeight() * 0.3));
+        this.frame.setSize((int) (this.frame.getWidth() * WinMenuView.PROPORTION),
+                (int) (this.frame.getHeight() * WinMenuView.PROPORTION));
 
         this.frame.setTitle("WIN");
 
-        final JLabel textField = new JLabel("COMPLIMENTI \n Hai VINTO! Inserisci il nome e salva il punteggo ",
+        final JLabel textField = new JLabel(
+                "COMPLIMENTI" + "\n\r" + " Hai VINTO! \n\r Inserisci il nome e salva il punteggo ",
                 SwingConstants.CENTER);
 
         final JPanel panelNickName = new JPanel();
         final JPanel panelButton = new JPanel();
-        final JPanel panelText = new JPanel(new BorderLayout(10, 50));
+        final JPanel panelText = new JPanel(new BorderLayout(15, 60));
 
         panelText.add(textField);
 
         final JTextArea textArea = new JTextArea("NickName");
         panelNickName.add(textArea, BorderLayout.CENTER);
 
-        final JButton save = menuFactory.createImageButton("/save.png", (int) (this.frame.getWidth() * 0.3),
-                (int) (this.frame.getHeight() * 0.2));
+        final JButton save = menuFactory.createImageButton("/save.png",
+                (int) (this.frame.getWidth() * WinMenuView.PROPORTION),
+                (int) (this.frame.getHeight() * WinMenuView.PROPORTION));
 
-        this.topTenScore = new TopTenScore();
-        this.topTenScore.readFromFile(TopTenScore.PATH);
+        this.topTenScore = new TopScore();
+        this.topTenScore.readFromFile(TopScore.PATH);
 
         save.addActionListener(e -> {
-            System.out.println("-------------The name is" + textArea.getText());
             topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
             topTenScore.getScore();
             try {
-                this.topTenScore.saveOnFile(TopTenScore.PATH);
+                this.topTenScore.saveOnFile(TopScore.PATH);
             } catch (IllegalStateException e1) {
                 e1.printStackTrace();
             } catch (IOException e1) {
                 e1.printStackTrace();
             }
-            System.out.println(textArea.getText());
             save.setEnabled(false);
         });
 
-        final JButton back = menuFactory.createImageButton("/return.png", (int) (this.frame.getWidth() * 0.3),
-                (int) (this.frame.getHeight() * 0.2));
+        final JButton back = menuFactory.createImageButton("/return.png",
+                (int) (this.frame.getWidth() * WinMenuView.PROPORTION),
+                (int) (this.frame.getHeight() * WinMenuView.PROPORTION));
 
         back.addActionListener(e -> {
             this.frame.setVisible(false);
@@ -93,7 +95,7 @@ public class WinMenuView {
     }
 
     /**
-     * shows the WinMenu at the center of the display
+     * shows the WinMenu at the center of the display.
      */
     public void show() {
         this.frame.setLocationRelativeTo(null);
