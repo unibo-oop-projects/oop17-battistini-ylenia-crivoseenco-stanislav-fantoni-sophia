@@ -18,6 +18,7 @@ public class Music {
     private Clip win;
     private Clip lose;
     private boolean isOn;
+    private boolean musicON;
 
     public Music() {
         final AudioInputStream audio;
@@ -50,6 +51,7 @@ public class Music {
     public void musicPlay() {
         this.clip.start();
         this.isOn = true;
+        this.musicON = true;
         this.clip.loop(1);
     }
 
@@ -57,27 +59,38 @@ public class Music {
         if (this.isOn) {
             this.clip.stop();
             this.isOn = false;
+            this.musicON = false;
             this.clip.setFramePosition(0);
         }
 
     }
 
     public void musicLoose() {
-        if (this.isOn) {
-            this.clip.stop();
-            this.isOn = false;
+        if (this.musicON) {
+            if (this.isOn) {
+                this.clip.stop();
+                this.isOn = false;
+            }
+            this.lose.setFramePosition(0);
+            this.lose.start();
         }
-        this.lose.setFramePosition(0);
-        this.lose.start();
+
     }
 
     public void musicWin() {
-        if (this.isOn) {
-            this.clip.stop();
-            this.isOn = false;
+        if (this.musicON) {
+            if (this.isOn) {
+                this.clip.stop();
+                this.isOn = false;
+            }
+            this.win.setFramePosition(0);
+            this.win.start();
         }
-        this.win.setFramePosition(0);
-        this.win.start();
+    }
+
+    public void setMusicOn() {
+        this.musicON = false;
+
     }
 
 }
