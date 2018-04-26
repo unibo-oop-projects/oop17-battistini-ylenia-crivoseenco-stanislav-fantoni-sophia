@@ -15,7 +15,7 @@ import bzzbomber.model.utilities.Input;
 import bzzbomber.view.menu.ViewManager;
 
 /**
- *Controller of game.
+ * Controller of game.
  */
 public class Controller {
 
@@ -75,7 +75,6 @@ public class Controller {
         this.handleGamePlayViewKeyInput();
         this.model.manageInsects();
         this.model.getBomber().contactWithEntity();
-        this.model.manageHealth();
         this.view.draw();
     }
 

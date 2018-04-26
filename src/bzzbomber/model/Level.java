@@ -98,12 +98,12 @@ public final class Level {
      */
     public void createHealth() {
         for (int i = 0; i < this.healthPositions.size(); i++) {
-            this.entityManager.addEntity(new HealthPoint(this.healthPositions.get(i), this.model));
+            this.entityManager.addEntity(new HealthPoint(this.healthPositions.get(i)));
         }
     }
 
     /**
-     * @return A 2D matrix of int represeting the gameMap.
+     * @return A 2D matrix of integer representing the gameMap.
      */
     public int[][] getGameMap() {
         final int[][] defensiveCopy = new int[this.gameMap.length][this.gameMap[0].length];
