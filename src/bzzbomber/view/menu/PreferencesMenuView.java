@@ -2,23 +2,15 @@ package bzzbomber.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.io.IOException;
 
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JRadioButton;
 
 import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
@@ -38,6 +30,7 @@ public final class PreferencesMenuView implements GenericView {
     private static final int RIGHTPANE = 6;
     private static final double WINDOWSWIDHT = 0.65;
     private static final double WINDOWSHEIGHT = 0.7;
+    private final Music music = new Music();
 
     /***
      * This class create a music's menu and set Key settings. The constructor
@@ -69,27 +62,9 @@ public final class PreferencesMenuView implements GenericView {
 
         final JPanel buttonpanel = new JPanel(new GridBagLayout());
         buttonpanel.setBackground(Color.WHITE);
-        final JPanel panelHorizontale = new JPanel(new FlowLayout());
 
-        final JLabel name = new JLabel("KEYINPUT:");
-        name.setFont(GUIFactoryImpl.BUTTON_FONT);
-        name.setForeground(Color.RED);
-        name.setBackground(Color.WHITE);
         final JButton musicOn = menu.createButton("On", "/preferences/Onmusic.png");
         final JButton musicOff = menu.createButton("Off", "/preferences/ofMusic.png");
-        final JRadioButton wasdON = new JRadioButton("On");
-        wasdON.setText("On");
-        wasdON.setFont(GUIFactoryImpl.BUTTON_FONT);
-        wasdON.setOpaque(true);
-        wasdON.setForeground(GUIFactoryImpl.COLOR_FOREGROUND);
-        wasdON.setBackground(Color.WHITE);
-        final JRadioButton wasdOFF = new JRadioButton("Off");
-        wasdOFF.setFont(GUIFactoryImpl.BUTTON_FONT);
-        wasdOFF.setOpaque(true);
-        wasdOFF.setSelected(true);
-        wasdOFF.setForeground(GUIFactoryImpl.COLOR_FOREGROUND);
-        wasdOFF.setBackground(Color.WHITE);
-        panelHorizontale.setOpaque(false);
         final GridBagConstraints constant = new GridBagConstraints();
         constant.gridy = 0;
         constant.insets = new Insets(TOPBOTTOM, LEFTBOTTOM, BOTTOM, RIGHTPANE);
@@ -97,16 +72,6 @@ public final class PreferencesMenuView implements GenericView {
         buttonpanel.add(musicOn, constant);
         constant.gridy++;
         buttonpanel.add(musicOff, constant);
-
-        final GridBagConstraints constante = new GridBagConstraints();
-        constante.gridy = 0;
-        constante.insets = new Insets(TOPBOTTOM, LEFTBOTTOM, BOTTOM, RIGHTPANE);
-        constante.fill = GridBagConstraints.HORIZONTAL;
-        panelHorizontale.add(name, constante);
-        constante.gridy++;
-        panelHorizontale.add(wasdON, constante);
-        constante.gridy++;
-        panelHorizontale.add(wasdOFF, constante);
 
         final JPanel imagepane = new JPanel(new BorderLayout());
         imagepane.setBackground(Color.WHITE);
@@ -117,40 +82,13 @@ public final class PreferencesMenuView implements GenericView {
         imagepane.add(label, BorderLayout.BEFORE_FIRST_LINE);
         imagepane.add(lbl, BorderLayout.EAST);
         imagepane.add(buttonpanel, BorderLayout.WEST);
-        imagepane.add(panelHorizontale, BorderLayout.AFTER_LAST_LINE);
+
         musicOn.addActionListener(e -> {
-            AudioInputStream audioIn;
-            try {
-                audioIn = AudioSystem.getAudioInputStream(this.getClass().getResource("/preferences/buono.wav"));
-                Clip clip;
-                try {
-                    clip = AudioSystem.getClip();
-                    clip.open(audioIn);
-                    clip.start();
-                } catch (LineUnavailableException e1) {
-                    e1.printStackTrace();
-                }
-            } catch (UnsupportedAudioFileException e1) {
-                e1.printStackTrace();
-            } catch (IOException e1) {
-                e1.printStackTrace();
-            }
-//            Music.SOUNDBOMB.musicPlay();
+            this.music.musicPlay();
         });
 
         musicOff.addActionListener(e -> {
-            Music.SOUNDBOMB.stopclip();
-        });
-
-        wasdON.addActionListener(e -> {
-            wasdOFF.setSelected(false);
-            // this.controller.setWasd(true);
-
-        });
-
-        wasdOFF.addActionListener(e -> {
-            wasdON.setSelected(false);
-            // this.controller.setWasd(false);
+            this.music.musicStop();
         });
 
         this.frame.getContentPane().add(imagepane);
