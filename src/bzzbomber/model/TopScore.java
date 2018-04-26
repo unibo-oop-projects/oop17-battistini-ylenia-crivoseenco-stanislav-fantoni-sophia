@@ -1,120 +1,45 @@
 package bzzbomber.model;
 
-import java.io.EOFException;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InvalidClassException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.StreamCorruptedException;
-import java.util.LinkedList;
 import java.util.List;
 
-import com.sun.corba.se.impl.io.OptionalDataException;
-
 /**
- * it contains a list of Score and has the method to get the best Score, to read
- * from file and write on file.
- * 
+ *
  */
-public final class TopScore implements TopTenScoreInterface {
+public interface TopScore {
+    /**
+     * Add at the list a new Score(name, point).
+     * 
+     * @param score
+     *            the Score that the player has done.
+     */
+    void addScore(Score score);
 
     /**
-     * the number of elements to save, we filter only the top ten.
+     * sort the list from high to lower points .
+     * 
+     * @return list of top Score.
      */
-    public static final int MAXNUM = 10;
-    private final List<Score> list;
-    /**
-     * The path when the file to save the top Score is created.
-     */
-    public static final String PATH = System.getProperty("user.home") + System.getProperty("file.separator")
-            + TopScore.class.getSimpleName() + ".txt";
+    List<Score> getScore();
 
     /**
-     * the constructor, initialize the list of Score.
+     * 
+     * @param fileName
+     *            the name of the file to save the top Score.
+     * @throws IllegalStateException
+     *             Signals that a method has been invoked at an illegal or
+     *             inappropriate time.
+     * 
+     * @throws IOException
+     *             exceptions produced by failed or interrupted I/O operations.
+     * 
      */
-    public TopScore() {
-        this.list = new LinkedList<>();
-    }
+    void saveOnFile(String fileName) throws IllegalStateException, IOException;
 
-    @Override
-    public void addScore(final Score score) {
-        this.list.add(score);
-    }
-
-    @Override
-    public List<Score> getScore() {
-        this.list.sort((a, b) -> b.getPoint() - a.getPoint());
-        setBestScore();
-        return list;
-    }
-
-    private void setBestScore() {
-        // list.stream().limit(TopScore.MAXNUM);
-        while (this.list.size() > TopScore.MAXNUM) {
-            list.remove(list.size() - 1);
-        }
-    }
-
-    @Override
-    public void saveOnFile(final String fileName) throws IllegalStateException, IOException {
-        setBestScore();
-        try (ObjectOutputStream os = new ObjectOutputStream(new FileOutputStream(fileName))) {
-            for (final Score s : list) {
-                os.writeObject(s);
-            }
-        } catch (InvalidClassException e1) {
-            e1.printStackTrace();
-            System.out.println("InvalidClassException");
-        } catch (StreamCorruptedException e2) {
-            e2.printStackTrace();
-            System.out.println("StreamCorruptException");
-        } catch (OptionalDataException e3) {
-            e3.printStackTrace();
-            System.out.println("OptionalDataExcception");
-        } catch (IOException e4) {
-            e4.printStackTrace();
-            System.out.println("IOException save on file");
-        }
-
-    }
-
-    @Override
-    public void readFromFile(final String fileName) {
-        final File file = new File(fileName);
-        if (!file.exists()) {
-            try {
-                this.saveOnFile(fileName);
-            } catch (IllegalStateException | IOException e) {
-                e.printStackTrace();
-            }
-        }
-        try (ObjectInputStream is = new ObjectInputStream(new FileInputStream(fileName))) {
-            for (Object obj = is.readObject(); obj != null; obj = is.readObject()) {
-                final Score s = new Score((Score) obj);
-                list.add(s);
-            }
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-            System.out.println("ClassNotFound");
-        } catch (InvalidClassException e1) {
-            e1.printStackTrace();
-            System.out.println("InvalidClassException");
-        } catch (StreamCorruptedException e2) {
-            e2.printStackTrace();
-            System.out.println("StreamCorruptException");
-        } catch (OptionalDataException e3) {
-            e3.printStackTrace();
-            System.out.println("OptionalDataExcception");
-        } catch (EOFException e4) {
-            System.out.println();
-        } catch (IOException e5) {
-            e5.printStackTrace();
-            System.out.println("IOException");
-        }
-        setBestScore();
-    }
-
+    /**
+     * 
+     * @param fileName
+     *            the name of the file to save the top Score.
+     */
+    void readFromFile(String fileName);
 }

@@ -9,7 +9,7 @@ import java.util.List;
 import org.junit.Test;
 
 import bzzbomber.model.Score;
-import bzzbomber.model.TopScore;
+import bzzbomber.model.TopScoreImpl;
 
 
 public class TestScore {
@@ -21,7 +21,7 @@ public class TestScore {
     private static final int SCORE5 = 5;
 
     private Score s;
-    private final TopScore list = new TopScore();
+    private final TopScoreImpl list = new TopScoreImpl();
 
     private static final String path = System.getProperty("user.home")
             + System.getProperty("file.separator")
@@ -96,7 +96,7 @@ public class TestScore {
         list.saveOnFile(path);
         list.getScore();
         System.out.println(list.getScore().size());
-        assertEquals(list.getScore().size(), TopScore.MAXNUM);
+        assertEquals(list.getScore().size(), TopScoreImpl.MAXNUM);
     }
 
     /**

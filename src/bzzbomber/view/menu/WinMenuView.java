@@ -12,7 +12,7 @@ import javax.swing.SwingConstants;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.model.Score;
-import bzzbomber.model.TopScore;
+import bzzbomber.model.TopScoreImpl;
 
 /**
  * 
@@ -23,7 +23,7 @@ public class WinMenuView {
     private static final double PROPORTION = 0.3;
     private final Controller controller;
     private final JFrame frame;
-    private final TopScore topTenScore;
+    private final TopScoreImpl topTenScore;
 
     /**
      * constructor, it build the message of compliments and the possibility to save
@@ -60,14 +60,14 @@ public class WinMenuView {
                 (int) (this.frame.getWidth() * WinMenuView.PROPORTION),
                 (int) (this.frame.getHeight() * WinMenuView.PROPORTION));
 
-        this.topTenScore = new TopScore();
-        this.topTenScore.readFromFile(TopScore.PATH);
+        this.topTenScore = new TopScoreImpl();
+        this.topTenScore.readFromFile(TopScoreImpl.PATH);
 
         save.addActionListener(e -> {
             topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
             topTenScore.getScore();
             try {
-                this.topTenScore.saveOnFile(TopScore.PATH);
+                this.topTenScore.saveOnFile(TopScoreImpl.PATH);
             } catch (IllegalStateException e1) {
                 e1.printStackTrace();
             } catch (IOException e1) {
@@ -81,6 +81,7 @@ public class WinMenuView {
                 (int) (this.frame.getHeight() * WinMenuView.PROPORTION));
 
         back.addActionListener(e -> {
+            this.topTenScore.readFromFile(TopScoreImpl.PATH);
             this.frame.setVisible(false);
             this.controller.showStatistic();
         });

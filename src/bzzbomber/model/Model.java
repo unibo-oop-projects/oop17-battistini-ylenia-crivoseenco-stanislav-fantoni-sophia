@@ -47,7 +47,7 @@ public final class Model {
         this.bomberPositions = new ArrayList<>();
         this.levels = new ArrayList<>();
         this.timer = new Timer(Controller.NUM_SEC_INIT_1);
-        this.currentLevel = 0;
+        this.currentLevel = 2;
 
         for (int i = 0; i < NUM_OF_LEVELS; i++) {
             this.levels.add(new Level(this, i));
