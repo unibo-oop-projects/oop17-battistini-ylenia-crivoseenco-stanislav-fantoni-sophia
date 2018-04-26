@@ -14,15 +14,29 @@ import java.util.List;
 
 import com.sun.corba.se.impl.io.OptionalDataException;
 
-public class TopTenScore implements TopTenScoreInterface {
+/**
+ * it contains a list of Score and has the method to get the best Score, to read
+ * from file and write on file.
+ * 
+ */
+public final class TopScore implements TopTenScoreInterface {
 
-    private static final int MAXNUM = 10;
+    /**
+     * the number of elements to save, we filter only the top ten.
+     */
+    public static final int MAXNUM = 10;
     private final List<Score> list;
+    /**
+     * The path when the file to save the top Score is created.
+     */
     public static final String PATH = System.getProperty("user.home") + System.getProperty("file.separator")
-            + TopTenScore.class.getSimpleName() + ".txt";
+            + TopScore.class.getSimpleName() + ".txt";
 
-    public TopTenScore() {
-        this.list = new LinkedList<Score>();
+    /**
+     * the constructor, initialize the list of Score.
+     */
+    public TopScore() {
+        this.list = new LinkedList<>();
     }
 
     @Override
@@ -38,31 +52,12 @@ public class TopTenScore implements TopTenScoreInterface {
     }
 
     private void setBestScore() {
-        while (this.list.size() > TopTenScore.MAXNUM) {
+        // list.stream().limit(TopScore.MAXNUM);
+        while (this.list.size() > TopScore.MAXNUM) {
             list.remove(list.size() - 1);
         }
     }
 
-    @Override
-    public void resetClassific() {
-        list.clear();
-    }
-
-    public boolean isClassificEmpty() {
-        return list.isEmpty();
-    }
-
-    public String toString() {
-        return "\n" + list.get(0).getName() + list.get(0).getPoint();
-    }
-
-    public int getMax() {
-        return TopTenScore.MAXNUM;
-    }
-
-    /**
-     * it's OK!
-     */
     @Override
     public void saveOnFile(final String fileName) throws IllegalStateException, IOException {
         setBestScore();
@@ -71,12 +66,16 @@ public class TopTenScore implements TopTenScoreInterface {
                 os.writeObject(s);
             }
         } catch (InvalidClassException e1) {
+            e1.printStackTrace();
             System.out.println("InvalidClassException");
         } catch (StreamCorruptedException e2) {
+            e2.printStackTrace();
             System.out.println("StreamCorruptException");
         } catch (OptionalDataException e3) {
+            e3.printStackTrace();
             System.out.println("OptionalDataExcception");
         } catch (IOException e4) {
+            e4.printStackTrace();
             System.out.println("IOException save on file");
         }
 
@@ -113,10 +112,9 @@ public class TopTenScore implements TopTenScoreInterface {
             System.out.println();
         } catch (IOException e5) {
             e5.printStackTrace();
-            System.out.println("IO EC");
+            System.out.println("IOException");
         }
         setBestScore();
-
     }
 
 }
