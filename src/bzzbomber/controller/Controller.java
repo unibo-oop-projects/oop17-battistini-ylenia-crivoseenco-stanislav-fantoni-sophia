@@ -15,7 +15,7 @@ import bzzbomber.model.utilities.Input;
 import bzzbomber.view.menu.ViewManager;
 
 /**
- *
+ *Controller of game.
  */
 public class Controller {
 

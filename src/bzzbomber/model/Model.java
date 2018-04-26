@@ -230,8 +230,10 @@ public final class Model {
         for (final Bomb b : this.getAllBombs()) {
             if (b.isExploded()) {
                 this.getCurrentLevel().getEntityManager()
-                        .addEntity(new Explosion(new Point(b.getPosition().x - (int) (b.getCollisionBox().width * EXPLOSION_PERC),
-                                b.getPosition().y - (int) (b.getCollisionBox().height * EXPLOSION_PERC)), this));
+                        .addEntity(new Explosion(
+                                new Point(b.getPosition().x - (int) (b.getCollisionBox().width * EXPLOSION_PERC),
+                                        b.getPosition().y - (int) (b.getCollisionBox().height * EXPLOSION_PERC)),
+                                this));
                 this.getCurrentLevel().getEntityManager().removeEntity(b);
             }
         }

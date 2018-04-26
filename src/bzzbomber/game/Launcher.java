@@ -10,6 +10,8 @@ public final class Launcher {
     }
 
     /**
+     * Main method of game.
+     * 
      * @param args
      *            The main starting method of the game
      */

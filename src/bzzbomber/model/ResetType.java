@@ -1,7 +1,7 @@
 package bzzbomber.model;
 
 /**
- * Represets type of reset for the game needs.
+ * Represents type of reset for the game needs.
  */
 public enum ResetType {
     /**
