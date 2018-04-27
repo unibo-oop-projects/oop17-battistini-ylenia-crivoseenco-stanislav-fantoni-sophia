@@ -79,7 +79,7 @@ public class TestCollision {
         Assert.assertTrue(this.model.getCurrentLevel().intersectsWithWall(this.hero.getCollisionBox()));
         this.hero.move(Direction.UP);
         Assert.assertTrue(this.model.getCurrentLevel().intersectsWithWall(this.hero.getCollisionBox()));
-        this.insect = new InsectsImpl(new Point(1, 5), this.model);
+        this.insect = new InsectsImpl(this.insectsPointBlock, this.model);
         this.insect.move(Direction.UP);
         Assert.assertTrue(this.model.getCurrentLevel().intersectsWithWall(this.insect.getCollisionBox()));
     }
