@@ -7,6 +7,7 @@ import javax.swing.ImageIcon;
 import bzzbomber.controller.Controller;
 import bzzbomber.model.ResetType;
 import bzzbomber.view.GamePlayView;
+import bzzbomber.view.Music;
 import bzzbomber.view.hud.HudPanel;
 
 /**
@@ -23,7 +24,6 @@ public final class ViewManagerImpl implements ViewManager {
     private StatisticMenuView statisticMenu;
     private SelectAvatarMenuView avatarMenu;
     private GamePlayView gameView;
-
 
     /**
      * Constructor of ViewManagerImpl.
@@ -74,6 +74,7 @@ public final class ViewManagerImpl implements ViewManager {
         this.gameView.hide();
         winMenu = new WinMenuView(this.controller);
         winMenu.show();
+        this.getMusicClass().musicWin();
     }
 
     @Override
@@ -88,7 +89,6 @@ public final class ViewManagerImpl implements ViewManager {
     public void draw() {
         this.gameView.draw();
     }
-
 
     @Override
     public void setKeyListenerOnCurrentView(final KeyListener l) {
@@ -106,6 +106,11 @@ public final class ViewManagerImpl implements ViewManager {
     @Override
     public HudPanel getHudPanel() {
         return this.gameView.getHudPanel();
+    }
+
+    @Override
+    public Music getMusicClass() {
+        return this.preferencesMenu.getMusicClass();
     }
 
     @Override

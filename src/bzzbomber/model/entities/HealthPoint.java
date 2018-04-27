@@ -1,61 +1,34 @@
 package bzzbomber.model.entities;
 
 import java.awt.Point;
-import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
 /**
  * Class to model a HealthPoint.
- *
+ * 
+ * 
  */
 public final class HealthPoint extends EntityImpl {
 
-    private TileImpl tile;
-    private final Model model;
-    private final int timeToHide;
+    private final TileImpl tile;
     private boolean taken;
-    private boolean appeared;
 
     /**
      * Constructor of HealthPoint.
      * 
      * @param pos
      *            The position.
-     * @param model
-     *            The model.
      */
-    public HealthPoint(final Point pos, final Model model) {
+    public HealthPoint(final Point pos) {
         super(pos);
-        this.model = model;
         this.taken = false;
-        this.appeared = false;
-        this.timeToHide = 99;// new Random().nextInt(TIME_MAX) + TIME_MIN;
-        this.tile = new TileImpl(TileImg.GROUND);
-    }
-
-    /**
-     * Method to set visible the health point.
-     */
-    public void appear() {
-        if (this.model.getTimer().getValue() == this.timeToHide) {
-            this.tile = new TileImpl(TileImg.HEALTH);
-            this.appeared = true;
-        }
+        this.tile = new TileImpl(TileImg.HEALTH);
     }
 
     @Override
     public TileImpl getTile() {
         return this.tile;
-    }
-
-    /**
-     * Getter for know if the heart is appeared.
-     * 
-     * @return true if was appeared, false otherwise.
-     */
-    public boolean isAppear() {
-        return this.appeared;
     }
 
     /**

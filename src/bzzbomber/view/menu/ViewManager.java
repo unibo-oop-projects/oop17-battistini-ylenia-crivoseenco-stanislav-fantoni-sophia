@@ -6,6 +6,7 @@ import javax.swing.ImageIcon;
 
 import bzzbomber.controller.Controller;
 import bzzbomber.model.ResetType;
+import bzzbomber.view.Music;
 import bzzbomber.view.hud.HudPanel;
 
 /**
@@ -15,12 +16,12 @@ import bzzbomber.view.hud.HudPanel;
 public interface ViewManager {
 
     /**
-     *This method'll used to show @MainMenu .
+     * This method'll used to show @MainMenu .
      */
     void showMainMenu();
 
     /**
-     *This method'll used to show @Game .
+     * This method'll used to show @Game .
      * 
      */
     void showGame();
@@ -52,6 +53,7 @@ public interface ViewManager {
 
     /**
      * This method set controller.
+     * 
      * @param c
      *            controller
      */
@@ -59,6 +61,7 @@ public interface ViewManager {
 
     /**
      * This method setKeyListener .
+     * 
      * @param l
      *            key listener
      */
@@ -71,22 +74,31 @@ public interface ViewManager {
 
     /**
      * This method reset current view .
-     * @param rt 
-     *          is the type of reset.
+     * 
+     * @param rt
+     *            is the type of reset.
      */
     void reset(ResetType rt);
 
     /**
      * This method get @HudPanel .
+     * 
      * @return @HudPanel .
      */
     HudPanel getHudPanel();
 
     /**
+     * This method get @Music .
+     * 
+     * @return @Music .
+     */
+    Music getMusicClass();
+
+    /**
      * This method set AvatarIcon .
      * 
      * @param avatarIcon
-     *  The icon of avatar .
+     *            The icon of avatar .
      */
     void setAvatarIcon(ImageIcon avatarIcon);
 }

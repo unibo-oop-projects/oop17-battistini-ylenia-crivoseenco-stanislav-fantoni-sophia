@@ -1,4 +1,6 @@
-
+/**
+ * 
+ */
 package bzzbomber.view.hud;
 
 import java.awt.BorderLayout;
@@ -28,17 +30,12 @@ import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.view.menu.GUIFactory;
 import bzzbomber.view.menu.GUIFactoryImpl;
 
-/**
- * 
- * Create a Panel for keep trace of number life, seconds left, monster killed,
- * icon of hero.
- */
 public class HudPanel extends JPanel implements ActionListener, TimerEventListener {
 
     /**
-     * Serial UID.
+     * 
      */
-    private static final long serialVersionUID = -6252280494158541857L;
+    private static final long serialVersionUID = -4057157155188288825L;
 
     private final Controller controller;
 
@@ -56,25 +53,19 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 
     private int numMonster;
 
-    /**
-     * Create all elements of Hud Panel.
-     * 
-     * @param timer
-     *            the timer.
-     * @param controller
-     *            the controller of the game.
-     */
-    public HudPanel(final Timer timer, final Controller controller) {
+    // private final Level level;
+
+    public HudPanel(final Timer c, final Controller controller) {
         super();
 
         this.setLayout(new BorderLayout());
         this.setBackground(Color.cyan);
         this.controller = controller;
-        this.timer = timer;
+        this.timer = c;
         this.numMonster = this.controller.getCurrentLevel().getNumOfInsects();
 
         this.timerSquare = new JLabel();
-        this.timerSquare.setText("        " + timer.getValue() + "s left    ");
+        this.timerSquare.setText("        " + c.getValue() + "s left    ");
         this.pause = new JButton();
         this.heartSquare = new ArrayList<>();
 
@@ -170,7 +161,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
     @Override
     public void monsterChanged(final BzzBomber hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + this.numMonster + "\t   ");
-        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster - 1)) {
+        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster - 1)) { /* sara' da togliere il -4 */
             this.controller.setDoorVisible();
         }
     }
@@ -180,6 +171,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         final Object src = ev.getSource();
         if (src.equals(this.pause)) {
             this.controller.setGamePause(true);
+            this.controller.getViewManager().getMusicClass().musicStop();
             this.option = new JOptionPane("Il gioco è in pausa. Vuoi continuare a giocare?",
                     JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
             this.dialog = option.createDialog(this, "PAUSA");
@@ -189,10 +181,12 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
                 System.exit(-1);
             } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
                 System.out.println("Bye bye, partita terminata dopo PAUSA");
+                this.controller.getViewManager().getMusicClass().musicStop();
                 System.exit(0);
             } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
                 this.controller.setGamePause(false);
                 this.init();
+                this.controller.getViewManager().getMusicClass().musicPlay();
             }
 
         }
@@ -205,11 +199,9 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         pause.setEnabled(true);
     }
 
-    /**
-     * show the dialog if the you are a looser.
-     */
     public void showDialogLoose() {
         this.pause.setEnabled(false);
+        this.controller.getViewManager().getMusicClass().musicLoose();
         this.option = new JOptionPane("La partita è terminata. Hai perso! \n Vuoi ricominciare una nuova partita?",
                 JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
         this.dialog = option.createDialog(this, "LOOSER");
@@ -217,23 +209,20 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.dialog.setVisible(true);
         this.dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         if (option.getValue() == null) {
+            this.controller.getViewManager().getMusicClass().musicStop();
             System.exit(0);
         } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
             System.out.println("Bye bye, partita terminata");
+            this.controller.getViewManager().getMusicClass().musicStop();
             System.exit(0); /* DA CONTROLLARE */
         } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
             this.dialog.setVisible(false);
             this.controller.setGameRelaunch(true);
+            this.controller.getViewManager().getMusicClass().setMusicOn();
 
         }
     }
 
-    /**
-     * set the icon that the player has choose.
-     * 
-     * @param avatarIcon
-     *            image of hero.
-     */
     public void setAvatarIcon(final ImageIcon avatarIcon) {
 
         final Image imageScaled = avatarIcon.getImage().getScaledInstance((int) (avatarIcon.getIconWidth() * 0.2),
@@ -244,13 +233,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 
     }
 
-    /**
-     * set the number of monster, it's different from different levels.
-     * 
-     * @param monster
-     *            the number of total monster to kill in that level.
-     */
-    public void setNumMonster(final int monster) {
+    public void setNumMonster(int monster) {
         this.numMonster = monster;
     }
 }
