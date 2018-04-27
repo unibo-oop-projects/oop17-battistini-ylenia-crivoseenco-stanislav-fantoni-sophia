@@ -12,7 +12,7 @@ import java.util.ArrayList;
  */
 public class Timer {
 
-    private final ArrayList<TimerEventListener> listeners;
+    private final ArrayList<TimerEventListener> listeners = new ArrayList<>();
     private int seconds;
 
     /**
@@ -23,7 +23,6 @@ public class Timer {
      */
     public Timer(final int base) {
         this.seconds = base;
-        this.listeners = new ArrayList<TimerEventListener>();
     }
 
     /**
@@ -54,7 +53,8 @@ public class Timer {
     }
 
     private void notifyEvent(final TimerEvent ev) {
-        for (TimerEventListener l : listeners) {
+
+        for (final TimerEventListener l : listeners) {
             l.counterChanged(ev);
         }
 

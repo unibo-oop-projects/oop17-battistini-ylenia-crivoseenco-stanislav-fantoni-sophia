@@ -90,7 +90,8 @@ public class Score implements Serializable {
         } else if (!nickName.equals(other.nickName)) {
             return false;
         }
-        return !(point != other.point);
+
+        return other.point == point;
     }
 
 }
