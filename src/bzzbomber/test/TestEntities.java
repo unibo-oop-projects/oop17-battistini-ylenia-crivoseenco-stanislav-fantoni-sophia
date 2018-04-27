@@ -64,7 +64,6 @@ public class TestEntities {
     @Test
     public void testLifeLivingCreature() {
         this.bomberman.removeLife();
-        // NOPMD: False positive
         Assert.assertEquals(LIFE_BOMBER, this.bomberman.getRemainingLives());
         this.bomberman.removeLife();
         this.bomberman.removeLife();
