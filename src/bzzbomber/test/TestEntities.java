@@ -37,7 +37,7 @@ public class TestEntities {
     public void testPlantBomb() {
         this.bomberman = new BzzBomberImpl(this.point, this.model);
         this.bomberman.plantBomb(this.model.getAllBombs());
-        // NOPMD: False positive
+
         assertSame(this.model.getAllBombs().size(), 1);
         this.bomberman.move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(),
                 this.model.getAllInsects());

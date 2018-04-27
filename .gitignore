@@ -1,1 +1,5 @@
 bin/
+doc/
+*.pdf
+*.log
+*.DS_Store

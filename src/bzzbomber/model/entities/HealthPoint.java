@@ -1,9 +1,6 @@
 package bzzbomber.model.entities;
 
 import java.awt.Point;
-import java.util.Random;
-
-import bzzbomber.model.Model;
 import bzzbomber.view.TileImg;
 import bzzbomber.view.gamefield.TileImpl;
 
@@ -14,7 +11,7 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public final class HealthPoint extends EntityImpl {
 
-    private TileImpl tile;
+    private final TileImpl tile;
     private boolean taken;
 
     /**
@@ -22,15 +19,12 @@ public final class HealthPoint extends EntityImpl {
      * 
      * @param pos
      *            The position.
-     * @param model
-     *            The model.
      */
     public HealthPoint(final Point pos) {
         super(pos);
         this.taken = false;
         this.tile = new TileImpl(TileImg.HEALTH);
     }
-
 
     @Override
     public TileImpl getTile() {
