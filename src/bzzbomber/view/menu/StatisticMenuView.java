@@ -28,15 +28,9 @@ public class StatisticMenuView implements GenericView {
 
     private static final double PROPORTION = 0.6;
     private final JFrame frame;
-    private final TopScore topScore;
     private final JButton returnMenu;
 
     private final Controller controller;
-
-    private final List<StatisticsLine> list;
-    private JTable table;
-    private JScrollPane scroll;
-    private JPanel panelTTS;
 
     /**
      * constructor builds the frame and two buttons.
@@ -54,22 +48,22 @@ public class StatisticMenuView implements GenericView {
         this.frame.setSize((int) (this.frame.getWidth() * StatisticMenuView.PROPORTION),
                 (int) (this.frame.getHeight() * StatisticMenuView.PROPORTION));
 
-        topScore = new TopScoreImpl();
+        final TopScore topScore = new TopScoreImpl();
         topScore.readFromFile(TopScoreImpl.PATH);
 
         /* creo il pannello per mettere la tabella */
-        panelTTS = new JPanel(new GridLayout(1, TableStatistics.NUM_COLUMN));
+        final JPanel panelTTS = new JPanel(new GridLayout(1, TableStatistics.NUM_COLUMN));
         panelTTS.setBorder(new TitledBorder("Top Ten Player"));
 
         /* tabella con 3 colonne */
-        list = new ArrayList<>();
+        final List<StatisticsLine> list = new ArrayList<>();
         int i = 1;
-        for (final Score s : this.topScore.getScore()) {
+        for (final Score s : topScore.getScore()) {
             list.add(new StatisticsLine(i, new Score(s)));
             i++;
         }
-        this.table = new JTable(new TableStatistics(list));
-        this.scroll = new JScrollPane(table);
+        final JTable table = new JTable(new TableStatistics(list));
+        final JScrollPane scroll = new JScrollPane(table);
         panelTTS.add(scroll);
 
         /* creo il pannello per mettere i bottoni e i bottoni */

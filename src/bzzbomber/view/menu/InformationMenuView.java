@@ -45,8 +45,10 @@ public class InformationMenuView implements GenericView {
         /* legge da file le regole di gioco */
         try (InputStream in = InformationMenuView.class.getResourceAsStream("/GamesRules.txt");
                 BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
-            while ((s = reader.readLine()) != null) {
+            s = reader.readLine();
+            while (s != null) {
                 informationArea.setText(informationArea.getText() + "\n" + s);
+                s = reader.readLine();
             }
         } catch (IOException e) {
             System.out.println("IOException readRules");

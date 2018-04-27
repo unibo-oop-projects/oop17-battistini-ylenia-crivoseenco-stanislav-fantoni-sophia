@@ -4,6 +4,7 @@
 package bzzbomber.model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * the timer of the game. This forces the maximum number of seconds for each
@@ -12,7 +13,7 @@ import java.util.ArrayList;
  */
 public class Timer {
 
-    private final ArrayList<TimerEventListener> listeners;
+    private final List<TimerEventListener> listeners;
     private int seconds;
 
     /**
@@ -54,7 +55,7 @@ public class Timer {
     }
 
     private void notifyEvent(final TimerEvent ev) {
-        for (TimerEventListener l : listeners) {
+        for (final TimerEventListener l : listeners) {
             l.counterChanged(ev);
         }
 

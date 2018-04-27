@@ -2,6 +2,8 @@ package bzzbomber.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
@@ -41,7 +43,7 @@ public class TestScore {
         System.out.println("Try to create Score with wrong argument");
         try {
             s = new Score("", TestScore.SCORE1);
-            System.out.println("The name is empty!");
+            fail("The name is empty!");
         } catch (final Exception e) {
             System.out.println("First failed, OK!");
         }
