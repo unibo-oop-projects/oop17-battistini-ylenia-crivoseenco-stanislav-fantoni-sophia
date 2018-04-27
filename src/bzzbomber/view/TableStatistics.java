@@ -1,6 +1,3 @@
-/**
- * 
- */
 package bzzbomber.view;
 
 import java.util.ArrayList;
@@ -8,35 +5,42 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
+/**
+ * 
+ * to rename the name and the values (and his type) of the column and row.
+ */
 public class TableStatistics extends AbstractTableModel {
 
-    /**
-     * I use this class to change the name and value of the column and row
-     */
     private static final long serialVersionUID = 7501339001517090629L;
+    /**
+     * the number of the column in the table, it is always the same.
+     */
     public static final int NUM_COLUMN = 3;
     private final List<StatisticsLine> lines;
 
+    /**
+     * constructor.
+     * 
+     * @param list
+     *            list of line that the table must have.
+     */
     public TableStatistics(final List<StatisticsLine> list) {
         super();
         this.lines = new ArrayList<>(list);
     }
 
-    /**
-     * I must implements these method because the class extends AbstractTableModel
-     */
     @Override
-    public int getRowCount() {
+    public final int getRowCount() {
         return this.lines.size();
     }
 
     @Override
-    public int getColumnCount() {
+    public final int getColumnCount() {
         return NUM_COLUMN;
     }
 
     @Override
-    public Object getValueAt(final int rowIndex, final int columnIndex) {
+    public final Object getValueAt(final int rowIndex, final int columnIndex) {
 
         final StatisticsLine s = this.lines.get(rowIndex);
 
@@ -52,12 +56,8 @@ public class TableStatistics extends AbstractTableModel {
         return null;
     }
 
-    /**
-     * I had implements this mathod to be able to change the name of column, their
-     * value and their type of value
-     */
     @Override
-    public String getColumnName(final int column) {
+    public final String getColumnName(final int column) {
 
         switch (column) {
         case 0:
@@ -73,7 +73,7 @@ public class TableStatistics extends AbstractTableModel {
     }
 
     @Override
-    public Class<?> getColumnClass(final int column) {
+    public final Class<?> getColumnClass(final int column) {
 
         switch (column) {
         case 0:

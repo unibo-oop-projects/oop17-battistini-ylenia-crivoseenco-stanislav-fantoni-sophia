@@ -16,6 +16,9 @@ import bzzbomber.model.TopScoreImpl;
  */
 public class TestScore {
 
+    private static final String PATH = System.getProperty("user.home") + System.getProperty("file.separator")
+            + "testReadWrite.txt";
+
     private static final int SCORE1 = 100;
     private static final int SCORE2 = -5;
     private static final int SCORE3 = 1;
@@ -29,9 +32,6 @@ public class TestScore {
 
     private Score s;
     private final TopScoreImpl list = new TopScoreImpl();
-
-    private static final String PATH = System.getProperty("user.home") + System.getProperty("file.separator")
-            + "testReadWrite.txt";
 
     /**
      * Test for exception.
