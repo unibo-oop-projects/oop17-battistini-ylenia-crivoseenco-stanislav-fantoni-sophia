@@ -19,6 +19,10 @@ public class Music {
     private boolean isOn;
     private boolean musicON;
 
+    /**
+     * The constructor create AudioInputStream for all game's song .
+     * 
+     */
     public Music() {
         final AudioInputStream audio;
         final AudioInputStream audioWin;
@@ -47,6 +51,9 @@ public class Music {
 
     }
 
+    /**
+     * This method'll played general music .
+     */
     public void musicPlay() {
         this.clip.start();
         this.isOn = true;
@@ -54,6 +61,9 @@ public class Music {
         this.clip.loop(1);
     }
 
+    /**
+     * This method'll stopped general music .
+     */
     public void musicStop() {
         if (this.isOn) {
             this.clip.stop();
@@ -64,6 +74,9 @@ public class Music {
 
     }
 
+    /**
+     * This method'll played lose music .
+     */
     public void musicLoose() {
         if (this.musicON) {
             if (this.isOn) {
@@ -76,6 +89,9 @@ public class Music {
 
     }
 
+    /**
+     * This method'll played win music .
+     */
     public void musicWin() {
         if (this.musicON) {
             if (this.isOn) {
@@ -87,6 +103,9 @@ public class Music {
         }
     }
 
+    /**
+     * This method set parameter musicOn .
+     */
     public void setMusicOn() {
         this.musicON = false;
 
