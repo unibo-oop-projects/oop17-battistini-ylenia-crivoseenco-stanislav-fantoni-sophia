@@ -53,7 +53,6 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
 
     private int numMonster;
 
-    // private final Level level;
 
     public HudPanel(final Timer c, final Controller controller) {
         super();
@@ -65,7 +64,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         this.numMonster = this.controller.getCurrentLevel().getNumOfInsects();
 
         this.timerSquare = new JLabel();
-        this.timerSquare.setText("        " + c.getValue() + "s left    ");
+        this.timerSquare.setText("        " + c.getSecond() + "s left    ");
         this.pause = new JButton();
         this.heartSquare = new ArrayList<>();
 
@@ -127,17 +126,17 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
         SwingUtilities.invokeLater(() -> {
             timerSquare.setText("        " + ev.getValue() + "s left    ");
         });
-        if (this.timer.getValue() == 0) {
+        if (this.timer.getSecond() == 0) {
             this.controller.setGameLose(true);
             System.out.println("-->Il tempo è finito per questo hai perso");
         }
     }
 
     @Override
-    public void lifeChanged(final int numLife) {
+    public void lifeChanged(final BzzBomber hero ) {
         SwingUtilities.invokeLater(() -> {
 
-            while (heartSquare.size() < numLife) {
+            while (heartSquare.size() < hero.getRemainingLives()) {
                 final JLabel t = new JLabel();
                 t.setIcon(heartIcon);
                 this.center.add(t);
@@ -145,12 +144,12 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
                 this.repaint();
             }
 
-            if (heartSquare.size() > numLife) {
+            if (heartSquare.size() > hero.getRemainingLives()) {
                 this.center.remove(heartSquare.get(heartSquare.size() - 1));
                 heartSquare.remove(heartSquare.size() - 1);
                 this.repaint();
             }
-            if (numLife == 0) {
+            if (hero.getRemainingLives() == 0) {
                 this.controller.setGameLose(true);
                 System.out.println("-->Hai finito le vite, per questo hai perso");
             }

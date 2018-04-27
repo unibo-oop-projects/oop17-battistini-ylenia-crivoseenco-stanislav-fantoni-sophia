@@ -1,20 +1,27 @@
-/**
- * 
- */
 package bzzbomber.model;
 
 /**
- * @author Sophia Fantoni
- *
+ * it is a event called when the timer change his value.
  */
 public class TimerEvent {
-	final private int value;
+    private final int value;
 
-	public TimerEvent(final int v) {
-		value = v;
-	}
+    /**
+     * constructor.
+     * 
+     * @param v
+     *            initial value of the event.
+     */
+    public TimerEvent(final int v) {
+        value = v;
+    }
 
-	public int getValue() {
-		return value;
-	}
+    /**
+     * get the value.
+     * 
+     * @return the number of seconds left.
+     */
+    public int getValue() {
+        return value;
+    }
 }

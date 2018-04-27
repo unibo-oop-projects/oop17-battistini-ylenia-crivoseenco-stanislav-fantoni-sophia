@@ -64,8 +64,7 @@ public class WinMenuView {
         this.topTenScore.readFromFile(TopScoreImpl.PATH);
 
         save.addActionListener(e -> {
-            topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
-            topTenScore.getScore();
+            this.topTenScore.addScore(new Score(textArea.getText(), this.controller.getScore()));
             try {
                 this.topTenScore.saveOnFile(TopScoreImpl.PATH);
             } catch (IllegalStateException e1) {
@@ -81,9 +80,8 @@ public class WinMenuView {
                 (int) (this.frame.getHeight() * WinMenuView.PROPORTION));
 
         back.addActionListener(e -> {
-            this.topTenScore.readFromFile(TopScoreImpl.PATH);
             this.frame.setVisible(false);
-            this.controller.showStatistic();
+            new StatisticMenuView(this.controller).show();
         });
 
         panelButton.add(back, BorderLayout.EAST);

@@ -60,7 +60,7 @@ public final class TopScoreImpl implements TopScore {
 
     @Override
     public void saveOnFile(final String fileName) throws IllegalStateException, IOException {
-        setBestScore();
+        getScore();
         try (ObjectOutputStream os = new ObjectOutputStream(new FileOutputStream(fileName))) {
             for (final Score s : list) {
                 os.writeObject(s);

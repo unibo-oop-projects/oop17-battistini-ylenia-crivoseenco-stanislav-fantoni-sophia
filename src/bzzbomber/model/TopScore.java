@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- *
+ * contains the score of the top player.
  */
 public interface TopScore {
     /**

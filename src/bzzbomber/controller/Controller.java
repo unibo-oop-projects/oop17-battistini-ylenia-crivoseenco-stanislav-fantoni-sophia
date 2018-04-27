@@ -313,7 +313,7 @@ public class Controller {
      */
 
     public void changeLife() {
-        this.view.getHudPanel().lifeChanged(this.model.getBomber().getRemainingLives());
+        this.view.getHudPanel().lifeChanged(this.model.getBomber());
     }
 
     /**

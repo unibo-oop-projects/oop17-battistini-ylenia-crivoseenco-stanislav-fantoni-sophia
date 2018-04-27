@@ -48,7 +48,6 @@ public final class ViewManagerImpl implements ViewManager {
 
     @Override
     public void showStatisticMenu() {
-        this.statisticMenu.update();
         this.statisticMenu.show();
     }
 

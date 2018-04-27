@@ -29,14 +29,14 @@ public class StatisticMenuView implements GenericView {
     private static final double PROPORTION = 0.6;
     private final JFrame frame;
     private final TopScore topScore;
-    private List<Score> selectedScore;
     private final JButton returnMenu;
-    private final List<StatisticsLine> list;
-    private final JPanel panelTTS;
-    private JScrollPane scroll;
 
-    private JTable table;
     private final Controller controller;
+
+    private final List<StatisticsLine> list;
+    private JTable table;
+    private JScrollPane scroll;
+    private JPanel panelTTS;
 
     /**
      * constructor builds the frame and two buttons.
@@ -54,16 +54,24 @@ public class StatisticMenuView implements GenericView {
         this.frame.setSize((int) (this.frame.getWidth() * StatisticMenuView.PROPORTION),
                 (int) (this.frame.getHeight() * StatisticMenuView.PROPORTION));
 
-        this.topScore = new TopScoreImpl();
-        this.selectedScore = new ArrayList<>();
+        topScore = new TopScoreImpl();
+        topScore.readFromFile(TopScoreImpl.PATH);
 
         /* creo il pannello per mettere la tabella */
-        this.panelTTS = new JPanel(new GridLayout(1, TableStatistics.NUM_COLUMN));
+        panelTTS = new JPanel(new GridLayout(1, TableStatistics.NUM_COLUMN));
         panelTTS.setBorder(new TitledBorder("Top Ten Player"));
 
         /* tabella con 3 colonne */
-        this.list = new ArrayList<>();
-        this.update();
+        list = new ArrayList<>();
+        int i = 1;
+        for (final Score s : this.topScore.getScore()) {
+            list.add(new StatisticsLine(i, new Score(s)));
+            i++;
+        }
+        this.table = new JTable(new TableStatistics(list));
+        this.scroll = new JScrollPane(table);
+        panelTTS.add(scroll);
+
         /* creo il pannello per mettere i bottoni e i bottoni */
         final JPanel panelButtons = new JPanel();
         returnMenu = menuFactory.createBackButton();
@@ -88,36 +96,12 @@ public class StatisticMenuView implements GenericView {
      */
     @Override
     public void show() {
-        this.update();
         this.frame.setLocationRelativeTo(null);
         this.frame.setVisible(true);
         System.out.println("Show Statistic Menu...");
         if (controller.getGameState().equals(GameState.WON)) {
             this.returnMenu.setEnabled(false);
         }
-    }
-
-    /**
-     * update the best 10 score. It reads from file all the Score and it sets the
-     * top ten score
-     */
-    public void update() {
-        this.topScore.readFromFile(TopScoreImpl.PATH);
-        this.selectedScore.clear();
-        this.selectedScore = topScore.getScore();
-        this.list.clear();
-        int i = 1;
-        for (final Score s : selectedScore) {
-            this.list.add(new StatisticsLine(i, new Score(s)));
-            i++;
-        }
-        System.out.println(list);
-        this.table = new JTable(new TableStatistics(list));
-        this.scroll = new JScrollPane(this.table);
-        panelTTS.removeAll();
-        panelTTS.add(scroll);
-
-        this.topScore.getScore();
     }
 
 }
