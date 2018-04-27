@@ -128,7 +128,7 @@ public final class BzzBomberImpl extends LivingCreatureImpl implements BzzBomber
     @Override
     public int calculateScore() {
         return this.getRemainingLives() * BzzBomberImpl.MOLTIPLY_LIFE
-                + this.model.getTimer().getValue() * BzzBomberImpl.MOLTIPLY_TIME;
+                + this.model.getTimer().getSecond() * BzzBomberImpl.MOLTIPLY_TIME;
     }
 
     @Override

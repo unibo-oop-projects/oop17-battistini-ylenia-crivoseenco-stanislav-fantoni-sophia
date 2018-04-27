@@ -17,7 +17,7 @@ import bzzbomber.view.menu.ViewManager;
 /**
  * Controller of game.
  */
-public class Controller {
+public final class Controller implements ControllerInterface {
 
     /**
      * Number of total life.
@@ -51,9 +51,7 @@ public class Controller {
         this.gamePlayKeyListener = KeyManager.getKeyManager();
     }
 
-    /**
-     * Method to start the game.
-     */
+    @Override
     public void startPlayingGame() {
         this.view.showGame();
         this.view.setKeyListenerOnCurrentView(this.gamePlayKeyListener);
@@ -61,16 +59,12 @@ public class Controller {
         this.setGamePause(false);
     }
 
-    /**
-     * Method to start from the @MainMenuView .
-     */
+    @Override
     public void startFromMainView() {
         this.view.showMainMenu();
     }
 
-    /**
-     * Update frame and object in game 60 time per second.
-     */
+    @Override
     public void updateFrame() {
         this.handleGamePlayViewKeyInput();
         this.model.manageInsects();
@@ -107,82 +101,44 @@ public class Controller {
         }
     }
 
-    /**
-     * Method that update every second these objects.
-     */
+    @Override
     public void secPassed() {
         this.model.getTimer().dec();
         this.model.manageBombExplosion();
         this.model.getBomber().decrementImmunity();
     }
 
-    /**
-     * Setter for model.
-     * 
-     * @param model
-     *            The model.
-     */
+    @Override
     public void setModel(final Model model) {
         this.model = model;
     }
 
-    /**
-     * Setter for view.
-     * 
-     * @param view
-     *            The view.
-     */
+    @Override
     public void setView(final ViewManager view) {
         this.view = view;
     }
 
-    /**
-     * @return current level
-     */
+    @Override
     public Level getCurrentLevel() {
         return this.model.getCurrentLevel();
     }
 
-    /**
-     * Getter for the number of level.
-     * 
-     * @return the number of level
-     */
+    @Override
     public int getLevelInt() {
         return this.model.getLevelInt();
     }
 
-    /**
-     * @return defensive copy of entities
-     */
+    @Override
     public List<Entity> getEntities() {
         return this.model.getEntities();
     }
 
-    /**
-     * Getter for Bomberman.
-     * 
-     * @return a defensive copy of bomber
-     */
+    @Override
     public BzzBomber getBomber() {
         return this.model.getBomber();
     }
 
-    /**
-     * Getter for game pause.
-     * 
-     * @return true if the game is in pause, false otherwise
-     */
-    public boolean isGamePause() {
-        return gameState.equals(GameState.PAUSE);
-    }
-
-    /**
-     * Setter the game in pause.
-     * 
-     * @param gamePause
-     *            The boolean state of pause
-     */
+    @Override
     public void setGamePause(final boolean gamePause) {
         if (gamePause) {
             this.gameState = GameState.PAUSE;
@@ -192,12 +148,7 @@ public class Controller {
         this.handleGameState();
     }
 
-    /**
-     * Setter of game lose.
-     * 
-     * @param gameLose
-     *            The boolean state of loose
-     */
+    @Override
     public void setGameLose(final boolean gameLose) {
         if (gameLose) {
             this.gameState = GameState.LOST;
@@ -205,12 +156,7 @@ public class Controller {
         }
     }
 
-    /**
-     * Setter of game relaunch.
-     * 
-     * @param gameRelaunch
-     *            The boolean state of relaunch
-     */
+    @Override
     public void setGameRelaunch(final boolean gameRelaunch) {
         if (gameRelaunch) {
             this.gameState = GameState.RELAUNCH;
@@ -218,12 +164,7 @@ public class Controller {
         }
     }
 
-    /**
-     * Setter for game win.
-     * 
-     * @param gameWin
-     *            The boolean state of win
-     */
+    @Override
     public void setGameWin(final boolean gameWin) {
         if (gameWin) {
             this.gameState = GameState.WON;
@@ -231,9 +172,7 @@ public class Controller {
         }
     }
 
-    /**
-     * 
-     */
+    @Override
     public void levelChanged() {
         this.view.reset(ResetType.LEVEL_CHANGED);
         this.changeEnemy();
@@ -290,75 +229,48 @@ public class Controller {
         this.looper.setOff();
     }
 
-    /**
-     * Getter for the timer.
-     * 
-     * @return the timer
-     */
+    @Override
     public Timer getTimer() {
         return this.model.getTimer();
     }
 
-    /**
-     * Getter for the game state.
-     * 
-     * @return the game state
-     */
+    @Override
     public GameState getGameState() {
         return this.gameState;
     }
 
-    /**
-     * Change the number of life in HUD panel.
-     */
-
+    @Override
     public void changeLife() {
-        this.view.getHudPanel().lifeChanged(this.model.getBomber().getRemainingLives());
+        this.view.getHudPanel().lifeChanged(this.model.getBomber());
     }
 
-    /**
-     * Change the value of monster in HUD panel.
-     */
+    @Override
     public void changeEnemy() {
         this.view.getHudPanel().monsterChanged(this.model.getBomber());
     }
 
-    /**
-     * Getter for the score that calculate in a match.
-     * 
-     * @return the score
-     */
+    @Override
     public int getScore() {
         return this.model.getBomber().calculateScore();
     }
 
-    /**
-     * Getter for the @ViewManager .
-     * 
-     * @return the view manager
-     */
+    @Override
     public ViewManager getViewManager() {
         return this.view;
     }
 
-    /**
-     * Method that set the door visible.
-     */
+    @Override
     public void setDoorVisible() {
         this.model.getCurrentLevel().getEntityManager()
                 .addEntity(new Door(this.model.getCurrentLevel().getDoorPositions().get(0)));
     }
 
-    /**
-     * Method to show winner menu.
-     */
+    @Override
     public void heroWin() {
         this.view.showWinMenu();
     }
 
-    /**
-     * Method to show statistic.
-     */
+    @Override
     public void showStatistic() {
         this.view.showStatisticMenu();
     }

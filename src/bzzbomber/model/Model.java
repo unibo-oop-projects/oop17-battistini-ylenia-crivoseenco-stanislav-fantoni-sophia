@@ -25,7 +25,7 @@ import bzzbomber.model.utilities.FileLoader;
 /**
  * Model class.
  */
-public final class Model {
+public final class Model implements ModelInterface {
 
     private static final int NUM_OF_LEVELS = 3;
     private static final double EXPLOSION_PERC = 1.5;
@@ -48,7 +48,7 @@ public final class Model {
         this.bomberPositions = new ArrayList<>();
         this.levels = new ArrayList<>();
         this.timer = new Timer(Controller.NUM_SEC_INIT_1);
-        this.currentLevel = 0;
+        this.currentLevel = 2;
 
         for (int i = 0; i < NUM_OF_LEVELS; i++) {
             this.levels.add(new Level(this, i));
@@ -60,12 +60,7 @@ public final class Model {
 
     }
 
-    /**
-     * Method to reset the game for a new match.
-     * 
-     * @param rt
-     *            The reset type
-     */
+    @Override
     public void reset(final ResetType rt) {
         this.hero.reset(rt);
         if (!this.bomberPositions.isEmpty()) {
@@ -87,9 +82,7 @@ public final class Model {
         this.goToLevel(this.currentLevel);
     }
 
-    /**
-     * Method to change current level to the next.
-     */
+    @Override
     public void nextLevel() {
         if (this.currentLevel < this.levels.size() - 1) {
             this.currentLevel++;
@@ -119,111 +112,67 @@ public final class Model {
         this.controller.levelChanged();
     }
 
-    /**
-     * Method to notify the change of life.
-     */
+    @Override
     public void changeLife() {
         this.controller.changeLife();
     }
 
-    /**
-     * Method to notify the change of the monsters.
-     */
+    @Override
     public void changeEnemy() {
         this.controller.changeEnemy();
     }
 
-    /**
-     * Getter for the current level.
-     * 
-     * @return the level
-     */
+    @Override
     public Level getCurrentLevel() {
         return this.levels.get(this.currentLevel);
     }
 
-    /**
-     * Getter for BomberMan.
-     * 
-     * @return the bomberman
-     */
+    @Override
     public synchronized BzzBomber getBomber() {
         return this.hero;
     }
 
-    /**
-     * Getter for all entities.
-     * 
-     * @return a list of all entities.
-     */
+    @Override
     public synchronized List<Entity> getEntities() {
         return this.levels.get(this.currentLevel).getEntityManager().getWorldEntities();
     }
 
-    /**
-     * Getter for the bombs.
-     * 
-     * @return a set of bombs
-     */
+    @Override
     public Set<Bomb> getAllBombs() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Bomb).map(e -> (Bomb) e)
                 .collect(Collectors.toSet()));
     }
 
-    /**
-     * Getter for the healthPoint.
-     * 
-     * @return a set of heart
-     */
+    @Override
     public Set<HealthPoint> getAllHeart() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof HealthPoint)
                 .map(e -> (HealthPoint) e).collect(Collectors.toSet()));
     }
 
-    /**
-     * Getter for the blocks.
-     * 
-     * @return a set of blocks
-     */
+    @Override
     public Set<Block> getAllBlock() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Block).map(e -> (Block) e)
                 .collect(Collectors.toSet()));
     }
 
-    /**
-     * Getter for the insects.
-     * 
-     * @return a set of insects
-     */
+    @Override
     public Set<Insects> getAllInsects() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Insects).map(e -> (Insects) e)
                 .collect(Collectors.toSet()));
     }
 
-    /**
-     * Getter for the explosions.
-     * 
-     * @return a set of explosions
-     */
+    @Override
     public Set<Explosion> getAllExplosions() {
         return new HashSet<>(this.getEntities().stream().filter((a) -> a instanceof Explosion).map(e -> (Explosion) e)
                 .collect(Collectors.toSet()));
     }
 
-    /**
-     * Getter for the door.
-     * 
-     * @return an @Optional of door
-     */
+    @Override
     public Optional<Door> getDoor() {
         return this.getEntities().stream().filter(d -> d instanceof Door).map(d -> (Door) d).findFirst();
     }
 
-    /**
-     * Manage the bomb. Decrement timer for every bomb and it allow to add
-     * explosion.
-     */
-
+    @Override
     public synchronized void manageBombExplosion() {
         this.getAllBombs().forEach(e -> e.decrement());
         this.getAllExplosions().forEach(e -> e.decrement());
@@ -245,9 +194,7 @@ public final class Model {
         }
     }
 
-    /**
-     * Manage the insect in game field.
-     */
+    @Override
     public synchronized void manageInsects() {
         for (final Insects i : this.getAllInsects()) {
             i.move(this.getAllBlock(), this.getAllBombs(), this.getBomber());
@@ -258,9 +205,7 @@ public final class Model {
         }
     }
 
-    /**
-     * Manage the health in game field.
-     */
+    @Override
     public synchronized void manageHealth() {
         for (final HealthPoint heart : this.getAllHeart()) {
             if (heart.isTaken()) {
@@ -269,37 +214,22 @@ public final class Model {
         }
     }
 
-    /**
-     * Setter for controller.
-     * 
-     * @param c
-     *            The controller
-     */
+    @Override
     public void setController(final Controller c) {
         this.controller = c;
     }
 
-    /**
-     * Getter for timer.
-     * 
-     * @return the timer
-     */
+    @Override
     public Timer getTimer() {
         return this.timer;
     }
 
-    /**
-     * Setter for game win.
-     */
+    @Override
     public void heroWin() {
         this.controller.setGameWin(true);
     }
 
-    /**
-     * Getter for the number of current level.
-     * 
-     * @return the number of current level
-     */
+    @Override
     public int getLevelInt() {
         return this.currentLevel;
     }

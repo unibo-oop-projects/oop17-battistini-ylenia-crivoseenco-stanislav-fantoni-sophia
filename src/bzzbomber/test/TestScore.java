@@ -9,23 +9,29 @@ import java.util.List;
 import org.junit.Test;
 
 import bzzbomber.model.Score;
-import bzzbomber.model.TopScore;
+import bzzbomber.model.TopScoreImpl;
 
-
+/**
+ * Test to save, read, add, get the Score.
+ */
 public class TestScore {
+
+    private static final String PATH = System.getProperty("user.home") + System.getProperty("file.separator")
+            + "testReadWrite.txt";
 
     private static final int SCORE1 = 100;
     private static final int SCORE2 = -5;
     private static final int SCORE3 = 1;
     private static final int SCORE4 = 2;
     private static final int SCORE5 = 5;
+    private static final int SCORE6 = 50;
+    private static final int SCORE7 = 200;
+    private static final int SCORE8 = 250;
+    private static final int SCORE9 = 300;
+    private static final int SCORE10 = 500;
 
     private Score s;
-    private final TopScore list = new TopScore();
-
-    private static final String path = System.getProperty("user.home")
-            + System.getProperty("file.separator")
-            + "testReadWrite.txt";
+    private final TopScoreImpl list = new TopScoreImpl();
 
     /**
      * Test for exception.
@@ -82,21 +88,21 @@ public class TestScore {
      */
     @Test
     public void testLimitSave() throws IllegalStateException, IOException {
-        list.addScore(new Score("Giova", 50));
-        list.addScore(new Score("Marc", 200));
-        list.addScore(new Score("Lucas", 100));
-        list.addScore(new Score("Marco", 1));
-        list.addScore(new Score("Francesco", 7));
-        list.addScore(new Score("Claudio", 9));
-        list.addScore(new Score("Nicola", 4));
-        list.addScore(new Score("Alessio", 500));
-        list.addScore(new Score("Michele", 100));
-        list.addScore(new Score("Mirco", 20));
-        list.addScore(new Score("Andrea", 900));
-        list.saveOnFile(path);
+        list.addScore(new Score("Giova", TestScore.SCORE7));
+        list.addScore(new Score("Marc", TestScore.SCORE5));
+        list.addScore(new Score("Lucas", TestScore.SCORE9));
+        list.addScore(new Score("Marco", TestScore.SCORE1));
+        list.addScore(new Score("Francesco", TestScore.SCORE10));
+        list.addScore(new Score("Claudio", TestScore.SCORE6));
+        list.addScore(new Score("Nicola", TestScore.SCORE8));
+        list.addScore(new Score("Alessio", TestScore.SCORE8 + TestScore.SCORE7));
+        list.addScore(new Score("Michele", TestScore.SCORE4));
+        list.addScore(new Score("Mirco", TestScore.SCORE5 + TestScore.SCORE3));
+        list.addScore(new Score("Andrea", TestScore.SCORE10 + TestScore.SCORE8));
+        list.saveOnFile(TestScore.PATH);
         list.getScore();
         System.out.println(list.getScore().size());
-        assertEquals(list.getScore().size(), TopScore.MAXNUM);
+        assertEquals(list.getScore().size(), TopScoreImpl.MAXNUM);
     }
 
     /**
@@ -104,7 +110,7 @@ public class TestScore {
      */
     @Test
     public void testReadFile() {
-        list.readFromFile(path);
+        list.readFromFile(TestScore.PATH);
     }
 
     /**
@@ -115,6 +121,5 @@ public class TestScore {
         this.list.getScore().clear();
         assertTrue(list.getScore().isEmpty());
     }
-
 
 }

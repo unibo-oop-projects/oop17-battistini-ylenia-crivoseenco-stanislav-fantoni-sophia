@@ -15,8 +15,8 @@ import javax.swing.border.TitledBorder;
 import bzzbomber.controller.Controller;
 import bzzbomber.controller.GameState;
 import bzzbomber.model.Score;
+import bzzbomber.model.TopScoreImpl;
 import bzzbomber.model.TopScore;
-import bzzbomber.model.TopTenScoreInterface;
 import bzzbomber.view.GenericView;
 import bzzbomber.view.StatisticsLine;
 import bzzbomber.view.TableStatistics;
@@ -28,10 +28,15 @@ public class StatisticMenuView implements GenericView {
 
     private static final double PROPORTION = 0.6;
     private final JFrame frame;
-    private final TopTenScoreInterface topScore;
+    private final TopScore topScore;
     private final JButton returnMenu;
 
     private final Controller controller;
+
+    private final List<StatisticsLine> list;
+    private JTable table;
+    private JScrollPane scroll;
+    private JPanel panelTTS;
 
     /**
      * constructor builds the frame and two buttons.
@@ -49,24 +54,22 @@ public class StatisticMenuView implements GenericView {
         this.frame.setSize((int) (this.frame.getWidth() * StatisticMenuView.PROPORTION),
                 (int) (this.frame.getHeight() * StatisticMenuView.PROPORTION));
 
-        List<Score> bestScores = new ArrayList<>();
-        topScore = new TopScore();
-        topScore.readFromFile(TopScore.PATH);
-        bestScores = topScore.getScore();
+        topScore = new TopScoreImpl();
+        topScore.readFromFile(TopScoreImpl.PATH);
 
         /* creo il pannello per mettere la tabella */
-        final JPanel panelTTS = new JPanel(new GridLayout(1, TableStatistics.NUM_COLUMN));
+        panelTTS = new JPanel(new GridLayout(1, TableStatistics.NUM_COLUMN));
         panelTTS.setBorder(new TitledBorder("Top Ten Player"));
 
         /* tabella con 3 colonne */
-        final List<StatisticsLine> list = new ArrayList<>();
+        list = new ArrayList<>();
         int i = 1;
-        for (final Score s : bestScores) {
+        for (final Score s : this.topScore.getScore()) {
             list.add(new StatisticsLine(i, new Score(s)));
             i++;
         }
-        final JTable table = new JTable(new TableStatistics(list));
-        final JScrollPane scroll = new JScrollPane(table);
+        this.table = new JTable(new TableStatistics(list));
+        this.scroll = new JScrollPane(table);
         panelTTS.add(scroll);
 
         /* creo il pannello per mettere i bottoni e i bottoni */
@@ -93,22 +96,12 @@ public class StatisticMenuView implements GenericView {
      */
     @Override
     public void show() {
-        this.updateTopScore();
         this.frame.setLocationRelativeTo(null);
         this.frame.setVisible(true);
         System.out.println("Show Statistic Menu...");
         if (controller.getGameState().equals(GameState.WON)) {
             this.returnMenu.setEnabled(false);
         }
-    }
-
-    /**
-     * update the best 10 score. It reads from file all the Score and it sets the
-     * top ten score
-     */
-    public void updateTopScore() {
-        this.topScore.readFromFile(TopScore.PATH);
-        this.topScore.getScore();
     }
 
 }
