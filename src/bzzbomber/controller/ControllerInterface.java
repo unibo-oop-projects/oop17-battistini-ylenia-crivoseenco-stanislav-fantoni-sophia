@@ -10,7 +10,7 @@ import bzzbomber.model.entities.Entity;
 import bzzbomber.view.menu.ViewManager;
 
 /**
- * 
+ * This interface declared a controller's method .
  */
 public interface ControllerInterface {
 

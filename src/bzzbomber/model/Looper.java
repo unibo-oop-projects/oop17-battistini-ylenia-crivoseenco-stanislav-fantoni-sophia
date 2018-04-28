@@ -32,11 +32,6 @@ public class Looper implements Runnable {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Runnable#run()
-     */
     @Override
     public void run() {
 
@@ -90,6 +85,12 @@ public class Looper implements Runnable {
         return running;
     }
 
+    /**
+     * This method set running true or false .
+     * 
+     * @param running
+     *            it's a boolean .
+     */
     private void setRunning(final boolean running) {
         this.running = running;
     }
