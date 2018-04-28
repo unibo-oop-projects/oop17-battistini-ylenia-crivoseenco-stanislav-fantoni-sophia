@@ -22,7 +22,7 @@ import javax.swing.WindowConstants;
 import bzzbomber.controller.Controller;
 import bzzbomber.model.Timer;
 import bzzbomber.model.TimerEvent;
-import bzzbomber.model.TimerEventListener;
+import bzzbomber.model.EventListener;
 import bzzbomber.model.entities.BzzBomber;
 import bzzbomber.view.menu.GUIFactory;
 import bzzbomber.view.menu.GUIFactoryImpl;
@@ -32,7 +32,7 @@ import bzzbomber.view.menu.GUIFactoryImpl;
  * Create a Panel for keep trace of number life, seconds left, monster killed,
  * icon of hero.
  */
-public class HudPanel extends JPanel implements ActionListener, TimerEventListener {
+public class HudPanel extends JPanel implements ActionListener, EventListener {
 
     /**
      * serial version UID.
@@ -186,7 +186,7 @@ public class HudPanel extends JPanel implements ActionListener, TimerEventListen
             this.dialog.setLocationRelativeTo(null);
             this.dialog.setVisible(true);
             if (option.getValue() == null) {
-                System.exit(-1);
+                System.exit(0);
             } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
                 System.out.println("Bye bye, partita terminata dopo PAUSA");
                 this.controller.getViewManager().getMusicClass().musicStop();

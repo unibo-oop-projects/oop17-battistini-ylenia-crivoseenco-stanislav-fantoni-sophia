@@ -5,7 +5,7 @@ import bzzbomber.model.entities.BzzBomber;
 /**
  * avert the Hud that it must changed his value and his field.
  */
-public interface TimerEventListener {
+public interface EventListener {
 
     /**
      * it alerts that the number of seconds is changed.
