@@ -13,14 +13,14 @@ import bzzbomber.game.Game;
 import bzzbomber.view.GenericView;
 
 /***
- * 
+ * read the game's rules from file.
  */
 public class InformationMenuView implements GenericView {
     private final JFrame frame;
     private final TextArea informationArea;
 
     /***
-     * 
+     * constructor.
      */
     public InformationMenuView() {
         final GUIFactory menu;
@@ -41,12 +41,14 @@ public class InformationMenuView implements GenericView {
      * it reads from file the game's rules.
      */
     private void readRules() {
-        String s;
-        /* legge da file le regole di gioco */
+
         try (InputStream in = InformationMenuView.class.getResourceAsStream("/GamesRules.txt");
                 BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
-            while ((s = reader.readLine()) != null) {
+            String s = reader.readLine();
+
+            while (s != null) {
                 informationArea.setText(informationArea.getText() + "\n" + s);
+                s = reader.readLine();
             }
         } catch (IOException e) {
             System.out.println("IOException readRules");

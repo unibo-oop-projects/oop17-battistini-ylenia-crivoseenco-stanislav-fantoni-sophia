@@ -37,6 +37,7 @@ public class TestEntities {
         this.bomberman.move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(),
                 this.model.getAllInsects());
         this.bomberman.plantBomb(this.model.getAllBombs());
+
         Assert.assertNotSame(this.model.getAllBombs().size(), 2);
         Assert.assertTrue(this.model.getAllBombs().stream().findFirst().get().getPosition().equals(this.point));
     }
