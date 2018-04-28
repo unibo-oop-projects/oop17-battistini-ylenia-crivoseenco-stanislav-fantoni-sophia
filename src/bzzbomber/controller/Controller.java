@@ -3,7 +3,6 @@ package bzzbomber.controller;
 import java.util.List;
 
 import bzzbomber.model.Level;
-import bzzbomber.model.Looper;
 import bzzbomber.model.Model;
 import bzzbomber.model.ResetType;
 import bzzbomber.model.Timer;

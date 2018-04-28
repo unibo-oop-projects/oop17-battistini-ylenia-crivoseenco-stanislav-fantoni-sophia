@@ -90,23 +90,13 @@ public class GameFieldPanel extends JPanel {
         this.initGameField();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.swing.JComponent#getPreferredSize()
-     */
     @Override
-    public Dimension getPreferredSize() {
+    public final Dimension getPreferredSize() {
         return new Dimension(Game.GAME_FIELD_WIDTH, Game.GAME_FIELD_HEIGHT);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.swing.JComponent#paintComponent(java.awt.Graphics)
-     */
     @Override
-    public void paintComponent(final Graphics g) {
+    public final void paintComponent(final Graphics g) {
         super.paintComponent(g);
         g.clearRect(0, 0, this.gameFieldCanvas.getWidth(), this.gameFieldCanvas.getHeight());
         drawGround(g, this.tileWidth, this.tileHeight);

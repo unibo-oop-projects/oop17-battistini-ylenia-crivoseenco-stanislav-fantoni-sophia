@@ -1,6 +1,4 @@
-package bzzbomber.model;
-
-import bzzbomber.controller.Controller;
+package bzzbomber.controller;
 
 /**
  * Represents an abstract "Engine" which loops the whole game 60 times per
