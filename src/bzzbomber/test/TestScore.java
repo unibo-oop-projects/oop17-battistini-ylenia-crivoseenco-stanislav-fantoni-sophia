@@ -1,8 +1,5 @@
 package bzzbomber.test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
@@ -11,6 +8,7 @@ import org.junit.Test;
 
 import bzzbomber.model.Score;
 import bzzbomber.model.TopScoreImpl;
+import org.junit.Assert;
 
 /**
  * Test to save, read, add, get the Score.
@@ -54,7 +52,7 @@ public class TestScore {
         list2.add(new Score("Marco", TestScore.SCORE4));
         list2.add(new Score("Giovanni", TestScore.SCORE3));
 
-        assertEquals(list2,(list.getScore()));
+        Assert.assertEquals(list2, (list.getScore()));
 
     }
 
@@ -84,7 +82,7 @@ public class TestScore {
         list.getScore();
         System.out.println(list.getScore().size());
 
-        assertEquals("List get only ten elements", list.getScore().size(), TopScoreImpl.MAXNUM);
+        Assert.assertEquals("List get only ten elements", list.getScore().size(), TopScoreImpl.MAXNUM);
     }
 
     /**
@@ -107,7 +105,7 @@ public class TestScore {
         }
         list.readFromFile(TestScore.PATH);
 
-        assertFalse(list.getScore().isEmpty());
+        Assert.assertFalse(list.getScore().isEmpty());
     }
 
     /**
@@ -117,7 +115,7 @@ public class TestScore {
     public void testRemove() {
         this.list.getScore().clear();
 
-        assertTrue("List is empty!", list.getScore().isEmpty());
+        Assert.assertTrue("List is empty!", list.getScore().isEmpty());
     }
 
 }
