@@ -26,15 +26,15 @@ public final class Controller implements ControllerInterface {
     /**
      * Number of second in level 1.
      */
-    public static final int NUM_SEC_INIT_1 = 100;
+    public static final int NUM_SEC_INIT_1 = 120;
     /**
      * Number of second in level 2.
      */
-    public static final int NUM_SEC_INIT_2 = 120;
+    public static final int NUM_SEC_INIT_2 = 160;
     /**
      * Number of second in level 3.
      */
-    public static final int NUM_SEC_INIT_3 = 150;
+    public static final int NUM_SEC_INIT_3 = 200;
 
     private Model model;
     private ViewManager view;
