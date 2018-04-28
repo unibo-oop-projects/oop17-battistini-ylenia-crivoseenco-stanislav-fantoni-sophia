@@ -35,15 +35,6 @@ public final class Block extends EntityImpl {
         return this.destroyed;
     }
 
-    /**
-     * Setter for destroyed.
-     * 
-     * @param destroyed
-     *            A boolean state
-     */
-    public void setDestroyed(final boolean destroyed) {
-        this.destroyed = destroyed;
-    }
 
     @Override
     public TileImpl getTile() {
