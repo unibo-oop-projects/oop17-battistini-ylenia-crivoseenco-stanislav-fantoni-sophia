@@ -54,7 +54,7 @@ public class TestScore {
         list2.add(new Score("Marco", TestScore.SCORE4));
         list2.add(new Score("Giovanni", TestScore.SCORE3));
 
-        assertTrue("Ordered is OK!", list2.equals(list.getScore()));
+        assertEquals(list2,(list.getScore()));
 
     }
 
