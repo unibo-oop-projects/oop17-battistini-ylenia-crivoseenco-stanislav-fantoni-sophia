@@ -1,7 +1,7 @@
 
 INDICAZIONI MENU':
 	- premendo il bottone "START GAME" e' possibile scegliere il personaggio di gioco e poi iniziare a giocare. 
-Potrete scegliere il personaggio tra 3 scelte: 
+Potrete scegliere il personaggio tra 3 scelte: Bee Killer, Bug Killer e Uomo Spruzzino.
 
 	- premendo il bottone "PREFERENCE" e' possibile decidere se abilitare o no la musica di sottofondo durante il gioco.
 	
@@ -11,20 +11,21 @@ Potrete scegliere il personaggio tra 3 scelte:
 
 
 REGOLE DI GIOCO:
-Il giocatore, nei panni di un BzzBomberman, si ritrovera' un’area di gioco labirintica e dovra utilizzare delle bombe a tempo per
+Il giocatore, nei panni di un BzzBomberman, si ritrovera' in un’area di gioco labirintica e dovra' utilizzare delle bombe a tempo per
 aprirsi dei passaggi fra i vari box e per eliminare gli avversari. 
 Lo scopo del giocatore e' uccidere tutti gli insetti presenti in un livello, e poi raggiungere la porta. 
 
-Una volta che il giocatore ha raggiunto la porta, potra' inserire il proprio nickname e salvare il punteggio effettuato. 
+Tale porta permettera' al giocatore di accedere ai livelli successivi. Dopo aver raggiunto il terzo livello e, una volta toccata la porta,
+sara' possibile inserire il proprio nickname e salvare il punteggio effettuato. 
 
-Nel campo di gioco è presente anche un il numero di vite, il tempo a disposizione e il numero di mostri uccisi. 
+Nel campo di gioco è presente anche il numero di vite, il tempo rimasto e il numero di mostri uccisi. 
 
-Una volta che il giocatore perde una vita avra' 3 secondi di immortalità.
+Una volta che il giocatore perde una vita avra' 3 secondi di immunità (appare lo scudo).
 
 
 
 COME MUOVERSI E COME UCCIDERE I MOSTRI:
-E' possibile muoversi nel campo di gioco utilizzando le frecce oppure utilizzando i tasti AWSD. 
+E' possibile muoversi nel campo di gioco utilizzando le frecce oppure utilizzando i tasti WASD. 
 Per rilasciare una bomba bisogna premere spazio.
 
 
