@@ -50,11 +50,6 @@ public class GamePlayView implements GenericView {
         this.frame.add(this.gameFieldPanel, BorderLayout.CENTER);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see bzzbomber.view.GenericView#show()
-     */
     @Override
     public void show() {
         this.hud.setVisible(true);

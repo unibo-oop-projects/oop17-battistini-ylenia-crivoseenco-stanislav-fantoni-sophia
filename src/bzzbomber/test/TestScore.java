@@ -1,6 +1,7 @@
 package bzzbomber.test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import java.io.IOException;
 import java.util.LinkedList;
@@ -34,26 +35,6 @@ public class TestScore {
     private final TopScoreImpl list = new TopScoreImpl();
 
     /**
-     * Test for exception.
-     */
-    @Test
-    public void testException() {
-        System.out.println("Try to create Score with wrong argument");
-        try {
-            s = new Score("", TestScore.SCORE1);
-            System.out.println("The name is empty!");
-        } catch (final Exception e) {
-            System.out.println("First failed, OK!");
-        }
-        try {
-            s = new Score("Win", TestScore.SCORE2);
-            System.out.println("The score is negative!");
-        } catch (final Exception e) {
-            System.out.println("Second failed, OK!");
-        }
-    }
-
-    /**
      * Test for add score.
      * 
      * @throws IllegalStateException
@@ -72,9 +53,9 @@ public class TestScore {
         list2.add(new Score("Luca", TestScore.SCORE5));
         list2.add(new Score("Marco", TestScore.SCORE4));
         list2.add(new Score("Giovanni", TestScore.SCORE3));
-        System.out.println(list);
-        System.out.println(list2);
-        assertEquals(list2, list.getScore());
+
+        assertEquals(list2,(list.getScore()));
+
     }
 
     /**
@@ -102,15 +83,31 @@ public class TestScore {
         list.saveOnFile(TestScore.PATH);
         list.getScore();
         System.out.println(list.getScore().size());
-        assertEquals(list.getScore().size(), TopScoreImpl.MAXNUM);
+
+        assertEquals("List get only ten elements", list.getScore().size(), TopScoreImpl.MAXNUM);
     }
 
     /**
-     * Test for read and write in file.
+     * Test for exception and read from file.
      */
     @Test
-    public void testReadFile() {
+    public void testExceptionRead() {
+        System.out.println("Try to create Score with wrong argument");
+        try {
+            s = new Score("", TestScore.SCORE1);
+            System.out.println("The name is empty!");
+        } catch (final Exception e) {
+            System.out.println("First failed, OK!");
+        }
+        try {
+            s = new Score("Win", TestScore.SCORE2);
+            System.out.println("The score is negative!");
+        } catch (final Exception e) {
+            System.out.println("Second failed, OK!");
+        }
         list.readFromFile(TestScore.PATH);
+
+        assertFalse(list.getScore().isEmpty());
     }
 
     /**
@@ -119,7 +116,8 @@ public class TestScore {
     @Test
     public void testRemove() {
         this.list.getScore().clear();
-        assertTrue(list.getScore().isEmpty());
+
+        assertTrue("List is empty!", list.getScore().isEmpty());
     }
 
 }
