@@ -202,6 +202,7 @@ public final class Controller implements ControllerInterface {
             this.turnOffLooper();
             this.model.reset(ResetType.TOTAL);
             this.view.reset(ResetType.TOTAL);
+            this.view.getMusicClass().stopAll();
             System.out.println("RESTART GAME");
         default:
             break;

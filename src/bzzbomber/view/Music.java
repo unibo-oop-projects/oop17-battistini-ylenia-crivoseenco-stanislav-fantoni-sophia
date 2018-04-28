@@ -111,4 +111,16 @@ public class Music {
 
     }
 
+    /**
+     * This method stop all song .
+     */
+    public void stopAll() {
+        this.clip.stop();
+        this.lose.stop();
+        this.win.stop();
+        this.isOn = false;
+        this.musicON = false;
+
+    }
+
 }
