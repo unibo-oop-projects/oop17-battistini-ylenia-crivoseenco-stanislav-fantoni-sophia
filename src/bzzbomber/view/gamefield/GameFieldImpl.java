@@ -6,7 +6,7 @@ import java.util.Arrays;
 /**
  * Represents an implementation of Game field grid 2D of Tiles.
  */
-public final class GameFieldImpl implements GameField {
+public class GameFieldImpl implements GameField {
 
     /**
      * 

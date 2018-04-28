@@ -17,7 +17,7 @@ import bzzbomber.view.menu.GUIFactoryImpl;
 /**
  * Represents a window which contains gameplay field and HUD.
  */
-public final class GamePlayView implements GenericView {
+public class GamePlayView implements GenericView {
 
     private final JFrame frame;
     private final HudPanel hud;
