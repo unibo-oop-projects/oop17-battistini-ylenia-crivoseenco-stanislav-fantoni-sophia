@@ -33,7 +33,7 @@ public class TestEntities {
         this.bomberman = new BzzBomberImpl(this.point, this.model);
         this.bomberman.plantBomb(this.model.getAllBombs());
 
-        Assert.assertSame(this.model.getAllBombs().size(), 1);
+        Assert.assertTrue(this.model.getAllBombs().size() == 1);
         this.bomberman.move(Direction.RIGHT, this.model.getAllBlock(), this.model.getAllBombs(),
                 this.model.getAllInsects());
         this.bomberman.plantBomb(this.model.getAllBombs());
