@@ -1,6 +1,3 @@
-/**
- * 
- */
 package bzzbomber.model;
 
 import java.util.ArrayList;
@@ -12,7 +9,7 @@ import java.util.ArrayList;
  */
 public class Timer {
 
-    private final ArrayList<TimerEventListener> listeners = new ArrayList<>();
+    private final ArrayList<EventListener> listeners = new ArrayList<>();
     private int seconds;
 
     /**
@@ -48,13 +45,13 @@ public class Timer {
      * @param l
      *            the event that indicates that the number of seconds is changed.
      */
-    public void addListener(final TimerEventListener l) {
+    public void addListener(final EventListener l) {
         listeners.add(l);
     }
 
     private void notifyEvent(final TimerEvent ev) {
 
-        for (final TimerEventListener l : listeners) {
+        for (final EventListener l : listeners) {
             l.counterChanged(ev);
         }
 

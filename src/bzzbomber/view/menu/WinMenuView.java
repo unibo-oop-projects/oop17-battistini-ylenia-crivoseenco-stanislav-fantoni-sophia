@@ -13,12 +13,13 @@ import javax.swing.SwingConstants;
 import bzzbomber.controller.Controller;
 import bzzbomber.model.Score;
 import bzzbomber.model.TopScoreImpl;
+import bzzbomber.view.GenericView;
 
 /**
  * 
  * Win Menu.
  */
-public class WinMenuView {
+public class WinMenuView implements GenericView {
 
     private static final double PROPORTION = 0.3;
     private final Controller controller;
@@ -93,10 +94,8 @@ public class WinMenuView {
 
     }
 
-    /**
-     * shows the WinMenu at the center of the display.
-     */
-    public void show() {
+    @Override
+    public final void show() {
         this.frame.setLocationRelativeTo(null);
         this.frame.setVisible(true);
         System.out.println("Show Win Menu...");
