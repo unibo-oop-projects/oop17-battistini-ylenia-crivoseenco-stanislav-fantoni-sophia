@@ -93,6 +93,7 @@ public final class PreferencesMenuView implements GenericView {
 
         this.frame.getContentPane().add(imagepane);
         this.frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        this.frame.setVisible(false);
         this.frame.setSize((int) (Game.WINDOW_WIDTH * WINDOWSWIDHT), (int) (Game.WINDOW_HEIGHT * WINDOWSHEIGHT));
         this.frame.setLocationRelativeTo(null);
 
