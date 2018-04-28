@@ -11,7 +11,7 @@ import bzzbomber.view.gamefield.TileImpl;
  */
 public final class Block extends EntityImpl {
 
-    private boolean destroyed;
+    private final boolean destroyed;
     private final TileImpl tile;
 
     /**

@@ -52,13 +52,6 @@ public interface LivingCreature extends Entity {
      */
     boolean isAlive();
 
-    // /**
-    // * Checks if the entity is in movement.
-    // *
-    // * @return True if he's in movement, false otherwise
-    // */
-    // boolean isMoving();
-
     /**
      * Setter for the life of creature.
      * 

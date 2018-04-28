@@ -10,11 +10,8 @@ import bzzbomber.model.entities.Insects;
 /**
  * Models the specific hero's collision.
  * 
- * @author Enrico Gnagnarella
  */
 public interface BomberCollision extends Collision {
-
-    // boolean powerUpCollision(final Set<Tile> powerUpSet);
 
     /**
      * Control the collision with the open door.
