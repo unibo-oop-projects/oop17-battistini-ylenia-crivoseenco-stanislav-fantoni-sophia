@@ -29,21 +29,21 @@ public class GameFieldImpl implements GameField {
     }
 
     @Override
-    public void addTile(final Point p, final Tile t) {
+    public final void addTile(final Point p, final Tile t) {
         if (p != null) {
             this.gameMap[(int) p.getY()][(int) p.getX()] = t;
         }
     }
 
     @Override
-    public void removeTile(final Point p) {
+    public final void removeTile(final Point p) {
         if (p != null) {
             this.gameMap[(int) p.getY()][(int) p.getX()] = null;
         }
     }
 
     @Override
-    public void cleanMap() {
+    public final void cleanMap() {
         for (int i = 0; i < this.rows; i++) {
             for (int j = 0; j < this.columns; j++) {
                 this.gameMap[i][j] = null;
@@ -52,7 +52,7 @@ public class GameFieldImpl implements GameField {
     }
 
     @Override
-    public Tile getTile(final Point p) {
+    public final Tile getTile(final Point p) {
         if (p != null) {
             return this.gameMap[(int) p.getY()][(int) p.getX()];
         }
@@ -60,17 +60,17 @@ public class GameFieldImpl implements GameField {
     }
 
     @Override
-    public Tile[][] getMap() {
+    public final Tile[][] getMap() {
         return Arrays.copyOf(this.gameMap, this.gameMap.length);
     }
 
     @Override
-    public int getRows() {
+    public final int getRows() {
         return this.rows;
     }
 
     @Override
-    public int getColumns() {
+    public final int getColumns() {
         return this.columns;
     }
 

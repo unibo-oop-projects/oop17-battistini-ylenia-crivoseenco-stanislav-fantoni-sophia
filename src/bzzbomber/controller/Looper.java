@@ -31,7 +31,7 @@ public class Looper implements Runnable {
     }
 
     @Override
-    public void run() {
+    public final void run() {
 
         double delta = 0;
         long now;

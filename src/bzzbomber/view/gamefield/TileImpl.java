@@ -36,11 +36,8 @@ public class TileImpl implements Tile {
         }
     }
 
-    /* (non-Javadoc)
-     * @see bzzbomber.view.gamefield.Tile#getImage()
-     */
     @Override
-    public BufferedImage getImage() {
+    public final BufferedImage getImage() {
         return this.image;
     }
 

@@ -51,7 +51,7 @@ public class GamePlayView implements GenericView {
     }
 
     @Override
-    public void show() {
+    public final void show() {
         this.hud.setVisible(true);
         this.hud.init();
         this.frame.setVisible(true);
