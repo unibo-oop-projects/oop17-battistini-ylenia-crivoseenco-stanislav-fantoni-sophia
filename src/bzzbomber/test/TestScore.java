@@ -54,8 +54,6 @@ public class TestScore {
         list2.add(new Score("Marco", TestScore.SCORE4));
         list2.add(new Score("Giovanni", TestScore.SCORE3));
 
-        System.out.println(list);
-        System.out.println(list2);
         assertTrue("Ordered is OK!", list2.equals(list.getScore()));
 
     }
@@ -108,6 +106,7 @@ public class TestScore {
             System.out.println("Second failed, OK!");
         }
         list.readFromFile(TestScore.PATH);
+
         assertFalse(list.getScore().isEmpty());
     }
 
