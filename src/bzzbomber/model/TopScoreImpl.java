@@ -8,11 +8,11 @@ import java.io.IOException;
 import java.io.InvalidClassException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.OptionalDataException;
 import java.io.StreamCorruptedException;
 import java.util.LinkedList;
 import java.util.List;
 
-import com.sun.corba.se.impl.io.OptionalDataException;
 
 /**
  * it contains a list of Score and has the method to get the best Score, to read
