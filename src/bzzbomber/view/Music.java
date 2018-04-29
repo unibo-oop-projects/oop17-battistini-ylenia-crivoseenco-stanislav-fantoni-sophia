@@ -82,9 +82,11 @@ public class Music {
             if (this.isOn) {
                 this.clip.stop();
                 this.isOn = false;
+
             }
             this.lose.setFramePosition(0);
             this.lose.start();
+
         }
 
     }
@@ -119,8 +121,19 @@ public class Music {
         this.lose.stop();
         this.win.stop();
         this.isOn = false;
-        this.musicON = false;
 
     }
 
+    /**
+     * This method stop all songs .
+     */
+    public void restart() {
+        if (this.musicON) {
+            this.clip.start();
+
+        } else {
+            this.stopAll();
+            this.musicON = false;
+        }
+    }
 }
