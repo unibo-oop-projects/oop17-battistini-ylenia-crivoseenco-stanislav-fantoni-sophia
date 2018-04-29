@@ -52,30 +52,29 @@ public class StatisticMenuView implements GenericView {
         final TopScore topScore = new TopScoreImpl();
         topScore.readFromFile(TopScoreImpl.PATH);
 
-        /* creo il pannello per mettere la tabella */
         final JPanel panelTTS;
-        panelTTS = new JPanel(new GridLayout(1, TableStatistics.NUM_COLUMN));
+        final List<StatisticsLine> list = new ArrayList<>();
+        final TableStatistics tableStatis = new TableStatistics(list);
+        final JTable table = new JTable(tableStatis);
+
+        panelTTS = new JPanel(new GridLayout(1, tableStatis.getColumnCount()));
         panelTTS.setBorder(new TitledBorder("Top Ten Player"));
 
-        /* tabella con 3 colonne */
-        final List<StatisticsLine> list = new ArrayList<>();
         int i = 1;
         for (final Score s : topScore.getScore()) {
             list.add(new StatisticsLine(i, new Score(s)));
             i++;
         }
-        final JTable table = new JTable(new TableStatistics(list));
         final JScrollPane scroll = new JScrollPane(table);
         panelTTS.add(scroll);
 
-        /* creo il pannello per mettere i bottoni e i bottoni */
         final JPanel panelButtons = new JPanel();
-        returnMenu = menuFactory.createBackButton();
+        this.returnMenu = menuFactory.createBackButton();
         final JButton exit = menuFactory.createButton("Exit", "/exit.png");
         panelButtons.add(returnMenu, BorderLayout.CENTER);
         panelButtons.add(exit, BorderLayout.CENTER);
 
-        returnMenu.addActionListener(e -> {
+        this.returnMenu.addActionListener(e -> {
             this.frame.setVisible(false);
         });
         exit.addActionListener(e -> {
@@ -87,11 +86,8 @@ public class StatisticMenuView implements GenericView {
         this.frame.add(panelTTS, BorderLayout.CENTER);
     }
 
-    /**
-     * show StatisticMenu.
-     */
     @Override
-    public void show() {
+    public final void show() {
         this.frame.setLocationRelativeTo(null);
         this.frame.setVisible(true);
         System.out.println("Show Statistic Menu...");

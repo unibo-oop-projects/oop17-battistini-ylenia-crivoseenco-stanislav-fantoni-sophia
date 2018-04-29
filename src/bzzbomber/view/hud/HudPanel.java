@@ -145,23 +145,24 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
     public final void lifeChanged(final BzzBomber hero) {
         SwingUtilities.invokeLater(() -> {
 
-            while (heartSquare.size() < hero.getRemainingLives()) {
-                final JLabel t = new JLabel();
-                t.setIcon(heartIcon);
-                this.center.add(t);
-                heartSquare.add(t);
-                this.repaint();
-            }
-
-            if (heartSquare.size() > hero.getRemainingLives()) {
-                this.center.remove(heartSquare.get(heartSquare.size() - 1));
-                heartSquare.remove(heartSquare.size() - 1);
-                this.repaint();
-            }
             if (hero.getRemainingLives() == 0) {
                 this.controller.setGameLose(true);
                 System.out.println("-->Hai finito le vite, per questo hai perso");
             }
+            while (this.heartSquare.size() < hero.getRemainingLives()) {
+                final JLabel t = new JLabel();
+                t.setIcon(heartIcon);
+                this.center.add(t);
+                this.heartSquare.add(t);
+                this.repaint();
+            }
+
+            if (this.heartSquare.size() > hero.getRemainingLives()) {
+                this.center.remove(heartSquare.get(heartSquare.size() - 1));
+                this.heartSquare.remove(heartSquare.size() - 1);
+                this.repaint();
+            }
+
         });
 
     }
@@ -186,11 +187,11 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
             this.dialog.setLocationRelativeTo(null);
             this.dialog.setVisible(true);
             if (option.getValue() == null) {
-                System.exit(0);
+                this.exitGame();
             } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
                 System.out.println("Bye bye, partita terminata dopo PAUSA");
                 this.controller.getViewManager().getMusicClass().musicStop();
-                System.exit(0);
+                this.exitGame();
             } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
                 this.controller.setGamePause(false);
                 this.init();
@@ -221,11 +222,11 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
         this.dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         if (option.getValue() == null) {
             this.controller.getViewManager().getMusicClass().musicStop();
-            System.exit(0);
+            this.exitGame();
         } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
             System.out.println("Bye bye, partita terminata");
             this.controller.getViewManager().getMusicClass().musicStop();
-            System.exit(0); /* DA CONTROLLARE */
+            this.exitGame();
         } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
             this.dialog.setVisible(false);
             this.controller.setGameRelaunch(true);
@@ -258,5 +259,9 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
      */
     public void setNumMonster(final int monster) {
         this.numMonster = monster;
+    }
+
+    private void exitGame() {
+        System.exit(0);
     }
 }
