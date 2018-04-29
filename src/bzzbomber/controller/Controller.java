@@ -186,6 +186,7 @@ public final class Controller implements ControllerInterface {
             break;
         case PAUSE:
             this.turnOffLooper();
+            this.view.getMusicClass().stopAll();
             System.out.println("GAME PAUSED");
             break;
         case LOST:
