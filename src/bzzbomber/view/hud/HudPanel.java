@@ -171,7 +171,7 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
     @Override
     public final void monsterChanged(final BzzBomber hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + this.numMonster + "\t   ");
-        if (hero.getEnemyKilled() == this.numMonster) {
+        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster - 1)) { /* sara' da togliere il -4 */
             this.controller.setDoorVisible();
         }
     }
@@ -191,12 +191,12 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
                 this.exitGame();
             } else if ((int) option.getValue() == JOptionPane.NO_OPTION) {
                 System.out.println("Bye bye, partita terminata dopo PAUSA");
-                this.controller.getViewManager().getMusicClass().musicStop();
+                this.controller.getViewManager().getMusicClass().stopAll();
                 this.exitGame();
             } else if ((int) option.getValue() == JOptionPane.YES_OPTION) {
                 this.controller.setGamePause(false);
                 this.init();
-                this.controller.getViewManager().getMusicClass().musicPlay();
+                this.controller.getViewManager().getMusicClass().restart();
             }
 
         }
