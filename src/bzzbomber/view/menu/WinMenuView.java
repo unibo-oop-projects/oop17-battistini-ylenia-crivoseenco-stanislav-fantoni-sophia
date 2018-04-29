@@ -38,7 +38,7 @@ public class WinMenuView implements GenericView {
 
         final GUIFactory menuFactory;
         menuFactory = new GUIFactoryImpl();
-        frame = menuFactory.createBasicFrame();
+        this.frame = menuFactory.createBasicFrame();
         this.frame.setSize((int) (this.frame.getWidth() * WinMenuView.PROPORTION),
                 (int) (this.frame.getHeight() * WinMenuView.PROPORTION));
 
