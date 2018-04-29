@@ -96,8 +96,8 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
         this.monsterSquare.setIcon(monsterIcon);
 
         for (int i = 0; i < Controller.NUM_LIFE_TOT; i++) {
-            heartSquare.add(new JLabel());
-            heartSquare.get(i).setIcon(heartIcon);
+            this.heartSquare.add(new JLabel());
+            this.heartSquare.get(i).setIcon(heartIcon);
         }
         this.pause.setEnabled(true);
 
@@ -108,8 +108,8 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
         this.center = new Box(BoxLayout.X_AXIS);
         this.center.add(this.timerSquare, BorderLayout.EAST);
         this.center.add(panel);
-        for (final JLabel e : heartSquare) {
-            center.add(e);
+        for (final JLabel e : this.heartSquare) {
+            this.center.add(e);
         }
         this.center.add(panel);
 
@@ -126,7 +126,7 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
         panelAvatar.add(iconAvatar);
         this.add(panelAvatar, BorderLayout.WEST);
 
-        pause.addActionListener(this);
+        this.pause.addActionListener(this);
         this.timer.addListener(this);
         this.setVisible(false);
     }
@@ -134,7 +134,7 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
     @Override
     public final void counterChanged(final TimerEvent ev) {
         SwingUtilities.invokeLater(() -> {
-            timerSquare.setText("        " + ev.getValue() + "s left    ");
+            this.timerSquare.setText("        " + ev.getValue() + "s left    ");
         });
         if (this.timer.getSecond() == 0) {
             this.controller.setGameLose(true);
@@ -144,34 +144,29 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
 
     @Override
     public final void lifeChanged(final BzzBomber hero) {
+        if (hero.getRemainingLives() == 0) {
+            this.controller.setGameLose(true);
+            System.out.println("-->Hai finito le vite, per questo hai perso");
+        }
+        while (this.heartSquare.size() < hero.getRemainingLives()) {
+            final JLabel t = new JLabel();
+            t.setIcon(heartIcon);
+            this.center.add(t);
+            this.heartSquare.add(t);
+        }
+        if (this.heartSquare.size() > hero.getRemainingLives()) {
+            this.center.remove(heartSquare.get(heartSquare.size() - 1));
+            this.heartSquare.remove(heartSquare.size() - 1);
+        }
         SwingUtilities.invokeLater(() -> {
-
-            if (hero.getRemainingLives() == 0) {
-                this.controller.setGameLose(true);
-                System.out.println("-->Hai finito le vite, per questo hai perso");
-            }
-            while (this.heartSquare.size() < hero.getRemainingLives()) {
-                final JLabel t = new JLabel();
-                t.setIcon(heartIcon);
-                this.center.add(t);
-                this.heartSquare.add(t);
-                this.repaint();
-            }
-
-            if (this.heartSquare.size() > hero.getRemainingLives()) {
-                this.center.remove(heartSquare.get(heartSquare.size() - 1));
-                this.heartSquare.remove(heartSquare.size() - 1);
-                this.repaint();
-            }
-
+            this.repaint();
         });
-
     }
 
     @Override
     public final void monsterChanged(final BzzBomber hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + this.numMonster + "\t   ");
-        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster - 1)) { /* sara' da togliere il -4 */
+        if (hero.getEnemyKilled() == this.numMonster) {
             this.controller.setDoorVisible();
         }
     }
