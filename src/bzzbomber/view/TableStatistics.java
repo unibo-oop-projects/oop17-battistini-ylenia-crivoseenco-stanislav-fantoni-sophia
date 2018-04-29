@@ -15,7 +15,7 @@ public class TableStatistics extends AbstractTableModel {
     /**
      * the number of the column in the table, it is always the same.
      */
-    public static final int NUM_COLUMN = 3;
+    private static final int NUM_COLUMN = 3;
     private final List<StatisticsLine> lines;
 
     /**

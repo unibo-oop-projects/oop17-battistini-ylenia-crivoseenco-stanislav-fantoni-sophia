@@ -16,6 +16,7 @@ import bzzbomber.view.GenericView;
  * read the game's rules from file.
  */
 public class InformationMenuView implements GenericView {
+    private static final double PROPORTION = 0.5;
     private final JFrame frame;
     private final TextArea informationArea;
 
@@ -26,20 +27,18 @@ public class InformationMenuView implements GenericView {
         final GUIFactory menu;
         menu = new GUIFactoryImpl();
         this.frame = menu.createBasicFrame();
-        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        this.frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         this.informationArea = new TextArea(" ");
         this.informationArea.setEditable(false);
 
-        this.frame.setSize((int) (Game.WINDOW_WIDTH * 0.5), (int) (Game.WINDOW_HEIGHT * 0.5));
+        this.frame.setSize((int) (Game.WINDOW_WIDTH * InformationMenuView.PROPORTION),
+                (int) (Game.WINDOW_HEIGHT * InformationMenuView.PROPORTION));
         this.frame.setLocationRelativeTo(null);
         this.frame.add(new JScrollBar());
         this.frame.add(informationArea);
         readRules();
     }
 
-    /**
-     * it reads from file the game's rules.
-     */
     private void readRules() {
 
         try (InputStream in = InformationMenuView.class.getResourceAsStream("/GamesRules.txt");
@@ -56,9 +55,6 @@ public class InformationMenuView implements GenericView {
         }
     }
 
-    /***
-     * show information Menu.
-     */
     @Override
     public final void show() {
         this.frame.setVisible(true);

@@ -52,7 +52,7 @@ public final class TopScoreImpl implements TopScore {
     }
 
     private void setBestScore() {
-         list.stream().limit(TopScoreImpl.MAXNUM);
+        list.stream().limit(TopScoreImpl.MAXNUM);
         while (this.list.size() > TopScoreImpl.MAXNUM) {
             list.remove(list.size() - 1);
         }
