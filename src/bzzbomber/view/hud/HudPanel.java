@@ -144,10 +144,7 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
 
     @Override
     public final void lifeChanged(final BzzBomber hero) {
-        if (hero.getRemainingLives() == 0) {
-            this.controller.setGameLose(true);
-            System.out.println("-->Hai finito le vite, per questo hai perso");
-        }
+
         while (this.heartSquare.size() < hero.getRemainingLives()) {
             final JLabel t = new JLabel();
             t.setIcon(heartIcon);
@@ -161,6 +158,10 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
         SwingUtilities.invokeLater(() -> {
             this.repaint();
         });
+        if (hero.getRemainingLives() == 0) {
+            this.controller.setGameLose(true);
+            System.out.println("-->Hai finito le vite, per questo hai perso");
+        }
     }
 
     @Override
