@@ -20,6 +20,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 
 import bzzbomber.controller.Controller;
+import bzzbomber.controller.ControllerInterface;
 import bzzbomber.model.Timer;
 import bzzbomber.model.TimerEvent;
 import bzzbomber.model.EventListener;
@@ -39,7 +40,7 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
      */
     private static final long serialVersionUID = -4057157155188288825L;
 
-    private final Controller controller;
+    private final ControllerInterface controller;
 
     private final JButton pause;
     private final JLabel timerSquare;
@@ -63,7 +64,7 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
      * @param controller
      *            the controller of the game.
      */
-    public HudPanel(final Timer timer, final Controller controller) {
+    public HudPanel(final Timer timer, final ControllerInterface controller) {
         super();
 
         this.setLayout(new BorderLayout());
