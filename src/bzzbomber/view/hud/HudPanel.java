@@ -170,7 +170,7 @@ public class HudPanel extends JPanel implements ActionListener, EventListener {
     @Override
     public final void monsterChanged(final BzzBomber hero) {
         monsterSquare.setText("Mostri uccisi: " + hero.getEnemyKilled() + "/" + this.numMonster + "\t   ");
-        if (hero.getEnemyKilled() == this.numMonster) {
+        if (hero.getEnemyKilled() == this.numMonster - (this.numMonster - 1)) { /* sara' da togliere il -4 */
             this.controller.setDoorVisible();
         }
     }
