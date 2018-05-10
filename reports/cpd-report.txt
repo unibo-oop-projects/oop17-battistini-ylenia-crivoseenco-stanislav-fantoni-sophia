@@ -1,0 +1,26 @@
+Found a 10 line (63 tokens) duplication in the following files: 
+Starting at line 68 of /datadisk/danysk/Downloads/oop17-battistini-ylenia-crivoseenco-stanislav-fantoni-sophia/src/bzzbomber/model/TopScoreImpl.java
+Starting at line 101 of /datadisk/danysk/Downloads/oop17-battistini-ylenia-crivoseenco-stanislav-fantoni-sophia/src/bzzbomber/model/TopScoreImpl.java
+
+        } catch (InvalidClassException e1) {
+            e1.printStackTrace();
+            System.out.println("InvalidClassException");
+        } catch (StreamCorruptedException e2) {
+            e2.printStackTrace();
+            System.out.println("StreamCorruptException");
+        } catch (OptionalDataException e3) {
+            e3.printStackTrace();
+            System.out.println("OptionalDataExcception");
+        } catch (IOException e4) {
+=====================================================================
+Found a 7 line (57 tokens) duplication in the following files: 
+Starting at line 105 of /datadisk/danysk/Downloads/oop17-battistini-ylenia-crivoseenco-stanislav-fantoni-sophia/src/bzzbomber/model/utilities/FileLoader.java
+Starting at line 141 of /datadisk/danysk/Downloads/oop17-battistini-ylenia-crivoseenco-stanislav-fantoni-sophia/src/bzzbomber/model/utilities/FileLoader.java
+
+        int[][] gameMap = null;
+        try {
+            final InputStream in = FileLoader.class.getResourceAsStream(path);
+            final BufferedReader br = new BufferedReader(new InputStreamReader(in));
+
+            final int numRows = Integer.parseInt(br.readLine());
+            final int numCols = Integer.parseInt(br.readLine());
